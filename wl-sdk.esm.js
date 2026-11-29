@@ -1,6 +1,6 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261129155017
+// OpenAPI spec version: 1.1.20261129184935
 // Build date: 2026-11-29
 // Endpoints: 729
 // Enums: 239
@@ -1073,6 +1073,8 @@ export var RsPayException;
     RsPayException[RsPayException["CARD_SELECT"] = 44] = "CARD_SELECT";
     /** Card unsupported */
     RsPayException[RsPayException["CARD_UNSUPPORTED"] = 190] = "CARD_UNSUPPORTED";
+    /** The bank has declined the payment and asks for a challenge of 3-D Secure */
+    RsPayException[RsPayException["CHALLENGE_REQUIRED"] = 10] = "CHALLENGE_REQUIRED";
     /** Comment for payment method too long */
     RsPayException[RsPayException["COMMENT_LONG"] = 99] = "COMMENT_LONG";
     /** Can't connect to payment gateway */
@@ -1933,6 +1935,8 @@ export var ThothWlPayPayExceptionSid;
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["CARD_SELECT"] = 44] = "CARD_SELECT";
     /** Card unsupported */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["CARD_UNSUPPORTED"] = 190] = "CARD_UNSUPPORTED";
+    /** The bank has declined the payment and asks for a challenge of 3-D Secure */
+    ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["CHALLENGE_REQUIRED"] = 10] = "CHALLENGE_REQUIRED";
     /** Comment for payment method too long */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["COMMENT_LONG"] = 99] = "COMMENT_LONG";
     /** Can't connect to payment gateway */

@@ -1066,6 +1066,8 @@ export declare enum RsPayException {
     CARD_SELECT = 44,
     /** Card unsupported */
     CARD_UNSUPPORTED = 190,
+    /** The bank has declined the payment and asks for a challenge of 3-D Secure */
+    CHALLENGE_REQUIRED = 10,
     /** Comment for payment method too long */
     COMMENT_LONG = 99,
     /** Can't connect to payment gateway */
@@ -1911,6 +1913,8 @@ export declare enum ThothWlPayPayExceptionSid {
     CARD_SELECT = 44,
     /** Card unsupported */
     CARD_UNSUPPORTED = 190,
+    /** The bank has declined the payment and asks for a challenge of 3-D Secure */
+    CHALLENGE_REQUIRED = 10,
     /** Comment for payment method too long */
     COMMENT_LONG = 99,
     /** Can't connect to payment gateway */
@@ -34217,6 +34221,8 @@ export interface WlPayBankCardWidgetWidgetSelectParams {
     k_location: string;
 }
 export interface WlPayBankCardWidgetWidgetSelectResponse {
+    /** Keys of the saved bank cards of WidgetSelectApi::$a_pay_card for which the payment form has to re... */
+    a_pay_bank_challenge: Array<string>;
     /** List of saved bank cards. */
     a_pay_card: {
         /** An enum of credit card types. @see ThothWlPayBankCardCardTypeEnum */

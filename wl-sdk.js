@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261129155017
+ * Spec version: 1.1.20261129184935
  * Build date:   2026-11-29
  * Endpoints:    729
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261129155017';
+  WlClient.SPEC_VERSION = '1.1.20261129184935';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (729 total)
@@ -15146,6 +15146,7 @@
    * @param {string} params.k_id Payment owner.
    * @param {string} params.k_location Location key.
    * @returns {Promise<Object>} Response data.
+   *  `a_pay_bank_challenge` {string[]} Keys of the saved bank cards of WidgetSelectApi::$a_pay_card for which the pa...
    *  `a_pay_card` {Object} List of saved bank cards.
    */
   WlClient.prototype.wlPayBankCardWidgetWidgetSelect = function(params)
@@ -17132,6 +17133,8 @@
     CARD_SELECT: 44,
     /** Card unsupported */
     CARD_UNSUPPORTED: 190,
+    /** The bank has declined the payment and asks for a challenge of 3-D Secure */
+    CHALLENGE_REQUIRED: 10,
     /** Comment for payment method too long */
     COMMENT_LONG: 99,
     /** Can't connect to payment gateway */
@@ -18052,6 +18055,8 @@
     CARD_SELECT: 44,
     /** Card unsupported */
     CARD_UNSUPPORTED: 190,
+    /** The bank has declined the payment and asks for a challenge of 3-D Secure */
+    CHALLENGE_REQUIRED: 10,
     /** Comment for payment method too long */
     COMMENT_LONG: 99,
     /** Can't connect to payment gateway */
