@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261129184935
+ * Spec version: 1.1.20261129201001
  * Build date:   2026-11-29
  * Endpoints:    729
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261129184935';
+  WlClient.SPEC_VERSION = '1.1.20261129201001';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (729 total)
@@ -10306,7 +10306,8 @@
    * Accepts a list of location keys and, optionally, a program, and gives for each location and program the settings
    * that the business made and, as classes, days of the week and start times, the sets of schedules that it chose. A
    * schedule of the location, of a chosen class, on a chosen day, at a chosen time is open to the program. Without a
-   * program both are given.
+   * program both are given. The saved settings are given only for the locations whose Explorer Listing is on; any other
+   * location gets the defaults of a program.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_location Keys of the locations to get the settings for.
@@ -15627,6 +15628,9 @@
    *  filters restricted to locations the user cannot access. Filter configurations are stored in
    *  "mirror" format (deselected elements); this method converts them into the actual list of
    *  selected classes, events, locations, assets, services, and staff members expected by the client.
+   * 
+   * The selected staff members are returned in `a_uid_staff` by their user keys, and only those who
+   * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.
@@ -16011,6 +16015,8 @@
    *  selections against the full lists available to the user in this business, builds the
    *  corresponding schedule config data, and saves it inside a transaction. Also updates the
    *  filter's default flag for the user and logs the change.
+   * 
+   * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.

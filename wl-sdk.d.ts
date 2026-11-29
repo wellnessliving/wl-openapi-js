@@ -34865,10 +34865,12 @@ export interface WlScheduleScheduleListStaffAppFilterScheduleListFilterResponse 
             a_resource: Array<string>;
             /** Appointment services. */
             a_service: Array<string>;
-            /** Staff members. */
+            /** Staff members, by their staff keys. Deprecated, use `a_uid_staff` instead. */
             a_staff: Array<string>;
             /** Service types. Constants of {@link RsServiceSid} class (excluding {@link RsServiceSid}). */
             a_type: Array<number>;
+            /** Staff members, by their user keys. Only the staff members of the business are listed. */
+            a_uid_staff: Array<string>;
             /** `true` to show all staff members. */
             is_staff_all: boolean;
             /** `true` to show only available staff members; `false` to show any staff member. */
