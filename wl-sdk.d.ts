@@ -201,6 +201,8 @@ export declare enum WlModeModeSid {
     CONCERTO = 27,
     /** Action made via email */
     EMAIL = 18,
+    /** The booking is made by the application of Explorer */
+    EXPLORER = 36,
     /** Indicating that the source is Facebook */
     FACEBOOK = 20,
     /** Action from Go High Level */
@@ -808,14 +810,16 @@ export declare enum RsPayException {
     ACCOUNT_NUMBER_LONG = 62,
     /** Account number is too short */
     ACCOUNT_NUMBER_SHORT = 66,
+    /** Account owner name does not equal billing name */
+    ACCOUNT_OWNER_DOES_NOT_MATCH = 182,
     /** Account owner is empty */
     ACCOUNT_OWNER_EMPTY = 69,
     /** Account name is too long */
     ACCOUNT_OWNER_LONG = 70,
-    /** Account owner name does not equal billing name */
-    ACCOUNT_OWNER_DOES_NOT_MATCH = 182,
     /** Account type is empty */
     ACCOUNT_TYPE_EMPTY = 65,
+    /** ACH check type or account type is invalid */
+    ACH_ACCOUNT_TYPE = 185,
     /** ACH: Account Closed */
     ACH_E02 = 198,
     /** ACH: No Account / Unable to Locate Account */
@@ -1002,8 +1006,6 @@ export declare enum RsPayException {
     ACH_R84 = 254,
     /** ACH: Incorrectly Coded Outbound International Payment */
     ACH_R85 = 255,
-    /** ACH check type or account type is invalid */
-    ACH_ACCOUNT_TYPE = 185,
     /** ACH payment method is not supported by processor */
     ACH_SUPPORT = 105,
     /** ACH error: uncollected */
@@ -1014,12 +1016,12 @@ export declare enum RsPayException {
     ADDRESS_NX = 40,
     /** Disagreement with the Payment Agreement */
     AGREEMENT_DISAGREE = 176,
+    /** Amount was unexpectedly changed during the purchase process */
+    AMOUNT_CHANGE = 179,
     /** Sum of amounts for all individual payment sources does not equal the total expected amount */
     AMOUNT_CONSOLIDATE = 35,
     /** Total package price can't be divided equally between package items without loosing cents */
     AMOUNT_CONSOLIDATE_PACKAGE = 191,
-    /** Amount was unexpectedly changed during the purchase process */
-    AMOUNT_CHANGE = 179,
     /** Amount is invalid */
     AMOUNT_INVALID = 34,
     /** Total price of cart greater than `1000000000.00` */
@@ -1040,10 +1042,14 @@ export declare enum RsPayException {
     BUSINESS_CHURN = 173,
     /** Client must call issuer for further information */
     CALL = 17,
+    /** Element which should be paid with this payment has been canceled and payment should be blocked */
+    CANCELED = 177,
     /** Card data is valid, but you can not pay with it (e.g. hold placed on card) */
     CARD_DECLINE = 5,
     /** Invalid payment card chosen */
     CARD_INVALID = 42,
+    /** No such card issuer */
+    CARD_ISSUER_INVALID = 184,
     /** Card over limit */
     CARD_LIMIT = 73,
     /** Payment card nickname is empty */
@@ -1058,12 +1064,8 @@ export declare enum RsPayException {
     CARD_NX = 43,
     /** User has chosen payment card but he had no such rights */
     CARD_SELECT = 44,
-    /** No such card issuer */
-    CARD_ISSUER_INVALID = 184,
     /** Card unsupported */
     CARD_UNSUPPORTED = 190,
-    /** Element which should be paid with this payment has been canceled and payment should be blocked */
-    CANCELED = 177,
     /** Comment for payment method too long */
     COMMENT_LONG = 99,
     /** Can't connect to payment gateway */
@@ -1242,6 +1244,12 @@ export declare enum RsPayException {
     REQUEST_THROTTLE = 172,
     /** Temporary service error. Repeat request */
     RETRY = 3,
+    /** The sale was approved, but the payment source could not be saved, and the reversal of the sale was not */
+    SAVE_FAIL_CHARGED = 169,
+    /** The sale was approved, but the payment source could not be saved, so the sale was refunded */
+    SAVE_FAIL_REFUNDED = 170,
+    /** The sale of a card was approved, but the card could not be saved, so the sale was voided: nothing was charged */
+    SAVE_FAIL_VOIDED = 171,
     /** Payment is blocked due security reasons (because payment amount is too large) */
     SECURITY_LARGE = 103,
     /** Only for test, when there is an error in the test that we cannot influence, for example: “server is not available” */
@@ -1250,6 +1258,8 @@ export declare enum RsPayException {
     STRIPE_EMPTY = 31,
     /** Invalid data on magnetic stripe. Maybe some part does not exist */
     STRIPE_INVALID = 16,
+    /** Incorrect payment card type specified */
+    TENDER_TYPE_INVALID = 195,
     /** This recurrent payment token belongs to a different account of this merchant */
     TOKEN_ACCOUNT = 161,
     /** Payment token belongs to a different merchant processor */
@@ -1275,9 +1285,7 @@ export declare enum RsPayException {
     /** Void operation is not supported by the merchant processor */
     VOID_SUPPORT = 101,
     /** Timeout waiting for settlement */
-    WAIT_TIMEOUT = 104,
-    /** Incorrect payment card type specified */
-    TENDER_TYPE_INVALID = 195
+    WAIT_TIMEOUT = 104
 }
 /** Paragon ticket status. */
 export declare enum ThothPayProcessorDirectConnectTicketDirectConnectTicketStatusSid {
@@ -1647,14 +1655,16 @@ export declare enum ThothWlPayPayExceptionSid {
     ACCOUNT_NUMBER_LONG = 62,
     /** Account number is too short */
     ACCOUNT_NUMBER_SHORT = 66,
+    /** Account owner name does not equal billing name */
+    ACCOUNT_OWNER_DOES_NOT_MATCH = 182,
     /** Account owner is empty */
     ACCOUNT_OWNER_EMPTY = 69,
     /** Account name is too long */
     ACCOUNT_OWNER_LONG = 70,
-    /** Account owner name does not equal billing name */
-    ACCOUNT_OWNER_DOES_NOT_MATCH = 182,
     /** Account type is empty */
     ACCOUNT_TYPE_EMPTY = 65,
+    /** ACH check type or account type is invalid */
+    ACH_ACCOUNT_TYPE = 185,
     /** ACH: Account Closed */
     ACH_E02 = 198,
     /** ACH: No Account / Unable to Locate Account */
@@ -1841,8 +1851,6 @@ export declare enum ThothWlPayPayExceptionSid {
     ACH_R84 = 254,
     /** ACH: Incorrectly Coded Outbound International Payment */
     ACH_R85 = 255,
-    /** ACH check type or account type is invalid */
-    ACH_ACCOUNT_TYPE = 185,
     /** ACH payment method is not supported by processor */
     ACH_SUPPORT = 105,
     /** ACH error: uncollected */
@@ -1853,12 +1861,12 @@ export declare enum ThothWlPayPayExceptionSid {
     ADDRESS_NX = 40,
     /** Disagreement with the Payment Agreement */
     AGREEMENT_DISAGREE = 176,
+    /** Amount was unexpectedly changed during the purchase process */
+    AMOUNT_CHANGE = 179,
     /** Sum of amounts for all individual payment sources does not equal the total expected amount */
     AMOUNT_CONSOLIDATE = 35,
     /** Total package price can't be divided equally between package items without loosing cents */
     AMOUNT_CONSOLIDATE_PACKAGE = 191,
-    /** Amount was unexpectedly changed during the purchase process */
-    AMOUNT_CHANGE = 179,
     /** Amount is invalid */
     AMOUNT_INVALID = 34,
     /** Total price of cart greater than `1000000000.00` */
@@ -1879,10 +1887,14 @@ export declare enum ThothWlPayPayExceptionSid {
     BUSINESS_CHURN = 173,
     /** Client must call issuer for further information */
     CALL = 17,
+    /** Element which should be paid with this payment has been canceled and payment should be blocked */
+    CANCELED = 177,
     /** Card data is valid, but you can not pay with it (e.g. hold placed on card) */
     CARD_DECLINE = 5,
     /** Invalid payment card chosen */
     CARD_INVALID = 42,
+    /** No such card issuer */
+    CARD_ISSUER_INVALID = 184,
     /** Card over limit */
     CARD_LIMIT = 73,
     /** Payment card nickname is empty */
@@ -1897,12 +1909,8 @@ export declare enum ThothWlPayPayExceptionSid {
     CARD_NX = 43,
     /** User has chosen payment card but he had no such rights */
     CARD_SELECT = 44,
-    /** No such card issuer */
-    CARD_ISSUER_INVALID = 184,
     /** Card unsupported */
     CARD_UNSUPPORTED = 190,
-    /** Element which should be paid with this payment has been canceled and payment should be blocked */
-    CANCELED = 177,
     /** Comment for payment method too long */
     COMMENT_LONG = 99,
     /** Can't connect to payment gateway */
@@ -2081,6 +2089,12 @@ export declare enum ThothWlPayPayExceptionSid {
     REQUEST_THROTTLE = 172,
     /** Temporary service error. Repeat request */
     RETRY = 3,
+    /** The sale was approved, but the payment source could not be saved, and the reversal of the sale was not */
+    SAVE_FAIL_CHARGED = 169,
+    /** The sale was approved, but the payment source could not be saved, so the sale was refunded */
+    SAVE_FAIL_REFUNDED = 170,
+    /** The sale of a card was approved, but the card could not be saved, so the sale was voided: nothing was charged */
+    SAVE_FAIL_VOIDED = 171,
     /** Payment is blocked due security reasons (because payment amount is too large) */
     SECURITY_LARGE = 103,
     /** Only for test, when there is an error in the test that we cannot influence, for example: “server is not available” */
@@ -2089,6 +2103,8 @@ export declare enum ThothWlPayPayExceptionSid {
     STRIPE_EMPTY = 31,
     /** Invalid data on magnetic stripe. Maybe some part does not exist */
     STRIPE_INVALID = 16,
+    /** Incorrect payment card type specified */
+    TENDER_TYPE_INVALID = 195,
     /** This recurrent payment token belongs to a different account of this merchant */
     TOKEN_ACCOUNT = 161,
     /** Payment token belongs to a different merchant processor */
@@ -2114,9 +2130,7 @@ export declare enum ThothWlPayPayExceptionSid {
     /** Void operation is not supported by the merchant processor */
     VOID_SUPPORT = 101,
     /** Timeout waiting for settlement */
-    WAIT_TIMEOUT = 104,
-    /** Incorrect payment card type specified */
-    TENDER_TYPE_INVALID = 195
+    WAIT_TIMEOUT = 104
 }
 /** List of outcomes of a CAASI Phone Agent call. */
 export declare enum WlAiAgentPhoneCallOutcomeEnum {
@@ -3665,6 +3679,10 @@ export declare enum WlProfileSensorSensorTypesSid {
 export declare enum WlVisitPassProspectSid {
     /** Class Pass */
     CLASSPASS = 1,
+    /** `FitCircle` */
+    FITCIRCLE = 4,
+    /** `FitPassport Discovery Pass` */
+    FITPASSPORT = 3,
     /** Gym Pass */
     GYMPASS = 2
 }
@@ -3780,10 +3798,10 @@ export declare enum WlDesignIconSid {
     GYM_VISIT = 6,
     /** Late cancel activity list icon */
     LATE_CANCELED = 9,
-    /** Piece of paper with the curved end for different text notes */
-    NOTE = 2,
     /** No show at visit activity list icon */
     NO_SHOW = 10,
+    /** Piece of paper with the curved end for different text notes */
+    NOTE = 2,
     /** Paper with medical symbolic for medical notes */
     SOAP = 1,
     /** Clock activity list icon in SPA application */
@@ -5471,6 +5489,13 @@ export declare enum WlSocialShareShareObjectSid {
     /** Review */
     REVIEW = 2
 }
+/** List of possible systems for promote. */
+export declare enum WlBusinessPromotePromoteEnum {
+    /** Promote to the program `FitCircle` of Explorer */
+    FIT_CIRCLE = 8,
+    /** Promote to the program `FitPassport Discovery Pass` of Explorer */
+    FIT_PASSPORT = 7
+}
 /** A list of account holder types which can be chosen. */
 export declare enum RsPayBankAchHolderSid {
     /** Account holder is a business */
@@ -7018,6 +7043,8 @@ export interface WlLocationListBulkParams {
     s_location: string;
 }
 export interface WlLocationListBulkResponse {
+    /** Programs of Explorer of each location, on or off. */
+    a_explorer_program: Record<string, unknown>;
     /** Short-form information about locations. */
     a_location: Record<string, unknown>;
     /** A list of models with full information about each location. */
@@ -20526,6 +20553,16 @@ export interface WlAppointmentViewViewStoreResponse {
         text_title: string;
     }>;
 }
+export interface WlAppointmentViewLinkJoinInfoParams {
+    /** Key of the appointment. */
+    k_appointment: string;
+    /** Key of the business to which the appointment belongs. */
+    k_business: string;
+}
+export interface WlAppointmentViewLinkJoinInfoResponse {
+    /** Join link entered for the appointment, for example `https://example.com/join/123`. */
+    url_join: string;
+}
 export type WlAppointmentRepeatRepeatParams = Record<string, unknown>;
 export type WlAppointmentRepeatRepeatResponse = Record<string, unknown>;
 export interface WlAppointmentCancelConfirmGetParams {
@@ -24825,6 +24862,16 @@ export interface WlSocialShareSocialShareResponse {
     /** Secret key for access shared object. */
     s_secret: string;
 }
+export interface WlExplorerProgramProgramGroupListParams {
+    /** Keys of the locations to get the settings for. */
+    a_location: Array<string>;
+    /** Program to get the settings of. One of {@link WlBusinessPromotePromoteEnum} and {@link WlBusiness... */
+    id_promote: WlBusinessPromotePromoteEnum;
+}
+export interface WlExplorerProgramProgramGroupListResponse {
+    /** The settings and the sets of schedules of the programs, for each requested location. */
+    a_program: Record<string, unknown>;
+}
 export type ThothPayProcessorNuveiTerminalNuveiOmnichannelTerminalPaymentVoidParams = Record<string, unknown>;
 export type ThothPayProcessorNuveiTerminalNuveiOmnichannelTerminalPaymentVoidResponse = Record<string, unknown>;
 export interface WlPayAddressWidgetWidgetEditParams {
@@ -26886,6 +26933,13 @@ export interface WlBookProcessPurchasePurchaseResponse {
         /** If this promotion is a package, this field will contain a list of Purchase Options contained in t... */
         text_package_item: string;
     }>;
+    /** The Discovery Pass of Explorer that pays the session with no purchase to make. */
+    a_program_pass: {
+        /** List foreign sites that can pay for visits. @see WlVisitPassProspectSid */
+        id_pass_prospect: WlVisitPassProspectSid;
+        /** The purchase of the Discovery Pass of the client. */
+        k_login_promotion: string;
+    };
     /** A list of Purchase Options that are available for the session(s) being booked. Keys refer to uniq... */
     a_purchase: Array<{
         /** A list of installment plans. Every element has the next keys: */
@@ -27123,6 +27177,13 @@ export interface WlBookProcessPurchasePurchase56Response {
         /** If this promotion is a package, this field will contain a list of Purchase Options contained in t... */
         text_package_item: string;
     }>;
+    /** The Discovery Pass of Explorer that pays the session with no purchase to make. */
+    a_program_pass: {
+        /** List foreign sites that can pay for visits. @see WlVisitPassProspectSid */
+        id_pass_prospect: WlVisitPassProspectSid;
+        /** The purchase of the Discovery Pass of the client. */
+        k_login_promotion: string;
+    };
     /** A list of Purchase Options that are available for the session(s) being booked. Keys refer to uniq... */
     a_purchase: Array<{
         /** A list of installment plans. Every element has the next keys: */
@@ -28657,8 +28718,6 @@ export interface WlClassesPeriodAddEventListResponse {
     }>;
 }
 export interface WlPromotionEditorListListParams {
-    /** The optional columns whose data is wanted. Empty to read the default columns only. */
-    a_column: Array<WlPromotionEditorListListColumnEnum>;
     /** The number of the page to read, the first page is 1. */
     i_page: number;
     /** The number of the Purchase Options on a page. */
@@ -28673,6 +28732,8 @@ export interface WlPromotionEditorListListParams {
     is_sort_desc: boolean;
     /** The key of the business whose Purchase Options are listed. */
     k_business: string;
+    /** The optional columns whose data is wanted. Empty to read the default columns only. */
+    a_column?: Array<WlPromotionEditorListListColumnEnum> | null;
     /** The service categories to show. `null` to show every category. */
     a_program_category?: Array<RsProgramCategorySid> | null;
     /** The types of the Purchase Options to show. `null` to show every type. */
@@ -28685,6 +28746,15 @@ export interface WlPromotionEditorListListParams {
     text_search?: string | null;
 }
 export interface WlPromotionEditorListListResponse {
+    /** The types of the Purchase Options that the toolbar can create, in the order of the old page: the ... */
+    a_create: Array<{
+        /** Program types. @see RsProgramSid */
+        id_program: RsProgramSid;
+        /** The title of the type. */
+        text_title: string;
+        /** The link to the editor of a new option of the type. */
+        url: string;
+    }>;
     /** The locations of the business that the list can be filtered by, in alphabetical order. */
     a_filter_location: Array<{
         /** The key of the location. */
@@ -28771,6 +28841,8 @@ export interface WlPromotionEditorListListResponse {
     }>;
     /** The number of the Purchase Options in the whole list, not only on the requested page. */
     i_total: number;
+    /** The link to the page that imports Purchase Options from a CSV file. An empty string if the user m... */
+    url_import: string;
 }
 export interface WlShopCategoryStaffAppCategoryParams {
     /** Key of business to get categories for. */
@@ -37890,6 +37962,8 @@ export declare class WlAppointmentViewNamespace {
     constructor(_client: WlClient);
     /** Loads information about amounts that must be paid for an appointment. */
     viewStore(params?: WlAppointmentViewViewStoreParams): Promise<WlAppointmentViewViewStoreResponse>;
+    /** Returns the join link of a non-integrated virtual appointment. */
+    linkJoinInfo(params?: WlAppointmentViewLinkJoinInfoParams): Promise<WlAppointmentViewLinkJoinInfoResponse>;
 }
 export declare class WlAppointmentRepeatNamespace {
     private readonly _client;
@@ -38795,6 +38869,17 @@ export declare class WlSocialNamespace {
     readonly share: WlSocialShareNamespace;
     constructor(_client: WlClient);
 }
+export declare class WlExplorerProgramNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Gets the settings and the sets of schedules of the programs of the locations. */
+    programGroupList(params?: WlExplorerProgramProgramGroupListParams): Promise<WlExplorerProgramProgramGroupListResponse>;
+}
+export declare class WlExplorerNamespace {
+    private readonly _client;
+    readonly program: WlExplorerProgramNamespace;
+    constructor(_client: WlClient);
+}
 export declare class WlPageBackendFeatureNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -38896,6 +38981,7 @@ export declare class WlNamespace {
     readonly facebook: WlFacebookNamespace;
     readonly google: WlGoogleNamespace;
     readonly social: WlSocialNamespace;
+    readonly explorer: WlExplorerNamespace;
     readonly page: WlPageNamespace;
     readonly doorAccess: WlDoorAccessNamespace;
     constructor(_client: WlClient);

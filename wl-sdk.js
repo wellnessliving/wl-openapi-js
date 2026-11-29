@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261127163420
+ * Spec version: 1.1.20261129155017
  * Build date:   2026-11-29
- * Endpoints:    727
+ * Endpoints:    729
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261127163420';
+  WlClient.SPEC_VERSION = '1.1.20261129155017';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (727 total)
+  // Generated API methods (729 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -695,6 +695,7 @@
    * @param {string} params.s_business A list of businesses. Business primary keys are serialized with JSON.
    * @param {string} params.s_location A list of locations. Location primary keys are serialized with JSON.
    * @returns {Promise<Object>} Response data.
+   *  `a_explorer_program` {Object} Programs of Explorer of each location, on or off.
    *  `a_location` {Object} Short-form information about locations.
    *  `a_location_full` {Object} A list of models with full information about each location.
    */
@@ -7290,6 +7291,24 @@
   };
 
   /**
+   * Returns the join link of a non-integrated virtual appointment.
+   *
+   * Works for the staff who may edit the appointment. The link is the one entered for the appointment by hand; an
+   * empty string is returned when no link was entered, when the appointment is not for a service, or when the
+   * virtual provider of the service is not non-integrated.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_appointment Key of the appointment.
+   * @param {string} params.k_business Key of the business to which the appointment belongs.
+   * @returns {Promise<Object>} Response data.
+   *  `url_join` {string} Join link entered for the appointment, for example `https://example.com/join/...
+   */
+  WlClient.prototype.wlAppointmentViewLinkJoinInfo = function(params)
+  {
+    return this.request('/Wl/Appointment/View/LinkJoinInfo.json', params || {}, 'GET');
+  };
+
+  /**
    * Change recurring appointment booking settings.
    *
    * Loads the repeat configuration attached to the appointment behind the given visit, updates
@@ -10282,6 +10301,25 @@
   };
 
   /**
+   * Gets the settings and the sets of schedules of the programs of the locations.
+   *
+   * Accepts a list of location keys and, optionally, a program, and gives for each location and program the settings
+   * that the business made and, as classes, days of the week and start times, the sets of schedules that it chose. A
+   * schedule of the location, of a chosen class, on a chosen day, at a chosen time is open to the program. Without a
+   * program both are given.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string[]} params.a_location Keys of the locations to get the settings for.
+   * @param {number} params.id_promote Program to get the settings of. One of {@link WlClient.WlBusinessPromotePromoteEnum} and {@link W...
+   * @returns {Promise<Object>} Response data.
+   *  `a_program` {Object} The settings and the sets of schedules of the programs, for each requested lo...
+   */
+  WlClient.prototype.wlExplorerProgramProgramGroupList = function(params)
+  {
+    return this.request('/Wl/Explorer/Program/ProgramGroupList.json', params || {}, 'GET');
+  };
+
+  /**
    * Cancels a payment made through a `Nuvei` omnichannel terminal.
    *
    * Validates the business merchant and pay transaction, confirms the requesting user owns the
@@ -11724,6 +11762,7 @@
    * @returns {Promise<Object>} Response data.
    *  `a_login_prize` {Object} Data about the login prize which can be used to pay for service.
    *  `a_login_promotion` {Object[]} A list of the client's login promotions that can be applied to a given service.
+   *  `a_program_pass` {Object} The Discovery Pass of Explorer that pays the session with no purchase to make.
    *  `a_purchase` {Object[]} A list of Purchase Options that are available for the session(s) being booked...
    *  `a_reward_prize` {Object[]} List of redeemable prizes which can be used to pay for service.
    *  `a_session_pass` {Object[]} The list of session passes that might be used in booking process.
@@ -11761,6 +11800,7 @@
    * @returns {Promise<Object>} Response data.
    *  `a_login_prize` {Object} Data about the login prize which can be used to pay for service.
    *  `a_login_promotion` {Object[]} A list of the client's login promotions that can be applied to a given service.
+   *  `a_program_pass` {Object} The Discovery Pass of Explorer that pays the session with no purchase to make.
    *  `a_purchase` {Object[]} A list of Purchase Options that are available for the session(s) being booked...
    *  `a_reward_prize` {Object[]} List of redeemable prizes which can be used to pay for service.
    *  `a_session_pass` {Object[]} The list of session passes that might be used in booking process.
@@ -12493,7 +12533,7 @@
    * the user has no right to see are never listed.
    *
    * @param {Object} [params] Request parameters.
-   * @param {number[]} params.a_column The optional columns whose data is wanted. Empty to read the default columns only.
+   * @param {?number[]} [params.a_column] The optional columns whose data is wanted. Empty to read the default columns only.
    * @param {?number[]} [params.a_program_category] The service categories to show. `null` to show every category.
    * @param {?number[]} [params.a_program_type] The types of the Purchase Options to show. `null` to show every type.
    * @param {?string[]} [params.a_shop_category] The keys of the store categories to show. `null` to show every store category.
@@ -12507,11 +12547,13 @@
    * @param {?string} [params.k_location] The key of the location whose Purchase Options are shown. `null` to show the Purchase Options of ...
    * @param {?string} [params.text_search] The words to search in the titles of the Purchase Options, and the beginning of their barcodes. `...
    * @returns {Promise<Object>} Response data.
+   *  `a_create` {Object[]} The types of the Purchase Options that the toolbar can create, in the order o...
    *  `a_filter_location` {Object[]} The locations of the business that the list can be filtered by, in alphabetic...
    *  `a_filter_program_category` {Object[]} The service categories that the list can be filtered by: the categories that ...
    *  `a_filter_shop_category` {Object[]} The store categories that the list can be filtered by, in the order of the st...
    *  `a_promotion` {Object[]} The Purchase Options of the requested page, in the requested order.
    *  `i_total` {number} The number of the Purchase Options in the whole list, not only on the request...
+   *  `url_import` {string} The link to the page that imports Purchase Options from a CSV file. An empty ...
    */
   WlClient.prototype.wlPromotionEditorListList = function(params)
   {
@@ -15981,7 +16023,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (257 total)
+  // Enum constants (258 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -16210,6 +16252,8 @@
     CONCERTO: 27,
     /** Action made via email */
     EMAIL: 18,
+    /** The booking is made by the application of Explorer */
+    EXPLORER: 36,
     /** Indicating that the source is Facebook */
     FACEBOOK: 20,
     /** Action from Go High Level */
@@ -16832,14 +16876,16 @@
     ACCOUNT_NUMBER_LONG: 62,
     /** Account number is too short */
     ACCOUNT_NUMBER_SHORT: 66,
+    /** Account owner name does not equal billing name */
+    ACCOUNT_OWNER_DOES_NOT_MATCH: 182,
     /** Account owner is empty */
     ACCOUNT_OWNER_EMPTY: 69,
     /** Account name is too long */
     ACCOUNT_OWNER_LONG: 70,
-    /** Account owner name does not equal billing name */
-    ACCOUNT_OWNER_DOES_NOT_MATCH: 182,
     /** Account type is empty */
     ACCOUNT_TYPE_EMPTY: 65,
+    /** ACH check type or account type is invalid */
+    ACH_ACCOUNT_TYPE: 185,
     /** ACH: Account Closed */
     ACH_E02: 198,
     /** ACH: No Account / Unable to Locate Account */
@@ -17026,8 +17072,6 @@
     ACH_R84: 254,
     /** ACH: Incorrectly Coded Outbound International Payment */
     ACH_R85: 255,
-    /** ACH check type or account type is invalid */
-    ACH_ACCOUNT_TYPE: 185,
     /** ACH payment method is not supported by processor */
     ACH_SUPPORT: 105,
     /** ACH error: uncollected */
@@ -17038,12 +17082,12 @@
     ADDRESS_NX: 40,
     /** Disagreement with the Payment Agreement */
     AGREEMENT_DISAGREE: 176,
+    /** Amount was unexpectedly changed during the purchase process */
+    AMOUNT_CHANGE: 179,
     /** Sum of amounts for all individual payment sources does not equal the total expected amount */
     AMOUNT_CONSOLIDATE: 35,
     /** Total package price can't be divided equally between package items without loosing cents */
     AMOUNT_CONSOLIDATE_PACKAGE: 191,
-    /** Amount was unexpectedly changed during the purchase process */
-    AMOUNT_CHANGE: 179,
     /** Amount is invalid */
     AMOUNT_INVALID: 34,
     /** Total price of cart greater than `1000000000.00` */
@@ -17064,10 +17108,14 @@
     BUSINESS_CHURN: 173,
     /** Client must call issuer for further information */
     CALL: 17,
+    /** Element which should be paid with this payment has been canceled and payment should be blocked */
+    CANCELED: 177,
     /** Card data is valid, but you can not pay with it (e.g. hold placed on card) */
     CARD_DECLINE: 5,
     /** Invalid payment card chosen */
     CARD_INVALID: 42,
+    /** No such card issuer */
+    CARD_ISSUER_INVALID: 184,
     /** Card over limit */
     CARD_LIMIT: 73,
     /** Payment card nickname is empty */
@@ -17082,12 +17130,8 @@
     CARD_NX: 43,
     /** User has chosen payment card but he had no such rights */
     CARD_SELECT: 44,
-    /** No such card issuer */
-    CARD_ISSUER_INVALID: 184,
     /** Card unsupported */
     CARD_UNSUPPORTED: 190,
-    /** Element which should be paid with this payment has been canceled and payment should be blocked */
-    CANCELED: 177,
     /** Comment for payment method too long */
     COMMENT_LONG: 99,
     /** Can't connect to payment gateway */
@@ -17266,6 +17310,12 @@
     REQUEST_THROTTLE: 172,
     /** Temporary service error. Repeat request */
     RETRY: 3,
+    /** The sale was approved, but the payment source could not be saved, and the reversal of the sale was not */
+    SAVE_FAIL_CHARGED: 169,
+    /** The sale was approved, but the payment source could not be saved, so the sale was refunded */
+    SAVE_FAIL_REFUNDED: 170,
+    /** The sale of a card was approved, but the card could not be saved, so the sale was voided: nothing was charged */
+    SAVE_FAIL_VOIDED: 171,
     /** Payment is blocked due security reasons (because payment amount is too large) */
     SECURITY_LARGE: 103,
     /** Only for test, when there is an error in the test that we cannot influence, for example: “server is not available” */
@@ -17274,6 +17324,8 @@
     STRIPE_EMPTY: 31,
     /** Invalid data on magnetic stripe. Maybe some part does not exist */
     STRIPE_INVALID: 16,
+    /** Incorrect payment card type specified */
+    TENDER_TYPE_INVALID: 195,
     /** This recurrent payment token belongs to a different account of this merchant */
     TOKEN_ACCOUNT: 161,
     /** Payment token belongs to a different merchant processor */
@@ -17300,8 +17352,6 @@
     VOID_SUPPORT: 101,
     /** Timeout waiting for settlement */
     WAIT_TIMEOUT: 104,
-    /** Incorrect payment card type specified */
-    TENDER_TYPE_INVALID: 195,
   });
 
   /**
@@ -17746,14 +17796,16 @@
     ACCOUNT_NUMBER_LONG: 62,
     /** Account number is too short */
     ACCOUNT_NUMBER_SHORT: 66,
+    /** Account owner name does not equal billing name */
+    ACCOUNT_OWNER_DOES_NOT_MATCH: 182,
     /** Account owner is empty */
     ACCOUNT_OWNER_EMPTY: 69,
     /** Account name is too long */
     ACCOUNT_OWNER_LONG: 70,
-    /** Account owner name does not equal billing name */
-    ACCOUNT_OWNER_DOES_NOT_MATCH: 182,
     /** Account type is empty */
     ACCOUNT_TYPE_EMPTY: 65,
+    /** ACH check type or account type is invalid */
+    ACH_ACCOUNT_TYPE: 185,
     /** ACH: Account Closed */
     ACH_E02: 198,
     /** ACH: No Account / Unable to Locate Account */
@@ -17940,8 +17992,6 @@
     ACH_R84: 254,
     /** ACH: Incorrectly Coded Outbound International Payment */
     ACH_R85: 255,
-    /** ACH check type or account type is invalid */
-    ACH_ACCOUNT_TYPE: 185,
     /** ACH payment method is not supported by processor */
     ACH_SUPPORT: 105,
     /** ACH error: uncollected */
@@ -17952,12 +18002,12 @@
     ADDRESS_NX: 40,
     /** Disagreement with the Payment Agreement */
     AGREEMENT_DISAGREE: 176,
+    /** Amount was unexpectedly changed during the purchase process */
+    AMOUNT_CHANGE: 179,
     /** Sum of amounts for all individual payment sources does not equal the total expected amount */
     AMOUNT_CONSOLIDATE: 35,
     /** Total package price can't be divided equally between package items without loosing cents */
     AMOUNT_CONSOLIDATE_PACKAGE: 191,
-    /** Amount was unexpectedly changed during the purchase process */
-    AMOUNT_CHANGE: 179,
     /** Amount is invalid */
     AMOUNT_INVALID: 34,
     /** Total price of cart greater than `1000000000.00` */
@@ -17978,10 +18028,14 @@
     BUSINESS_CHURN: 173,
     /** Client must call issuer for further information */
     CALL: 17,
+    /** Element which should be paid with this payment has been canceled and payment should be blocked */
+    CANCELED: 177,
     /** Card data is valid, but you can not pay with it (e.g. hold placed on card) */
     CARD_DECLINE: 5,
     /** Invalid payment card chosen */
     CARD_INVALID: 42,
+    /** No such card issuer */
+    CARD_ISSUER_INVALID: 184,
     /** Card over limit */
     CARD_LIMIT: 73,
     /** Payment card nickname is empty */
@@ -17996,12 +18050,8 @@
     CARD_NX: 43,
     /** User has chosen payment card but he had no such rights */
     CARD_SELECT: 44,
-    /** No such card issuer */
-    CARD_ISSUER_INVALID: 184,
     /** Card unsupported */
     CARD_UNSUPPORTED: 190,
-    /** Element which should be paid with this payment has been canceled and payment should be blocked */
-    CANCELED: 177,
     /** Comment for payment method too long */
     COMMENT_LONG: 99,
     /** Can't connect to payment gateway */
@@ -18180,6 +18230,12 @@
     REQUEST_THROTTLE: 172,
     /** Temporary service error. Repeat request */
     RETRY: 3,
+    /** The sale was approved, but the payment source could not be saved, and the reversal of the sale was not */
+    SAVE_FAIL_CHARGED: 169,
+    /** The sale was approved, but the payment source could not be saved, so the sale was refunded */
+    SAVE_FAIL_REFUNDED: 170,
+    /** The sale of a card was approved, but the card could not be saved, so the sale was voided: nothing was charged */
+    SAVE_FAIL_VOIDED: 171,
     /** Payment is blocked due security reasons (because payment amount is too large) */
     SECURITY_LARGE: 103,
     /** Only for test, when there is an error in the test that we cannot influence, for example: “server is not available” */
@@ -18188,6 +18244,8 @@
     STRIPE_EMPTY: 31,
     /** Invalid data on magnetic stripe. Maybe some part does not exist */
     STRIPE_INVALID: 16,
+    /** Incorrect payment card type specified */
+    TENDER_TYPE_INVALID: 195,
     /** This recurrent payment token belongs to a different account of this merchant */
     TOKEN_ACCOUNT: 161,
     /** Payment token belongs to a different merchant processor */
@@ -18214,8 +18272,6 @@
     VOID_SUPPORT: 101,
     /** Timeout waiting for settlement */
     WAIT_TIMEOUT: 104,
-    /** Incorrect payment card type specified */
-    TENDER_TYPE_INVALID: 195,
   });
 
   /**
@@ -20114,6 +20170,10 @@
   WlClient.WlVisitPassProspectSid = Object.freeze({
     /** Class Pass */
     CLASSPASS: 1,
+    /** `FitCircle` */
+    FITCIRCLE: 4,
+    /** `FitPassport Discovery Pass` */
+    FITPASSPORT: 3,
     /** Gym Pass */
     GYMPASS: 2,
   });
@@ -20264,10 +20324,10 @@
     GYM_VISIT: 6,
     /** Late cancel activity list icon */
     LATE_CANCELED: 9,
-    /** Piece of paper with the curved end for different text notes */
-    NOTE: 2,
     /** No show at visit activity list icon */
     NO_SHOW: 10,
+    /** Piece of paper with the curved end for different text notes */
+    NOTE: 2,
     /** Paper with medical symbolic for medical notes */
     SOAP: 1,
     /** Clock activity list icon in SPA application */
@@ -22314,6 +22374,18 @@
     PURCHASE: 1,
     /** Review */
     REVIEW: 2,
+  });
+
+  /**
+   * List of possible systems for promote.
+   *
+   * @enum {number}
+   */
+  WlClient.WlBusinessPromotePromoteEnum = Object.freeze({
+    /** Promote to the program `FitCircle` of Explorer */
+    FIT_CIRCLE: 8,
+    /** Promote to the program `FitPassport Discovery Pass` of Explorer */
+    FIT_PASSPORT: 7,
   });
 
   /**

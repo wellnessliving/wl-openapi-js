@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261127163420
+// OpenAPI spec version: 1.1.20261129155017
 // Build date: 2026-11-29
-// Endpoints: 727
-// Enums: 238
+// Endpoints: 729
+// Enums: 239
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (238 total) ---
+// --- Enum types (239 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -205,6 +205,8 @@ export var WlModeModeSid;
     WlModeModeSid[WlModeModeSid["CONCERTO"] = 27] = "CONCERTO";
     /** Action made via email */
     WlModeModeSid[WlModeModeSid["EMAIL"] = 18] = "EMAIL";
+    /** The booking is made by the application of Explorer */
+    WlModeModeSid[WlModeModeSid["EXPLORER"] = 36] = "EXPLORER";
     /** Indicating that the source is Facebook */
     WlModeModeSid[WlModeModeSid["FACEBOOK"] = 20] = "FACEBOOK";
     /** Action from Go High Level */
@@ -815,14 +817,16 @@ export var RsPayException;
     RsPayException[RsPayException["ACCOUNT_NUMBER_LONG"] = 62] = "ACCOUNT_NUMBER_LONG";
     /** Account number is too short */
     RsPayException[RsPayException["ACCOUNT_NUMBER_SHORT"] = 66] = "ACCOUNT_NUMBER_SHORT";
+    /** Account owner name does not equal billing name */
+    RsPayException[RsPayException["ACCOUNT_OWNER_DOES_NOT_MATCH"] = 182] = "ACCOUNT_OWNER_DOES_NOT_MATCH";
     /** Account owner is empty */
     RsPayException[RsPayException["ACCOUNT_OWNER_EMPTY"] = 69] = "ACCOUNT_OWNER_EMPTY";
     /** Account name is too long */
     RsPayException[RsPayException["ACCOUNT_OWNER_LONG"] = 70] = "ACCOUNT_OWNER_LONG";
-    /** Account owner name does not equal billing name */
-    RsPayException[RsPayException["ACCOUNT_OWNER_DOES_NOT_MATCH"] = 182] = "ACCOUNT_OWNER_DOES_NOT_MATCH";
     /** Account type is empty */
     RsPayException[RsPayException["ACCOUNT_TYPE_EMPTY"] = 65] = "ACCOUNT_TYPE_EMPTY";
+    /** ACH check type or account type is invalid */
+    RsPayException[RsPayException["ACH_ACCOUNT_TYPE"] = 185] = "ACH_ACCOUNT_TYPE";
     /** ACH: Account Closed */
     RsPayException[RsPayException["ACH_E02"] = 198] = "ACH_E02";
     /** ACH: No Account / Unable to Locate Account */
@@ -1009,8 +1013,6 @@ export var RsPayException;
     RsPayException[RsPayException["ACH_R84"] = 254] = "ACH_R84";
     /** ACH: Incorrectly Coded Outbound International Payment */
     RsPayException[RsPayException["ACH_R85"] = 255] = "ACH_R85";
-    /** ACH check type or account type is invalid */
-    RsPayException[RsPayException["ACH_ACCOUNT_TYPE"] = 185] = "ACH_ACCOUNT_TYPE";
     /** ACH payment method is not supported by processor */
     RsPayException[RsPayException["ACH_SUPPORT"] = 105] = "ACH_SUPPORT";
     /** ACH error: uncollected */
@@ -1021,12 +1023,12 @@ export var RsPayException;
     RsPayException[RsPayException["ADDRESS_NX"] = 40] = "ADDRESS_NX";
     /** Disagreement with the Payment Agreement */
     RsPayException[RsPayException["AGREEMENT_DISAGREE"] = 176] = "AGREEMENT_DISAGREE";
+    /** Amount was unexpectedly changed during the purchase process */
+    RsPayException[RsPayException["AMOUNT_CHANGE"] = 179] = "AMOUNT_CHANGE";
     /** Sum of amounts for all individual payment sources does not equal the total expected amount */
     RsPayException[RsPayException["AMOUNT_CONSOLIDATE"] = 35] = "AMOUNT_CONSOLIDATE";
     /** Total package price can't be divided equally between package items without loosing cents */
     RsPayException[RsPayException["AMOUNT_CONSOLIDATE_PACKAGE"] = 191] = "AMOUNT_CONSOLIDATE_PACKAGE";
-    /** Amount was unexpectedly changed during the purchase process */
-    RsPayException[RsPayException["AMOUNT_CHANGE"] = 179] = "AMOUNT_CHANGE";
     /** Amount is invalid */
     RsPayException[RsPayException["AMOUNT_INVALID"] = 34] = "AMOUNT_INVALID";
     /** Total price of cart greater than `1000000000.00` */
@@ -1047,10 +1049,14 @@ export var RsPayException;
     RsPayException[RsPayException["BUSINESS_CHURN"] = 173] = "BUSINESS_CHURN";
     /** Client must call issuer for further information */
     RsPayException[RsPayException["CALL"] = 17] = "CALL";
+    /** Element which should be paid with this payment has been canceled and payment should be blocked */
+    RsPayException[RsPayException["CANCELED"] = 177] = "CANCELED";
     /** Card data is valid, but you can not pay with it (e.g. hold placed on card) */
     RsPayException[RsPayException["CARD_DECLINE"] = 5] = "CARD_DECLINE";
     /** Invalid payment card chosen */
     RsPayException[RsPayException["CARD_INVALID"] = 42] = "CARD_INVALID";
+    /** No such card issuer */
+    RsPayException[RsPayException["CARD_ISSUER_INVALID"] = 184] = "CARD_ISSUER_INVALID";
     /** Card over limit */
     RsPayException[RsPayException["CARD_LIMIT"] = 73] = "CARD_LIMIT";
     /** Payment card nickname is empty */
@@ -1065,12 +1071,8 @@ export var RsPayException;
     RsPayException[RsPayException["CARD_NX"] = 43] = "CARD_NX";
     /** User has chosen payment card but he had no such rights */
     RsPayException[RsPayException["CARD_SELECT"] = 44] = "CARD_SELECT";
-    /** No such card issuer */
-    RsPayException[RsPayException["CARD_ISSUER_INVALID"] = 184] = "CARD_ISSUER_INVALID";
     /** Card unsupported */
     RsPayException[RsPayException["CARD_UNSUPPORTED"] = 190] = "CARD_UNSUPPORTED";
-    /** Element which should be paid with this payment has been canceled and payment should be blocked */
-    RsPayException[RsPayException["CANCELED"] = 177] = "CANCELED";
     /** Comment for payment method too long */
     RsPayException[RsPayException["COMMENT_LONG"] = 99] = "COMMENT_LONG";
     /** Can't connect to payment gateway */
@@ -1249,6 +1251,12 @@ export var RsPayException;
     RsPayException[RsPayException["REQUEST_THROTTLE"] = 172] = "REQUEST_THROTTLE";
     /** Temporary service error. Repeat request */
     RsPayException[RsPayException["RETRY"] = 3] = "RETRY";
+    /** The sale was approved, but the payment source could not be saved, and the reversal of the sale was not */
+    RsPayException[RsPayException["SAVE_FAIL_CHARGED"] = 169] = "SAVE_FAIL_CHARGED";
+    /** The sale was approved, but the payment source could not be saved, so the sale was refunded */
+    RsPayException[RsPayException["SAVE_FAIL_REFUNDED"] = 170] = "SAVE_FAIL_REFUNDED";
+    /** The sale of a card was approved, but the card could not be saved, so the sale was voided: nothing was charged */
+    RsPayException[RsPayException["SAVE_FAIL_VOIDED"] = 171] = "SAVE_FAIL_VOIDED";
     /** Payment is blocked due security reasons (because payment amount is too large) */
     RsPayException[RsPayException["SECURITY_LARGE"] = 103] = "SECURITY_LARGE";
     /** Only for test, when there is an error in the test that we cannot influence, for example: “server is not available” */
@@ -1257,6 +1265,8 @@ export var RsPayException;
     RsPayException[RsPayException["STRIPE_EMPTY"] = 31] = "STRIPE_EMPTY";
     /** Invalid data on magnetic stripe. Maybe some part does not exist */
     RsPayException[RsPayException["STRIPE_INVALID"] = 16] = "STRIPE_INVALID";
+    /** Incorrect payment card type specified */
+    RsPayException[RsPayException["TENDER_TYPE_INVALID"] = 195] = "TENDER_TYPE_INVALID";
     /** This recurrent payment token belongs to a different account of this merchant */
     RsPayException[RsPayException["TOKEN_ACCOUNT"] = 161] = "TOKEN_ACCOUNT";
     /** Payment token belongs to a different merchant processor */
@@ -1283,8 +1293,6 @@ export var RsPayException;
     RsPayException[RsPayException["VOID_SUPPORT"] = 101] = "VOID_SUPPORT";
     /** Timeout waiting for settlement */
     RsPayException[RsPayException["WAIT_TIMEOUT"] = 104] = "WAIT_TIMEOUT";
-    /** Incorrect payment card type specified */
-    RsPayException[RsPayException["TENDER_TYPE_INVALID"] = 195] = "TENDER_TYPE_INVALID";
 })(RsPayException || (RsPayException = {}));
 /** Paragon ticket status. */
 export var ThothPayProcessorDirectConnectTicketDirectConnectTicketStatusSid;
@@ -1669,14 +1677,16 @@ export var ThothWlPayPayExceptionSid;
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["ACCOUNT_NUMBER_LONG"] = 62] = "ACCOUNT_NUMBER_LONG";
     /** Account number is too short */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["ACCOUNT_NUMBER_SHORT"] = 66] = "ACCOUNT_NUMBER_SHORT";
+    /** Account owner name does not equal billing name */
+    ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["ACCOUNT_OWNER_DOES_NOT_MATCH"] = 182] = "ACCOUNT_OWNER_DOES_NOT_MATCH";
     /** Account owner is empty */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["ACCOUNT_OWNER_EMPTY"] = 69] = "ACCOUNT_OWNER_EMPTY";
     /** Account name is too long */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["ACCOUNT_OWNER_LONG"] = 70] = "ACCOUNT_OWNER_LONG";
-    /** Account owner name does not equal billing name */
-    ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["ACCOUNT_OWNER_DOES_NOT_MATCH"] = 182] = "ACCOUNT_OWNER_DOES_NOT_MATCH";
     /** Account type is empty */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["ACCOUNT_TYPE_EMPTY"] = 65] = "ACCOUNT_TYPE_EMPTY";
+    /** ACH check type or account type is invalid */
+    ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["ACH_ACCOUNT_TYPE"] = 185] = "ACH_ACCOUNT_TYPE";
     /** ACH: Account Closed */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["ACH_E02"] = 198] = "ACH_E02";
     /** ACH: No Account / Unable to Locate Account */
@@ -1863,8 +1873,6 @@ export var ThothWlPayPayExceptionSid;
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["ACH_R84"] = 254] = "ACH_R84";
     /** ACH: Incorrectly Coded Outbound International Payment */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["ACH_R85"] = 255] = "ACH_R85";
-    /** ACH check type or account type is invalid */
-    ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["ACH_ACCOUNT_TYPE"] = 185] = "ACH_ACCOUNT_TYPE";
     /** ACH payment method is not supported by processor */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["ACH_SUPPORT"] = 105] = "ACH_SUPPORT";
     /** ACH error: uncollected */
@@ -1875,12 +1883,12 @@ export var ThothWlPayPayExceptionSid;
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["ADDRESS_NX"] = 40] = "ADDRESS_NX";
     /** Disagreement with the Payment Agreement */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["AGREEMENT_DISAGREE"] = 176] = "AGREEMENT_DISAGREE";
+    /** Amount was unexpectedly changed during the purchase process */
+    ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["AMOUNT_CHANGE"] = 179] = "AMOUNT_CHANGE";
     /** Sum of amounts for all individual payment sources does not equal the total expected amount */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["AMOUNT_CONSOLIDATE"] = 35] = "AMOUNT_CONSOLIDATE";
     /** Total package price can't be divided equally between package items without loosing cents */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["AMOUNT_CONSOLIDATE_PACKAGE"] = 191] = "AMOUNT_CONSOLIDATE_PACKAGE";
-    /** Amount was unexpectedly changed during the purchase process */
-    ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["AMOUNT_CHANGE"] = 179] = "AMOUNT_CHANGE";
     /** Amount is invalid */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["AMOUNT_INVALID"] = 34] = "AMOUNT_INVALID";
     /** Total price of cart greater than `1000000000.00` */
@@ -1901,10 +1909,14 @@ export var ThothWlPayPayExceptionSid;
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["BUSINESS_CHURN"] = 173] = "BUSINESS_CHURN";
     /** Client must call issuer for further information */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["CALL"] = 17] = "CALL";
+    /** Element which should be paid with this payment has been canceled and payment should be blocked */
+    ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["CANCELED"] = 177] = "CANCELED";
     /** Card data is valid, but you can not pay with it (e.g. hold placed on card) */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["CARD_DECLINE"] = 5] = "CARD_DECLINE";
     /** Invalid payment card chosen */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["CARD_INVALID"] = 42] = "CARD_INVALID";
+    /** No such card issuer */
+    ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["CARD_ISSUER_INVALID"] = 184] = "CARD_ISSUER_INVALID";
     /** Card over limit */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["CARD_LIMIT"] = 73] = "CARD_LIMIT";
     /** Payment card nickname is empty */
@@ -1919,12 +1931,8 @@ export var ThothWlPayPayExceptionSid;
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["CARD_NX"] = 43] = "CARD_NX";
     /** User has chosen payment card but he had no such rights */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["CARD_SELECT"] = 44] = "CARD_SELECT";
-    /** No such card issuer */
-    ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["CARD_ISSUER_INVALID"] = 184] = "CARD_ISSUER_INVALID";
     /** Card unsupported */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["CARD_UNSUPPORTED"] = 190] = "CARD_UNSUPPORTED";
-    /** Element which should be paid with this payment has been canceled and payment should be blocked */
-    ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["CANCELED"] = 177] = "CANCELED";
     /** Comment for payment method too long */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["COMMENT_LONG"] = 99] = "COMMENT_LONG";
     /** Can't connect to payment gateway */
@@ -2103,6 +2111,12 @@ export var ThothWlPayPayExceptionSid;
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["REQUEST_THROTTLE"] = 172] = "REQUEST_THROTTLE";
     /** Temporary service error. Repeat request */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["RETRY"] = 3] = "RETRY";
+    /** The sale was approved, but the payment source could not be saved, and the reversal of the sale was not */
+    ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["SAVE_FAIL_CHARGED"] = 169] = "SAVE_FAIL_CHARGED";
+    /** The sale was approved, but the payment source could not be saved, so the sale was refunded */
+    ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["SAVE_FAIL_REFUNDED"] = 170] = "SAVE_FAIL_REFUNDED";
+    /** The sale of a card was approved, but the card could not be saved, so the sale was voided: nothing was charged */
+    ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["SAVE_FAIL_VOIDED"] = 171] = "SAVE_FAIL_VOIDED";
     /** Payment is blocked due security reasons (because payment amount is too large) */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["SECURITY_LARGE"] = 103] = "SECURITY_LARGE";
     /** Only for test, when there is an error in the test that we cannot influence, for example: “server is not available” */
@@ -2111,6 +2125,8 @@ export var ThothWlPayPayExceptionSid;
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["STRIPE_EMPTY"] = 31] = "STRIPE_EMPTY";
     /** Invalid data on magnetic stripe. Maybe some part does not exist */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["STRIPE_INVALID"] = 16] = "STRIPE_INVALID";
+    /** Incorrect payment card type specified */
+    ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["TENDER_TYPE_INVALID"] = 195] = "TENDER_TYPE_INVALID";
     /** This recurrent payment token belongs to a different account of this merchant */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["TOKEN_ACCOUNT"] = 161] = "TOKEN_ACCOUNT";
     /** Payment token belongs to a different merchant processor */
@@ -2137,8 +2153,6 @@ export var ThothWlPayPayExceptionSid;
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["VOID_SUPPORT"] = 101] = "VOID_SUPPORT";
     /** Timeout waiting for settlement */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["WAIT_TIMEOUT"] = 104] = "WAIT_TIMEOUT";
-    /** Incorrect payment card type specified */
-    ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["TENDER_TYPE_INVALID"] = 195] = "TENDER_TYPE_INVALID";
 })(ThothWlPayPayExceptionSid || (ThothWlPayPayExceptionSid = {}));
 /** List of outcomes of a CAASI Phone Agent call. */
 export var WlAiAgentPhoneCallOutcomeEnum;
@@ -3757,6 +3771,10 @@ export var WlVisitPassProspectSid;
 (function (WlVisitPassProspectSid) {
     /** Class Pass */
     WlVisitPassProspectSid[WlVisitPassProspectSid["CLASSPASS"] = 1] = "CLASSPASS";
+    /** `FitCircle` */
+    WlVisitPassProspectSid[WlVisitPassProspectSid["FITCIRCLE"] = 4] = "FITCIRCLE";
+    /** `FitPassport Discovery Pass` */
+    WlVisitPassProspectSid[WlVisitPassProspectSid["FITPASSPORT"] = 3] = "FITPASSPORT";
     /** Gym Pass */
     WlVisitPassProspectSid[WlVisitPassProspectSid["GYMPASS"] = 2] = "GYMPASS";
 })(WlVisitPassProspectSid || (WlVisitPassProspectSid = {}));
@@ -3879,10 +3897,10 @@ export var WlDesignIconSid;
     WlDesignIconSid[WlDesignIconSid["GYM_VISIT"] = 6] = "GYM_VISIT";
     /** Late cancel activity list icon */
     WlDesignIconSid[WlDesignIconSid["LATE_CANCELED"] = 9] = "LATE_CANCELED";
-    /** Piece of paper with the curved end for different text notes */
-    WlDesignIconSid[WlDesignIconSid["NOTE"] = 2] = "NOTE";
     /** No show at visit activity list icon */
     WlDesignIconSid[WlDesignIconSid["NO_SHOW"] = 10] = "NO_SHOW";
+    /** Piece of paper with the curved end for different text notes */
+    WlDesignIconSid[WlDesignIconSid["NOTE"] = 2] = "NOTE";
     /** Paper with medical symbolic for medical notes */
     WlDesignIconSid[WlDesignIconSid["SOAP"] = 1] = "SOAP";
     /** Clock activity list icon in SPA application */
@@ -5642,6 +5660,14 @@ export var WlSocialShareShareObjectSid;
     /** Review */
     WlSocialShareShareObjectSid[WlSocialShareShareObjectSid["REVIEW"] = 2] = "REVIEW";
 })(WlSocialShareShareObjectSid || (WlSocialShareShareObjectSid = {}));
+/** List of possible systems for promote. */
+export var WlBusinessPromotePromoteEnum;
+(function (WlBusinessPromotePromoteEnum) {
+    /** Promote to the program `FitCircle` of Explorer */
+    WlBusinessPromotePromoteEnum[WlBusinessPromotePromoteEnum["FIT_CIRCLE"] = 8] = "FIT_CIRCLE";
+    /** Promote to the program `FitPassport Discovery Pass` of Explorer */
+    WlBusinessPromotePromoteEnum[WlBusinessPromotePromoteEnum["FIT_PASSPORT"] = 7] = "FIT_PASSPORT";
+})(WlBusinessPromotePromoteEnum || (WlBusinessPromotePromoteEnum = {}));
 /** A list of account holder types which can be chosen. */
 export var RsPayBankAchHolderSid;
 (function (RsPayBankAchHolderSid) {
@@ -10560,6 +10586,10 @@ export class WlAppointmentViewNamespace {
     viewStore(params) {
         return this._client._request('/Wl/Appointment/View/ViewStore.json', params, 'GET');
     }
+    /** Returns the join link of a non-integrated virtual appointment. */
+    linkJoinInfo(params) {
+        return this._client._request('/Wl/Appointment/View/LinkJoinInfo.json', params, 'GET');
+    }
 }
 export class WlAppointmentRepeatNamespace {
     constructor(_client) {
@@ -11928,6 +11958,21 @@ export class WlSocialNamespace {
         this.share = new WlSocialShareNamespace(this._client);
     }
 }
+export class WlExplorerProgramNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Gets the settings and the sets of schedules of the programs of the locations. */
+    programGroupList(params) {
+        return this._client._request('/Wl/Explorer/Program/ProgramGroupList.json', params, 'GET');
+    }
+}
+export class WlExplorerNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.program = new WlExplorerProgramNamespace(this._client);
+    }
+}
 export class WlPageBackendFeatureNamespace {
     constructor(_client) {
         this._client = _client;
@@ -12042,6 +12087,7 @@ export class WlNamespace {
         this.facebook = new WlFacebookNamespace(this._client);
         this.google = new WlGoogleNamespace(this._client);
         this.social = new WlSocialNamespace(this._client);
+        this.explorer = new WlExplorerNamespace(this._client);
         this.page = new WlPageNamespace(this._client);
         this.doorAccess = new WlDoorAccessNamespace(this._client);
     }
