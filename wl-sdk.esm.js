@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261130084403
+// OpenAPI spec version: 1.1.20261130114935
 // Build date: 2026-11-30
-// Endpoints: 729
-// Enums: 239
+// Endpoints: 732
+// Enums: 240
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (239 total) ---
+// --- Enum types (240 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -5092,6 +5092,18 @@ export var WlServiceBookableSid;
     /** Nobody can book */
     WlServiceBookableSid[WlServiceBookableSid["NONE"] = 2] = "NONE";
 })(WlServiceBookableSid || (WlServiceBookableSid = {}));
+/** Places a staff note shown for a class session can come from. */
+export var WlClassesStaffNoteStaffNoteLayerEnum;
+(function (WlClassesStaffNoteStaffNoteLayerEnum) {
+    /** The default note of the class, shown by every session of the class that has no other note */
+    WlClassesStaffNoteStaffNoteLayerEnum[WlClassesStaffNoteStaffNoteLayerEnum["CLASS_DEFAULT"] = 4] = "CLASS_DEFAULT";
+    /** There is no note to show */
+    WlClassesStaffNoteStaffNoteLayerEnum[WlClassesStaffNoteStaffNoteLayerEnum["NONE"] = 1] = "NONE";
+    /** The note of the schedule of the session, shown by every session of the schedule that has no note of its own */
+    WlClassesStaffNoteStaffNoteLayerEnum[WlClassesStaffNoteStaffNoteLayerEnum["SCHEDULE"] = 3] = "SCHEDULE";
+    /** The note of the session itself, even an empty one */
+    WlClassesStaffNoteStaffNoteLayerEnum[WlClassesStaffNoteStaffNoteLayerEnum["SESSION"] = 2] = "SESSION";
+})(WlClassesStaffNoteStaffNoteLayerEnum || (WlClassesStaffNoteStaffNoteLayerEnum = {}));
 /** List of possible types of Gift Cards. */
 export var WlCouponTypeSid;
 (function (WlCouponTypeSid) {
@@ -10377,6 +10389,23 @@ export class WlClassesPromotionNamespace {
         return this._client._request('/Wl/Classes/Promotion/ClassPromotion.json', params, 'GET');
     }
 }
+export class WlClassesStaffNoteNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Drops the note of a session. */
+    staffNoteDelete(params) {
+        return this._client._request('/Wl/Classes/StaffNote/StaffNote.json', params, 'DELETE');
+    }
+    /** Returns the note a session shows. */
+    staffNoteGet(params) {
+        return this._client._request('/Wl/Classes/StaffNote/StaffNote.json', params, 'GET');
+    }
+    /** Saves the note of a session. */
+    staffNotePost(params) {
+        return this._client._request('/Wl/Classes/StaffNote/StaffNote.json', params, 'POST');
+    }
+}
 export class WlClassesCategoryNamespace {
     constructor(_client) {
         this._client = _client;
@@ -10432,6 +10461,7 @@ export class WlClassesNamespace {
         this.info = new WlClassesInfoNamespace(this._client);
         this.classView = new WlClassesClassViewNamespace(this._client);
         this.promotion = new WlClassesPromotionNamespace(this._client);
+        this.staffNote = new WlClassesStaffNoteNamespace(this._client);
         this.category = new WlClassesCategoryNamespace(this._client);
         this.period = new WlClassesPeriodNamespace(this._client);
     }

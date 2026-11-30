@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261130084403
+ * Spec version: 1.1.20261130114935
  * Build date:   2026-11-30
- * Endpoints:    729
+ * Endpoints:    732
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261130084403';
+  WlClient.SPEC_VERSION = '1.1.20261130114935';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (729 total)
+  // Generated API methods (732 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -6680,6 +6680,71 @@
   WlClient.prototype.wlClassesPromotionClassPromotion = function(params)
   {
     return this.request('/Wl/Classes/Promotion/ClassPromotion.json', params || {}, 'GET');
+  };
+
+  /**
+   * Drops the note of a session.
+   *
+   * Deletes only the note of the session, an emptied one too, so that the session shows the note of its schedule or
+   * of its class again. The schedule, its note and the default note of the class do not change. A session without a
+   * note of its own is left as it is. Requires permission to edit sessions and attendance access. Returns the note
+   * that the session shows after the change, in the same fields as `get()`.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.dtu_date Start of the session, UTC, MySQL format.
+   * @param {string} params.k_business Business key.
+   * @param {string} params.k_class_period Key of the session schedule.
+   * @returns {Promise<Object>} Response data.
+   *  `can_edit` {boolean} Whether the user can change the note.
+   *  `html_note` {string} HTML of the note the session shows.
+   *  `id_layer` {number} Places a staff note shown for a class session can come from. See {@link WlClient.WlClassesStaffNoteStaffNoteLayerEnum}.
+   *  `id_layer_fallback` {number} Places a staff note shown for a class session can come from. See {@link WlClient.WlClassesStaffNoteStaffNoteLayerEnum}.
+   */
+  WlClient.prototype.wlClassesStaffNoteStaffNoteDelete = function(params)
+  {
+    return this.request('/Wl/Classes/StaffNote/StaffNote.json', params || {}, 'DELETE');
+  };
+
+  /**
+   * Returns the note a session shows.
+   *
+   * Requires attendance access to the business and location. An own note, including an empty one, takes precedence
+   * over the live class default. Notes are never available through client attendance tokens.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.dtu_date Start of the session, UTC, MySQL format.
+   * @param {string} params.k_business Business key.
+   * @param {string} params.k_class_period Key of the session schedule.
+   * @returns {Promise<Object>} Response data.
+   *  `can_edit` {boolean} Whether the user can change the note.
+   *  `html_note` {string} HTML of the note the session shows.
+   *  `id_layer` {number} Places a staff note shown for a class session can come from. See {@link WlClient.WlClassesStaffNoteStaffNoteLayerEnum}.
+   *  `id_layer_fallback` {number} Places a staff note shown for a class session can come from. See {@link WlClient.WlClassesStaffNoteStaffNoteLayerEnum}.
+   */
+  WlClient.prototype.wlClassesStaffNoteStaffNoteGet = function(params)
+  {
+    return this.request('/Wl/Classes/StaffNote/StaffNote.json', params || {}, 'GET');
+  };
+
+  /**
+   * Saves the note of a session.
+   *
+   * Requires permission to edit sessions and attendance access. Accepts up to 600 visible Unicode characters.
+   * Clearing an existing note saves an empty override; changing the class default does not replace that override.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.dtu_date Start of the session, UTC, MySQL format.
+   * @param {string} params.k_business Business key.
+   * @param {string} params.k_class_period Key of the session schedule.
+   * @returns {Promise<Object>} Response data.
+   *  `can_edit` {boolean} Whether the user can change the note.
+   *  `html_note` {string} HTML of the note the session shows.
+   *  `id_layer` {number} Places a staff note shown for a class session can come from. See {@link WlClient.WlClassesStaffNoteStaffNoteLayerEnum}.
+   *  `id_layer_fallback` {number} Places a staff note shown for a class session can come from. See {@link WlClient.WlClassesStaffNoteStaffNoteLayerEnum}.
+   */
+  WlClient.prototype.wlClassesStaffNoteStaffNotePost = function(params)
+  {
+    return this.request('/Wl/Classes/StaffNote/StaffNote.json', params || {}, 'POST');
   };
 
   /**
@@ -16030,7 +16095,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (258 total)
+  // Enum constants (259 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -21653,6 +21718,22 @@
     CUSTOM: 3,
     /** Nobody can book */
     NONE: 2,
+  });
+
+  /**
+   * Places a staff note shown for a class session can come from.
+   *
+   * @enum {number}
+   */
+  WlClient.WlClassesStaffNoteStaffNoteLayerEnum = Object.freeze({
+    /** The default note of the class, shown by every session of the class that has no other note */
+    CLASS_DEFAULT: 4,
+    /** There is no note to show */
+    NONE: 1,
+    /** The note of the schedule of the session, shown by every session of the schedule that has no note of its own */
+    SCHEDULE: 3,
+    /** The note of the session itself, even an empty one */
+    SESSION: 2,
   });
 
   /**

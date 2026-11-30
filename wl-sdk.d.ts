@@ -4961,6 +4961,17 @@ export declare enum WlServiceBookableSid {
     /** Nobody can book */
     NONE = 2
 }
+/** Places a staff note shown for a class session can come from. */
+export declare enum WlClassesStaffNoteStaffNoteLayerEnum {
+    /** The default note of the class, shown by every session of the class that has no other note */
+    CLASS_DEFAULT = 4,
+    /** There is no note to show */
+    NONE = 1,
+    /** The note of the schedule of the session, shown by every session of the schedule that has no note of its own */
+    SCHEDULE = 3,
+    /** The note of the session itself, even an empty one */
+    SESSION = 2
+}
 /** List of possible types of Gift Cards. */
 export declare enum WlCouponTypeSid {
     /** Amount Gift Card */
@@ -18734,6 +18745,60 @@ export interface WlClassesPromotionClassPromotionResponse {
     }>;
     /** The default promotion key. */
     k_promotion_default: string | null;
+}
+export interface WlClassesStaffNoteStaffNoteDeleteParams {
+    /** Start of the session, UTC, MySQL format. */
+    dtu_date: string;
+    /** Business key. */
+    k_business: string;
+    /** Key of the session schedule. */
+    k_class_period: string;
+}
+export interface WlClassesStaffNoteStaffNoteDeleteResponse {
+    /** Whether the user can change the note. */
+    can_edit: boolean;
+    /** HTML of the note the session shows. */
+    html_note: string;
+    /** Places a staff note shown for a class session can come from. @see WlClassesStaffNoteStaffNoteLayerEnum */
+    id_layer: WlClassesStaffNoteStaffNoteLayerEnum;
+    /** Places a staff note shown for a class session can come from. @see WlClassesStaffNoteStaffNoteLayerEnum */
+    id_layer_fallback: WlClassesStaffNoteStaffNoteLayerEnum;
+}
+export interface WlClassesStaffNoteStaffNoteGetParams {
+    /** Start of the session, UTC, MySQL format. */
+    dtu_date: string;
+    /** Business key. */
+    k_business: string;
+    /** Key of the session schedule. */
+    k_class_period: string;
+}
+export interface WlClassesStaffNoteStaffNoteGetResponse {
+    /** Whether the user can change the note. */
+    can_edit: boolean;
+    /** HTML of the note the session shows. */
+    html_note: string;
+    /** Places a staff note shown for a class session can come from. @see WlClassesStaffNoteStaffNoteLayerEnum */
+    id_layer: WlClassesStaffNoteStaffNoteLayerEnum;
+    /** Places a staff note shown for a class session can come from. @see WlClassesStaffNoteStaffNoteLayerEnum */
+    id_layer_fallback: WlClassesStaffNoteStaffNoteLayerEnum;
+}
+export interface WlClassesStaffNoteStaffNotePostParams {
+    /** Start of the session, UTC, MySQL format. */
+    dtu_date: string;
+    /** Business key. */
+    k_business: string;
+    /** Key of the session schedule. */
+    k_class_period: string;
+}
+export interface WlClassesStaffNoteStaffNotePostResponse {
+    /** Whether the user can change the note. */
+    can_edit: boolean;
+    /** HTML of the note the session shows. */
+    html_note: string;
+    /** Places a staff note shown for a class session can come from. @see WlClassesStaffNoteStaffNoteLayerEnum */
+    id_layer: WlClassesStaffNoteStaffNoteLayerEnum;
+    /** Places a staff note shown for a class session can come from. @see WlClassesStaffNoteStaffNoteLayerEnum */
+    id_layer_fallback: WlClassesStaffNoteStaffNoteLayerEnum;
 }
 export interface WlClassesCategoryCategoryListParams {
     /** Key of the business. */
@@ -37825,6 +37890,16 @@ export declare class WlClassesPromotionNamespace {
     /** Returns list of promotions that can be used to pay for the class / event. */
     classPromotion(params?: WlClassesPromotionClassPromotionParams): Promise<WlClassesPromotionClassPromotionResponse>;
 }
+export declare class WlClassesStaffNoteNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Drops the note of a session. */
+    staffNoteDelete(params?: WlClassesStaffNoteStaffNoteDeleteParams): Promise<WlClassesStaffNoteStaffNoteDeleteResponse>;
+    /** Returns the note a session shows. */
+    staffNoteGet(params?: WlClassesStaffNoteStaffNoteGetParams): Promise<WlClassesStaffNoteStaffNoteGetResponse>;
+    /** Saves the note of a session. */
+    staffNotePost(params?: WlClassesStaffNoteStaffNotePostParams): Promise<WlClassesStaffNoteStaffNotePostResponse>;
+}
 export declare class WlClassesCategoryNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -37864,6 +37939,7 @@ export declare class WlClassesNamespace {
     readonly info: WlClassesInfoNamespace;
     readonly classView: WlClassesClassViewNamespace;
     readonly promotion: WlClassesPromotionNamespace;
+    readonly staffNote: WlClassesStaffNoteNamespace;
     readonly category: WlClassesCategoryNamespace;
     readonly period: WlClassesPeriodNamespace;
     constructor(_client: WlClient);
