@@ -2468,6 +2468,8 @@ export declare enum RsMailSid {
     LOGIN_PENALTY_ENROLLMENT = 67,
     /** Billed to Account. Sent to the client when any purchase was billed to their account balance */
     LOGIN_PURCHASE_ACCOUNT = 159,
+    /** Sent to a staff member when a client has met the criteria for promotion to the next belt */
+    LOGIN_RANK_READY_STAFF = 235,
     /** Sent to a client when they haven't visited in a set number of days, */
     LOGIN_RETENTION = 50,
     /** Sent to the client when a new account statement becomes available */
@@ -4749,6 +4751,8 @@ export declare enum WlPrivilegePrivilegeSid {
     NOTIFICATION_PRODUCT_INVENTORY = 77,
     /** Receive new quiz notification form staff */
     NOTIFICATION_QUIZ = 162,
+    /** Staff with this role will receive belt promotion notifications */
+    NOTIFICATION_RANK_READY = 260,
     /** Staff with this role will receive customer review notifications */
     NOTIFICATION_REVIEW = 66,
     /** Staff with this role will receive the sale receipts mails */
@@ -5918,6 +5922,17 @@ export declare enum RsClassModifyModeSid {
     RESOURCE_PERIOD = 4,
     /** Staff working hours */
     STAFF_PERIOD = 3
+}
+/** The types of Purchase Options that the dialog "Create a Purchase Option" of the list offers (WL-97153). */
+export declare enum WlPromotionEditorListListCreateTypeEnum {
+    /** A guest pass: lets members bring a guest */
+    GUEST_PASS = 4,
+    /** A membership: recurring access, billed on a schedule */
+    MEMBERSHIP = 1,
+    /** A package: Purchase Options and products sold together. It has no service category */
+    PACKAGE = 2,
+    /** A session pass: a set number of visits or sessions */
+    SESSION_PASS = 3
 }
 /** The optional columns of the list of Purchase Options, whose data is read only when it is asked. */
 export declare enum WlPromotionEditorListListColumnEnum {
@@ -28817,8 +28832,19 @@ export interface WlPromotionEditorListListParams {
 export interface WlPromotionEditorListListResponse {
     /** The types of the Purchase Options that the toolbar can create, in the order of the old page: the ... */
     a_create: Array<{
+        /** The service categories that the dialog offers for the type, in the order of the design. The categ... */
+        a_category: {
+            /** Program types. @see RsProgramSid */
+            id_program: RsProgramSid;
+            /** Program type categories. @see RsProgramCategorySid */
+            id_program_category: RsProgramCategorySid;
+            /** The link to the editor of a new option of the category. */
+            url: string;
+        };
         /** Program types. @see RsProgramSid */
         id_program: RsProgramSid;
+        /** The types of Purchase Options that the dialog "Create a Purchase Option" of the list offers (WL-9... @see WlPromotionEditorListListCreateTypeEnum */
+        id_type: WlPromotionEditorListListCreateTypeEnum;
         /** The title of the type. */
         text_title: string;
         /** The link to the editor of a new option of the type. */
@@ -31085,6 +31111,8 @@ export interface WlAppointmentBookServiceServiceList52Params {
     a_uid: Array<string>;
     /** `true` - return all active services for a certain location ignoring user age and other restrictions. */
     is_backend: boolean;
+    /** Whether a client flagged for booking at the location is allowed to retrieve the list of services. */
+    is_flag_ignore: boolean;
     /** `true` - search in all tabs. */
     is_tab_all: boolean;
     /** If `true`, the client is a walk-in. Otherwise, this will be `false`. */
@@ -31295,6 +31323,8 @@ export interface WlAppointmentBookServiceServiceListParams {
     a_uid: Array<string>;
     /** `true` - return all active services for a certain location ignoring user age and other restrictions. */
     is_backend: boolean;
+    /** Whether a client flagged for booking at the location is allowed to retrieve the list of services. */
+    is_flag_ignore: boolean;
     /** `true` - search in all tabs. */
     is_tab_all: boolean;
     /** If `true`, the client is a walk-in. Otherwise, this will be `false`. */

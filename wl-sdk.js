@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261130114935
+ * Spec version: 1.1.20261130154513
  * Build date:   2026-11-30
  * Endpoints:    732
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261130114935';
+  WlClient.SPEC_VERSION = '1.1.20261130154513';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (732 total)
@@ -1765,6 +1765,10 @@
    * Gets skin data.
    *
    * Returns the skin settings and the main widget page URL for the given skin key.
+   * 
+   * The skin of a schedule widget gives the list of its staff members twice: `filter-show.a_uid_staff` holds the
+   * user keys, and the deprecated `filter-show.a_staff` holds the staff keys of the same staff members, for the
+   * clients that still read it.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_skin Skin key.
@@ -10370,8 +10374,8 @@
    *
    * Accepts a list of location keys and, optionally, a program, and gives for each location and program the settings
    * that the business made and, as classes, days of the week and start times, the sets of schedules that it chose. A
-   * schedule of the location, of a chosen class, on a chosen day, at a chosen time is open to the program. Without a
-   * program both are given. The saved settings are given only for the locations whose Explorer Listing is on; any other
+   * schedule of the location, of a chosen class, on a chosen day, at a chosen time is open to the program. The sets of
+   * the classes that are events are not given: a program offers classes only. Without a program both are given. The saved settings are given only for the locations whose Explorer Listing is on; any other
    * location gets the defaults of a program.
    *
    * @param {Object} [params] Request parameters.
@@ -13449,6 +13453,7 @@
    * @param {?number} [params.i_height] Image height in pixels. Please specify this value if you need image to be returned in specific size.
    * @param {?number} [params.i_width] Image width in pixels. Please specify this value if you need image to be returned in specific size.
    * @param {boolean} params.is_backend `true` - return all active services for a certain location ignoring user age and other restrictions.
+   * @param {boolean} params.is_flag_ignore Whether a client flagged for booking at the location is allowed to retrieve the list of services.
    * @param {boolean} params.is_tab_all `true` - search in all tabs.
    * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
    * @param {string} params.k_location Location to show available appointment booking schedule.
@@ -13525,6 +13530,7 @@
    * @param {?number} [params.i_height] Image height in pixels. Please specify this value if you need image to be returned in specific size.
    * @param {?number} [params.i_width] Image width in pixels. Please specify this value if you need image to be returned in specific size.
    * @param {boolean} params.is_backend `true` - return all active services for a certain location ignoring user age and other restrictions.
+   * @param {boolean} params.is_flag_ignore Whether a client flagged for booking at the location is allowed to retrieve the list of services.
    * @param {boolean} params.is_tab_all `true` - search in all tabs.
    * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
    * @param {string} params.k_class_tab The class tab key to filter services. If empty or `0`, this can be found on the standard book now...
@@ -16095,7 +16101,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (259 total)
+  // Enum constants (260 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -18706,6 +18712,8 @@
     LOGIN_PENALTY_ENROLLMENT: 67,
     /** Billed to Account. Sent to the client when any purchase was billed to their account balance */
     LOGIN_PURCHASE_ACCOUNT: 159,
+    /** Sent to a staff member when a client has met the criteria for promotion to the next belt */
+    LOGIN_RANK_READY_STAFF: 235,
     /** Sent to a client when they haven't visited in a set number of days, */
     LOGIN_RETENTION: 50,
     /** Sent to the client when a new account statement becomes available */
@@ -21502,6 +21510,8 @@
     NOTIFICATION_PRODUCT_INVENTORY: 77,
     /** Receive new quiz notification form staff */
     NOTIFICATION_QUIZ: 162,
+    /** Staff with this role will receive belt promotion notifications */
+    NOTIFICATION_RANK_READY: 260,
     /** Staff with this role will receive customer review notifications */
     NOTIFICATION_REVIEW: 66,
     /** Staff with this role will receive the sale receipts mails */
@@ -23076,6 +23086,22 @@
     RESOURCE_PERIOD: 4,
     /** Staff working hours */
     STAFF_PERIOD: 3,
+  });
+
+  /**
+   * The types of Purchase Options that the dialog "Create a Purchase Option" of the list offers (WL-97153).
+   *
+   * @enum {number}
+   */
+  WlClient.WlPromotionEditorListListCreateTypeEnum = Object.freeze({
+    /** A guest pass: lets members bring a guest */
+    GUEST_PASS: 4,
+    /** A membership: recurring access, billed on a schedule */
+    MEMBERSHIP: 1,
+    /** A package: Purchase Options and products sold together. It has no service category */
+    PACKAGE: 2,
+    /** A session pass: a set number of visits or sessions */
+    SESSION_PASS: 3,
   });
 
   /**

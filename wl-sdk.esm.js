@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261130114935
+// OpenAPI spec version: 1.1.20261130154513
 // Build date: 2026-11-30
 // Endpoints: 732
-// Enums: 240
+// Enums: 241
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (240 total) ---
+// --- Enum types (241 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -2495,6 +2495,8 @@ export var RsMailSid;
     RsMailSid[RsMailSid["LOGIN_PENALTY_ENROLLMENT"] = 67] = "LOGIN_PENALTY_ENROLLMENT";
     /** Billed to Account. Sent to the client when any purchase was billed to their account balance */
     RsMailSid[RsMailSid["LOGIN_PURCHASE_ACCOUNT"] = 159] = "LOGIN_PURCHASE_ACCOUNT";
+    /** Sent to a staff member when a client has met the criteria for promotion to the next belt */
+    RsMailSid[RsMailSid["LOGIN_RANK_READY_STAFF"] = 235] = "LOGIN_RANK_READY_STAFF";
     /** Sent to a client when they haven't visited in a set number of days, */
     RsMailSid[RsMailSid["LOGIN_RETENTION"] = 50] = "LOGIN_RETENTION";
     /** Sent to the client when a new account statement becomes available */
@@ -4879,6 +4881,8 @@ export var WlPrivilegePrivilegeSid;
     WlPrivilegePrivilegeSid[WlPrivilegePrivilegeSid["NOTIFICATION_PRODUCT_INVENTORY"] = 77] = "NOTIFICATION_PRODUCT_INVENTORY";
     /** Receive new quiz notification form staff */
     WlPrivilegePrivilegeSid[WlPrivilegePrivilegeSid["NOTIFICATION_QUIZ"] = 162] = "NOTIFICATION_QUIZ";
+    /** Staff with this role will receive belt promotion notifications */
+    WlPrivilegePrivilegeSid[WlPrivilegePrivilegeSid["NOTIFICATION_RANK_READY"] = 260] = "NOTIFICATION_RANK_READY";
     /** Staff with this role will receive customer review notifications */
     WlPrivilegePrivilegeSid[WlPrivilegePrivilegeSid["NOTIFICATION_REVIEW"] = 66] = "NOTIFICATION_REVIEW";
     /** Staff with this role will receive the sale receipts mails */
@@ -6130,6 +6134,18 @@ export var RsClassModifyModeSid;
     /** Staff working hours */
     RsClassModifyModeSid[RsClassModifyModeSid["STAFF_PERIOD"] = 3] = "STAFF_PERIOD";
 })(RsClassModifyModeSid || (RsClassModifyModeSid = {}));
+/** The types of Purchase Options that the dialog "Create a Purchase Option" of the list offers (WL-97153). */
+export var WlPromotionEditorListListCreateTypeEnum;
+(function (WlPromotionEditorListListCreateTypeEnum) {
+    /** A guest pass: lets members bring a guest */
+    WlPromotionEditorListListCreateTypeEnum[WlPromotionEditorListListCreateTypeEnum["GUEST_PASS"] = 4] = "GUEST_PASS";
+    /** A membership: recurring access, billed on a schedule */
+    WlPromotionEditorListListCreateTypeEnum[WlPromotionEditorListListCreateTypeEnum["MEMBERSHIP"] = 1] = "MEMBERSHIP";
+    /** A package: Purchase Options and products sold together. It has no service category */
+    WlPromotionEditorListListCreateTypeEnum[WlPromotionEditorListListCreateTypeEnum["PACKAGE"] = 2] = "PACKAGE";
+    /** A session pass: a set number of visits or sessions */
+    WlPromotionEditorListListCreateTypeEnum[WlPromotionEditorListListCreateTypeEnum["SESSION_PASS"] = 3] = "SESSION_PASS";
+})(WlPromotionEditorListListCreateTypeEnum || (WlPromotionEditorListListCreateTypeEnum = {}));
 /** The optional columns of the list of Purchase Options, whose data is read only when it is asked. */
 export var WlPromotionEditorListListColumnEnum;
 (function (WlPromotionEditorListListColumnEnum) {
