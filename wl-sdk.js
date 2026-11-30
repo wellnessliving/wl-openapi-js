@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261130154513
+ * Spec version: 1.1.20261130180847
  * Build date:   2026-11-30
  * Endpoints:    732
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261130154513';
+  WlClient.SPEC_VERSION = '1.1.20261130180847';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (732 total)
@@ -8485,8 +8485,7 @@
    *
    * Finds the gym visit of the client on the local day of the location (at any location of the business), every
    * reason why the check-in would be refused, in the order of the check-in, and the reason why the pass of the
-   * client would not pay for the visit. Fills the state of the profile: the balance, the unpaid visits, the waiver,
-   * the contract, the required forms, the credit cards, the flag, the passes on hold and expired, and the passes that
+   * client would not pay for the visit. Tells whether a pass is on hold or expired, and gives the passes that
    * may pay for the visit. Every reason is given in `a_deny_reason`, and the first one in `id_deny_reason`. Nothing
    * is written: no visit and no failed attempt.
    *
@@ -8502,20 +8501,11 @@
    *  `id_deny_reason` {number} Reasons of failed book or check-in. See {@link WlClient.WlVisitVisitDenyReasonSid}.
    *  `id_unpaid_reason` {number} Reasons of failed book or check-in. See {@link WlClient.WlVisitVisitDenyReasonSid}.
    *  `is_attend` {boolean} Whether the gym visit of the day is checked in.
-   *  `is_balance_owing` {boolean} Whether the balance of the account of the client (or of the payer of the clie...
-   *  `is_card_expired` {boolean} Whether the client has only expired credit cards.
-   *  `is_card_expiring` {boolean} Whether a credit card of the client expires in less than a month.
-   *  `is_contract` {boolean} Whether the client has a purchase whose contract is not signed.
-   *  `is_flag` {boolean} Whether the client is flagged for booking at the location.
-   *  `is_form_mandatory` {boolean} Whether the client has a required form that is not completed.
    *  `is_pass_last_visit` {boolean} Whether the pass that the check-in would take has 2 or fewer visits left.
    *  `is_promotion_expired` {boolean} Whether a pass of the client has expired.
    *  `is_promotion_hold` {boolean} Whether a pass of the client is on hold.
-   *  `is_unpaid_visit` {boolean} Whether the client has unpaid visits.
-   *  `is_waiver` {boolean} Whether the business requires a waiver that the client has not signed.
    *  `k_location_visit` {?string} Location of the gym visit of the day; it may be another location of the busin...
    *  `k_visit` {?string} Gym visit of the client on the local day of the location.
-   *  `m_balance` {?string} Balance of the account of the client (or of the payer of the client), for exa...
    */
   WlClient.prototype.wlVisitKioskEvaluate = function(params)
   {
@@ -8891,7 +8881,9 @@
    * @param {?string} [params.k_task] Task key.
    * @returns {Promise<Object>} Response data.
    *  `a_k_task` {string[]} Keys of the tasks saved by the request.
+   *  `is_repeat` {?boolean} Whether the task repeats. The other properties of the repeat are read only if...
    *  `k_task` {?string} Task key.
+   *  `k_task_next` {?string} Key of the next task of the repeat, made because this request completed a tas...
    */
   WlClient.prototype.wlTaskEditEditPost = function(params)
   {
@@ -8913,6 +8905,7 @@
    * @param {?string} [params.k_business] Business key.
    * @param {?string} [params.k_task] Task key.
    * @returns {Promise<Object>} Response data.
+   *  `k_task_next` {?string} Key of the next task of the repeat, made because this request completed a tas...
    */
   WlClient.prototype.wlTaskEditEditPut = function(params)
   {

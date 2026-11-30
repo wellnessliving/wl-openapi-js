@@ -22787,34 +22787,16 @@ export interface WlVisitKioskEvaluateResponse {
     id_unpaid_reason: WlVisitVisitDenyReasonSid;
     /** Whether the gym visit of the day is checked in. */
     is_attend: boolean;
-    /** Whether the balance of the account of the client (or of the payer of the client) is negative. */
-    is_balance_owing: boolean;
-    /** Whether the client has only expired credit cards. */
-    is_card_expired: boolean;
-    /** Whether a credit card of the client expires in less than a month. */
-    is_card_expiring: boolean;
-    /** Whether the client has a purchase whose contract is not signed. */
-    is_contract: boolean;
-    /** Whether the client is flagged for booking at the location. */
-    is_flag: boolean;
-    /** Whether the client has a required form that is not completed. */
-    is_form_mandatory: boolean;
     /** Whether the pass that the check-in would take has 2 or fewer visits left. */
     is_pass_last_visit: boolean;
     /** Whether a pass of the client has expired. */
     is_promotion_expired: boolean;
     /** Whether a pass of the client is on hold. */
     is_promotion_hold: boolean;
-    /** Whether the client has unpaid visits. */
-    is_unpaid_visit: boolean;
-    /** Whether the business requires a waiver that the client has not signed. */
-    is_waiver: boolean;
     /** Location of the gym visit of the day; it may be another location of the business. */
     k_location_visit: string | null;
     /** Gym visit of the client on the local day of the location. */
     k_visit: string | null;
-    /** Balance of the account of the client (or of the payer of the client), for example `-25.00`. */
-    m_balance: string | null;
 }
 export type WlVisitKioskSignSendParams = Record<string, unknown>;
 export type WlVisitKioskSignSendResponse = Record<string, unknown>;
@@ -23314,8 +23296,12 @@ export interface WlTaskEditEditPostParams {
 export interface WlTaskEditEditPostResponse {
     /** Keys of the tasks saved by the request. */
     a_k_task: Array<string>;
+    /** Whether the task repeats. The other properties of the repeat are read only if it is `true`. */
+    is_repeat: boolean | null;
     /** Task key. */
     k_task: string | null;
+    /** Key of the next task of the repeat, made because this request completed a task that repeats "when... */
+    k_task_next: string | null;
 }
 export interface WlTaskEditEditPutParams {
     /** Business key. */
@@ -23323,7 +23309,10 @@ export interface WlTaskEditEditPutParams {
     /** Task key. */
     k_task?: string | null;
 }
-export type WlTaskEditEditPutResponse = Record<string, unknown>;
+export interface WlTaskEditEditPutResponse {
+    /** Key of the next task of the repeat, made because this request completed a task that repeats "when... */
+    k_task_next: string | null;
+}
 export interface WlTaskManagerTaskManagerListParams {
     /** Key of the business of the page. */
     k_business: string;
