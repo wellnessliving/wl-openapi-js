@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261201061451
+ * Spec version: 1.1.20261201092639
  * Build date:   2026-12-01
  * Endpoints:    712
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261201061451';
+  WlClient.SPEC_VERSION = '1.1.20261201092639';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (712 total)
@@ -6657,6 +6657,7 @@
    *  `dl_cancel` {string} The cancellation date of the promotion. Only available if the item is a promo...
    *  `dl_end` {string} The expiration date of the promotion. Only available if the item is a promotion.
    *  `dl_purchase` {string} The local date of the purchase in MySQL format.
+   *  `dl_renew_next` {?string} The local date in MySQL format when the promotion will be renewed automatical...
    *  `dl_send` {string} The local date in MySQL format when mail about purchasing was sent (or will b...
    *  `dl_start` {string} The start date of the promotion. Only available if the item is a promotion.
    *  `dl_start_first` {?string} The local date in MySQL format when the purchase option first started, before...
@@ -6668,7 +6669,6 @@
    *  `f_discount_login_type_percent` {number} The percentage value of the discount for the client type. This will be empty ...
    *  `html_description` {string} The description of the purchased item.
    *  `i_book` {number} The number of sessions remaining for a promotion. This value is used only for...
-   *  `i_book_duration` {number} Displays the number of minutes of sessions that were booked by this promotion...
    *  `...` {*}
    */
   WlClient.prototype.wlProfilePurchaseListPurchaseListElement = function(params)

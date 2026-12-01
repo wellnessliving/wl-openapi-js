@@ -18301,6 +18301,8 @@ export interface WlProfilePurchaseListPurchaseListElementResponse {
     dl_end: string;
     /** The local date of the purchase in MySQL format. */
     dl_purchase: string;
+    /** The local date in MySQL format when the promotion will be renewed automatically next time. */
+    dl_renew_next: string | null;
     /** The local date in MySQL format when mail about purchasing was sent (or will be sent) to the user. */
     dl_send: string;
     /** The start date of the promotion. Only available if the item is a promotion. */
