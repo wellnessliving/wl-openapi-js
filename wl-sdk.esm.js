@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261201092430
+// OpenAPI spec version: 1.1.20261201121908
 // Build date: 2026-12-01
-// Endpoints: 740
-// Enums: 246
+// Endpoints: 744
+// Enums: 247
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (246 total) ---
+// --- Enum types (247 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -3156,6 +3156,12 @@ export var RsReportChartViewSid;
     /** Year-by-year comparisons in the column chart */
     RsReportChartViewSid[RsReportChartViewSid["YEAR_COLUMN"] = 4] = "YEAR_COLUMN";
 })(RsReportChartViewSid || (RsReportChartViewSid = {}));
+/** Types of taxes. */
+export var RsTaxSid;
+(function (RsTaxSid) {
+    /** Tax is accounted based on percents */
+    RsTaxSid[RsTaxSid["PERCENT"] = 2] = "PERCENT";
+})(RsTaxSid || (RsTaxSid = {}));
 /** A list of skin types. */
 export var RsSkinSid;
 (function (RsSkinSid) {
@@ -5664,6 +5670,24 @@ export var WlReceptionDesignCheckInSoundSid;
     /** Success sound 3 to be played when self check in succeeds */
     WlReceptionDesignCheckInSoundSid[WlReceptionDesignCheckInSoundSid["SUCCESS_SOUND_3"] = 6] = "SUCCESS_SOUND_3";
 })(WlReceptionDesignCheckInSoundSid || (WlReceptionDesignCheckInSoundSid = {}));
+/** Types of the values that a microservice writes to Edit Log. */
+export var WlLogServiceLogServiceTypeEnum;
+(function (WlLogServiceLogServiceTypeEnum) {
+    /** An amount of money, always in the currency of the business. The value is a decimal string */
+    WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["AMOUNT"] = 3] = "AMOUNT";
+    /** A boolean value */
+    WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["BOOL"] = 4] = "BOOL";
+    /** A date without a time, always local. The value is a date in the MySQL format */
+    WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["DATE"] = 5] = "DATE";
+    /** A date and a time, always in UTC. The value is a date and a time in the MySQL format */
+    WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["DATETIME"] = 6] = "DATETIME";
+    /** A list of plain strings */
+    WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["TEXT_LIST"] = 7] = "TEXT_LIST";
+    /** A number. The value is a numeric string */
+    WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["NUMBER"] = 2] = "NUMBER";
+    /** A text. Any other value is sent as a text */
+    WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["TEXT"] = 1] = "TEXT";
+})(WlLogServiceLogServiceTypeEnum || (WlLogServiceLogServiceTypeEnum = {}));
 /** List of statuses of an Autymate enrollment notification. */
 export var WlIntegrationAutymateAutymateStatusSid;
 (function (WlIntegrationAutymateAutymateStatusSid) {
@@ -6152,12 +6176,6 @@ export var WlShopProductPurchaseRestrictionSid;
     /** Purchase option available for clients with special login type or member group */
     WlShopProductPurchaseRestrictionSid[WlShopProductPurchaseRestrictionSid["TYPE"] = 3] = "TYPE";
 })(WlShopProductPurchaseRestrictionSid || (WlShopProductPurchaseRestrictionSid = {}));
-/** Types of taxes. */
-export var RsTaxSid;
-(function (RsTaxSid) {
-    /** Tax is accounted based on percents */
-    RsTaxSid[RsTaxSid["PERCENT"] = 2] = "PERCENT";
-})(RsTaxSid || (RsTaxSid = {}));
 /** The list of possible actions for class modify wizard. */
 export var RsClassModifyActionSid;
 (function (RsClassModifyActionSid) {
@@ -9387,9 +9405,17 @@ export class WlTaxNamespace {
     constructor(_client) {
         this._client = _client;
     }
+    /** Removes a sales tax of a business. */
+    taxDelete(params) {
+        return this._client._request('/Wl/Tax/Tax.json', params, 'DELETE');
+    }
     /** Returns the title for the specified tax. */
-    tax(params) {
+    taxGet(params) {
         return this._client._request('/Wl/Tax/Tax.json', params, 'GET');
+    }
+    /** Creates or changes a sales tax of a business. */
+    taxPost(params) {
+        return this._client._request('/Wl/Tax/Tax.json', params, 'POST');
     }
     /** Returns taxes of the specified business. */
     taxList(params) {
@@ -10476,6 +10502,15 @@ export class WlClassesClassViewNamespace {
         return this._client._request('/Wl/Classes/ClassView/Element.json', params, 'GET');
     }
 }
+export class WlClassesTabNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Sets the order of the Book Now tabs of a business. */
+    tabOrder(params) {
+        return this._client._request('/Wl/Classes/Tab/TabOrder.json', params, 'POST');
+    }
+}
 export class WlClassesPromotionNamespace {
     constructor(_client) {
         this._client = _client;
@@ -10556,6 +10591,7 @@ export class WlClassesNamespace {
         this.classList = new WlClassesClassListNamespace(this._client);
         this.info = new WlClassesInfoNamespace(this._client);
         this.classView = new WlClassesClassViewNamespace(this._client);
+        this.tab = new WlClassesTabNamespace(this._client);
         this.promotion = new WlClassesPromotionNamespace(this._client);
         this.staffNote = new WlClassesStaffNoteNamespace(this._client);
         this.category = new WlClassesCategoryNamespace(this._client);
@@ -11934,6 +11970,21 @@ export class WlAiAgentNamespace {
         this.link = new WlAiAgentLinkNamespace(this._client);
     }
 }
+export class WlLogServiceNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Adds an entry to Edit Log. */
+    logServiceElement(params) {
+        return this._client._request('/Wl/Log/Service/LogServiceElement.json', params, 'POST');
+    }
+}
+export class WlLogNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.service = new WlLogServiceNamespace(this._client);
+    }
+}
 export class WlIntegrationAutymateNamespace {
     constructor(_client) {
         this._client = _client;
@@ -12237,6 +12288,7 @@ export class WlNamespace {
         this.reception = new WlReceptionNamespace(this._client);
         this.passport = new WlPassportNamespace(this._client);
         this.aiAgent = new WlAiAgentNamespace(this._client);
+        this.log = new WlLogNamespace(this._client);
         this.integration = new WlIntegrationNamespace(this._client);
         this.search = new WlSearchNamespace(this._client);
         this.insurance = new WlInsuranceNamespace(this._client);

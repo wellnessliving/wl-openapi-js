@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261201092430
+ * Spec version: 1.1.20261201121908
  * Build date:   2026-12-01
- * Endpoints:    740
+ * Endpoints:    744
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261201092430';
+  WlClient.SPEC_VERSION = '1.1.20261201121908';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (740 total)
+  // Generated API methods (744 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -823,7 +823,9 @@
   /**
    * Soft-deletes the specified promotion if it has no associated sales.
    *
-   * Validates staff privileges and checks that the promotion has not been sold before marking it as removed.
+   * Validates staff privileges, refuses staff when the business prevents staff from removing Purchase Options, and
+   * checks that the promotion has not been sold before marking it as removed. Writes an entry to the Purchase Option
+   * edit log.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business The key of the business.
@@ -1733,19 +1735,57 @@
   };
 
   /**
+   * Removes a sales tax of a business.
+   *
+   * The tax is marked as removed, the same way as the Store settings page removes a tax: it is no longer applied to
+   * the purchase options, the products and the services of the business. The other taxes of the business are not
+   * changed. A tax of another business, or a tax that is already removed, is refused.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business of the tax to create, to change or to remove.
+   * @param {string} params.k_tax The tax key to get information for, to change or to remove.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlTaxTaxDelete = function(params)
+  {
+    return this.request('/Wl/Tax/Tax.json', params || {}, 'DELETE');
+  };
+
+  /**
    * Returns the title for the specified tax.
    *
    * Returns the human-readable display name for the given tax record. Throws if the tax
    * key is invalid or if the tax has been marked as removed.
    *
    * @param {Object} [params] Request parameters.
-   * @param {string} params.k_tax The tax key to get information for.
+   * @param {string} params.k_tax The tax key to get information for, to change or to remove.
    * @returns {Promise<Object>} Response data.
    *  `text_tax` {string} The tax title.
    */
-  WlClient.prototype.wlTaxTax = function(params)
+  WlClient.prototype.wlTaxTaxGet = function(params)
   {
     return this.request('/Wl/Tax/Tax.json', params || {}, 'GET');
+  };
+
+  /**
+   * Creates or changes a sales tax of a business.
+   *
+   * A new tax is created when {@link WlClient#wlTaxTaxGet} is `''` or `'0'`: then the name, the value, the type and the
+   * locations are required. For an existing tax, every field that is not sent keeps its stored value. The rules are
+   * the ones of the Store settings page: the name is required, 64 characters at most and unique among the active
+   * taxes of the business; the value is at least `0.001` and not greater than `1000`; the locations are either
+   * all the locations of the business or a list of its active locations. The other taxes of the business are not
+   * changed. The key of the saved tax is returned in {@link WlClient#wlTaxTaxGet}.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business of the tax to create, to change or to remove.
+   * @param {string} params.k_tax The tax key to get information for, to change or to remove.
+   * @returns {Promise<Object>} Response data.
+   *  `k_tax_save` {string} Key of the saved tax: the key of the new tax when a tax is created.
+   */
+  WlClient.prototype.wlTaxTaxPost = function(params)
+  {
+    return this.request('/Wl/Tax/Tax.json', params || {}, 'POST');
   };
 
   /**
@@ -6734,6 +6774,24 @@
   };
 
   /**
+   * Sets the order of the Book Now tabs of a business.
+   *
+   * The list replaces the whole saved order of the business: the tabs that are not in the list are shown after the
+   * listed ones, and an empty list returns the default order. Every custom tab of the list must be a tab of the
+   * business, a hidden one too. The user needs the privilege to edit the design of the business
+   * . The result is the saved order.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The business key.
+   * @returns {Promise<Object>} Response data.
+   *  `a_tab` {Object[]} The tabs in their new order: the first one is shown first.
+   */
+  WlClient.prototype.wlClassesTabTabOrder = function(params)
+  {
+    return this.request('/Wl/Classes/Tab/TabOrder.json', params || {}, 'POST');
+  };
+
+  /**
    * Returns list of promotions that can be used to pay for the class / event.
    *
    * Used in the booking flow to show clients which of their existing passes or memberships cover the
@@ -9825,6 +9883,21 @@
   };
 
   /**
+   * Adds an entry to Edit Log.
+   *
+   * Adds an entry of Edit Log about a change of an entity of a microservice: the title, the old and the new values of
+   * the fields. The fields that the entry uses are described in the request and are stored for the log class.
+   * This is a restricted functionality, available to the applications of the microservices only.
+   *
+   * @param {Object} [params] Request body fields.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlLogServiceLogServiceElement = function(params)
+  {
+    return this.request('/Wl/Log/Service/LogServiceElement.json', params || {}, 'POST');
+  };
+
+  /**
    * Gets the daily transaction data.
    *
    * Authenticates the request using the business GUID, runs the All Transactions report for the specified date,
@@ -10121,6 +10194,7 @@
    *
    * Saves the category title and access restriction settings. When no category key is supplied,
    * a new category is created; when an existing key is supplied, that category is updated.
+   * A category key that is not a category of the business is refused, and nothing is saved.
    * Requires backend access with the video library management privilege.
    *
    * @param {Object} [params] Request parameters.
@@ -16276,7 +16350,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (265 total)
+  // Enum constants (266 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -19654,6 +19728,16 @@
   });
 
   /**
+   * Types of taxes.
+   *
+   * @enum {number}
+   */
+  WlClient.RsTaxSid = Object.freeze({
+    /** Tax is accounted based on percents */
+    PERCENT: 2,
+  });
+
+  /**
    * A list of skin types.
    *
    * @enum {number}
@@ -22634,6 +22718,28 @@
   });
 
   /**
+   * Types of the values that a microservice writes to Edit Log.
+   *
+   * @enum {number}
+   */
+  WlClient.WlLogServiceLogServiceTypeEnum = Object.freeze({
+    /** An amount of money, always in the currency of the business. The value is a decimal string */
+    AMOUNT: 3,
+    /** A boolean value */
+    BOOL: 4,
+    /** A date without a time, always local. The value is a date in the MySQL format */
+    DATE: 5,
+    /** A date and a time, always in UTC. The value is a date and a time in the MySQL format */
+    DATETIME: 6,
+    /** A list of plain strings */
+    TEXT_LIST: 7,
+    /** A number. The value is a numeric string */
+    NUMBER: 2,
+    /** A text. Any other value is sent as a text */
+    TEXT: 1,
+  });
+
+  /**
    * List of statuses of an Autymate enrollment notification.
    *
    * @enum {number}
@@ -23287,16 +23393,6 @@
     INTRODUCTORY: 2,
     /** Purchase option available for clients with special login type or member group */
     TYPE: 3,
-  });
-
-  /**
-   * Types of taxes.
-   *
-   * @enum {number}
-   */
-  WlClient.RsTaxSid = Object.freeze({
-    /** Tax is accounted based on percents */
-    PERCENT: 2,
   });
 
   /**

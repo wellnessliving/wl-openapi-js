@@ -3103,6 +3103,11 @@ export declare enum RsReportChartViewSid {
     /** Year-by-year comparisons in the column chart */
     YEAR_COLUMN = 4
 }
+/** Types of taxes. */
+export declare enum RsTaxSid {
+    /** Tax is accounted based on percents */
+    PERCENT = 2
+}
 /** A list of skin types. */
 export declare enum RsSkinSid {
     /** Ai Agent web-chat */
@@ -5493,6 +5498,23 @@ export declare enum WlReceptionDesignCheckInSoundSid {
     /** Success sound 3 to be played when self check in succeeds */
     SUCCESS_SOUND_3 = 6
 }
+/** Types of the values that a microservice writes to Edit Log. */
+export declare enum WlLogServiceLogServiceTypeEnum {
+    /** An amount of money, always in the currency of the business. The value is a decimal string */
+    AMOUNT = 3,
+    /** A boolean value */
+    BOOL = 4,
+    /** A date without a time, always local. The value is a date in the MySQL format */
+    DATE = 5,
+    /** A date and a time, always in UTC. The value is a date and a time in the MySQL format */
+    DATETIME = 6,
+    /** A list of plain strings */
+    TEXT_LIST = 7,
+    /** A number. The value is a numeric string */
+    NUMBER = 2,
+    /** A text. Any other value is sent as a text */
+    TEXT = 1
+}
 /** List of statuses of an Autymate enrollment notification. */
 export declare enum WlIntegrationAutymateAutymateStatusSid {
     /** Autymation enrollment is active */
@@ -5938,11 +5960,6 @@ export declare enum WlShopProductPurchaseRestrictionSid {
     INTRODUCTORY = 2,
     /** Purchase option available for clients with special login type or member group */
     TYPE = 3
-}
-/** Types of taxes. */
-export declare enum RsTaxSid {
-    /** Tax is accounted based on percents */
-    PERCENT = 2
 }
 /** The list of possible actions for class modify wizard. */
 export declare enum RsClassModifyActionSid {
@@ -9425,13 +9442,30 @@ export interface WlVirtualVirtualScheduleResponse {
     /** Link to created meeting. */
     url_redirect: string;
 }
-export interface WlTaxTaxParams {
-    /** The tax key to get information for. */
+export interface WlTaxTaxDeleteParams {
+    /** Key of the business of the tax to create, to change or to remove. */
+    k_business: string;
+    /** The tax key to get information for, to change or to remove. */
     k_tax: string;
 }
-export interface WlTaxTaxResponse {
+export type WlTaxTaxDeleteResponse = Record<string, unknown>;
+export interface WlTaxTaxGetParams {
+    /** The tax key to get information for, to change or to remove. */
+    k_tax: string;
+}
+export interface WlTaxTaxGetResponse {
     /** The tax title. */
     text_tax: string;
+}
+export interface WlTaxTaxPostParams {
+    /** Key of the business of the tax to create, to change or to remove. */
+    k_business: string;
+    /** The tax key to get information for, to change or to remove. */
+    k_tax: string;
+}
+export interface WlTaxTaxPostResponse {
+    /** Key of the saved tax: the key of the new tax when a tax is created. */
+    k_tax_save: string;
 }
 export interface WlTaxTaxListParams {
     /** The key of the business for which to get a list of taxes. */
@@ -18847,6 +18881,19 @@ export interface WlClassesClassViewElementResponse {
         url_image: string;
     }>;
 }
+export interface WlClassesTabTabOrderParams {
+    /** The business key. */
+    k_business: string;
+}
+export interface WlClassesTabTabOrderResponse {
+    /** The tabs in their new order: the first one is shown first. */
+    a_tab: Array<{
+        /** List of class tab objects. @see WlClassesTabTabSid */
+        id_class_tab: WlClassesTabTabSid;
+        /** The key of the custom tab. `null` for a system tab. */
+        k_class_tab: string | null;
+    }>;
+}
 export interface WlClassesPromotionClassPromotionParams {
     /** Determines whether the class is an event or not. */
     is_event: boolean;
@@ -24571,6 +24618,8 @@ export interface WlAiAgentLinkSendMailParams {
     uid: string;
 }
 export type WlAiAgentLinkSendMailResponse = Record<string, unknown>;
+export type WlLogServiceLogServiceElementParams = Record<string, unknown>;
+export type WlLogServiceLogServiceElementResponse = Record<string, unknown>;
 export interface WlIntegrationAutymateReportParams {
     /** List of payment methods to filter out in the report. */
     a_pay_method_remove: Array<RsPayMethodSid | null>;
@@ -28804,7 +28853,7 @@ export interface WlCatalogStaffAppCatalogViewCatalogViewResponse {
         /** The tax rate. Its meaning depends on `id_tax`. */
         f_value: number;
         /** Types of taxes. @see RsTaxSid */
-        id_tax: RsTaxSid;
+        id_tax: RsTaxSid | null;
         /** The tax key. */
         k_tax: string;
         /** The tax name. */
@@ -37413,8 +37462,12 @@ export declare class WlVirtualNamespace {
 export declare class WlTaxNamespace {
     private readonly _client;
     constructor(_client: WlClient);
+    /** Removes a sales tax of a business. */
+    taxDelete(params?: WlTaxTaxDeleteParams): Promise<WlTaxTaxDeleteResponse>;
     /** Returns the title for the specified tax. */
-    tax(params?: WlTaxTaxParams): Promise<WlTaxTaxResponse>;
+    taxGet(params?: WlTaxTaxGetParams): Promise<WlTaxTaxGetResponse>;
+    /** Creates or changes a sales tax of a business. */
+    taxPost(params?: WlTaxTaxPostParams): Promise<WlTaxTaxPostResponse>;
     /** Returns taxes of the specified business. */
     taxList(params?: WlTaxTaxListParams): Promise<WlTaxTaxListResponse>;
 }
@@ -38118,6 +38171,12 @@ export declare class WlClassesClassViewNamespace {
     /** Returns class information including schedules, images, and booking settings for the specified business. */
     element(params?: WlClassesClassViewElementParams): Promise<WlClassesClassViewElementResponse>;
 }
+export declare class WlClassesTabNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Sets the order of the Book Now tabs of a business. */
+    tabOrder(params?: WlClassesTabTabOrderParams): Promise<WlClassesTabTabOrderResponse>;
+}
 export declare class WlClassesPromotionNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -38172,6 +38231,7 @@ export declare class WlClassesNamespace {
     readonly classList: WlClassesClassListNamespace;
     readonly info: WlClassesInfoNamespace;
     readonly classView: WlClassesClassViewNamespace;
+    readonly tab: WlClassesTabNamespace;
     readonly promotion: WlClassesPromotionNamespace;
     readonly staffNote: WlClassesStaffNoteNamespace;
     readonly category: WlClassesCategoryNamespace;
@@ -39076,6 +39136,17 @@ export declare class WlAiAgentNamespace {
     readonly link: WlAiAgentLinkNamespace;
     constructor(_client: WlClient);
 }
+export declare class WlLogServiceNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Adds an entry to Edit Log. */
+    logServiceElement(params?: WlLogServiceLogServiceElementParams): Promise<WlLogServiceLogServiceElementResponse>;
+}
+export declare class WlLogNamespace {
+    private readonly _client;
+    readonly service: WlLogServiceNamespace;
+    constructor(_client: WlClient);
+}
 export declare class WlIntegrationAutymateNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -39309,6 +39380,7 @@ export declare class WlNamespace {
     readonly reception: WlReceptionNamespace;
     readonly passport: WlPassportNamespace;
     readonly aiAgent: WlAiAgentNamespace;
+    readonly log: WlLogNamespace;
     readonly integration: WlIntegrationNamespace;
     readonly search: WlSearchNamespace;
     readonly insurance: WlInsuranceNamespace;
