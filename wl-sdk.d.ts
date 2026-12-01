@@ -12354,6 +12354,16 @@ export interface WlAppointmentViewViewStoreResponse {
         text_title: string;
     }>;
 }
+export interface WlAppointmentViewLinkJoinInfoParams {
+    /** Key of the appointment. */
+    k_appointment: string;
+    /** Key of the business to which the appointment belongs. */
+    k_business: string;
+}
+export interface WlAppointmentViewLinkJoinInfoResponse {
+    /** Join link entered for the appointment, for example `https://example.com/join/123`. */
+    url_join: string;
+}
 export type WlAppointmentRepeatRepeatParams = Record<string, unknown>;
 export type WlAppointmentRepeatRepeatResponse = Record<string, unknown>;
 export interface WlAppointmentInfoInfoParams {
@@ -36539,6 +36549,8 @@ export declare class WlAppointmentViewNamespace {
     constructor(_client: WlClient);
     /** Loads information about amounts that must be paid for an appointment. */
     viewStore(params?: WlAppointmentViewViewStoreParams): Promise<WlAppointmentViewViewStoreResponse>;
+    /** Returns the join link of a non-integrated virtual appointment. */
+    linkJoinInfo(params?: WlAppointmentViewLinkJoinInfoParams): Promise<WlAppointmentViewLinkJoinInfoResponse>;
 }
 export declare class WlAppointmentRepeatNamespace {
     private readonly _client;

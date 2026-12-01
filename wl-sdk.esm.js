@@ -1,8 +1,8 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — stable channel
-// OpenAPI spec version: 1.1.20261201060148
+// OpenAPI spec version: 1.1.20261201061451
 // Build date: 2026-12-01
-// Endpoints: 711
+// Endpoints: 712
 // Enums: 227
 export class WlApiError extends Error {
     constructor(status, body) {
@@ -9785,6 +9785,10 @@ export class WlAppointmentViewNamespace {
     /** Loads information about amounts that must be paid for an appointment. */
     viewStore(params) {
         return this._client._request('/Wl/Appointment/View/ViewStore.json', params, 'GET');
+    }
+    /** Returns the join link of a non-integrated virtual appointment. */
+    linkJoinInfo(params) {
+        return this._client._request('/Wl/Appointment/View/LinkJoinInfo.json', params, 'GET');
     }
 }
 export class WlAppointmentRepeatNamespace {

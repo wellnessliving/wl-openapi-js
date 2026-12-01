@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261201060148
+ * Spec version: 1.1.20261201061451
  * Build date:   2026-12-01
- * Endpoints:    711
+ * Endpoints:    712
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/stable/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261201060148';
+  WlClient.SPEC_VERSION = '1.1.20261201061451';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (711 total)
+  // Generated API methods (712 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -4249,6 +4249,24 @@
   WlClient.prototype.wlAppointmentViewViewStore = function(params)
   {
     return this.request('/Wl/Appointment/View/ViewStore.json', params || {}, 'GET');
+  };
+
+  /**
+   * Returns the join link of a non-integrated virtual appointment.
+   *
+   * Works for the staff who may edit the appointment. The link is the one entered for the appointment by hand; an
+   * empty string is returned when no link was entered, when the appointment is not for a service, or when the
+   * virtual provider of the service is not non-integrated.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_appointment Key of the appointment.
+   * @param {string} params.k_business Key of the business to which the appointment belongs.
+   * @returns {Promise<Object>} Response data.
+   *  `url_join` {string} Join link entered for the appointment, for example `https://example.com/join/...
+   */
+  WlClient.prototype.wlAppointmentViewLinkJoinInfo = function(params)
+  {
+    return this.request('/Wl/Appointment/View/LinkJoinInfo.json', params || {}, 'GET');
   };
 
   /**
