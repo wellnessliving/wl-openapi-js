@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261130204326
+// OpenAPI spec version: 1.1.20261201090331
 // Build date: 2026-12-01
-// Endpoints: 732
-// Enums: 241
+// Endpoints: 740
+// Enums: 246
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (241 total) ---
+// --- Enum types (246 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -4218,6 +4218,52 @@ export var RsBusinessDesignLogoStyleSid;
     /** Logo is a square */
     RsBusinessDesignLogoStyleSid[RsBusinessDesignLogoStyleSid["SQUARE"] = 2] = "SQUARE";
 })(RsBusinessDesignLogoStyleSid || (RsBusinessDesignLogoStyleSid = {}));
+/** String identifiers for all left panel types. */
+export var RsBusinessPanelSid;
+(function (RsBusinessPanelSid) {
+    /** Left panel in dark style */
+    RsBusinessPanelSid[RsBusinessPanelSid["DARK"] = 1] = "DARK";
+    /** Left panel in light style */
+    RsBusinessPanelSid[RsBusinessPanelSid["LIGHT"] = 2] = "LIGHT";
+})(RsBusinessPanelSid || (RsBusinessPanelSid = {}));
+/** List of sizes for buttons in the top header panel of quick access. */
+export var WlPageBackendHeaderButtonSizeSid;
+(function (WlPageBackendHeaderButtonSizeSid) {
+    /** Large icons */
+    WlPageBackendHeaderButtonSizeSid[WlPageBackendHeaderButtonSizeSid["LARGE"] = 1] = "LARGE";
+    /** Medium icons */
+    WlPageBackendHeaderButtonSizeSid[WlPageBackendHeaderButtonSizeSid["MEDIUM"] = 2] = "MEDIUM";
+    /** Small icons */
+    WlPageBackendHeaderButtonSizeSid[WlPageBackendHeaderButtonSizeSid["SMALL"] = 3] = "SMALL";
+})(WlPageBackendHeaderButtonSizeSid || (WlPageBackendHeaderButtonSizeSid = {}));
+/** Types of buttons in the top header panel of quick access. */
+export var WlPageBackendHeaderButtonTypeSid;
+(function (WlPageBackendHeaderButtonTypeSid) {
+    /** Shows only icon, text label will be hidden */
+    WlPageBackendHeaderButtonTypeSid[WlPageBackendHeaderButtonTypeSid["HIDE"] = 1] = "HIDE";
+    /** Shows text label on the right side from the icon */
+    WlPageBackendHeaderButtonTypeSid[WlPageBackendHeaderButtonTypeSid["RIGHT"] = 2] = "RIGHT";
+    /** Shows text under the icon */
+    WlPageBackendHeaderButtonTypeSid[WlPageBackendHeaderButtonTypeSid["UNDER"] = 3] = "UNDER";
+})(WlPageBackendHeaderButtonTypeSid || (WlPageBackendHeaderButtonTypeSid = {}));
+/** String identifiers for left panel theme types. */
+export var WlPageBackendLeftPanelThemeSid;
+(function (WlPageBackendLeftPanelThemeSid) {
+    /** Left panel in dark style */
+    WlPageBackendLeftPanelThemeSid[WlPageBackendLeftPanelThemeSid["DARK"] = 1] = "DARK";
+    /** Left panel in light style */
+    WlPageBackendLeftPanelThemeSid[WlPageBackendLeftPanelThemeSid["LIGHT"] = 2] = "LIGHT";
+})(WlPageBackendLeftPanelThemeSid || (WlPageBackendLeftPanelThemeSid = {}));
+/** String identifiers for navigation menu types. */
+export var WlPageBackendNavMenuThemeSid;
+(function (WlPageBackendNavMenuThemeSid) {
+    /** Navigation menu in custom style */
+    WlPageBackendNavMenuThemeSid[WlPageBackendNavMenuThemeSid["CUSTOM"] = 3] = "CUSTOM";
+    /** Navigation menu in dark style */
+    WlPageBackendNavMenuThemeSid[WlPageBackendNavMenuThemeSid["DARK"] = 1] = "DARK";
+    /** Navigation menu in light style */
+    WlPageBackendNavMenuThemeSid[WlPageBackendNavMenuThemeSid["LIGHT"] = 2] = "LIGHT";
+})(WlPageBackendNavMenuThemeSid || (WlPageBackendNavMenuThemeSid = {}));
 /** Possible ways to stop repeatable events. */
 export var RsRepeatEndSid;
 (function (RsRepeatEndSid) {
@@ -8230,6 +8276,19 @@ export class WlBusinessSelectNamespace {
         return this._client._request('/Wl/Business/Select/BusinessSelect.json', params, 'GET');
     }
 }
+export class WlBusinessSkinNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Returns the look of the staff back office of the business. */
+    businessSkinEditGet(params) {
+        return this._client._request('/Wl/Business/Skin/BusinessSkinEdit.json', params, 'GET');
+    }
+    /** Saves the look of the staff back office of the business. */
+    businessSkinEditPost(params) {
+        return this._client._request('/Wl/Business/Skin/BusinessSkinEdit.json', params, 'POST');
+    }
+}
 export class WlBusinessCustomTermsNamespace {
     constructor(_client) {
         this._client = _client;
@@ -8262,6 +8321,25 @@ export class WlBusinessFranchiseNamespace {
     constructor(_client) {
         this._client = _client;
         this.location = new WlBusinessFranchiseLocationNamespace(this._client);
+    }
+}
+export class WlBusinessEditMailNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Returns the email settings of a business. */
+    mailSettingGet(params) {
+        return this._client._request('/Wl/Business/Edit/Mail/MailSetting.json', params, 'GET');
+    }
+    /** Saves the email settings of a business. */
+    mailSettingPost(params) {
+        return this._client._request('/Wl/Business/Edit/Mail/MailSetting.json', params, 'POST');
+    }
+}
+export class WlBusinessEditNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.mail = new WlBusinessEditMailNamespace(this._client);
     }
 }
 export class WlBusinessRewardConfigNamespace {
@@ -8321,8 +8399,10 @@ export class WlBusinessNamespace {
         this.claim = new WlBusinessClaimNamespace(this._client);
         this.phone = new WlBusinessPhoneNamespace(this._client);
         this.select = new WlBusinessSelectNamespace(this._client);
+        this.skin = new WlBusinessSkinNamespace(this._client);
         this.custom = new WlBusinessCustomNamespace(this._client);
         this.franchise = new WlBusinessFranchiseNamespace(this._client);
+        this.edit = new WlBusinessEditNamespace(this._client);
         this.reward = new WlBusinessRewardNamespace(this._client);
         this.user = new WlBusinessUserNamespace(this._client);
     }
@@ -10520,6 +10600,25 @@ export class WlShopCategoryNamespace {
         return this._client._request('/Wl/Shop/Category/Category.json', params, 'POST');
     }
 }
+export class WlShopSupplierEditNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Removes a supplier. */
+    supplierEditDelete(params) {
+        return this._client._request('/Wl/Shop/Supplier/Edit/SupplierEdit.json', params, 'DELETE');
+    }
+    /** Creates or edits a supplier. */
+    supplierEditPost(params) {
+        return this._client._request('/Wl/Shop/Supplier/Edit/SupplierEdit.json', params, 'POST');
+    }
+}
+export class WlShopSupplierNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.edit = new WlShopSupplierEditNamespace(this._client);
+    }
+}
 export class WlShopProductOptionInventoryCountNamespace {
     constructor(_client) {
         this._client = _client;
@@ -10555,6 +10654,7 @@ export class WlShopNamespace {
     constructor(_client) {
         this._client = _client;
         this.category = new WlShopCategoryNamespace(this._client);
+        this.supplier = new WlShopSupplierNamespace(this._client);
         this.product = new WlShopProductNamespace(this._client);
     }
 }
@@ -11306,6 +11406,14 @@ export class WlRewardBoardNamespace {
     /** Retrieves a list of reward board items to show. */
     list(params) {
         return this._client._request('/Wl/Reward/Board/List.json', params, 'GET');
+    }
+    /** Removes a custom leaderboard. */
+    boardWriteDelete(params) {
+        return this._client._request('/Wl/Reward/Board/BoardWrite.json', params, 'DELETE');
+    }
+    /** Creates a custom leaderboard, or changes an existing one. */
+    boardWritePost(params) {
+        return this._client._request('/Wl/Reward/Board/BoardWrite.json', params, 'POST');
     }
 }
 export class WlRewardScoreCurrentNamespace {

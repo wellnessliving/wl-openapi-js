@@ -4104,6 +4104,47 @@ export declare enum RsBusinessDesignLogoStyleSid {
     /** Logo is a square */
     SQUARE = 2
 }
+/** String identifiers for all left panel types. */
+export declare enum RsBusinessPanelSid {
+    /** Left panel in dark style */
+    DARK = 1,
+    /** Left panel in light style */
+    LIGHT = 2
+}
+/** List of sizes for buttons in the top header panel of quick access. */
+export declare enum WlPageBackendHeaderButtonSizeSid {
+    /** Large icons */
+    LARGE = 1,
+    /** Medium icons */
+    MEDIUM = 2,
+    /** Small icons */
+    SMALL = 3
+}
+/** Types of buttons in the top header panel of quick access. */
+export declare enum WlPageBackendHeaderButtonTypeSid {
+    /** Shows only icon, text label will be hidden */
+    HIDE = 1,
+    /** Shows text label on the right side from the icon */
+    RIGHT = 2,
+    /** Shows text under the icon */
+    UNDER = 3
+}
+/** String identifiers for left panel theme types. */
+export declare enum WlPageBackendLeftPanelThemeSid {
+    /** Left panel in dark style */
+    DARK = 1,
+    /** Left panel in light style */
+    LIGHT = 2
+}
+/** String identifiers for navigation menu types. */
+export declare enum WlPageBackendNavMenuThemeSid {
+    /** Navigation menu in custom style */
+    CUSTOM = 3,
+    /** Navigation menu in dark style */
+    DARK = 1,
+    /** Navigation menu in light style */
+    LIGHT = 2
+}
 /** Possible ways to stop repeatable events. */
 export declare enum RsRepeatEndSid {
     /** Stop after a certain number of repeats */
@@ -16002,6 +16043,78 @@ export interface WlBusinessSelectBusinessSelectResponse {
         s_style: string;
     };
 }
+export interface WlBusinessSkinBusinessSkinEditGetParams {
+    /** Key of the business. */
+    k_business: string;
+}
+export interface WlBusinessSkinBusinessSkinEditGetResponse {
+    /** String identifiers for all left panel types. @see RsBusinessPanelSid */
+    id_advanced_search: RsBusinessPanelSid | null;
+    /** String identifiers for all left panel types. @see RsBusinessPanelSid */
+    id_business_panel: RsBusinessPanelSid | null;
+    /** List of sizes for buttons in the top header panel of quick access. @see WlPageBackendHeaderButtonSizeSid */
+    id_header_button_size: WlPageBackendHeaderButtonSizeSid | null;
+    /** Types of buttons in the top header panel of quick access. @see WlPageBackendHeaderButtonTypeSid */
+    id_header_button_type: WlPageBackendHeaderButtonTypeSid | null;
+    /** String identifiers for left panel theme types. @see WlPageBackendLeftPanelThemeSid */
+    id_left_theme: WlPageBackendLeftPanelThemeSid | null;
+    /** String identifiers for navigation menu types. @see WlPageBackendNavMenuThemeSid */
+    id_navmenu_theme: WlPageBackendNavMenuThemeSid | null;
+    /** Whether the name of the business is shown in the header of the staff back office. */
+    is_business_name: boolean | null;
+    /** Whether the daily tracker of the dashboard shows the upcoming services only. */
+    is_daily_tracker_upcoming: boolean | null;
+    /** The first background color of the top navigation bar, used with the custom theme of */
+    s_navmenu_backgroundcolor_one: string | null;
+    /** The second background color of the top navigation bar, used with the custom theme of */
+    s_navmenu_backgroundcolor_two: string | null;
+    /** Color of the icons and of the text of the top navigation bar. A `#` and six hexadecimal digits, f... */
+    s_navmenu_icontext_color: string | null;
+    /** Color of the icons and of the text of the left panel. A `#` and six hexadecimal digits, for examp... */
+    s_page_map_color: string | null;
+    /** Background color of an item of the left panel under the mouse pointer. A `#` and six hexadecimal ... */
+    s_page_map_colorbackground: string | null;
+    /** Color of the icon and of the text of an item of the left panel under the mouse pointer. A `#` and... */
+    s_page_map_hover: string | null;
+    /** Name of the business shown in the header of the staff back office, 256 characters at most. An emp... */
+    text_business_name: string | null;
+}
+export interface WlBusinessSkinBusinessSkinEditPostParams {
+    /** Key of the business. */
+    k_business: string;
+}
+export interface WlBusinessSkinBusinessSkinEditPostResponse {
+    /** String identifiers for all left panel types. @see RsBusinessPanelSid */
+    id_advanced_search: RsBusinessPanelSid | null;
+    /** String identifiers for all left panel types. @see RsBusinessPanelSid */
+    id_business_panel: RsBusinessPanelSid | null;
+    /** List of sizes for buttons in the top header panel of quick access. @see WlPageBackendHeaderButtonSizeSid */
+    id_header_button_size: WlPageBackendHeaderButtonSizeSid | null;
+    /** Types of buttons in the top header panel of quick access. @see WlPageBackendHeaderButtonTypeSid */
+    id_header_button_type: WlPageBackendHeaderButtonTypeSid | null;
+    /** String identifiers for left panel theme types. @see WlPageBackendLeftPanelThemeSid */
+    id_left_theme: WlPageBackendLeftPanelThemeSid | null;
+    /** String identifiers for navigation menu types. @see WlPageBackendNavMenuThemeSid */
+    id_navmenu_theme: WlPageBackendNavMenuThemeSid | null;
+    /** Whether the name of the business is shown in the header of the staff back office. */
+    is_business_name: boolean | null;
+    /** Whether the daily tracker of the dashboard shows the upcoming services only. */
+    is_daily_tracker_upcoming: boolean | null;
+    /** The first background color of the top navigation bar, used with the custom theme of */
+    s_navmenu_backgroundcolor_one: string | null;
+    /** The second background color of the top navigation bar, used with the custom theme of */
+    s_navmenu_backgroundcolor_two: string | null;
+    /** Color of the icons and of the text of the top navigation bar. A `#` and six hexadecimal digits, f... */
+    s_navmenu_icontext_color: string | null;
+    /** Color of the icons and of the text of the left panel. A `#` and six hexadecimal digits, for examp... */
+    s_page_map_color: string | null;
+    /** Background color of an item of the left panel under the mouse pointer. A `#` and six hexadecimal ... */
+    s_page_map_colorbackground: string | null;
+    /** Color of the icon and of the text of an item of the left panel under the mouse pointer. A `#` and... */
+    s_page_map_hover: string | null;
+    /** Name of the business shown in the header of the staff back office, 256 characters at most. An emp... */
+    text_business_name: string | null;
+}
 export interface WlBookProcessProcessGroupParams {
     /** Date/time to which session is booked. */
     dt_date_gmt: string;
@@ -22936,6 +23049,36 @@ export interface WlRewardBoardListResponse {
     /** A list of UID items. */
     a_uid: Array<number>;
 }
+export interface WlRewardBoardBoardWriteDeleteParams {
+    /** The key of the business of the leaderboard. */
+    k_business: string;
+    /** The key of the leaderboard. */
+    k_reward_board?: string | null;
+}
+export type WlRewardBoardBoardWriteDeleteResponse = Record<string, unknown>;
+export interface WlRewardBoardBoardWritePostParams {
+    /** The key of the business of the leaderboard. */
+    k_business: string;
+    /** The key of the leaderboard. */
+    k_reward_board?: string | null;
+}
+export interface WlRewardBoardBoardWritePostResponse {
+    /** The leaderboard as it is saved: */
+    a_reward_board: {
+        /** The last day of the leaderboard, a date in MySQL format, for example `2026-12-31`. */
+        dl_end: string;
+        /** The first day of the leaderboard, a date in MySQL format, for example `2026-12-01`. */
+        dl_start: string;
+        /** `true` if the clients see the leaderboard, `false` if it is turned off. */
+        is_active: boolean;
+        /** `true` if the points that the clients spent are subtracted from the points that they earned, */
+        is_subtract: boolean;
+        /** The key of the leaderboard: the key of the new one when a new leaderboard is created. */
+        k_reward_board: string;
+        /** The title of the leaderboard as plain text, in the language of the request, or in the nearest lan... */
+        text_title: string;
+    };
+}
 export interface WlRewardScoreScoreGetParams {
     /** List of login activity keys for which points should be added or returned. */
     a_login_activity: Array<string>;
@@ -26330,6 +26473,38 @@ export interface WlBusinessConfigOptionBusinessConfigOptionResponse {
     /** List of config option values. */
     a_option: Record<string, unknown>;
 }
+export interface WlBusinessEditMailMailSettingGetParams {
+    /** Key of the business. */
+    k_business: string;
+}
+export interface WlBusinessEditMailMailSettingGetResponse {
+    /** Email domain of the business, for example `example.com`. */
+    text_domain: string | null;
+    /** Sender address on the email domain of the business: the part before `@`, for example `info` for */
+    text_domain_mail: string | null;
+    /** Reply-to email address of the business. */
+    text_reply_mail: string | null;
+    /** Sender name of the email that the business sends (the name in the "From" field). */
+    text_reply_name: string | null;
+    /** Email signature of the business in the current language, in the markup of the visual editor. The ... */
+    xml_signature: string | null;
+}
+export interface WlBusinessEditMailMailSettingPostParams {
+    /** Key of the business. */
+    k_business: string;
+}
+export interface WlBusinessEditMailMailSettingPostResponse {
+    /** Email domain of the business, for example `example.com`. */
+    text_domain: string | null;
+    /** Sender address on the email domain of the business: the part before `@`, for example `info` for */
+    text_domain_mail: string | null;
+    /** Reply-to email address of the business. */
+    text_reply_mail: string | null;
+    /** Sender name of the email that the business sends (the name in the "From" field). */
+    text_reply_name: string | null;
+    /** Email signature of the business in the current language, in the markup of the visual editor. The ... */
+    xml_signature: string | null;
+}
 export interface WlBusinessRewardConfigRewardConfigGetParams {
     /** Business key. */
     k_business: string;
@@ -28944,6 +29119,23 @@ export interface WlShopCategoryStaffAppCategoryResponse {
         /** Category title. */
         text_title: string;
     };
+}
+export interface WlShopSupplierEditSupplierEditDeleteParams {
+    /** The key of the business that the supplier belongs to. */
+    k_business: string;
+    /** The key of the supplier to edit or to remove. */
+    k_shop_supplier?: string | null;
+}
+export type WlShopSupplierEditSupplierEditDeleteResponse = Record<string, unknown>;
+export interface WlShopSupplierEditSupplierEditPostParams {
+    /** The key of the business that the supplier belongs to. */
+    k_business: string;
+    /** The key of the supplier to edit or to remove. */
+    k_shop_supplier?: string | null;
+}
+export interface WlShopSupplierEditSupplierEditPostResponse {
+    /** The key of the saved supplier: the key of the new supplier when a supplier is created. */
+    k_shop_supplier_save: string;
 }
 export interface WlPageBackendFeatureFeatureParams {
     /** Key of the business. */
@@ -36491,6 +36683,14 @@ export declare class WlBusinessSelectNamespace {
     /** Performs checks and generates a list of businesses according to a given configuration. */
     businessSelect(params?: WlBusinessSelectBusinessSelectParams): Promise<WlBusinessSelectBusinessSelectResponse>;
 }
+export declare class WlBusinessSkinNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Returns the look of the staff back office of the business. */
+    businessSkinEditGet(params?: WlBusinessSkinBusinessSkinEditGetParams): Promise<WlBusinessSkinBusinessSkinEditGetResponse>;
+    /** Saves the look of the staff back office of the business. */
+    businessSkinEditPost(params?: WlBusinessSkinBusinessSkinEditPostParams): Promise<WlBusinessSkinBusinessSkinEditPostResponse>;
+}
 export declare class WlBusinessCustomTermsNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -36513,6 +36713,19 @@ export declare class WlBusinessFranchiseLocationNamespace {
 export declare class WlBusinessFranchiseNamespace {
     private readonly _client;
     readonly location: WlBusinessFranchiseLocationNamespace;
+    constructor(_client: WlClient);
+}
+export declare class WlBusinessEditMailNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Returns the email settings of a business. */
+    mailSettingGet(params?: WlBusinessEditMailMailSettingGetParams): Promise<WlBusinessEditMailMailSettingGetResponse>;
+    /** Saves the email settings of a business. */
+    mailSettingPost(params?: WlBusinessEditMailMailSettingPostParams): Promise<WlBusinessEditMailMailSettingPostResponse>;
+}
+export declare class WlBusinessEditNamespace {
+    private readonly _client;
+    readonly mail: WlBusinessEditMailNamespace;
     constructor(_client: WlClient);
 }
 export declare class WlBusinessRewardConfigNamespace {
@@ -36559,8 +36772,10 @@ export declare class WlBusinessNamespace {
     readonly claim: WlBusinessClaimNamespace;
     readonly phone: WlBusinessPhoneNamespace;
     readonly select: WlBusinessSelectNamespace;
+    readonly skin: WlBusinessSkinNamespace;
     readonly custom: WlBusinessCustomNamespace;
     readonly franchise: WlBusinessFranchiseNamespace;
+    readonly edit: WlBusinessEditNamespace;
     readonly reward: WlBusinessRewardNamespace;
     readonly user: WlBusinessUserNamespace;
     constructor(_client: WlClient);
@@ -37989,6 +38204,19 @@ export declare class WlShopCategoryNamespace {
     /** Creates new shop category. */
     categoryPost(params?: WlShopCategoryCategoryPostParams): Promise<WlShopCategoryCategoryPostResponse>;
 }
+export declare class WlShopSupplierEditNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Removes a supplier. */
+    supplierEditDelete(params?: WlShopSupplierEditSupplierEditDeleteParams): Promise<WlShopSupplierEditSupplierEditDeleteResponse>;
+    /** Creates or edits a supplier. */
+    supplierEditPost(params?: WlShopSupplierEditSupplierEditPostParams): Promise<WlShopSupplierEditSupplierEditPostResponse>;
+}
+export declare class WlShopSupplierNamespace {
+    private readonly _client;
+    readonly edit: WlShopSupplierEditNamespace;
+    constructor(_client: WlClient);
+}
 export declare class WlShopProductOptionInventoryCountNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -38015,6 +38243,7 @@ export declare class WlShopProductNamespace {
 export declare class WlShopNamespace {
     private readonly _client;
     readonly category: WlShopCategoryNamespace;
+    readonly supplier: WlShopSupplierNamespace;
     readonly product: WlShopProductNamespace;
     constructor(_client: WlClient);
 }
@@ -38498,6 +38727,10 @@ export declare class WlRewardBoardNamespace {
     element(params?: WlRewardBoardElementParams): Promise<WlRewardBoardElementResponse>;
     /** Retrieves a list of reward board items to show. */
     list(params?: WlRewardBoardListParams): Promise<WlRewardBoardListResponse>;
+    /** Removes a custom leaderboard. */
+    boardWriteDelete(params?: WlRewardBoardBoardWriteDeleteParams): Promise<WlRewardBoardBoardWriteDeleteResponse>;
+    /** Creates a custom leaderboard, or changes an existing one. */
+    boardWritePost(params?: WlRewardBoardBoardWritePostParams): Promise<WlRewardBoardBoardWritePostResponse>;
 }
 export declare class WlRewardScoreCurrentNamespace {
     private readonly _client;

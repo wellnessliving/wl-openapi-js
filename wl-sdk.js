@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261130204326
+ * Spec version: 1.1.20261201090331
  * Build date:   2026-12-01
- * Endpoints:    732
+ * Endpoints:    740
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261130204326';
+  WlClient.SPEC_VERSION = '1.1.20261201090331';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (732 total)
+  // Generated API methods (740 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -711,6 +711,9 @@
    *  {@link WlClient#wlLocationLocation}, and {@link WlClient#wlLocationLocation}.
    * When {@link WlClient#wlLocationLocation} is provided, updates only the supplied fields of the existing location.
    *  Returns the key of the created or updated location.
+   * An empty string in {@link WlClient#wlLocationLocation}, {@link WlClient#wlLocationLocation} or
+   * {@link WlClient#wlLocationLocation} removes the stored value of that field.
+   * ...
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
@@ -5604,6 +5607,8 @@
    * Used when a business enables SMS messaging for the first time or replaces an existing number.
    * Provisions a messaging service with the SMS provider so the business can receive inbound client
    * messages. If the same number is already registered for this business, the call is a no-op.
+   * Two-way SMS must be enabled for the business, the business must have the Premium Message Center plan, and the
+   * current user must have the Message settings privilege or be a WellnessLiving admin.
    *
    * @param {Object} [params] Request parameters.
    * @param {?string} [params.k_business] Business key.
@@ -5632,6 +5637,70 @@
   WlClient.prototype.wlBusinessSelectBusinessSelect = function(params)
   {
     return this.request('/Wl/Business/Select/BusinessSelect.json', params || {}, 'GET');
+  };
+
+  /**
+   * Returns the look of the staff back office of the business.
+   *
+   * Every field of the result has a value: a setting that the business has never changed comes with its default
+   * value. The current user needs access to the business and the privilege to edit the look of the staff back
+   * office.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `id_advanced_search` {?number} String identifiers for all left panel types. See {@link WlClient.RsBusinessPanelSid}.
+   *  `id_business_panel` {?number} String identifiers for all left panel types. See {@link WlClient.RsBusinessPanelSid}.
+   *  `id_header_button_size` {?number} List of sizes for buttons in the top header panel of quick access. See {@link WlClient.WlPageBackendHeaderButtonSizeSid}.
+   *  `id_header_button_type` {?number} Types of buttons in the top header panel of quick access. See {@link WlClient.WlPageBackendHeaderButtonTypeSid}.
+   *  `id_left_theme` {?number} String identifiers for left panel theme types. See {@link WlClient.WlPageBackendLeftPanelThemeSid}.
+   *  `id_navmenu_theme` {?number} String identifiers for navigation menu types. See {@link WlClient.WlPageBackendNavMenuThemeSid}.
+   *  `is_business_name` {?boolean} Whether the name of the business is shown in the header of the staff back off...
+   *  `is_daily_tracker_upcoming` {?boolean} Whether the daily tracker of the dashboard shows the upcoming services only.
+   *  `s_navmenu_backgroundcolor_one` {?string} The first background color of the top navigation bar, used with the custom th...
+   *  `s_navmenu_backgroundcolor_two` {?string} The second background color of the top navigation bar, used with the custom t...
+   *  `s_navmenu_icontext_color` {?string} Color of the icons and of the text of the top navigation bar. A `#` and six h...
+   *  `s_page_map_color` {?string} Color of the icons and of the text of the left panel. A `#` and six hexadecim...
+   *  `s_page_map_colorbackground` {?string} Background color of an item of the left panel under the mouse pointer. A `#` ...
+   *  `s_page_map_hover` {?string} Color of the icon and of the text of an item of the left panel under the mous...
+   *  `text_business_name` {?string} Name of the business shown in the header of the staff back office, 256 charac...
+   */
+  WlClient.prototype.wlBusinessSkinBusinessSkinEditGet = function(params)
+  {
+    return this.request('/Wl/Business/Skin/BusinessSkinEdit.json', params || {}, 'GET');
+  };
+
+  /**
+   * Saves the look of the staff back office of the business.
+   *
+   * Only the fields that are sent are changed: a field that is not sent, or is `null`, keeps the value that the
+   * business has, and a request that sends no field changes nothing. The result holds the whole look after the
+   * change, the same fields that `get()` returns. The current user needs access to the
+   * business and the privilege to edit the look of the staff back office, and the plan of the business must
+   * include the setting of the look.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `id_advanced_search` {?number} String identifiers for all left panel types. See {@link WlClient.RsBusinessPanelSid}.
+   *  `id_business_panel` {?number} String identifiers for all left panel types. See {@link WlClient.RsBusinessPanelSid}.
+   *  `id_header_button_size` {?number} List of sizes for buttons in the top header panel of quick access. See {@link WlClient.WlPageBackendHeaderButtonSizeSid}.
+   *  `id_header_button_type` {?number} Types of buttons in the top header panel of quick access. See {@link WlClient.WlPageBackendHeaderButtonTypeSid}.
+   *  `id_left_theme` {?number} String identifiers for left panel theme types. See {@link WlClient.WlPageBackendLeftPanelThemeSid}.
+   *  `id_navmenu_theme` {?number} String identifiers for navigation menu types. See {@link WlClient.WlPageBackendNavMenuThemeSid}.
+   *  `is_business_name` {?boolean} Whether the name of the business is shown in the header of the staff back off...
+   *  `is_daily_tracker_upcoming` {?boolean} Whether the daily tracker of the dashboard shows the upcoming services only.
+   *  `s_navmenu_backgroundcolor_one` {?string} The first background color of the top navigation bar, used with the custom th...
+   *  `s_navmenu_backgroundcolor_two` {?string} The second background color of the top navigation bar, used with the custom t...
+   *  `s_navmenu_icontext_color` {?string} Color of the icons and of the text of the top navigation bar. A `#` and six h...
+   *  `s_page_map_color` {?string} Color of the icons and of the text of the left panel. A `#` and six hexadecim...
+   *  `s_page_map_colorbackground` {?string} Background color of an item of the left panel under the mouse pointer. A `#` ...
+   *  `s_page_map_hover` {?string} Color of the icon and of the text of an item of the left panel under the mous...
+   *  `text_business_name` {?string} Name of the business shown in the header of the staff back office, 256 charac...
+   */
+  WlClient.prototype.wlBusinessSkinBusinessSkinEditPost = function(params)
+  {
+    return this.request('/Wl/Business/Skin/BusinessSkinEdit.json', params || {}, 'POST');
   };
 
   /**
@@ -8711,6 +8780,42 @@
   };
 
   /**
+   * Removes a custom leaderboard.
+   *
+   * Removes the leaderboard and its titles in all the languages for good: a removed leaderboard can not be restored.
+   * The points of the clients are not changed.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business of the leaderboard.
+   * @param {?string} [params.k_reward_board] The key of the leaderboard.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlRewardBoardBoardWriteDelete = function(params)
+  {
+    return this.request('/Wl/Reward/Board/BoardWrite.json', params || {}, 'DELETE');
+  };
+
+  /**
+   * Creates a custom leaderboard, or changes an existing one.
+   *
+   * Without the key of a leaderboard, a new leaderboard is created: the title and both dates are required, and the
+   * new leaderboard is turned on unless `is_active` says otherwise. With the key, only the sent fields are changed
+   * and the others keep their saved values, so the same call turns a leaderboard on or off by `is_active` alone. The
+   * title is saved in the language of the request. The first day of the leaderboard may not be later than its last
+   * day, whether the dates are sent or saved. Returns the leaderboard as it is saved.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business of the leaderboard.
+   * @param {?string} [params.k_reward_board] The key of the leaderboard.
+   * @returns {Promise<Object>} Response data.
+   *  `a_reward_board` {Object} The leaderboard as it is saved:
+   */
+  WlClient.prototype.wlRewardBoardBoardWritePost = function(params)
+  {
+    return this.request('/Wl/Reward/Board/BoardWrite.json', params || {}, 'POST');
+  };
+
+  /**
    * Returns the total reward points for the specified activity list or user.
    *
    * If `a_login_activity` is provided, returns the total points earned across those activities; otherwise returns
@@ -11476,6 +11581,49 @@
   };
 
   /**
+   * Returns the email settings of a business.
+   *
+   * Returns the sender name, the reply-to email address, the email signature in the current language, and the
+   * sender address on the email domain of the business with the name of that domain. The values are returned as
+   * they are saved: an empty sender name or an empty signature stays empty.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `text_domain` {?string} Email domain of the business, for example `example.com`.
+   *  `text_domain_mail` {?string} Sender address on the email domain of the business: the part before `@`, for ...
+   *  `text_reply_mail` {?string} Reply-to email address of the business.
+   *  `text_reply_name` {?string} Sender name of the email that the business sends (the name in the "From" field).
+   *  `xml_signature` {?string} Email signature of the business in the current language, in the markup of the...
+   */
+  WlClient.prototype.wlBusinessEditMailMailSettingGet = function(params)
+  {
+    return this.request('/Wl/Business/Edit/Mail/MailSetting.json', params || {}, 'GET');
+  };
+
+  /**
+   * Saves the email settings of a business.
+   *
+   * Saves only the fields that are sent: a field that is not sent keeps its value. Nothing is saved if any of the
+   * sent fields is invalid. If the reply-to email address was verified, or was being verified, a new address ends
+   * that verification, and the new address has to be verified again. Returns the saved values, as the GET request
+   * does.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `text_domain` {?string} Email domain of the business, for example `example.com`.
+   *  `text_domain_mail` {?string} Sender address on the email domain of the business: the part before `@`, for ...
+   *  `text_reply_mail` {?string} Reply-to email address of the business.
+   *  `text_reply_name` {?string} Sender name of the email that the business sends (the name in the "From" field).
+   *  `xml_signature` {?string} Email signature of the business in the current language, in the markup of the...
+   */
+  WlClient.prototype.wlBusinessEditMailMailSettingPost = function(params)
+  {
+    return this.request('/Wl/Business/Edit/Mail/MailSetting.json', params || {}, 'POST');
+  };
+
+  /**
    * Returns the reward program configuration for the specified business.
    *
    * Used in the backend settings editor to show the current enabled or disabled state of the reward
@@ -12637,6 +12785,40 @@
   WlClient.prototype.wlShopCategoryStaffAppCategory = function(params)
   {
     return this.request('/Wl/Shop/Category/StaffApp/Category.json', params || {}, 'GET');
+  };
+
+  /**
+   * Removes a supplier.
+   *
+   * Removes the supplier of the business and its contact people. A supplier that a product of the store uses is
+   * not removed. The removal cannot be undone.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business that the supplier belongs to.
+   * @param {?string} [params.k_shop_supplier] The key of the supplier to edit or to remove.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlShopSupplierEditSupplierEditDelete = function(params)
+  {
+    return this.request('/Wl/Shop/Supplier/Edit/SupplierEdit.json', params || {}, 'DELETE');
+  };
+
+  /**
+   * Creates or edits a supplier.
+   *
+   * Creates a new supplier of the business when no supplier key is sent, and edits the supplier otherwise. An edit
+   * changes only the fields that are sent and keeps the stored values of the others. The name and the note are saved
+   * in the language of the request. Returns the key of the saved supplier.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business that the supplier belongs to.
+   * @param {?string} [params.k_shop_supplier] The key of the supplier to edit or to remove.
+   * @returns {Promise<Object>} Response data.
+   *  `k_shop_supplier_save` {string} The key of the saved supplier: the key of the new supplier when a supplier is...
+   */
+  WlClient.prototype.wlShopSupplierEditSupplierEditPost = function(params)
+  {
+    return this.request('/Wl/Shop/Supplier/Edit/SupplierEdit.json', params || {}, 'POST');
   };
 
   /**
@@ -16094,7 +16276,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (260 total)
+  // Enum constants (265 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -20775,6 +20957,72 @@
     ROUND: 3,
     /** Logo is a square */
     SQUARE: 2,
+  });
+
+  /**
+   * String identifiers for all left panel types.
+   *
+   * @enum {number}
+   */
+  WlClient.RsBusinessPanelSid = Object.freeze({
+    /** Left panel in dark style */
+    DARK: 1,
+    /** Left panel in light style */
+    LIGHT: 2,
+  });
+
+  /**
+   * List of sizes for buttons in the top header panel of quick access.
+   *
+   * @enum {number}
+   */
+  WlClient.WlPageBackendHeaderButtonSizeSid = Object.freeze({
+    /** Large icons */
+    LARGE: 1,
+    /** Medium icons */
+    MEDIUM: 2,
+    /** Small icons */
+    SMALL: 3,
+  });
+
+  /**
+   * Types of buttons in the top header panel of quick access.
+   *
+   * @enum {number}
+   */
+  WlClient.WlPageBackendHeaderButtonTypeSid = Object.freeze({
+    /** Shows only icon, text label will be hidden */
+    HIDE: 1,
+    /** Shows text label on the right side from the icon */
+    RIGHT: 2,
+    /** Shows text under the icon */
+    UNDER: 3,
+  });
+
+  /**
+   * String identifiers for left panel theme types.
+   *
+   * @enum {number}
+   */
+  WlClient.WlPageBackendLeftPanelThemeSid = Object.freeze({
+    /** Left panel in dark style */
+    DARK: 1,
+    /** Left panel in light style */
+    LIGHT: 2,
+  });
+
+  /**
+   * String identifiers for navigation menu types.
+   *
+   * @enum {number}
+   */
+  WlClient.WlPageBackendNavMenuThemeSid = Object.freeze({
+    /** Navigation menu in custom style */
+    CUSTOM: 3,
+    /** Navigation menu in dark style */
+    DARK: 1,
+    /** Navigation menu in light style */
+    LIGHT: 2,
   });
 
   /**
