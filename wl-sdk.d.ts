@@ -4062,6 +4062,13 @@ export declare enum WlLeadStageLeadStageManagerSid {
     /** The Enterprise Headquarters manages the lead stages. A location that received a push can view its stages, but */
     HEADQUARTERS = 2
 }
+/** Types of domain tokens. */
+export declare enum WlMailDomainDomainTokenTypeSid {
+    /** Dkim token */
+    CNAME = 1,
+    /** Verification token */
+    TXT = 2
+}
 /** Defines if client has "Late cancel" or "No shows" sessions. */
 export declare enum WlBusinessPolicyBlameSid {
     /** If client has "Late cancel" and "No shows" sessions */
@@ -6281,6 +6288,19 @@ export declare enum WlShareShareSid {
     ONLY_ME = 1,
     /** Item is available for selected staff roles */
     SELECTED_STAFF_ROLE = 3
+}
+/** Available options for the day of the month when the frequency period starts. */
+export declare enum WlMemberProgressConfigMonthDateSid {
+    /** Starts on the last day of the month */
+    END = 4,
+    /** Starts on initial progress log */
+    INITIAL = 1,
+    /** Starts on the middle of the month */
+    MIDDLE = 3,
+    /** Starts on specific day of the month */
+    SPECIFIC = 5,
+    /** Starts on the first day of the month */
+    START = 2
 }
 /** List of places to redirect user from attendance list after inactivity. */
 export declare enum WlReceptionRosterDirectSid {
@@ -15678,6 +15698,47 @@ export interface WlLeadSourceLeadSourceListResponse {
         text_title: string;
     }>;
 }
+export interface WlMailDomainMailDomainStatusParams {
+    /** Business key. */
+    k_business: string;
+}
+export interface WlMailDomainMailDomainStatusResponse {
+    /** DNS records that the person adds at the DNS host of the email domain of the business, so that the... */
+    a_dns_record: Array<{
+        /** Statuses of domain verification. @see WlMailDomainDomainVerifyStatusSid */
+        id_status: WlMailDomainDomainVerifyStatusSid;
+        /** Types of domain tokens. @see WlMailDomainDomainTokenTypeSid */
+        id_token: WlMailDomainDomainTokenTypeSid;
+        /** Name (host) of the record. For example `_amazonses.example.com` for the `TXT` record and */
+        text_host: string;
+        /** Type of the DNS record: `TXT` or `CNAME`. */
+        text_type: string;
+        /** Value of the record. For example `pmBGN/7MjnfhTKUZ06Enqq1PeGUaOkw8lGhcfwefcHU=` for the `TXT` rec... */
+        text_value: string;
+    }>;
+    /** Indicates if the current user has access to Setup > Business > Email Settings. */
+    is_domain_settings_access: boolean;
+    /** Indicates if the business email domain is verified. */
+    is_domain_verified: boolean;
+    /** Reply-to email address emails of this business are answered to. */
+    text_mail_reply: string;
+}
+export type WlMailDomainDomainVerifyParams = Record<string, unknown>;
+export interface WlMailDomainDomainVerifyResponse {
+    /** DNS records that the person adds at the DNS host of the saved domain, so that the domain is verif... */
+    a_dns_record: Array<{
+        /** Statuses of domain verification. @see WlMailDomainDomainVerifyStatusSid */
+        id_status: WlMailDomainDomainVerifyStatusSid;
+        /** Types of domain tokens. @see WlMailDomainDomainTokenTypeSid */
+        id_token: WlMailDomainDomainTokenTypeSid;
+        /** Name (host) of the record. For example `_amazonses.example.com` for the `TXT` record and */
+        text_host: string;
+        /** Type of the DNS record: `TXT` or `CNAME`. */
+        text_type: string;
+        /** Value of the record. For example `pmBGN/7MjnfhTKUZ06Enqq1PeGUaOkw8lGhcfwefcHU=` for the `TXT` rec... */
+        text_value: string;
+    }>;
+}
 export type WlBusinessSmsSmsSendParams = Record<string, unknown>;
 export interface WlBusinessSmsSmsSendResponse {
     /** Local date with time when sms sent successfully (or failed) in MySQL format. */
@@ -24057,6 +24118,33 @@ export interface WlServiceServiceListListResponse {
         text_service: string;
     }>;
 }
+export interface WlServiceEditorAppointmentDeleteParams {
+    /** The key of the business of the appointment type. */
+    k_business: string;
+    /** The key of the appointment type to delete. */
+    k_service: string;
+}
+export interface WlServiceEditorAppointmentDeleteResponse {
+    /** The service bundles that held the deleted appointment type, an empty list if none held it. Each e... */
+    a_bundle: Array<{
+        /** `true` if the bundle was left with fewer than two appointment types and is turned off now, `false... */
+        is_off: boolean;
+        /** The key of the service bundle. */
+        k_service_bundle: string;
+    }>;
+}
+export interface WlServiceEditorAppointmentMoveParams {
+    /** The key of the business of the appointment type. */
+    k_business: string;
+    /** The key of the appointment type to move, or whose category is sorted. */
+    k_service: string;
+}
+export interface WlServiceEditorAppointmentMoveResponse {
+    /** The keys of all the appointment types of the category {@link WlServiceEditorAppointmentMoveRespon... */
+    a_service: Array<string>;
+    /** The key of the category of the appointment type after the call. */
+    k_service_category_result: string;
+}
 export interface WlReceptionApplicationReceptionScheduleGetParams {
     /** The business key, where the Self Check-In Web App is started. */
     k_business: string;
@@ -24795,6 +24883,20 @@ export interface WlSkinApplicationSkinGetParams {
     k_business: string;
 }
 export interface WlSkinApplicationSkinGetResponse {
+    /** Skin information. */
+    a_skin: Array<unknown>;
+    /** Determines current business account contains amount for the application customisation. */
+    has_pay: boolean;
+    /** Name of the link to default application skin. */
+    s_link: string;
+}
+export interface WlSkinApplicationSkinPostParams {
+    /** Whether customization billing is confirmed. */
+    is_billing_confirm: boolean;
+    /** The business key. */
+    k_business: string;
+}
+export interface WlSkinApplicationSkinPostResponse {
     /** Skin information. */
     a_skin: Array<unknown>;
     /** Determines current business account contains amount for the application customisation. */
@@ -29213,8 +29315,8 @@ export interface WlShopSupplierEditSupplierEditPostParams {
     k_shop_supplier?: string | null;
 }
 export interface WlShopSupplierEditSupplierEditPostResponse {
-    /** The key of the saved supplier: the key of the new supplier when a supplier is created. */
-    k_shop_supplier_save: string;
+    /** The key of the supplier to edit or to remove. */
+    k_shop_supplier: string | null;
 }
 export interface WlPageBackendFeatureFeatureParams {
     /** Key of the business. */
@@ -33546,25 +33648,25 @@ export interface WlMemberGroupEditEditGetResponse {
     /** Lead conversion type. @see WlLeadConversionLeadConversionTypeSid */
     id_conversion_type: WlLeadConversionLeadConversionTypeSid | null;
     /** Shapes of client group icons. @see WlMemberGroupShapeSid */
-    id_member_group_shape: WlMemberGroupShapeSid;
+    id_member_group_shape: WlMemberGroupShapeSid | null;
     /** Whether Facility Access enabled for group. */
-    is_brivo_active: boolean;
+    is_brivo_active: boolean | null;
     /** Whether automatic check-in on Brivo access granted is enabled for the group. */
-    is_brivo_checkin_active: boolean;
+    is_brivo_checkin_active: boolean | null;
     /** Whether Brivo invitation feature enabled for the group. */
-    is_brivo_invitation_active: boolean;
+    is_brivo_invitation_active: boolean | null;
     /** `true` to enable group icon. `false` to disable. */
-    is_icon: boolean;
+    is_icon: boolean | null;
     /** Whether auto-update enabled for group. */
-    is_update: boolean;
+    is_update: boolean | null;
     /** Key of existing template. */
     k_search_template: string;
     /** Hexadecimal color of icon background. */
-    s_color_background: string;
+    s_color_background: string | null;
     /** Hexadecimal color of icon foreground. */
-    s_color_foreground: string;
+    s_color_foreground: string | null;
     /** Characters on icon. */
-    s_icon: string;
+    s_icon: string | null;
     /** Title for a client group. */
     text_title: string;
 }
@@ -33654,6 +33756,54 @@ export interface WlMemberProgressFieldFieldListResponse {
         /** The title of the measurement: the title set by the business for a custom measurement (the goals),... */
         text_title: string;
     }>;
+}
+export interface WlMemberProgressConfigConfigGetParams {
+    /** Key of the business whose settings are read or saved. */
+    k_business: string;
+}
+export interface WlMemberProgressConfigConfigGetResponse {
+    /** Day of the month on which a period starts, from `1` to `31`. */
+    i_day_month: number | null;
+    /** Number of days before the due date of a required update in which an update of a client already co... */
+    i_day_prior: number | null;
+    /** Number of periods of {@link WlMemberProgressConfigConfigGetResponse.id_duration} between two requ... */
+    i_duration: number | null;
+    /** Available options for the day of the month when the frequency period starts. @see WlMemberProgressConfigMonthDateSid */
+    id_date_month: WlMemberProgressConfigMonthDateSid | null;
+    /** A class for the days of the week. @see ADateWeekSid */
+    id_date_week: ADateWeekSid;
+    /** A class for managing time intervals. @see ADurationSid */
+    id_duration: ADurationSid;
+    /** `true` if clients can add their own measurements, `false` otherwise. */
+    is_client: boolean | null;
+    /** `true` if clients must add updates, `false` otherwise. */
+    is_require: boolean | null;
+    /** `true` if staff must verify the measurements that clients add, `false` otherwise. */
+    is_staff: boolean | null;
+}
+export interface WlMemberProgressConfigConfigPostParams {
+    /** Key of the business whose settings are read or saved. */
+    k_business: string;
+}
+export interface WlMemberProgressConfigConfigPostResponse {
+    /** Day of the month on which a period starts, from `1` to `31`. */
+    i_day_month: number | null;
+    /** Number of days before the due date of a required update in which an update of a client already co... */
+    i_day_prior: number | null;
+    /** Number of periods of {@link WlMemberProgressConfigConfigGetResponse.id_duration} between two requ... */
+    i_duration: number | null;
+    /** Available options for the day of the month when the frequency period starts. @see WlMemberProgressConfigMonthDateSid */
+    id_date_month: WlMemberProgressConfigMonthDateSid | null;
+    /** A class for the days of the week. @see ADateWeekSid */
+    id_date_week: ADateWeekSid;
+    /** A class for managing time intervals. @see ADurationSid */
+    id_duration: ADurationSid;
+    /** `true` if clients can add their own measurements, `false` otherwise. */
+    is_client: boolean | null;
+    /** `true` if clients must add updates, `false` otherwise. */
+    is_require: boolean | null;
+    /** `true` if staff must verify the measurements that clients add, `false` otherwise. */
+    is_staff: boolean | null;
 }
 export interface WlMemberProgressLogVerifyParams {
     /** Local date without time of the progress log. */
@@ -34337,6 +34487,50 @@ export interface WlReceptionRosterDesignReceptionRosterDesignEditResponse {
     /** Whether to show the confirmation screen in the Attendance Web App. */
     show_confirm_screen: boolean | null;
     /** Name of the business to display in the Attendance Web App, 64 characters at most. */
+    text_business_name: string | null;
+}
+export interface WlReceptionDesignEditorReceptionDesignEditorParams {
+    /** Key of the business. */
+    k_business: string;
+}
+export interface WlReceptionDesignEditorReceptionDesignEditorResponse {
+    /** Whether to hide the profile images of the clients after a client signs in on the kiosk. */
+    hide_profile_images: boolean | null;
+    /** Number of minutes for the client check-in window after a session has started, 255 at most. */
+    i_book_open: number | null;
+    /** Size of the look ahead window, in the units of {@link WlReceptionDesignEditorReceptionDesignEdito... */
+    i_book_quick: number | null;
+    /** Delay in seconds on the check-in confirmation screen before the redirect to the login screen, fro... */
+    i_confirm_delay: number | null;
+    /** Delay in seconds on the schedule screen before the redirect to the login screen, from 1 to 255. */
+    i_schedule_delay: number | null;
+    /** A class for managing time intervals. @see ADurationSid */
+    id_book_quick: ADurationSid;
+    /** List of sounds used for check ins. @see WlReceptionDesignCheckInSoundSid */
+    id_failed_sound: WlReceptionDesignCheckInSoundSid;
+    /** List of sounds used for check ins. @see WlReceptionDesignCheckInSoundSid */
+    id_success_sound: WlReceptionDesignCheckInSoundSid;
+    /** Whether the clients are allowed to check in unpaid. */
+    is_attend_free: boolean | null;
+    /** Whether the clients are allowed to check in to the sessions in progress. */
+    is_book_open: boolean;
+    /** Whether the clients are allowed to check in without a prior booking. */
+    is_book_optional: boolean | null;
+    /** Whether the clients may check in by their client ID. */
+    is_client_id: boolean | null;
+    /** Whether the clients may check in by their email. */
+    is_mail: boolean | null;
+    /** Whether the clients must enter their password to check in. */
+    is_password: boolean | null;
+    /** Whether the clients may check in by their phone number. */
+    is_phone: boolean | null;
+    /** Whether the unpaid visits are reconciled automatically upon the check-in. */
+    is_reconcile_auto: boolean | null;
+    /** Whether to show the name of the business on the kiosk. */
+    show_business_name: boolean | null;
+    /** Whether to show the confirmation screen after a client checks in on the kiosk. */
+    show_confirm_screen: boolean | null;
+    /** Name of the business to display on the kiosk, not empty and 64 characters at most. */
     text_business_name: string | null;
 }
 export interface WlPassportLoginEnterPassportOtpGetParams {
@@ -36674,6 +36868,14 @@ export declare class WlLeadNamespace {
     /** Saves new user via "Lead capture". */
     leadPost(params?: WlLeadLeadPostParams): Promise<WlLeadLeadPostResponse>;
 }
+export declare class WlMailDomainNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Returns the domain verification status for the business. */
+    mailDomainStatus(params?: WlMailDomainMailDomainStatusParams): Promise<WlMailDomainMailDomainStatusResponse>;
+    /** Saves the email domain of the business and returns the DNS records that verify it. */
+    domainVerify(params?: WlMailDomainDomainVerifyParams): Promise<WlMailDomainDomainVerifyResponse>;
+}
 export declare class WlMailPatternAutomatedMarketingCustomTemplateNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -36694,6 +36896,7 @@ export declare class WlMailPatternNamespace {
 }
 export declare class WlMailNamespace {
     private readonly _client;
+    readonly domain: WlMailDomainNamespace;
     readonly pattern: WlMailPatternNamespace;
     constructor(_client: WlClient);
     /** Sends email. */
@@ -37662,6 +37865,8 @@ export declare class WlSkinApplicationNamespace {
     skinDelete(params?: WlSkinApplicationSkinDeleteParams): Promise<WlSkinApplicationSkinDeleteResponse>;
     /** Returns the application customisation skin data for the given business. */
     skinGet(params?: WlSkinApplicationSkinGetParams): Promise<WlSkinApplicationSkinGetResponse>;
+    /** Saves the given values of the client application skin of the business. */
+    skinPost(params?: WlSkinApplicationSkinPostParams): Promise<WlSkinApplicationSkinPostResponse>;
 }
 export declare class WlSkinWidgetNamespace {
     private readonly _client;
@@ -39049,6 +39254,14 @@ export declare class WlMemberProgressFieldNamespace {
     /** Returns the Progress Log measurements of the business. */
     fieldList(params?: WlMemberProgressFieldFieldListParams): Promise<WlMemberProgressFieldFieldListResponse>;
 }
+export declare class WlMemberProgressConfigNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Returns the Progress Log settings of a business. */
+    configGet(params?: WlMemberProgressConfigConfigGetParams): Promise<WlMemberProgressConfigConfigGetResponse>;
+    /** Saves the Progress Log settings of a business. */
+    configPost(params?: WlMemberProgressConfigConfigPostParams): Promise<WlMemberProgressConfigConfigPostResponse>;
+}
 export declare class WlMemberProgressLogEditNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -39098,6 +39311,7 @@ export declare class WlMemberProgressGoalNamespace {
 export declare class WlMemberProgressNamespace {
     private readonly _client;
     readonly field: WlMemberProgressFieldNamespace;
+    readonly config: WlMemberProgressConfigNamespace;
     readonly log: WlMemberProgressLogNamespace;
     readonly goal: WlMemberProgressGoalNamespace;
     constructor(_client: WlClient);
@@ -39198,10 +39412,19 @@ export declare class WlServiceServiceListNamespace {
     /** Returns list of appointment type in the business. */
     list(params?: WlServiceServiceListListParams): Promise<WlServiceServiceListListResponse>;
 }
+export declare class WlServiceEditorNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Deletes an appointment type. */
+    appointmentDelete(params?: WlServiceEditorAppointmentDeleteParams): Promise<WlServiceEditorAppointmentDeleteResponse>;
+    /** Moves an appointment type to another category, and sets the order of the appointment types of a category. */
+    appointmentMove(params?: WlServiceEditorAppointmentMoveParams): Promise<WlServiceEditorAppointmentMoveResponse>;
+}
 export declare class WlServiceNamespace {
     private readonly _client;
     readonly ageRestriction: WlServiceAgeRestrictionNamespace;
     readonly serviceList: WlServiceServiceListNamespace;
+    readonly editor: WlServiceEditorNamespace;
     constructor(_client: WlClient);
 }
 export declare class WlReceptionApplicationNamespace {
@@ -39237,8 +39460,15 @@ export declare class WlReceptionRosterNamespace {
     /** Gets the secret string for Attendance Kiosk requests. */
     attendanceSecret(params?: WlReceptionRosterAttendanceSecretParams): Promise<WlReceptionRosterAttendanceSecretResponse>;
 }
+export declare class WlReceptionDesignEditorNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Saves the settings of the Self Check-In kiosk. */
+    receptionDesignEditor(params?: WlReceptionDesignEditorReceptionDesignEditorParams): Promise<WlReceptionDesignEditorReceptionDesignEditorResponse>;
+}
 export declare class WlReceptionDesignNamespace {
     private readonly _client;
+    readonly editor: WlReceptionDesignEditorNamespace;
     constructor(_client: WlClient);
     /** Returns information about settings for Check In Web Application. */
     receptionDesign(params?: WlReceptionDesignReceptionDesignParams): Promise<WlReceptionDesignReceptionDesignResponse>;

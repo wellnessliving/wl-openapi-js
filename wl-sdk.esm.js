@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261201160654
+// OpenAPI spec version: 1.1.20261201210828
 // Build date: 2026-12-01
-// Endpoints: 746
-// Enums: 247
+// Endpoints: 754
+// Enums: 249
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (247 total) ---
+// --- Enum types (249 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -4172,6 +4172,14 @@ export var WlLeadStageLeadStageManagerSid;
     /** The Enterprise Headquarters manages the lead stages. A location that received a push can view its stages, but */
     WlLeadStageLeadStageManagerSid[WlLeadStageLeadStageManagerSid["HEADQUARTERS"] = 2] = "HEADQUARTERS";
 })(WlLeadStageLeadStageManagerSid || (WlLeadStageLeadStageManagerSid = {}));
+/** Types of domain tokens. */
+export var WlMailDomainDomainTokenTypeSid;
+(function (WlMailDomainDomainTokenTypeSid) {
+    /** Dkim token */
+    WlMailDomainDomainTokenTypeSid[WlMailDomainDomainTokenTypeSid["CNAME"] = 1] = "CNAME";
+    /** Verification token */
+    WlMailDomainDomainTokenTypeSid[WlMailDomainDomainTokenTypeSid["TXT"] = 2] = "TXT";
+})(WlMailDomainDomainTokenTypeSid || (WlMailDomainDomainTokenTypeSid = {}));
 /** Defines if client has "Late cancel" or "No shows" sessions. */
 export var WlBusinessPolicyBlameSid;
 (function (WlBusinessPolicyBlameSid) {
@@ -6514,6 +6522,20 @@ export var WlShareShareSid;
     /** Item is available for selected staff roles */
     WlShareShareSid[WlShareShareSid["SELECTED_STAFF_ROLE"] = 3] = "SELECTED_STAFF_ROLE";
 })(WlShareShareSid || (WlShareShareSid = {}));
+/** Available options for the day of the month when the frequency period starts. */
+export var WlMemberProgressConfigMonthDateSid;
+(function (WlMemberProgressConfigMonthDateSid) {
+    /** Starts on the last day of the month */
+    WlMemberProgressConfigMonthDateSid[WlMemberProgressConfigMonthDateSid["END"] = 4] = "END";
+    /** Starts on initial progress log */
+    WlMemberProgressConfigMonthDateSid[WlMemberProgressConfigMonthDateSid["INITIAL"] = 1] = "INITIAL";
+    /** Starts on the middle of the month */
+    WlMemberProgressConfigMonthDateSid[WlMemberProgressConfigMonthDateSid["MIDDLE"] = 3] = "MIDDLE";
+    /** Starts on specific day of the month */
+    WlMemberProgressConfigMonthDateSid[WlMemberProgressConfigMonthDateSid["SPECIFIC"] = 5] = "SPECIFIC";
+    /** Starts on the first day of the month */
+    WlMemberProgressConfigMonthDateSid[WlMemberProgressConfigMonthDateSid["START"] = 2] = "START";
+})(WlMemberProgressConfigMonthDateSid || (WlMemberProgressConfigMonthDateSid = {}));
 /** List of places to redirect user from attendance list after inactivity. */
 export var WlReceptionRosterDirectSid;
 (function (WlReceptionRosterDirectSid) {
@@ -7955,6 +7977,19 @@ export class WlLeadNamespace {
         return this._client._request('/Wl/Lead/Lead.json', params, 'POST');
     }
 }
+export class WlMailDomainNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Returns the domain verification status for the business. */
+    mailDomainStatus(params) {
+        return this._client._request('/Wl/Mail/Domain/MailDomainStatus.json', params, 'GET');
+    }
+    /** Saves the email domain of the business and returns the DNS records that verify it. */
+    domainVerify(params) {
+        return this._client._request('/Wl/Mail/Domain/DomainVerify.json', params, 'POST');
+    }
+}
 export class WlMailPatternAutomatedMarketingCustomTemplateNamespace {
     constructor(_client) {
         this._client = _client;
@@ -7983,6 +8018,7 @@ export class WlMailPatternNamespace {
 export class WlMailNamespace {
     constructor(_client) {
         this._client = _client;
+        this.domain = new WlMailDomainNamespace(this._client);
         this.pattern = new WlMailPatternNamespace(this._client);
     }
     /** Sends email. */
@@ -9463,6 +9499,10 @@ export class WlSkinApplicationNamespace {
     /** Returns the application customisation skin data for the given business. */
     skinGet(params) {
         return this._client._request('/Wl/Skin/Application/Skin.json', params, 'GET');
+    }
+    /** Saves the given values of the client application skin of the business. */
+    skinPost(params) {
+        return this._client._request('/Wl/Skin/Application/Skin.json', params, 'POST');
     }
 }
 export class WlSkinWidgetNamespace {
@@ -11594,6 +11634,19 @@ export class WlMemberProgressFieldNamespace {
         return this._client._request('/Wl/Member/Progress/Field/FieldList.json', params, 'GET');
     }
 }
+export class WlMemberProgressConfigNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Returns the Progress Log settings of a business. */
+    configGet(params) {
+        return this._client._request('/Wl/Member/Progress/Config/Config.json', params, 'GET');
+    }
+    /** Saves the Progress Log settings of a business. */
+    configPost(params) {
+        return this._client._request('/Wl/Member/Progress/Config/Config.json', params, 'POST');
+    }
+}
 export class WlMemberProgressLogEditNamespace {
     constructor(_client) {
         this._client = _client;
@@ -11668,6 +11721,7 @@ export class WlMemberProgressNamespace {
     constructor(_client) {
         this._client = _client;
         this.field = new WlMemberProgressFieldNamespace(this._client);
+        this.config = new WlMemberProgressConfigNamespace(this._client);
         this.log = new WlMemberProgressLogNamespace(this._client);
         this.goal = new WlMemberProgressGoalNamespace(this._client);
     }
@@ -11818,11 +11872,25 @@ export class WlServiceServiceListNamespace {
         return this._client._request('/Wl/Service/ServiceList/List.json', params, 'GET');
     }
 }
+export class WlServiceEditorNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Deletes an appointment type. */
+    appointmentDelete(params) {
+        return this._client._request('/Wl/Service/Editor/AppointmentDelete.json', params, 'DELETE');
+    }
+    /** Moves an appointment type to another category, and sets the order of the appointment types of a category. */
+    appointmentMove(params) {
+        return this._client._request('/Wl/Service/Editor/AppointmentMove.json', params, 'POST');
+    }
+}
 export class WlServiceNamespace {
     constructor(_client) {
         this._client = _client;
         this.ageRestriction = new WlServiceAgeRestrictionNamespace(this._client);
         this.serviceList = new WlServiceServiceListNamespace(this._client);
+        this.editor = new WlServiceEditorNamespace(this._client);
     }
 }
 export class WlReceptionApplicationNamespace {
@@ -11881,9 +11949,19 @@ export class WlReceptionRosterNamespace {
         return this._client._request('/Wl/Reception/Roster/AttendanceSecret.json', params, 'GET');
     }
 }
+export class WlReceptionDesignEditorNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Saves the settings of the Self Check-In kiosk. */
+    receptionDesignEditor(params) {
+        return this._client._request('/Wl/Reception/Design/Editor/ReceptionDesignEditor.json', params, 'POST');
+    }
+}
 export class WlReceptionDesignNamespace {
     constructor(_client) {
         this._client = _client;
+        this.editor = new WlReceptionDesignEditorNamespace(this._client);
     }
     /** Returns information about settings for Check In Web Application. */
     receptionDesign(params) {

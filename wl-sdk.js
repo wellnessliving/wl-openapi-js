@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261201160654
+ * Spec version: 1.1.20261201210828
  * Build date:   2026-12-01
- * Endpoints:    746
+ * Endpoints:    754
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261201160654';
+  WlClient.SPEC_VERSION = '1.1.20261201210828';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (746 total)
+  // Generated API methods (754 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -1831,6 +1831,10 @@
    *
    * Applies the given field values to the skin data and logs the change when any field value has
    *  actually changed.
+   * 
+   * The skin of a schedule widget keeps the list of its staff members in the option `a_uid_staff` of the field
+   *  `filter-show`, by their user keys. The deprecated option `a_staff`, by their staff keys, is still taken: it is
+   *  saved as `a_uid_staff`.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_skin Skin key.
@@ -5260,6 +5264,43 @@
   WlClient.prototype.wlLeadSourceLeadSourceList = function(params)
   {
     return this.request('/Wl/Lead/Source/LeadSourceList.json', params || {}, 'GET');
+  };
+
+  /**
+   * Returns the domain verification status for the business.
+   *
+   * The current user must have access to the backend of the business. The DNS records of the domain are returned
+   * only to a user who may edit the email settings of the business; the other users get the status and the
+   * reply-to address alone.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Business key.
+   * @returns {Promise<Object>} Response data.
+   *  `a_dns_record` {Object[]} DNS records that the person adds at the DNS host of the email domain of the b...
+   *  `is_domain_settings_access` {boolean} Indicates if the current user has access to Setup > Business > Email Settings.
+   *  `is_domain_verified` {boolean} Indicates if the business email domain is verified.
+   *  `text_mail_reply` {string} Reply-to email address emails of this business are answered to.
+   */
+  WlClient.prototype.wlMailDomainMailDomainStatus = function(params)
+  {
+    return this.request('/Wl/Mail/Domain/MailDomainStatus.json', params || {}, 'GET');
+  };
+
+  /**
+   * Saves the email domain of the business and returns the DNS records that verify it.
+   *
+   * The domain replaces the earlier domain of the business, if there is one. Where another business of the same
+   * franchise already has this domain and its verification has not failed, its DNS records and its status are
+   * copied; otherwise new records are requested from Amazon SES, and the domain waits for the verification, which is
+   * checked in the background. A domain that a business outside the franchise has is refused.
+   *
+   * @param {Object} [params] Request body fields.
+   * @returns {Promise<Object>} Response data.
+   *  `a_dns_record` {Object[]} DNS records that the person adds at the DNS host of the saved domain, so that...
+   */
+  WlClient.prototype.wlMailDomainDomainVerify = function(params)
+  {
+    return this.request('/Wl/Mail/Domain/DomainVerify.json', params || {}, 'POST');
   };
 
   /**
@@ -9607,6 +9648,46 @@
   };
 
   /**
+   * Deletes an appointment type.
+   *
+   * The delete is permanent and cannot be undone. It is refused while the appointment type has reservations that
+   * are not cancelled, or purchase items. The appointment type goes out of the service bundles that hold it, and a
+   * bundle left with fewer than two appointment types is turned off. Returns the service bundles that held the
+   * appointment type.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business of the appointment type.
+   * @param {string} params.k_service The key of the appointment type to delete.
+   * @returns {Promise<Object>} Response data.
+   *  `a_bundle` {Object[]} The service bundles that held the deleted appointment type, an empty list if ...
+   */
+  WlClient.prototype.wlServiceEditorAppointmentDelete = function(params)
+  {
+    return this.request('/Wl/Service/Editor/AppointmentDelete.json', params || {}, 'DELETE');
+  };
+
+  /**
+   * Moves an appointment type to another category, and sets the order of the appointment types of a category.
+   *
+   * Moves the appointment type to the category {@link WlClient#wlServiceEditorAppointmentMove} when it is given, and
+   * sets the order {@link WlClient#wlServiceEditorAppointmentMove} when it is given; at least one of them is required. A change
+   * of the category or of the order turns the sorting of the appointment types of the business to the custom order,
+   * and keeps the direction of the sorting that the business has. Returns the category of the appointment type after
+   * the call and all the appointment types of that category in their order.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business of the appointment type.
+   * @param {string} params.k_service The key of the appointment type to move, or whose category is sorted.
+   * @returns {Promise<Object>} Response data.
+   *  `a_service` {string[]} The keys of all the appointment types of the category {@link WlClient#wlServi...
+   *  `k_service_category_result` {string} The key of the category of the appointment type after the call.
+   */
+  WlClient.prototype.wlServiceEditorAppointmentMove = function(params)
+  {
+    return this.request('/Wl/Service/Editor/AppointmentMove.json', params || {}, 'POST');
+  };
+
+  /**
    * Returns the schedule and HTML for the Self Check-In Web App for the given user.
    *
    * Returns the rendered schedule HTML, a structured list of upcoming sessions, and a map of service type
@@ -10050,6 +10131,30 @@
   WlClient.prototype.wlSkinApplicationSkinGet = function(params)
   {
     return this.request('/Wl/Skin/Application/Skin.json', params || {}, 'GET');
+  };
+
+  /**
+   * Saves the given values of the client application skin of the business.
+   *
+   * Changes the given elements of the White Label Achieve app customization of the business and keeps the other
+   * elements as they are. The answer is the answer of `get()`, except that {@link WlClient#wlSkinApplicationSkinGet}
+   * is the skin of the business just saved.
+   * 
+   * The values of the sign-in screen and the URLs of the application in the stores may be changed by a
+   * `WellnessLiving` administrator only. Images are not saved here: they are uploaded by their own APIs.
+   * ...
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {boolean} params.is_billing_confirm Whether customization billing is confirmed.
+   * @param {string} params.k_business The business key.
+   * @returns {Promise<Object>} Response data.
+   *  `a_skin` {*[]} Skin information.
+   *  `has_pay` {boolean} Determines current business account contains amount for the application custo...
+   *  `s_link` {string} Name of the link to default application skin.
+   */
+  WlClient.prototype.wlSkinApplicationSkinPost = function(params)
+  {
+    return this.request('/Wl/Skin/Application/Skin.json', params || {}, 'POST');
   };
 
   /**
@@ -12889,13 +12994,13 @@
    *
    * Creates a new supplier of the business when no supplier key is sent, and edits the supplier otherwise. An edit
    * changes only the fields that are sent and keeps the stored values of the others. The name and the note are saved
-   * in the language of the request. Returns the key of the saved supplier.
+   * in the language of the request. Returns the key of the saved supplier in the field `k_shop_supplier`.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business The key of the business that the supplier belongs to.
    * @param {?string} [params.k_shop_supplier] The key of the supplier to edit or to remove.
    * @returns {Promise<Object>} Response data.
-   *  `k_shop_supplier_save` {string} The key of the saved supplier: the key of the new supplier when a supplier is...
+   *  `k_shop_supplier` {?string} The key of the supplier to edit or to remove.
    */
   WlClient.prototype.wlShopSupplierEditSupplierEditPost = function(params)
   {
@@ -14855,16 +14960,16 @@
    * @param {string} params.uid User key.
    * @returns {Promise<Object>} Response data.
    *  `id_conversion_type` {?number} Lead conversion type. See {@link WlClient.WlLeadConversionLeadConversionTypeSid}.
-   *  `id_member_group_shape` {number} Shapes of client group icons. See {@link WlClient.WlMemberGroupShapeSid}.
-   *  `is_brivo_active` {boolean} Whether Facility Access enabled for group.
-   *  `is_brivo_checkin_active` {boolean} Whether automatic check-in on Brivo access granted is enabled for the group.
-   *  `is_brivo_invitation_active` {boolean} Whether Brivo invitation feature enabled for the group.
-   *  `is_icon` {boolean} `true` to enable group icon. `false` to disable.
-   *  `is_update` {boolean} Whether auto-update enabled for group.
+   *  `id_member_group_shape` {?number} Shapes of client group icons. See {@link WlClient.WlMemberGroupShapeSid}.
+   *  `is_brivo_active` {?boolean} Whether Facility Access enabled for group.
+   *  `is_brivo_checkin_active` {?boolean} Whether automatic check-in on Brivo access granted is enabled for the group.
+   *  `is_brivo_invitation_active` {?boolean} Whether Brivo invitation feature enabled for the group.
+   *  `is_icon` {?boolean} `true` to enable group icon. `false` to disable.
+   *  `is_update` {?boolean} Whether auto-update enabled for group.
    *  `k_search_template` {string} Key of existing template.
-   *  `s_color_background` {string} Hexadecimal color of icon background.
-   *  `s_color_foreground` {string} Hexadecimal color of icon foreground.
-   *  `s_icon` {string} Characters on icon.
+   *  `s_color_background` {?string} Hexadecimal color of icon background.
+   *  `s_color_foreground` {?string} Hexadecimal color of icon foreground.
+   *  `s_icon` {?string} Characters on icon.
    *  `text_title` {string} Title for a client group.
    */
   WlClient.prototype.wlMemberGroupEditEditGet = function(params)
@@ -14952,6 +15057,55 @@
   WlClient.prototype.wlMemberProgressFieldFieldList = function(params)
   {
     return this.request('/Wl/Member/Progress/Field/FieldList.json', params || {}, 'GET');
+  };
+
+  /**
+   * Returns the Progress Log settings of a business.
+   *
+   * The caller must be a staff member of the business with the privilege to manage the Progress Log settings.
+   * A business that has never saved its settings gets the defaults: an update every day, nothing required.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business whose settings are read or saved.
+   * @returns {Promise<Object>} Response data.
+   *  `i_day_month` {?number} Day of the month on which a period starts, from `1` to `31`.
+   *  `i_day_prior` {?number} Number of days before the due date of a required update in which an update of...
+   *  `i_duration` {?number} Number of periods of {@link WlClient#wlMemberProgressConfigConfigGet} between...
+   *  `id_date_month` {?number} Available options for the day of the month when the frequency period starts. See {@link WlClient.WlMemberProgressConfigMonthDateSid}.
+   *  `id_date_week` {number} A class for the days of the week. See {@link WlClient.ADateWeekSid}.
+   *  `id_duration` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
+   *  `is_client` {?boolean} `true` if clients can add their own measurements, `false` otherwise.
+   *  `is_require` {?boolean} `true` if clients must add updates, `false` otherwise.
+   *  `is_staff` {?boolean} `true` if staff must verify the measurements that clients add, `false` otherw...
+   */
+  WlClient.prototype.wlMemberProgressConfigConfigGet = function(params)
+  {
+    return this.request('/Wl/Member/Progress/Config/Config.json', params || {}, 'GET');
+  };
+
+  /**
+   * Saves the Progress Log settings of a business.
+   *
+   * Only the settings that are sent are changed, the others keep their stored values. The settings are checked
+   * together after the change, and nothing is saved when any of them is wrong. The result holds all the settings
+   * as they are saved.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business whose settings are read or saved.
+   * @returns {Promise<Object>} Response data.
+   *  `i_day_month` {?number} Day of the month on which a period starts, from `1` to `31`.
+   *  `i_day_prior` {?number} Number of days before the due date of a required update in which an update of...
+   *  `i_duration` {?number} Number of periods of {@link WlClient#wlMemberProgressConfigConfigGet} between...
+   *  `id_date_month` {?number} Available options for the day of the month when the frequency period starts. See {@link WlClient.WlMemberProgressConfigMonthDateSid}.
+   *  `id_date_week` {number} A class for the days of the week. See {@link WlClient.ADateWeekSid}.
+   *  `id_duration` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
+   *  `is_client` {?boolean} `true` if clients can add their own measurements, `false` otherwise.
+   *  `is_require` {?boolean} `true` if clients must add updates, `false` otherwise.
+   *  `is_staff` {?boolean} `true` if staff must verify the measurements that clients add, `false` otherw...
+   */
+  WlClient.prototype.wlMemberProgressConfigConfigPost = function(params)
+  {
+    return this.request('/Wl/Member/Progress/Config/Config.json', params || {}, 'POST');
   };
 
   /**
@@ -15122,6 +15276,43 @@
   WlClient.prototype.wlReceptionRosterDesignReceptionRosterDesignEdit = function(params)
   {
     return this.request('/Wl/Reception/Roster/Design/ReceptionRosterDesignEdit.json', params || {}, 'POST');
+  };
+
+  /**
+   * Saves the settings of the Self Check-In kiosk.
+   *
+   * The caller must be a staff member with the access to the skin of the business. A setting that is not sent keeps
+   * its stored value; the other settings of the business are not changed. The sent settings are put over the stored
+   * ones, and the result is checked as on the page of the Self Check-In kiosk in the back office. Every refused value
+   * is reported on its own field in one error, and nothing is saved then. The result holds the settings as they are
+   * saved.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `hide_profile_images` {?boolean} Whether to hide the profile images of the clients after a client signs in on ...
+   *  `i_book_open` {?number} Number of minutes for the client check-in window after a session has started,...
+   *  `i_book_quick` {?number} Size of the look ahead window, in the units of {@link WlClient#wlReceptionDes...
+   *  `i_confirm_delay` {?number} Delay in seconds on the check-in confirmation screen before the redirect to t...
+   *  `i_schedule_delay` {?number} Delay in seconds on the schedule screen before the redirect to the login scre...
+   *  `id_book_quick` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
+   *  `id_failed_sound` {number} List of sounds used for check ins. See {@link WlClient.WlReceptionDesignCheckInSoundSid}.
+   *  `id_success_sound` {number} List of sounds used for check ins. See {@link WlClient.WlReceptionDesignCheckInSoundSid}.
+   *  `is_attend_free` {?boolean} Whether the clients are allowed to check in unpaid.
+   *  `is_book_open` {boolean} Whether the clients are allowed to check in to the sessions in progress.
+   *  `is_book_optional` {?boolean} Whether the clients are allowed to check in without a prior booking.
+   *  `is_client_id` {?boolean} Whether the clients may check in by their client ID.
+   *  `is_mail` {?boolean} Whether the clients may check in by their email.
+   *  `is_password` {?boolean} Whether the clients must enter their password to check in.
+   *  `is_phone` {?boolean} Whether the clients may check in by their phone number.
+   *  `is_reconcile_auto` {?boolean} Whether the unpaid visits are reconciled automatically upon the check-in.
+   *  `show_business_name` {?boolean} Whether to show the name of the business on the kiosk.
+   *  `show_confirm_screen` {?boolean} Whether to show the confirmation screen after a client checks in on the kiosk.
+   *  `text_business_name` {?string} Name of the business to display on the kiosk, not empty and 64 characters at ...
+   */
+  WlClient.prototype.wlReceptionDesignEditorReceptionDesignEditor = function(params)
+  {
+    return this.request('/Wl/Reception/Design/Editor/ReceptionDesignEditor.json', params || {}, 'POST');
   };
 
   /**
@@ -16434,7 +16625,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (266 total)
+  // Enum constants (268 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -21056,6 +21247,18 @@
   });
 
   /**
+   * Types of domain tokens.
+   *
+   * @enum {number}
+   */
+  WlClient.WlMailDomainDomainTokenTypeSid = Object.freeze({
+    /** Dkim token */
+    CNAME: 1,
+    /** Verification token */
+    TXT: 2,
+  });
+
+  /**
    * Defines if client has "Late cancel" or "No shows" sessions.
    *
    * @enum {number}
@@ -23883,6 +24086,24 @@
     ONLY_ME: 1,
     /** Item is available for selected staff roles */
     SELECTED_STAFF_ROLE: 3,
+  });
+
+  /**
+   * Available options for the day of the month when the frequency period starts.
+   *
+   * @enum {number}
+   */
+  WlClient.WlMemberProgressConfigMonthDateSid = Object.freeze({
+    /** Starts on the last day of the month */
+    END: 4,
+    /** Starts on initial progress log */
+    INITIAL: 1,
+    /** Starts on the middle of the month */
+    MIDDLE: 3,
+    /** Starts on specific day of the month */
+    SPECIFIC: 5,
+    /** Starts on the first day of the month */
+    START: 2,
   });
 
   /**
