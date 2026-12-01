@@ -1,9 +1,9 @@
 "use strict";
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261201121908
+// OpenAPI spec version: 1.1.20261201153844
 // Build date: 2026-12-01
-// Endpoints: 744
+// Endpoints: 746
 // Enums: 247
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ADateWeekSid = exports.WlPromotionPurchaseRestrictionSid = exports.RsDurationTypeSid = exports.AFlagSid = exports.RsProgramTypeSid = exports.RsProgramSid = exports.RsPrivilegeRoleSid = exports.RsPayMethodSid = exports.RsProjectSid = exports.RsHomeTourSid = exports.CoreAmazonRegionAmazonRegionSid = exports.RsRankTypeSid = exports.CoreLocaleLanguageLocaleLanguageSid = exports.CoreLocaleCurrencySid = exports.WlBusinessClaimBusinessClaimStatusSid = exports.RsBusinessCategorySid = exports.WlServiceServiceSid = exports.RsMailSid = exports.WlBusinessAccountSubscriptionFitvidFitvidSubscriptionSid = exports.ADurationSid = exports.WlBusinessAccountWebsiteSid = exports.WlAiAgentPhoneCallOutcomeEnum = exports.ThothWlPayPayExceptionSid = exports.ThothWlPayDisputeFinanceMailFailEnum = exports.RsMailCopySid = exports.RsPurchaseItemSid = exports.RsServiceSid = exports.RsFieldTypeSid = exports.RsFieldGeneralSid = exports.WlLoginMemberVaccinationStatusVaccinationStatusSid = exports.WlLoginMemberIntentsMemberIntentsSid = exports.AGenderSid = exports.CoreLocaleLocaleSid = exports.WlImportCustomCustomSid = exports.ThothPayProcessorNuveiCodeCSResponseSid = exports.ThothWlPayBankCardCardTypeEnum = exports.ThothPayProcessorDirectConnectTicketDirectConnectTicketStatusSid = exports.RsPayException = exports.ACardSystemSid = exports.RsReportSid = exports.WlModeModeSid = exports.WlVisitVisitDenyReasonSid = exports.WlMailVerifyMailVerifyStatusSid = exports.WlMailDomainDomainVerifyStatusSid = exports.ThothReportCoreGeneratorReportGeneratorStatusSid = exports.WlGenderGenderSid = exports.WlVisitVisitSid = exports.WlTaskTaskStatusSid = exports.CoreGoogleCaptchaCaptchaVersionSid = exports.WlApiError = void 0;
@@ -5691,20 +5691,20 @@ var WlReceptionDesignCheckInSoundSid;
 /** Types of the values that a microservice writes to Edit Log. */
 var WlLogServiceLogServiceTypeEnum;
 (function (WlLogServiceLogServiceTypeEnum) {
-    /** An amount of money, always in the currency of the business. The value is a decimal string */
+    /** An amount of money, always in the currency of the business. The value is a decimal string, for example `10.00` */
     WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["AMOUNT"] = 3] = "AMOUNT";
     /** A boolean value */
     WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["BOOL"] = 4] = "BOOL";
-    /** A date without a time, always local. The value is a date in the MySQL format */
+    /** A date without a time, always local. The value is a date in the MySQL format, for example `2026-12-01` */
     WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["DATE"] = 5] = "DATE";
-    /** A date and a time, always in UTC. The value is a date and a time in the MySQL format */
+    /** A date and a time, always in UTC. The value is a date and a time in the MySQL format, for example */
     WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["DATETIME"] = 6] = "DATETIME";
-    /** A list of plain strings */
-    WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["TEXT_LIST"] = 7] = "TEXT_LIST";
-    /** A number. The value is a numeric string */
+    /** A number. The value is a numeric string, for example `5` */
     WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["NUMBER"] = 2] = "NUMBER";
     /** A text. Any other value is sent as a text */
     WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["TEXT"] = 1] = "TEXT";
+    /** A list of plain strings */
+    WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["TEXT_LIST"] = 7] = "TEXT_LIST";
 })(WlLogServiceLogServiceTypeEnum || (exports.WlLogServiceLogServiceTypeEnum = WlLogServiceLogServiceTypeEnum = {}));
 /** List of statuses of an Autymate enrollment notification. */
 var WlIntegrationAutymateAutymateStatusSid;
@@ -6171,6 +6171,8 @@ var WlBookProcessProcessCheckSid;
 /** Discount types. */
 var WlDiscountDiscountRuleSid;
 (function (WlDiscountDiscountRuleSid) {
+    /** Discount of the service bundle a service is booked as a part of */
+    WlDiscountDiscountRuleSid[WlDiscountDiscountRuleSid["BUNDLE"] = 7] = "BUNDLE";
     /** Discount for catalog cart */
     WlDiscountDiscountRuleSid[WlDiscountDiscountRuleSid["CART"] = 5] = "CART";
     /** Discount by discount code */
@@ -11986,6 +11988,10 @@ class WlMemberProgressFieldNamespace {
     state(params) {
         return this._client._request('/Wl/Member/Progress/Field/State.json', params, 'PUT');
     }
+    /** Returns the Progress Log measurements of the business. */
+    fieldList(params) {
+        return this._client._request('/Wl/Member/Progress/Field/FieldList.json', params, 'GET');
+    }
 }
 exports.WlMemberProgressFieldNamespace = WlMemberProgressFieldNamespace;
 class WlMemberProgressLogEditNamespace {
@@ -12268,6 +12274,10 @@ class WlReceptionRosterDesignNamespace {
     /** Returns configuration for the Attendance Kiosk. */
     receptionRosterDesign(params) {
         return this._client._request('/Wl/Reception/Roster/Design/ReceptionRosterDesign.json', params, 'GET');
+    }
+    /** Saves the settings of the Attendance Web App. */
+    receptionRosterDesignEdit(params) {
+        return this._client._request('/Wl/Reception/Roster/Design/ReceptionRosterDesignEdit.json', params, 'POST');
     }
 }
 exports.WlReceptionRosterDesignNamespace = WlReceptionRosterDesignNamespace;

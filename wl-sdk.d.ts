@@ -5500,20 +5500,20 @@ export declare enum WlReceptionDesignCheckInSoundSid {
 }
 /** Types of the values that a microservice writes to Edit Log. */
 export declare enum WlLogServiceLogServiceTypeEnum {
-    /** An amount of money, always in the currency of the business. The value is a decimal string */
+    /** An amount of money, always in the currency of the business. The value is a decimal string, for example `10.00` */
     AMOUNT = 3,
     /** A boolean value */
     BOOL = 4,
-    /** A date without a time, always local. The value is a date in the MySQL format */
+    /** A date without a time, always local. The value is a date in the MySQL format, for example `2026-12-01` */
     DATE = 5,
-    /** A date and a time, always in UTC. The value is a date and a time in the MySQL format */
+    /** A date and a time, always in UTC. The value is a date and a time in the MySQL format, for example */
     DATETIME = 6,
-    /** A list of plain strings */
-    TEXT_LIST = 7,
-    /** A number. The value is a numeric string */
+    /** A number. The value is a numeric string, for example `5` */
     NUMBER = 2,
     /** A text. Any other value is sent as a text */
-    TEXT = 1
+    TEXT = 1,
+    /** A list of plain strings */
+    TEXT_LIST = 7
 }
 /** List of statuses of an Autymate enrollment notification. */
 export declare enum WlIntegrationAutymateAutymateStatusSid {
@@ -5939,6 +5939,8 @@ export declare enum WlBookProcessProcessCheckSid {
 }
 /** Discount types. */
 export declare enum WlDiscountDiscountRuleSid {
+    /** Discount of the service bundle a service is booked as a part of */
+    BUNDLE = 7,
     /** Discount for catalog cart */
     CART = 5,
     /** Discount by discount code */
@@ -7246,6 +7248,30 @@ export interface WlStaffStaffElementParams {
     k_staff?: string | null;
 }
 export interface WlStaffStaffElementResponse {
+    /** The appointment types that this call removed from the staff member in the business, because */
+    a_service_remove: Array<{
+        /** The periods of the working hours of the staff member from which the appointment type was removed.... */
+        a_staff_period: {
+            /** The last date of the period, for example `2026-12-31`. `null` if the period has no end date. */
+            dl_end: string | null;
+            /** The first date of the period, for example `2026-01-01`. `null` if the period has no start date. */
+            dl_start: string | null;
+            /** The end time of the period on its day, for example `18:00:00`. */
+            dt_end_time: string;
+            /** The start time of the period on its day, for example `09:00:00`. */
+            dt_start_time: string;
+            /** The day of the week of the period: `1` is Monday, `7` is Sunday. */
+            i_day: number;
+            /** The key of the location of the period. `null` if the period has no location. */
+            k_location: string | null;
+            /** The key of the period of the working hours. */
+            k_staff_period: string;
+        };
+        /** The key of the appointment type. */
+        k_service: string;
+        /** The key of the pay rate that the staff member had for the appointment type. `null` if the staff m... */
+        k_staff_pay: string | null;
+    }>;
     /** The key of the staff member resolved and used internally by this API. */
     k_staff: string | null;
     /** User key of a staff member. */
@@ -10557,6 +10583,8 @@ export type WlPayProcessorStripeComStripeComPayInitParams = Record<string, unkno
 export interface WlPayProcessorStripeComStripeComPayInitResponse {
     /** Statuses of payment intents. @see ThothPayProcessorStripeComPaymentIntentStatusSid */
     id_status: ThothPayProcessorStripeComPaymentIntentStatusSid;
+    /** `true` if the server did not confirm the payment of a saved card, because the surcharge that it d... */
+    is_surcharge_raised: boolean;
     /** Key of payment transaction that was created. */
     k_pay_transaction: string | null;
     /** Payment amount. */
@@ -14880,6 +14908,8 @@ export interface WlProfilePurchaseListPurchaseListElementResponse {
     dl_end: string;
     /** The local date of the purchase in MySQL format. */
     dl_purchase: string;
+    /** The local date in MySQL format when the promotion will be renewed automatically next time. */
+    dl_renew_next: string | null;
     /** The local date in MySQL format when mail about purchasing was sent (or will be sent) to the user. */
     dl_send: string;
     /** The start date of the promotion. Only available if the item is a promotion. */
@@ -24844,17 +24874,17 @@ export interface WlVideoCategoryCategoryElementGetParams {
 }
 export interface WlVideoCategoryCategoryElementGetResponse {
     /** A list of client and member types who can access videos from the category. */
-    a_login_type: Array<string>;
+    a_login_type: Array<string> | null;
     /** A list of member groups who can access videos from the category. */
-    a_member_group: Array<string>;
+    a_member_group: Array<string> | null;
     /** The category's placement in the business's list of categories. */
     i_order: number;
     /** This will be `true` if the video category is for cloud session recordings. Otherwise, this will b... */
     is_cloud_recording: boolean;
     /** This will be `true` if some client or member types can grant access to the video category. Otherw... */
-    is_login_type: boolean;
+    is_login_type: boolean | null;
     /** This will be `true` if some member groups can grant access to the video category. */
-    is_member_group: boolean;
+    is_member_group: boolean | null;
     /** The category key. */
     k_video_category: string;
     /** The category name. */
@@ -29790,8 +29820,12 @@ export interface WlAppointmentBookScheduleCalendar73Params {
     is_back_to_back: boolean;
     /** If calendar should be displayed in month view mode. */
     is_month_view: boolean;
+    /** `true` if the services of {@link WlAppointmentBookScheduleNamespace#dayTime} are booked at one ti... */
+    is_same_time: boolean;
     /** `true` if the request is made by staff member; in this case booking policy restrictions are ignored. */
     is_staff: boolean;
+    /** `true` if one staff member provides every service of {@link WlAppointmentBookScheduleNamespace#da... */
+    is_staff_same: boolean;
     /** `true` - search in all tabs. */
     is_tab_all: boolean;
     /** `true` - return service categories that have no staff members able to conduct them. */
@@ -29804,6 +29838,8 @@ export interface WlAppointmentBookScheduleCalendar73Params {
     k_resource: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
+    /** The service bundle whose services are booked by this request. Primary key in the */
+    k_service_bundle: string;
     /** The staff key to show what days are available for booking. */
     s_appointment: string;
     /** A list of service add-ons keys(encoded as JSON string). */
@@ -29923,8 +29959,12 @@ export interface WlAppointmentBookScheduleDayTime73Params {
     id_gender_staff: AGenderSid;
     /** Determines whether multiple appointments are booked in back-to-back mode. */
     is_back_to_back: boolean;
+    /** `true` if the services of {@link WlAppointmentBookScheduleNamespace#dayTime} are booked at one ti... */
+    is_same_time: boolean;
     /** `true` if the request is made by staff member; in this case booking policy restrictions are ignored. */
     is_staff: boolean;
+    /** `true` if one staff member provides every service of {@link WlAppointmentBookScheduleNamespace#da... */
+    is_staff_same: boolean;
     /** `true` - search in all tabs. */
     is_tab_all: boolean;
     /** `true` - return service categories that have no staff members able to conduct them. */
@@ -29937,6 +29977,8 @@ export interface WlAppointmentBookScheduleDayTime73Params {
     k_resource: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
+    /** The service bundle whose services are booked by this request. Primary key in the */
+    k_service_bundle: string;
     /** The staff key to show what days are available for booking. */
     s_appointment: string;
     /** A list of service add-ons keys(encoded as JSON string). */
@@ -30000,8 +30042,12 @@ export interface WlAppointmentBookScheduleDayTimeParams {
     id_gender_staff: AGenderSid;
     /** Determines whether multiple appointments are booked in back-to-back mode. */
     is_back_to_back: boolean;
+    /** `true` if the services of {@link WlAppointmentBookScheduleNamespace#dayTime} are booked at one ti... */
+    is_same_time: boolean;
     /** `true` if the request is made by staff member; in this case booking policy restrictions are ignored. */
     is_staff: boolean;
+    /** `true` if one staff member provides every service of {@link WlAppointmentBookScheduleNamespace#da... */
+    is_staff_same: boolean;
     /** `true` - search in all tabs. */
     is_tab_all: boolean;
     /** `true` - return service categories that have no staff members able to conduct them. */
@@ -30014,6 +30060,8 @@ export interface WlAppointmentBookScheduleDayTimeParams {
     k_resource: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
+    /** The service bundle whose services are booked by this request. Primary key in the */
+    k_service_bundle: string;
     /** The staff member key used for showing the available appointment booking schedule. */
     k_staff: string;
     /** The staff key to show what days are available for booking. */
@@ -30104,8 +30152,12 @@ export interface WlAppointmentBookScheduleCalendarParams {
     is_back_to_back: boolean;
     /** If calendar should be displayed in month view mode. */
     is_month_view: boolean;
+    /** `true` if the services of {@link WlAppointmentBookScheduleNamespace#dayTime} are booked at one ti... */
+    is_same_time: boolean;
     /** `true` if the request is made by staff member; in this case booking policy restrictions are ignored. */
     is_staff: boolean;
+    /** `true` if one staff member provides every service of {@link WlAppointmentBookScheduleNamespace#da... */
+    is_staff_same: boolean;
     /** `true` - search in all tabs. */
     is_tab_all: boolean;
     /** `true` - return service categories that have no staff members able to conduct them. */
@@ -30118,6 +30170,8 @@ export interface WlAppointmentBookScheduleCalendarParams {
     k_resource: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
+    /** The service bundle whose services are booked by this request. Primary key in the */
+    k_service_bundle: string;
     /** The staff member key used for showing the available appointment booking schedule. */
     k_staff: string;
     /** The staff key to show what days are available for booking. */
@@ -30239,8 +30293,12 @@ export interface WlAppointmentBookScheduleNextAvailableDayParams {
     id_gender_staff: AGenderSid;
     /** Determines whether multiple appointments are booked in back-to-back mode. */
     is_back_to_back: boolean;
+    /** `true` if the services of {@link WlAppointmentBookScheduleNamespace#dayTime} are booked at one ti... */
+    is_same_time: boolean;
     /** `true` if the request is made by staff member; in this case booking policy restrictions are ignored. */
     is_staff: boolean;
+    /** `true` if one staff member provides every service of {@link WlAppointmentBookScheduleNamespace#da... */
+    is_staff_same: boolean;
     /** `true` - search in all tabs. */
     is_tab_all: boolean;
     /** If `true`, the client is a walk-in. Otherwise, this will be `false`. */
@@ -30251,6 +30309,8 @@ export interface WlAppointmentBookScheduleNextAvailableDayParams {
     k_resource: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
+    /** The service bundle whose services are booked by this request. Primary key in the */
+    k_service_bundle: string;
     /** The staff key to show what days are available for booking. */
     s_appointment: string;
     /** A list of service add-ons keys(encoded as JSON string). */
@@ -30295,8 +30355,12 @@ export interface WlAppointmentBookScheduleCalendar78Params {
     is_back_to_back: boolean;
     /** If calendar should be displayed in month view mode. */
     is_month_view: boolean;
+    /** `true` if the services of {@link WlAppointmentBookScheduleNamespace#dayTime} are booked at one ti... */
+    is_same_time: boolean;
     /** `true` if the request is made by staff member; in this case booking policy restrictions are ignored. */
     is_staff: boolean;
+    /** `true` if one staff member provides every service of {@link WlAppointmentBookScheduleNamespace#da... */
+    is_staff_same: boolean;
     /** `true` - search in all tabs. */
     is_tab_all: boolean;
     /** `true` - return service categories that have no staff members able to conduct them. */
@@ -30311,6 +30375,8 @@ export interface WlAppointmentBookScheduleCalendar78Params {
     k_resource: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
+    /** The service bundle whose services are booked by this request. Primary key in the */
+    k_service_bundle: string;
     /** The staff key to show what days are available for booking. */
     s_appointment: string;
     /** A list of service add-ons keys(encoded as JSON string). */
@@ -30430,8 +30496,12 @@ export interface WlAppointmentBookScheduleDayTime78Params {
     id_gender_staff: AGenderSid;
     /** Determines whether multiple appointments are booked in back-to-back mode. */
     is_back_to_back: boolean;
+    /** `true` if the services of {@link WlAppointmentBookScheduleNamespace#dayTime} are booked at one ti... */
+    is_same_time: boolean;
     /** `true` if the request is made by staff member; in this case booking policy restrictions are ignored. */
     is_staff: boolean;
+    /** `true` if one staff member provides every service of {@link WlAppointmentBookScheduleNamespace#da... */
+    is_staff_same: boolean;
     /** `true` - search in all tabs. */
     is_tab_all: boolean;
     /** `true` - return service categories that have no staff members able to conduct them. */
@@ -30446,6 +30516,8 @@ export interface WlAppointmentBookScheduleDayTime78Params {
     k_resource: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
+    /** The service bundle whose services are booked by this request. Primary key in the */
+    k_service_bundle: string;
     /** The staff key to show what days are available for booking. */
     s_appointment: string;
     /** A list of service add-ons keys(encoded as JSON string). */
@@ -30509,8 +30581,12 @@ export interface WlAppointmentBookScheduleNextAvailableDay78Params {
     id_gender_staff: AGenderSid;
     /** Determines whether multiple appointments are booked in back-to-back mode. */
     is_back_to_back: boolean;
+    /** `true` if the services of {@link WlAppointmentBookScheduleNamespace#dayTime} are booked at one ti... */
+    is_same_time: boolean;
     /** `true` if the request is made by staff member; in this case booking policy restrictions are ignored. */
     is_staff: boolean;
+    /** `true` if one staff member provides every service of {@link WlAppointmentBookScheduleNamespace#da... */
+    is_staff_same: boolean;
     /** `true` - search in all tabs. */
     is_tab_all: boolean;
     /** If `true`, the client is a walk-in. Otherwise, this will be `false`. */
@@ -30523,6 +30599,8 @@ export interface WlAppointmentBookScheduleNextAvailableDay78Params {
     k_resource: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
+    /** The service bundle whose services are booked by this request. Primary key in the */
+    k_service_bundle: string;
     /** The staff key to show what days are available for booking. */
     s_appointment: string;
     /** A list of service add-ons keys(encoded as JSON string). */
@@ -33546,6 +33624,37 @@ export interface WlMemberProgressFieldStateResponse {
     /** Field title. */
     text_title: string | null;
 }
+export interface WlMemberProgressFieldFieldListParams {
+    /** The key of the business to list the measurements of. */
+    k_business: string;
+}
+export interface WlMemberProgressFieldFieldListResponse {
+    /** Every Progress Log measurement of the business, active and inactive, public and not, sorted by th... */
+    a_field: Array<{
+        /** The units allowed for the measurement. Each one of {@link WlMemberProgressFieldMeasurementSid} co... */
+        a_measurement: Array<number>;
+        /** The types of the value allowed for the measurement. Each one of {@link WlMemberProgressFieldTypeS... */
+        a_type: Array<number>;
+        /** List of progress log fields. @see WlMemberProgressFieldProgressFieldSid */
+        id_field: WlMemberProgressFieldProgressFieldSid;
+        /** Possible measurement units of the progress fields values. @see WlMemberProgressFieldMeasurementSid */
+        id_measurement_unit: WlMemberProgressFieldMeasurementSid;
+        /** Possible types of the progress fields values. @see WlMemberProgressFieldTypeSid */
+        id_type: WlMemberProgressFieldTypeSid;
+        /** `true` if the measurement is active and is shown in the Progress Log, `false` otherwise. */
+        is_active: boolean;
+        /** `true` if the measurement is visible to clients, `false` otherwise. */
+        is_public: boolean;
+        /** `true` if a value of the measurement is required from clients, `false` otherwise. */
+        is_require: boolean;
+        /** `true` if a value of the measurement is required from staff members, `false` otherwise. */
+        is_require_staff: boolean;
+        /** The key of the measurement. Pass it as `k_field` to {@link WlMemberProgressFieldNamespace#state} and */
+        k_field: string;
+        /** The title of the measurement: the title set by the business for a custom measurement (the goals),... */
+        text_title: string;
+    }>;
+}
 export interface WlMemberProgressLogVerifyParams {
     /** Local date without time of the progress log. */
     dt_date: string;
@@ -34166,12 +34275,69 @@ export interface WlReceptionRosterDesignReceptionRosterDesignResponse {
     is_book_optional: boolean;
     /** `true` if clients are allowed to sign in before session is started., */
     is_book_quick_app: boolean;
+    /** Code of the background color of the attendance web app: a hex code without `#`, for example `b3d2... */
+    s_color: string;
     /** `true` - show business name on attendance web app; `false` - do not show. */
     show_business_name: boolean;
     /** `true` - show confirm screen on attendance web app; */
     show_confirm_screen: boolean;
     /** Name of the business to display in the attendance web app. */
     text_business_name: string;
+}
+export interface WlReceptionRosterDesignReceptionRosterDesignEditParams {
+    /** Key of the business. */
+    k_business: string;
+}
+export interface WlReceptionRosterDesignReceptionRosterDesignEditResponse {
+    /** Image that is displayed in the Attendance Web App, the same as {@link WlReceptionRosterDesignRece... */
+    a_image: {
+        /** Requested image height. */
+        i_height: number;
+        /** Original image height. */
+        i_height_src: number;
+        /** Requested image width. */
+        i_width: number;
+        /** Original image width. */
+        i_width_src: number;
+        /** List of image types. @see CoreDriveDriveTypeSid */
+        id_type_src: CoreDriveDriveTypeSid;
+        /** Whether image was resized to satisfy specified */
+        'is-resize': boolean;
+        /** Url to requested image. */
+        'url-thumbnail': string;
+        /** Url to original image. */
+        'url-view': string;
+    };
+    /** Whether to hide the profile images of the clients. */
+    hide_profile_images: boolean | null;
+    /** Number of seconds of inactivity before the automatic redirect. A positive number. */
+    i_attendance_direct_delay: number | null;
+    /** Number of minutes for the client check-in window after a session has started. */
+    i_book_open: number | null;
+    /** Size of the look ahead window of the Attendance Web App, in the units of */
+    i_book_quick_app: number | null;
+    /** Delay in seconds on the confirmation screen of the Attendance Web App before the redirect to the ... */
+    i_confirm_delay: number | null;
+    /** List of places to redirect user from attendance list after inactivity. @see WlReceptionRosterDirectSid */
+    id_attendance_direct: WlReceptionRosterDirectSid;
+    /** A class for managing time intervals. @see ADurationSid */
+    id_book_quick_app: ADurationSid;
+    /** Whether the clients are allowed to check in unpaid. */
+    is_attend_free: boolean | null;
+    /** Whether the clients are allowed to check in to the sessions in progress. */
+    is_book_open: boolean;
+    /** Whether the clients are allowed to check in without a prior booking. */
+    is_book_optional: boolean | null;
+    /** Whether the clients are allowed to check in before a session has started, in the look ahead window. */
+    is_book_quick_app: boolean;
+    /** Code of the background color of the Attendance Web App: a hex code without `#`, for example `b3d2... */
+    s_color: string | null;
+    /** Whether to show the name of the business in the Attendance Web App. */
+    show_business_name: boolean | null;
+    /** Whether to show the confirmation screen in the Attendance Web App. */
+    show_confirm_screen: boolean | null;
+    /** Name of the business to display in the Attendance Web App, 64 characters at most. */
+    text_business_name: string | null;
 }
 export interface WlPassportLoginEnterPassportOtpGetParams {
     /** Whether OTP code will be sending to user via email. */
@@ -38880,6 +39046,8 @@ export declare class WlMemberProgressFieldNamespace {
     constructor(_client: WlClient);
     /** Changes states of field. */
     state(params?: WlMemberProgressFieldStateParams): Promise<WlMemberProgressFieldStateResponse>;
+    /** Returns the Progress Log measurements of the business. */
+    fieldList(params?: WlMemberProgressFieldFieldListParams): Promise<WlMemberProgressFieldFieldListResponse>;
 }
 export declare class WlMemberProgressLogEditNamespace {
     private readonly _client;
@@ -39053,6 +39221,8 @@ export declare class WlReceptionRosterDesignNamespace {
     constructor(_client: WlClient);
     /** Returns configuration for the Attendance Kiosk. */
     receptionRosterDesign(params?: WlReceptionRosterDesignReceptionRosterDesignParams): Promise<WlReceptionRosterDesignReceptionRosterDesignResponse>;
+    /** Saves the settings of the Attendance Web App. */
+    receptionRosterDesignEdit(params?: WlReceptionRosterDesignReceptionRosterDesignEditParams): Promise<WlReceptionRosterDesignReceptionRosterDesignEditResponse>;
 }
 export declare class WlReceptionRosterNamespace {
     private readonly _client;

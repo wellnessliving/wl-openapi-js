@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261201121908
+ * Spec version: 1.1.20261201153844
  * Build date:   2026-12-01
- * Endpoints:    744
+ * Endpoints:    746
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261201121908';
+  WlClient.SPEC_VERSION = '1.1.20261201153844';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (744 total)
+  // Generated API methods (746 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -795,6 +795,7 @@
    * @param {Object} [params] Request parameters.
    * @param {?string} [params.k_staff] The key of the staff member resolved and used internally by this API.
    * @returns {Promise<Object>} Response data.
+   *  `a_service_remove` {Object[]} The appointment types that this call removed from the staff member in the bus...
    *  `k_staff` {?string} The key of the staff member resolved and used internally by this API.
    *  `uid_staff` {?string} User key of a staff member.
    */
@@ -2636,6 +2637,7 @@
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
    *  `id_status` {number} Statuses of payment intents. See {@link WlClient.ThothPayProcessorStripeComPaymentIntentStatusSid}.
+   *  `is_surcharge_raised` {boolean} `true` if the server did not confirm the payment of a saved card, because the...
    *  `k_pay_transaction` {?string} Key of payment transaction that was created.
    *  `m_amount` {?string} Payment amount.
    *  `m_surcharge` {?string} Surcharge amount.
@@ -4662,6 +4664,7 @@
    *  `dl_cancel` {string} The cancellation date of the promotion. Only available if the item is a promo...
    *  `dl_end` {string} The expiration date of the promotion. Only available if the item is a promotion.
    *  `dl_purchase` {string} The local date of the purchase in MySQL format.
+   *  `dl_renew_next` {?string} The local date in MySQL format when the promotion will be renewed automatical...
    *  `dl_send` {string} The local date in MySQL format when mail about purchasing was sent (or will b...
    *  `dl_start` {string} The start date of the promotion. Only available if the item is a promotion.
    *  `dl_start_first` {?string} The local date in MySQL format when the purchase option first started, before...
@@ -4673,7 +4676,6 @@
    *  `f_discount_login_type_percent` {number} The percentage value of the discount for the client type. This will be empty ...
    *  `html_description` {string} The description of the purchased item.
    *  `i_book` {number} The number of sessions remaining for a promotion. This value is used only for...
-   *  `i_book_duration` {number} Displays the number of minutes of sessions that were booked by this promotion...
    *  `...` {*}
    */
   WlClient.prototype.wlProfilePurchaseListPurchaseListElement = function(params)
@@ -10175,12 +10177,12 @@
    * @param {string} params.k_business The business key.
    * @param {string} params.k_video_category The category key.
    * @returns {Promise<Object>} Response data.
-   *  `a_login_type` {string[]} A list of client and member types who can access videos from the category.
-   *  `a_member_group` {string[]} A list of member groups who can access videos from the category.
+   *  `a_login_type` {?string[]} A list of client and member types who can access videos from the category.
+   *  `a_member_group` {?string[]} A list of member groups who can access videos from the category.
    *  `i_order` {number} The category's placement in the business's list of categories.
    *  `is_cloud_recording` {boolean} This will be `true` if the video category is for cloud session recordings. Ot...
-   *  `is_login_type` {boolean} This will be `true` if some client or member types can grant access to the vi...
-   *  `is_member_group` {boolean} This will be `true` if some member groups can grant access to the video categ...
+   *  `is_login_type` {?boolean} This will be `true` if some client or member types can grant access to the vi...
+   *  `is_member_group` {?boolean} This will be `true` if some member groups can grant access to the video categ...
    *  `k_video_category` {string} The category key.
    *  `text_title` {string} The category name.
    */
@@ -10194,6 +10196,7 @@
    *
    * Saves the category title and access restriction settings. When no category key is supplied,
    * a new category is created; when an existing key is supplied, that category is updated.
+   * On an update, each access restriction flag and list that the request does not send keeps its stored value.
    * A category key that is not a category of the business is refused, and nothing is saved.
    * Requires backend access with the video library management privilege.
    *
@@ -11452,7 +11455,11 @@
   /**
    * Saves {@link WlClient#wlBusinessCustomTermsCustomTermsGet} as the custom terms of {@link WlClient#wlBusinessCustomTermsCustomTermsGet}.
    *
-   * Validates every posted term slot and its selected option, then writes.
+   * Validates every posted term slot and its selected option, then writes. A save may post only some of the slots:
+   * the slots that are not posted keep their current words. Each posted slot is checked against the other posted
+   * slots and against the current terms of the business (the saved words, and the platform words of the slots
+   * that were never saved): two terms may not share a word, except {@link WlClient.WlBusinessCustomTermsCustomTermSid} and
+   * {@link WlClient.WlBusinessCustomTermsCustomTermSid}.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.
@@ -13140,7 +13147,9 @@
    * @param {number} params.id_gender_staff The ID of the staff member's gender. See {@link WlClient.AGenderSid}.
    * @param {boolean} params.is_back_to_back Determines whether multiple appointments are booked in back-to-back mode.
    * @param {boolean} params.is_month_view If calendar should be displayed in month view mode.
+   * @param {boolean} params.is_same_time `true` if the services of {@link WlClient#wlAppointmentBookScheduleDayTime} are booked at one tim...
    * @param {boolean} params.is_staff `true` if the request is made by staff member; in this case booking policy restrictions are ignored.
+   * @param {boolean} params.is_staff_same `true` if one staff member provides every service of {@link WlClient#wlAppointmentBookScheduleDay...
    * @param {boolean} params.is_tab_all `true` - search in all tabs.
    * @param {boolean} params.is_unavailable `true` - return service categories that have no staff members able to conduct them.
    * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
@@ -13148,6 +13157,7 @@
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource The resource key to show which days are available for booking.
    * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
+   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key in the
    * @param {?string} [params.k_timezone] Key of timezone.
    * @param {string} params.s_appointment The staff key to show what days are available for booking.
    * @param {string} params.s_product A list of service add-ons keys(encoded as JSON string).
@@ -13190,7 +13200,9 @@
    * @param {number} params.i_index An index of the selected asset. `0` for booking of service or if asset is not on layout.
    * @param {number} params.id_gender_staff The ID of the staff member's gender. See {@link WlClient.AGenderSid}.
    * @param {boolean} params.is_back_to_back Determines whether multiple appointments are booked in back-to-back mode.
+   * @param {boolean} params.is_same_time `true` if the services of {@link WlClient#wlAppointmentBookScheduleDayTime} are booked at one tim...
    * @param {boolean} params.is_staff `true` if the request is made by staff member; in this case booking policy restrictions are ignored.
+   * @param {boolean} params.is_staff_same `true` if one staff member provides every service of {@link WlClient#wlAppointmentBookScheduleDay...
    * @param {boolean} params.is_tab_all `true` - search in all tabs.
    * @param {boolean} params.is_unavailable `true` - return service categories that have no staff members able to conduct them.
    * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
@@ -13198,6 +13210,7 @@
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource The resource key to show which days are available for booking.
    * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
+   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key in the
    * @param {?string} [params.k_timezone] Key of timezone.
    * @param {string} params.s_appointment The staff key to show what days are available for booking.
    * @param {string} params.s_product A list of service add-ons keys(encoded as JSON string).
@@ -13235,7 +13248,9 @@
    * @param {number} params.i_index An index of the selected asset. `0` for booking of service or if asset is not on layout.
    * @param {number} params.id_gender_staff The ID of the staff member's gender. See {@link WlClient.AGenderSid}.
    * @param {boolean} params.is_back_to_back Determines whether multiple appointments are booked in back-to-back mode.
+   * @param {boolean} params.is_same_time `true` if the services of {@link WlClient#wlAppointmentBookScheduleDayTime} are booked at one tim...
    * @param {boolean} params.is_staff `true` if the request is made by staff member; in this case booking policy restrictions are ignored.
+   * @param {boolean} params.is_staff_same `true` if one staff member provides every service of {@link WlClient#wlAppointmentBookScheduleDay...
    * @param {boolean} params.is_tab_all `true` - search in all tabs.
    * @param {boolean} params.is_unavailable `true` - return service categories that have no staff members able to conduct them.
    * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
@@ -13243,6 +13258,7 @@
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource The resource key to show which days are available for booking.
    * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
+   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key in the
    * @param {string} params.k_staff The staff member key used for showing the available appointment booking schedule.
    * @param {?string} [params.k_timezone] Key of timezone.
    * @param {string} params.s_appointment The staff key to show what days are available for booking.
@@ -13302,7 +13318,9 @@
    * @param {number} params.id_gender_staff The ID of the staff member's gender. See {@link WlClient.AGenderSid}.
    * @param {boolean} params.is_back_to_back Determines whether multiple appointments are booked in back-to-back mode.
    * @param {boolean} params.is_month_view If calendar should be displayed in month view mode.
+   * @param {boolean} params.is_same_time `true` if the services of {@link WlClient#wlAppointmentBookScheduleDayTime} are booked at one tim...
    * @param {boolean} params.is_staff `true` if the request is made by staff member; in this case booking policy restrictions are ignored.
+   * @param {boolean} params.is_staff_same `true` if one staff member provides every service of {@link WlClient#wlAppointmentBookScheduleDay...
    * @param {boolean} params.is_tab_all `true` - search in all tabs.
    * @param {boolean} params.is_unavailable `true` - return service categories that have no staff members able to conduct them.
    * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
@@ -13310,6 +13328,7 @@
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource The resource key to show which days are available for booking.
    * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
+   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key in the
    * @param {string} params.k_staff The staff member key used for showing the available appointment booking schedule.
    * @param {?string} [params.k_timezone] Key of timezone.
    * @param {string} params.s_appointment The staff key to show what days are available for booking.
@@ -13354,13 +13373,16 @@
    * @param {number} params.i_index An index of the selected asset. `0` for booking of service or if asset is not on layout.
    * @param {number} params.id_gender_staff The ID of the staff member's gender. See {@link WlClient.AGenderSid}.
    * @param {boolean} params.is_back_to_back Determines whether multiple appointments are booked in back-to-back mode.
+   * @param {boolean} params.is_same_time `true` if the services of {@link WlClient#wlAppointmentBookScheduleDayTime} are booked at one tim...
    * @param {boolean} params.is_staff `true` if the request is made by staff member; in this case booking policy restrictions are ignored.
+   * @param {boolean} params.is_staff_same `true` if one staff member provides every service of {@link WlClient#wlAppointmentBookScheduleDay...
    * @param {boolean} params.is_tab_all `true` - search in all tabs.
    * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
    * @param {?string} [params.k_class_tab] Current booking tab.
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource The resource key to show which days are available for booking.
    * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
+   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key in the
    * @param {?string} [params.k_timezone] Key of timezone.
    * @param {string} params.s_appointment The staff key to show what days are available for booking.
    * @param {string} params.s_product A list of service add-ons keys(encoded as JSON string).
@@ -13398,7 +13420,9 @@
    * @param {number} params.id_gender_staff The ID of the staff member's gender. See {@link WlClient.AGenderSid}.
    * @param {boolean} params.is_back_to_back Determines whether multiple appointments are booked in back-to-back mode.
    * @param {boolean} params.is_month_view If calendar should be displayed in month view mode.
+   * @param {boolean} params.is_same_time `true` if the services of {@link WlClient#wlAppointmentBookScheduleDayTime} are booked at one tim...
    * @param {boolean} params.is_staff `true` if the request is made by staff member; in this case booking policy restrictions are ignored.
+   * @param {boolean} params.is_staff_same `true` if one staff member provides every service of {@link WlClient#wlAppointmentBookScheduleDay...
    * @param {boolean} params.is_tab_all `true` - search in all tabs.
    * @param {boolean} params.is_unavailable `true` - return service categories that have no staff members able to conduct them.
    * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
@@ -13407,6 +13431,7 @@
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource The resource key to show which days are available for booking.
    * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
+   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key in the
    * @param {?string} [params.k_timezone] Key of timezone.
    * @param {string} params.s_appointment The staff key to show what days are available for booking.
    * @param {string} params.s_product A list of service add-ons keys(encoded as JSON string).
@@ -13449,7 +13474,9 @@
    * @param {number} params.i_index An index of the selected asset. `0` for booking of service or if asset is not on layout.
    * @param {number} params.id_gender_staff The ID of the staff member's gender. See {@link WlClient.AGenderSid}.
    * @param {boolean} params.is_back_to_back Determines whether multiple appointments are booked in back-to-back mode.
+   * @param {boolean} params.is_same_time `true` if the services of {@link WlClient#wlAppointmentBookScheduleDayTime} are booked at one tim...
    * @param {boolean} params.is_staff `true` if the request is made by staff member; in this case booking policy restrictions are ignored.
+   * @param {boolean} params.is_staff_same `true` if one staff member provides every service of {@link WlClient#wlAppointmentBookScheduleDay...
    * @param {boolean} params.is_tab_all `true` - search in all tabs.
    * @param {boolean} params.is_unavailable `true` - return service categories that have no staff members able to conduct them.
    * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
@@ -13458,6 +13485,7 @@
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource The resource key to show which days are available for booking.
    * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
+   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key in the
    * @param {?string} [params.k_timezone] Key of timezone.
    * @param {string} params.s_appointment The staff key to show what days are available for booking.
    * @param {string} params.s_product A list of service add-ons keys(encoded as JSON string).
@@ -13495,7 +13523,9 @@
    * @param {number} params.i_index An index of the selected asset. `0` for booking of service or if asset is not on layout.
    * @param {number} params.id_gender_staff The ID of the staff member's gender. See {@link WlClient.AGenderSid}.
    * @param {boolean} params.is_back_to_back Determines whether multiple appointments are booked in back-to-back mode.
+   * @param {boolean} params.is_same_time `true` if the services of {@link WlClient#wlAppointmentBookScheduleDayTime} are booked at one tim...
    * @param {boolean} params.is_staff `true` if the request is made by staff member; in this case booking policy restrictions are ignored.
+   * @param {boolean} params.is_staff_same `true` if one staff member provides every service of {@link WlClient#wlAppointmentBookScheduleDay...
    * @param {boolean} params.is_tab_all `true` - search in all tabs.
    * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
    * @param {string} params.json_service_addon Keys of the selected add-ons of the appointment, in JSON.
@@ -13503,6 +13533,7 @@
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource The resource key to show which days are available for booking.
    * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
+   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key in the
    * @param {?string} [params.k_timezone] Key of timezone.
    * @param {string} params.s_appointment The staff key to show what days are available for booking.
    * @param {string} params.s_product A list of service add-ons keys(encoded as JSON string).
@@ -14905,6 +14936,25 @@
   };
 
   /**
+   * Returns the Progress Log measurements of the business.
+   *
+   * Returns every measurement of the business with its key, title, current and allowed units, current and allowed
+   * types, and its flags, active and inactive alike, sorted by the default order of the measurements. A measurement
+   * that the business has no row for yet gets its row created by this call, inactive and with the default unit
+   * and type, as the page of the measurements in the back office does. The user must be a staff member of the
+   * business with the privilege to manage the Progress Log.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business to list the measurements of.
+   * @returns {Promise<Object>} Response data.
+   *  `a_field` {Object[]} Every Progress Log measurement of the business, active and inactive, public a...
+   */
+  WlClient.prototype.wlMemberProgressFieldFieldList = function(params)
+  {
+    return this.request('/Wl/Member/Progress/Field/FieldList.json', params || {}, 'GET');
+  };
+
+  /**
    * Verifies client's progress log data.
    *
    * Marks all unverified progress log entries for the specified user and date as verified by the currently
@@ -15031,6 +15081,7 @@
    *  `is_book_open` {boolean} Whether to allow sign-ins to classes in progress.
    *  `is_book_optional` {boolean} `true` if clients are allowed to check-in without booking prior,
    *  `is_book_quick_app` {boolean} `true` if clients are allowed to sign in before session is started.,
+   *  `s_color` {string} Code of the background color of the attendance web app: a hex code without `#...
    *  `show_business_name` {boolean} `true` - show business name on attendance web app; `false` - do not show.
    *  `show_confirm_screen` {boolean} `true` - show confirm screen on attendance web app;
    *  `text_business_name` {string} Name of the business to display in the attendance web app.
@@ -15038,6 +15089,39 @@
   WlClient.prototype.wlReceptionRosterDesignReceptionRosterDesign = function(params)
   {
     return this.request('/Wl/Reception/Roster/Design/ReceptionRosterDesign.json', params || {}, 'GET');
+  };
+
+  /**
+   * Saves the settings of the Attendance Web App.
+   *
+   * The caller must be a staff member with the access to the skin of the business. A setting that is not sent keeps
+   * its stored value; the other settings of the business are not changed. The settings are checked as on the page
+   * of the Attendance Web App in the back office, and the first refused value stops the request. The result holds
+   * the settings as they are saved.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `a_image` {Object} Image that is displayed in the Attendance Web App, the same as {@link WlClien...
+   *  `hide_profile_images` {?boolean} Whether to hide the profile images of the clients.
+   *  `i_attendance_direct_delay` {?number} Number of seconds of inactivity before the automatic redirect. A positive num...
+   *  `i_book_open` {?number} Number of minutes for the client check-in window after a session has started.
+   *  `i_book_quick_app` {?number} Size of the look ahead window of the Attendance Web App, in the units of
+   *  `i_confirm_delay` {?number} Delay in seconds on the confirmation screen of the Attendance Web App before ...
+   *  `id_attendance_direct` {number} List of places to redirect user from attendance list after inactivity. See {@link WlClient.WlReceptionRosterDirectSid}.
+   *  `id_book_quick_app` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
+   *  `is_attend_free` {?boolean} Whether the clients are allowed to check in unpaid.
+   *  `is_book_open` {boolean} Whether the clients are allowed to check in to the sessions in progress.
+   *  `is_book_optional` {?boolean} Whether the clients are allowed to check in without a prior booking.
+   *  `is_book_quick_app` {boolean} Whether the clients are allowed to check in before a session has started, in ...
+   *  `s_color` {?string} Code of the background color of the Attendance Web App: a hex code without `#...
+   *  `show_business_name` {?boolean} Whether to show the name of the business in the Attendance Web App.
+   *  `show_confirm_screen` {?boolean} Whether to show the confirmation screen in the Attendance Web App.
+   *  `text_business_name` {?string} Name of the business to display in the Attendance Web App, 64 characters at m...
+   */
+  WlClient.prototype.wlReceptionRosterDesignReceptionRosterDesignEdit = function(params)
+  {
+    return this.request('/Wl/Reception/Roster/Design/ReceptionRosterDesignEdit.json', params || {}, 'POST');
   };
 
   /**
@@ -22723,20 +22807,20 @@
    * @enum {number}
    */
   WlClient.WlLogServiceLogServiceTypeEnum = Object.freeze({
-    /** An amount of money, always in the currency of the business. The value is a decimal string */
+    /** An amount of money, always in the currency of the business. The value is a decimal string, for example `10.00` */
     AMOUNT: 3,
     /** A boolean value */
     BOOL: 4,
-    /** A date without a time, always local. The value is a date in the MySQL format */
+    /** A date without a time, always local. The value is a date in the MySQL format, for example `2026-12-01` */
     DATE: 5,
-    /** A date and a time, always in UTC. The value is a date and a time in the MySQL format */
+    /** A date and a time, always in UTC. The value is a date and a time in the MySQL format, for example */
     DATETIME: 6,
-    /** A list of plain strings */
-    TEXT_LIST: 7,
-    /** A number. The value is a numeric string */
+    /** A number. The value is a numeric string, for example `5` */
     NUMBER: 2,
     /** A text. Any other value is sent as a text */
     TEXT: 1,
+    /** A list of plain strings */
+    TEXT_LIST: 7,
   });
 
   /**
@@ -23367,6 +23451,8 @@
    * @enum {number}
    */
   WlClient.WlDiscountDiscountRuleSid = Object.freeze({
+    /** Discount of the service bundle a service is booked as a part of */
+    BUNDLE: 7,
     /** Discount for catalog cart */
     CART: 5,
     /** Discount by discount code */
