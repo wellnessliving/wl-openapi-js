@@ -8136,7 +8136,7 @@ export interface WlQuizQuizElement72GetResponse {
     /** Number of responses for specific quiz. */
     i_responses: number;
     /** Quiz active status. */
-    is_active: boolean;
+    is_active: boolean | null;
     /** `true` if quiz is imported, `false` otherwise. */
     is_imported: boolean;
     /** Whether form can be edited by franchisee. */
@@ -8144,9 +8144,9 @@ export interface WlQuizQuizElement72GetResponse {
     /** Business type key. Used only for forms in the system business. */
     k_business_type: string | null;
     /** Whether to show numbering of the form elements that supports numbering. */
-    show_numbering: boolean;
+    show_numbering: boolean | null;
     /** Quiz form title. */
-    text_title: string;
+    text_title: string | null;
     /** URL of the page of the global form submission notification, which the custom confirmation of the ... */
     url_notification: string;
     /** Direct URL to quiz. */
@@ -8642,7 +8642,7 @@ export interface WlQuizQuizElementGetResponse {
     /** Number of responses for specific quiz. */
     i_responses: number;
     /** Quiz active status. */
-    is_active: boolean;
+    is_active: boolean | null;
     /** `true` if quiz is imported, `false` otherwise. */
     is_imported: boolean;
     /** Whether form can be edited by franchisee. */
@@ -8650,9 +8650,9 @@ export interface WlQuizQuizElementGetResponse {
     /** Business type key. Used only for forms in the system business. */
     k_business_type: string | null;
     /** Whether to show numbering of the form elements that supports numbering. */
-    show_numbering: boolean;
+    show_numbering: boolean | null;
     /** Quiz form title. */
-    text_title: string;
+    text_title: string | null;
     /** Direct URL to quiz. */
     url_quiz: string;
     /** Kiosk direct URL to quiz. */
@@ -16028,6 +16028,46 @@ export interface WlBusinessWaiverWaiverResponse {
     /** URL to the waiver page. */
     url_waiver: string;
 }
+export interface WlBusinessWaiverWaiverSettingGetParams {
+    /** Key of the business. */
+    k_business: string;
+}
+export interface WlBusinessWaiverWaiverSettingGetResponse {
+    /** Number of the current signed waivers of the business: the waivers that the clients signed for the... */
+    i_agree_current: number;
+    /** Age up to which a client may sign the waiver on behalf of a minor linked to the account, from 1 t... */
+    i_contract_minor_age: number | null;
+    /** Whether the waiver is on: the clients sign it upon registration, or only when they book a service... */
+    is_contract: boolean | null;
+    /** Whether the clients sign the waiver only when they book a service, and not upon registration. */
+    is_contract_book_only: boolean | null;
+    /** Whether a client may sign the waiver on behalf of a minor linked to the account, up to the age */
+    is_contract_minor: boolean | null;
+    /** Text of the waiver in the current language, in the markup of the visual editor. */
+    xml_contract: string | null;
+    /** Instructions shown to the clients with the waiver, in the markup of the visual editor. */
+    xml_description: string | null;
+}
+export interface WlBusinessWaiverWaiverSettingPostParams {
+    /** Key of the business. */
+    k_business: string;
+}
+export interface WlBusinessWaiverWaiverSettingPostResponse {
+    /** Number of the current signed waivers of the business: the waivers that the clients signed for the... */
+    i_agree_current: number;
+    /** Age up to which a client may sign the waiver on behalf of a minor linked to the account, from 1 t... */
+    i_contract_minor_age: number | null;
+    /** Whether the waiver is on: the clients sign it upon registration, or only when they book a service... */
+    is_contract: boolean | null;
+    /** Whether the clients sign the waiver only when they book a service, and not upon registration. */
+    is_contract_book_only: boolean | null;
+    /** Whether a client may sign the waiver on behalf of a minor linked to the account, up to the age */
+    is_contract_minor: boolean | null;
+    /** Text of the waiver in the current language, in the markup of the visual editor. */
+    xml_contract: string | null;
+    /** Instructions shown to the clients with the waiver, in the markup of the visual editor. */
+    xml_description: string | null;
+}
 export interface WlBusinessSearchBusinessSearchUserParams {
     /** If `true`, the return only active customers, `false` - all business. */
     is_customer: boolean;
@@ -19067,6 +19107,19 @@ export interface WlClassesClassViewElementResponse {
         /** The URL link to the item image. */
         url_image: string;
     }>;
+}
+export interface WlClassesTabClassTabDeleteParams {
+    /** Class tab key. */
+    k_class_tab?: string | null;
+}
+export type WlClassesTabClassTabDeleteResponse = Record<string, unknown>;
+export interface WlClassesTabClassTabPostParams {
+    /** Class tab key. */
+    k_class_tab?: string | null;
+}
+export interface WlClassesTabClassTabPostResponse {
+    /** Class tab key. */
+    k_class_tab: string | null;
 }
 export interface WlClassesTabTabOrderParams {
     /** The business key. */
@@ -33743,6 +33796,49 @@ export interface WlRewardActionCategoryListCategoryListResponse {
         s_title: string;
     };
 }
+export interface WlRewardActionActionListActionListParams {
+    /** Key of the business whose reward rules are listed. */
+    k_business?: string | null;
+}
+export interface WlRewardActionActionListActionListResponse {
+    /** The reward rules of the business, in the order of the staff page of the rewards. */
+    a_reward_action: Array<{
+        /** Keys of the purchase options that earn the points of a rule of the type */
+        a_promotion: Array<string>;
+        /** The maximum number of points that a client may earn by the rule in the period `id_cap`. */
+        i_cap: number | null;
+        /** How many times the action is to be done to earn the points. */
+        i_count: number;
+        /** The number of points that the rule gives. `0` is a valid value: such a rule is listed too. */
+        i_score: number;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_cap: ADurationSid;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_duration: ADurationSid;
+        /** Types of reward actions. @see RsRewardScoreSid */
+        id_reward_score: RsRewardScoreSid;
+        /** `true` if the rule gives account credits, `false` if it gives points. */
+        is_account_credit: boolean;
+        /** `true` if the rule gives the points every time a purchase option of the referred client auto-renews, */
+        is_auto_renewal: boolean;
+        /** `true` if clients see the rule and may report that they have done its action, `false` if only the... */
+        is_public: boolean;
+        /** The class or the event of a rule of the type {@link RsRewardScoreSid} or */
+        k_class: string | null;
+        /** The purchase option of a rule of the type {@link RsRewardScoreSid}. `null` if the rule */
+        k_promotion: string | null;
+        /** The key of the rule. */
+        k_reward_action: string;
+        /** The category of the business that holds the rule. `null` if the rule is in the default category o... */
+        k_reward_action_category: string | null;
+        /** The appointment type of a rule of the type {@link RsRewardScoreSid}. `null` if the */
+        k_service: string | null;
+        /** The product of a rule of the type {@link RsRewardScoreSid}. `null` if the rule is of */
+        k_shop_product: string | null;
+        /** The title of the rule, as the staff typed it. `null` if the rule has no title of its own: the rul... */
+        s_title: string | null;
+    }>;
+}
 export interface WlRewardBoardBoardListListParams {
     /** Business to show information for. */
     k_business: string;
@@ -35724,6 +35820,70 @@ export interface WlBusinessAccountSubscriptionAchieveAchieveSubscriptionResponse
     /** If Achieve app has white label subscription plan is `true`, otherwise (free, professional) - `fal... */
     is_white_label: boolean;
 }
+export interface WlBusinessConfigEditStoreSettingStoreSettingGetParams {
+    /** Key of the business. */
+    k_business: string;
+}
+export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
+    /** The card types that the business accepts. Each is one of {@link ACardSystemSid} constants. */
+    a_card_system: Array<ACardSystemSid | null> | null;
+    /** The standard payment methods that the business accepts. Each is one of {@link RsPayMethodSid} con... */
+    a_pay_method: Array<RsPayMethodSid | null> | null;
+    /** The preset tip percentages that are offered at checkout, for example `15.00`. */
+    a_tip_percent: Array<string> | null;
+    /** String identifiers for tax type. @see RsCommissionTypeSid */
+    id_commission_type: RsCommissionTypeSid;
+    /** String identifiers for tax type. @see RsCommissionTypeSid */
+    id_commission_type_ach: RsCommissionTypeSid;
+    /** Whether a surcharge is added to credit card payments. */
+    is_apply_surcharge: boolean | null;
+    /** Whether a surcharge is added to ACH payments. */
+    is_apply_surcharge_ach: boolean | null;
+    /** Whether the business accepts tips at checkout. */
+    is_tip: boolean | null;
+    /** Whether the "No tip" option is offered at checkout. */
+    is_tip_no: boolean | null;
+    /** Whether the preset tip percentages ({@link WlBusinessConfigEditStoreSettingStoreSettingGetRespons... */
+    is_tip_predefine: boolean | null;
+    /** Whether the client must sign after selecting a tip. */
+    is_tip_sign: boolean | null;
+    /** The surcharge of credit card payments: the amount for the type {@link RsCommissionTypeSid}, or the */
+    m_surcharge: string | null;
+    /** The surcharge of ACH payments: the amount for the type {@link RsCommissionTypeSid}, or the percen... */
+    m_surcharge_ach: string | null;
+}
+export interface WlBusinessConfigEditStoreSettingStoreSettingPostParams {
+    /** Key of the business. */
+    k_business: string;
+}
+export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
+    /** The card types that the business accepts. Each is one of {@link ACardSystemSid} constants. */
+    a_card_system: Array<ACardSystemSid | null> | null;
+    /** The standard payment methods that the business accepts. Each is one of {@link RsPayMethodSid} con... */
+    a_pay_method: Array<RsPayMethodSid | null> | null;
+    /** The preset tip percentages that are offered at checkout, for example `15.00`. */
+    a_tip_percent: Array<string> | null;
+    /** String identifiers for tax type. @see RsCommissionTypeSid */
+    id_commission_type: RsCommissionTypeSid;
+    /** String identifiers for tax type. @see RsCommissionTypeSid */
+    id_commission_type_ach: RsCommissionTypeSid;
+    /** Whether a surcharge is added to credit card payments. */
+    is_apply_surcharge: boolean | null;
+    /** Whether a surcharge is added to ACH payments. */
+    is_apply_surcharge_ach: boolean | null;
+    /** Whether the business accepts tips at checkout. */
+    is_tip: boolean | null;
+    /** Whether the "No tip" option is offered at checkout. */
+    is_tip_no: boolean | null;
+    /** Whether the preset tip percentages ({@link WlBusinessConfigEditStoreSettingStoreSettingGetRespons... */
+    is_tip_predefine: boolean | null;
+    /** Whether the client must sign after selecting a tip. */
+    is_tip_sign: boolean | null;
+    /** The surcharge of credit card payments: the amount for the type {@link RsCommissionTypeSid}, or the */
+    m_surcharge: string | null;
+    /** The surcharge of ACH payments: the amount for the type {@link RsCommissionTypeSid}, or the percen... */
+    m_surcharge_ach: string | null;
+}
 export interface WlScheduleScheduleListStaffAppFilterScheduleListFilterParams {
     /** Business key. */
     k_business: string;
@@ -37236,9 +37396,23 @@ export declare class WlBusinessConfigOptionNamespace {
     /** Returns config option values for specified business. */
     businessConfigOption(params?: WlBusinessConfigOptionBusinessConfigOptionParams): Promise<WlBusinessConfigOptionBusinessConfigOptionResponse>;
 }
+export declare class WlBusinessConfigEditStoreSettingNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Returns the payment settings of the store of a business. */
+    storeSettingGet(params?: WlBusinessConfigEditStoreSettingStoreSettingGetParams): Promise<WlBusinessConfigEditStoreSettingStoreSettingGetResponse>;
+    /** Saves the payment settings of the store of a business. */
+    storeSettingPost(params?: WlBusinessConfigEditStoreSettingStoreSettingPostParams): Promise<WlBusinessConfigEditStoreSettingStoreSettingPostResponse>;
+}
+export declare class WlBusinessConfigEditNamespace {
+    private readonly _client;
+    readonly storeSetting: WlBusinessConfigEditStoreSettingNamespace;
+    constructor(_client: WlClient);
+}
 export declare class WlBusinessConfigNamespace {
     private readonly _client;
     readonly option: WlBusinessConfigOptionNamespace;
+    readonly edit: WlBusinessConfigEditNamespace;
     constructor(_client: WlClient);
     /** Gets information about a business config. */
     businessConfig(params?: WlBusinessConfigBusinessConfigParams): Promise<WlBusinessConfigBusinessConfigResponse>;
@@ -37248,6 +37422,10 @@ export declare class WlBusinessWaiverNamespace {
     constructor(_client: WlClient);
     /** Returns the business waiver text rendered as HTML with user-specific variables substituted. */
     waiver(params?: WlBusinessWaiverWaiverParams): Promise<WlBusinessWaiverWaiverResponse>;
+    /** Returns the online waiver of a business. */
+    waiverSettingGet(params?: WlBusinessWaiverWaiverSettingGetParams): Promise<WlBusinessWaiverWaiverSettingGetResponse>;
+    /** Saves the online waiver of a business. */
+    waiverSettingPost(params?: WlBusinessWaiverWaiverSettingPostParams): Promise<WlBusinessWaiverWaiverSettingPostResponse>;
 }
 export declare class WlBusinessSearchNamespace {
     private readonly _client;
@@ -38768,6 +38946,10 @@ export declare class WlClassesClassViewNamespace {
 export declare class WlClassesTabNamespace {
     private readonly _client;
     constructor(_client: WlClient);
+    /** Hides the tab. */
+    classTabDelete(params?: WlClassesTabClassTabDeleteParams): Promise<WlClassesTabClassTabDeleteResponse>;
+    /** Edits or creates new tab. */
+    classTabPost(params?: WlClassesTabClassTabPostParams): Promise<WlClassesTabClassTabPostResponse>;
     /** Sets the order of the Book Now tabs of a business. */
     tabOrder(params?: WlClassesTabTabOrderParams): Promise<WlClassesTabTabOrderResponse>;
 }
@@ -39342,9 +39524,16 @@ export declare class WlRewardActionCategoryListNamespace {
     /** Retrieves all reward action categories for business specified in {@link WlRewardActionCategoryListNamespace#categoryList}. */
     categoryList(params?: WlRewardActionCategoryListCategoryListParams): Promise<WlRewardActionCategoryListCategoryListResponse>;
 }
+export declare class WlRewardActionActionListNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Retrieves the reward rules of the business with their settings. */
+    actionList(params?: WlRewardActionActionListActionListParams): Promise<WlRewardActionActionListActionListResponse>;
+}
 export declare class WlRewardActionNamespace {
     private readonly _client;
     readonly categoryList: WlRewardActionCategoryListNamespace;
+    readonly actionList: WlRewardActionActionListNamespace;
     constructor(_client: WlClient);
     /** Retrieves a list of available reward actions. */
     action(params?: WlRewardActionActionParams): Promise<WlRewardActionActionResponse>;

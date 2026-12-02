@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261202110310
+ * Spec version: 1.1.20261202120345
  * Build date:   2026-12-02
- * Endpoints:    763
+ * Endpoints:    770
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261202110310';
+  WlClient.SPEC_VERSION = '1.1.20261202120345';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (763 total)
+  // Generated API methods (770 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -1086,12 +1086,12 @@
    *  `a_setting` {Object} Quiz settings.
    *  `can_amend` {boolean} Whether user has privileges to amend form.
    *  `i_responses` {number} Number of responses for specific quiz.
-   *  `is_active` {boolean} Quiz active status.
+   *  `is_active` {?boolean} Quiz active status.
    *  `is_imported` {boolean} `true` if quiz is imported, `false` otherwise.
    *  `is_prevent_franchisee` {boolean} Whether form can be edited by franchisee.
    *  `k_business_type` {?string} Business type key. Used only for forms in the system business.
-   *  `show_numbering` {boolean} Whether to show numbering of the form elements that supports numbering.
-   *  `text_title` {string} Quiz form title.
+   *  `show_numbering` {?boolean} Whether to show numbering of the form elements that supports numbering.
+   *  `text_title` {?string} Quiz form title.
    *  `url_notification` {string} URL of the page of the global form submission notification, which the custom ...
    *  `url_quiz` {string} Direct URL to quiz.
    *  `url_quiz_kiosk` {string} Kiosk direct URL to quiz.
@@ -1180,12 +1180,12 @@
    *  `a_setting` {Object} Quiz settings.
    *  `can_amend` {boolean} Whether user has privileges to amend form.
    *  `i_responses` {number} Number of responses for specific quiz.
-   *  `is_active` {boolean} Quiz active status.
+   *  `is_active` {?boolean} Quiz active status.
    *  `is_imported` {boolean} `true` if quiz is imported, `false` otherwise.
    *  `is_prevent_franchisee` {boolean} Whether form can be edited by franchisee.
    *  `k_business_type` {?string} Business type key. Used only for forms in the system business.
-   *  `show_numbering` {boolean} Whether to show numbering of the form elements that supports numbering.
-   *  `text_title` {string} Quiz form title.
+   *  `show_numbering` {?boolean} Whether to show numbering of the form elements that supports numbering.
+   *  `text_title` {?string} Quiz form title.
    *  `url_quiz` {string} Direct URL to quiz.
    *  `url_quiz_kiosk` {string} Kiosk direct URL to quiz.
    */
@@ -5554,6 +5554,52 @@
   };
 
   /**
+   * Returns the online waiver of a business.
+   *
+   * Returns the rules of signing the waiver, its text in the current language, the instructions shown with it, and
+   * the number of the clients who signed the saved text. A franchisee whose franchisor makes the clients sign one
+   * waiver across all the locations gets the waiver of the franchisor.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `i_agree_current` {number} Number of the current signed waivers of the business: the waivers that the cl...
+   *  `i_contract_minor_age` {?number} Age up to which a client may sign the waiver on behalf of a minor linked to t...
+   *  `is_contract` {?boolean} Whether the waiver is on: the clients sign it upon registration, or only when...
+   *  `is_contract_book_only` {?boolean} Whether the clients sign the waiver only when they book a service, and not up...
+   *  `is_contract_minor` {?boolean} Whether a client may sign the waiver on behalf of a minor linked to the accou...
+   *  `xml_contract` {?string} Text of the waiver in the current language, in the markup of the visual editor.
+   *  `xml_description` {?string} Instructions shown to the clients with the waiver, in the markup of the visua...
+   */
+  WlClient.prototype.wlBusinessWaiverWaiverSettingGet = function(params)
+  {
+    return this.request('/Wl/Business/Waiver/WaiverSetting.json', params || {}, 'GET');
+  };
+
+  /**
+   * Saves the online waiver of a business.
+   *
+   * Saves only the fields that are sent: a field that is not sent keeps its value. Nothing is saved if a sent field
+   * is invalid. A new text of the waiver makes the current signed waivers old, so that the clients sign the new
+   * text; the same text, or a text that is not sent, keeps them. Returns the saved values, as the GET request does.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `i_agree_current` {number} Number of the current signed waivers of the business: the waivers that the cl...
+   *  `i_contract_minor_age` {?number} Age up to which a client may sign the waiver on behalf of a minor linked to t...
+   *  `is_contract` {?boolean} Whether the waiver is on: the clients sign it upon registration, or only when...
+   *  `is_contract_book_only` {?boolean} Whether the clients sign the waiver only when they book a service, and not up...
+   *  `is_contract_minor` {?boolean} Whether a client may sign the waiver on behalf of a minor linked to the accou...
+   *  `xml_contract` {?string} Text of the waiver in the current language, in the markup of the visual editor.
+   *  `xml_description` {?string} Instructions shown to the clients with the waiver, in the markup of the visua...
+   */
+  WlClient.prototype.wlBusinessWaiverWaiverSettingPost = function(params)
+  {
+    return this.request('/Wl/Business/Waiver/WaiverSetting.json', params || {}, 'POST');
+  };
+
+  /**
    * Searches for businesses by name and email address and returns matching business keys.
    *
    * Used to locate a specific business for a given client, for example during a password reset or
@@ -6887,6 +6933,37 @@
   WlClient.prototype.wlClassesClassViewElement = function(params)
   {
     return this.request('/Wl/Classes/ClassView/Element.json', params || {}, 'GET');
+  };
+
+  /**
+   * Hides the tab.
+   *
+   * Hides the tab of the business, so that the Book Now page does not show it any more. A default tab can not be
+   * hidden. The user must have the privilege to edit tabs of the business.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {?string} [params.k_class_tab] Class tab key.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlClassesTabClassTabDelete = function(params)
+  {
+    return this.request('/Wl/Classes/Tab/ClassTab.json', params || {}, 'DELETE');
+  };
+
+  /**
+   * Edits or creates new tab.
+   *
+   * Creates a tab of the Book Now page of the business, or edits the tab given in `k_class_tab`. An appointment tab
+   * and an asset tab may show one category only. The user must have the privilege to edit tabs of the business.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {?string} [params.k_class_tab] Class tab key.
+   * @returns {Promise<Object>} Response data.
+   *  `k_class_tab` {?string} Class tab key.
+   */
+  WlClient.prototype.wlClassesTabClassTabPost = function(params)
+  {
+    return this.request('/Wl/Classes/Tab/ClassTab.json', params || {}, 'POST');
   };
 
   /**
@@ -15011,6 +15088,24 @@
   };
 
   /**
+   * Retrieves the reward rules of the business with their settings.
+   *
+   * Lists the rules that the staff page of the rewards shows: a removed rule, a rule of a type that is hidden or
+   * whose service is turned off in the business, and a rule of a type without a default category that lies in no
+   * category of the business are left out. Rules with `0` points are listed. The list does not depend on whether the
+   * reward program of the business is turned on. Requires the privilege to manage the reward points.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {?string} [params.k_business] Key of the business whose reward rules are listed.
+   * @returns {Promise<Object>} Response data.
+   *  `a_reward_action` {Object[]} The reward rules of the business, in the order of the staff page of the rewards.
+   */
+  WlClient.prototype.wlRewardActionActionListActionList = function(params)
+  {
+    return this.request('/Wl/Reward/Action/ActionList/ActionList.json', params || {}, 'GET');
+  };
+
+  /**
    * Retrieves all reward boards for business specified in {@link WlClient#wlRewardBoardBoardListList}.
    *
    * Returns the list of reward boards available to the given user in the business, including board key and title,
@@ -15099,7 +15194,8 @@
   /**
    * Removes groups.
    *
-   * Deletes specified groups and associated search templates.
+   * Deletes specified groups and associated search templates, deletes the related groups on Brivo and writes the
+   * removal of each group into the group log. Requires the privilege to manage client groups.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business The business key.
@@ -15134,6 +15230,7 @@
    *
    * Saves the display order of member groups for the business using the positions supplied in
    * `$a_member_group_order`, verifying that all specified group keys belong to the business before writing.
+   * Requires the privilege to manage client groups.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business The business key.
@@ -16411,6 +16508,64 @@
   WlClient.prototype.wlBusinessAccountSubscriptionAchieveAchieveSubscription = function(params)
   {
     return this.request('/Wl/Business/Account/Subscription/Achieve/AchieveSubscription.json', params || {}, 'GET');
+  };
+
+  /**
+   * Returns the payment settings of the store of a business.
+   *
+   * Returns the accepted standard payment methods, the accepted card types, the settings of the tips with the preset
+   * tip percentages, and the surcharges of credit card and ACH payments. A business that has not chosen its payment
+   * methods gets the default ones.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `a_card_system` {??number[]} The card types that the business accepts. Each is one of {@link WlClient.ACar...
+   *  `a_pay_method` {??number[]} The standard payment methods that the business accepts. Each is one of {@link...
+   *  `a_tip_percent` {?string[]} The preset tip percentages that are offered at checkout, for example `15.00`.
+   *  `id_commission_type` {number} String identifiers for tax type. See {@link WlClient.RsCommissionTypeSid}.
+   *  `id_commission_type_ach` {number} String identifiers for tax type. See {@link WlClient.RsCommissionTypeSid}.
+   *  `is_apply_surcharge` {?boolean} Whether a surcharge is added to credit card payments.
+   *  `is_apply_surcharge_ach` {?boolean} Whether a surcharge is added to ACH payments.
+   *  `is_tip` {?boolean} Whether the business accepts tips at checkout.
+   *  `is_tip_no` {?boolean} Whether the "No tip" option is offered at checkout.
+   *  `is_tip_predefine` {?boolean} Whether the preset tip percentages ({@link WlClient#wlBusinessConfigEditStore...
+   *  `is_tip_sign` {?boolean} Whether the client must sign after selecting a tip.
+   *  `m_surcharge` {?string} The surcharge of credit card payments: the amount for the type {@link WlClien...
+   *  `m_surcharge_ach` {?string} The surcharge of ACH payments: the amount for the type {@link WlClient.RsComm...
+   */
+  WlClient.prototype.wlBusinessConfigEditStoreSettingStoreSettingGet = function(params)
+  {
+    return this.request('/Wl/Business/Config/Edit/StoreSetting/StoreSetting.json', params || {}, 'GET');
+  };
+
+  /**
+   * Saves the payment settings of the store of a business.
+   *
+   * Saves only the fields that are sent: a field that is not sent keeps its value. Nothing is saved if any of the
+   * sent fields is invalid. A sent list replaces the saved one. The change is written to the log of the store
+   * settings. Returns the saved settings, as the GET request does.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `a_card_system` {??number[]} The card types that the business accepts. Each is one of {@link WlClient.ACar...
+   *  `a_pay_method` {??number[]} The standard payment methods that the business accepts. Each is one of {@link...
+   *  `a_tip_percent` {?string[]} The preset tip percentages that are offered at checkout, for example `15.00`.
+   *  `id_commission_type` {number} String identifiers for tax type. See {@link WlClient.RsCommissionTypeSid}.
+   *  `id_commission_type_ach` {number} String identifiers for tax type. See {@link WlClient.RsCommissionTypeSid}.
+   *  `is_apply_surcharge` {?boolean} Whether a surcharge is added to credit card payments.
+   *  `is_apply_surcharge_ach` {?boolean} Whether a surcharge is added to ACH payments.
+   *  `is_tip` {?boolean} Whether the business accepts tips at checkout.
+   *  `is_tip_no` {?boolean} Whether the "No tip" option is offered at checkout.
+   *  `is_tip_predefine` {?boolean} Whether the preset tip percentages ({@link WlClient#wlBusinessConfigEditStore...
+   *  `is_tip_sign` {?boolean} Whether the client must sign after selecting a tip.
+   *  `m_surcharge` {?string} The surcharge of credit card payments: the amount for the type {@link WlClien...
+   *  `m_surcharge_ach` {?string} The surcharge of ACH payments: the amount for the type {@link WlClient.RsComm...
+   */
+  WlClient.prototype.wlBusinessConfigEditStoreSettingStoreSettingPost = function(params)
+  {
+    return this.request('/Wl/Business/Config/Edit/StoreSetting/StoreSetting.json', params || {}, 'POST');
   };
 
   /**

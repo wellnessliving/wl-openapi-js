@@ -1,8 +1,8 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261202110310
+// OpenAPI spec version: 1.1.20261202120345
 // Build date: 2026-12-02
-// Endpoints: 763
+// Endpoints: 770
 // Enums: 251
 export class WlApiError extends Error {
     constructor(status, body) {
@@ -8276,10 +8276,30 @@ export class WlBusinessConfigOptionNamespace {
         return this._client._request('/Wl/Business/Config/Option/BusinessConfigOption.json', params, 'GET');
     }
 }
+export class WlBusinessConfigEditStoreSettingNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Returns the payment settings of the store of a business. */
+    storeSettingGet(params) {
+        return this._client._request('/Wl/Business/Config/Edit/StoreSetting/StoreSetting.json', params, 'GET');
+    }
+    /** Saves the payment settings of the store of a business. */
+    storeSettingPost(params) {
+        return this._client._request('/Wl/Business/Config/Edit/StoreSetting/StoreSetting.json', params, 'POST');
+    }
+}
+export class WlBusinessConfigEditNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.storeSetting = new WlBusinessConfigEditStoreSettingNamespace(this._client);
+    }
+}
 export class WlBusinessConfigNamespace {
     constructor(_client) {
         this._client = _client;
         this.option = new WlBusinessConfigOptionNamespace(this._client);
+        this.edit = new WlBusinessConfigEditNamespace(this._client);
     }
     /** Gets information about a business config. */
     businessConfig(params) {
@@ -8293,6 +8313,14 @@ export class WlBusinessWaiverNamespace {
     /** Returns the business waiver text rendered as HTML with user-specific variables substituted. */
     waiver(params) {
         return this._client._request('/Wl/Business/Waiver/Waiver.json', params, 'GET');
+    }
+    /** Returns the online waiver of a business. */
+    waiverSettingGet(params) {
+        return this._client._request('/Wl/Business/Waiver/WaiverSetting.json', params, 'GET');
+    }
+    /** Saves the online waiver of a business. */
+    waiverSettingPost(params) {
+        return this._client._request('/Wl/Business/Waiver/WaiverSetting.json', params, 'POST');
     }
 }
 export class WlBusinessSearchNamespace {
@@ -10630,6 +10658,14 @@ export class WlClassesTabNamespace {
     constructor(_client) {
         this._client = _client;
     }
+    /** Hides the tab. */
+    classTabDelete(params) {
+        return this._client._request('/Wl/Classes/Tab/ClassTab.json', params, 'DELETE');
+    }
+    /** Edits or creates new tab. */
+    classTabPost(params) {
+        return this._client._request('/Wl/Classes/Tab/ClassTab.json', params, 'POST');
+    }
     /** Sets the order of the Book Now tabs of a business. */
     tabOrder(params) {
         return this._client._request('/Wl/Classes/Tab/TabOrder.json', params, 'POST');
@@ -11502,10 +11538,20 @@ export class WlRewardActionCategoryListNamespace {
         return this._client._request('/Wl/Reward/Action/CategoryList/CategoryList.json', params, 'GET');
     }
 }
+export class WlRewardActionActionListNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Retrieves the reward rules of the business with their settings. */
+    actionList(params) {
+        return this._client._request('/Wl/Reward/Action/ActionList/ActionList.json', params, 'GET');
+    }
+}
 export class WlRewardActionNamespace {
     constructor(_client) {
         this._client = _client;
         this.categoryList = new WlRewardActionCategoryListNamespace(this._client);
+        this.actionList = new WlRewardActionActionListNamespace(this._client);
     }
     /** Retrieves a list of available reward actions. */
     action(params) {
