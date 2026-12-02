@@ -1,7 +1,7 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261201124048
- * Build date:   2026-12-01
+ * Spec version: 1.1.20261201185847
+ * Build date:   2026-12-02
  * Endpoints:    712
  *
  * Auto-generated from:
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261201124048';
+  WlClient.SPEC_VERSION = '1.1.20261201185847';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (712 total)
@@ -3005,6 +3005,9 @@
    * and the challenge issued by `get()`, then signs the credential's owner
    * in the same way a successful password login would. Fails if the caller is already signed in,
    * the credential is unknown or revoked, or the assertion does not verify.
+   * 
+   * The order of the checks: the credential (`credential-nx`), the configuration (`passkey-disable`), the assertion
+   * ...
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
