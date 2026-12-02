@@ -2893,6 +2893,15 @@ export declare enum WlLoginMemberVaccinationStatusVaccinationStatusSid {
     /** Unknown */
     UNKNOWN = 4
 }
+/** Status of the contract of a ticket order: the decision on the terms and conditions of the event that the order was */
+export declare enum WlTicketTicketContractStatusEnum {
+    /** The buyer agreed to the terms and conditions of the event */
+    AGREE = 1,
+    /** The event had no terms and conditions when the order was sold, so there was nothing to agree to */
+    NOT_REQUIRED = 3,
+    /** The staff member who made the sale skipped the terms and conditions of the event */
+    SKIP = 2
+}
 /** List of class tab objects. */
 export declare enum WlClassesTabTabSid {
     /** Enrolments */
@@ -7459,6 +7468,8 @@ export interface WlTicketTicketListResponse {
             /** Name of the ticket type. */
             text_title: string;
         };
+        /** Time of the decision on the contract, in the local time of the location like `dtl_purchase`, MySQL */
+        dtl_contract: string | null;
         /** Time when the order was bought, in the local time of the location, MySQL format. */
         dtl_purchase: string;
         /** `true` if the buyer agreed to the terms and conditions of the event. `false` if the terms were sk... */
@@ -7467,6 +7478,8 @@ export interface WlTicketTicketListResponse {
         i_attend: number;
         /** Number of tickets in the order, cancelled ones included. */
         i_ticket: number;
+        /** Status of the contract of a ticket order: the decision on the terms and conditions of the event t... @see WlTicketTicketContractStatusEnum */
+        id_contract_status: WlTicketTicketContractStatusEnum;
         /** `true` if the buyer has an email address on file. `false` for a guest. */
         is_email: boolean;
         /** `true` if the order was bought by a guest, who has no profile. In this case `text_name` is the na... */
@@ -7485,10 +7498,14 @@ export interface WlTicketTicketListResponse {
         m_tax: string;
         /** Total paid for the tickets of the order after discounts and with taxes, net of refunds, with the ... */
         m_total: string;
+        /** Full name of the staff member who skipped the contract, see `uid_contract_skip`. The name is read... */
+        text_contract_skip_staff: string | null;
         /** Full name of the buyer. For a guest, the name given at the time of the order. Empty if a guest gave */
         text_name: string;
         /** Key of the buyer, for the link to the profile. `null` for a guest. */
         uid: string | null;
+        /** Key of the staff member who skipped the contract: the user who was signed in at the sale. `null` ... */
+        uid_contract_skip: string | null;
         /** Link to the PDF file with the tickets of the order for the event of the list, not for its other i... */
         url_pdf: string;
         /** Link to the page with the tickets of the order for the event of the list, not for its other insta... */
@@ -7549,6 +7566,10 @@ export interface WlTicketTicketListResponse {
         /** Name of the ticket type. */
         text_title: string;
     }>;
+    /** Whether the current user may refund a purchase in the business, by the same check as the refund p... */
+    can_refund: boolean;
+    /** Whether the current user may sell in the store of the business for staff, where tickets of the se... */
+    can_sell: boolean;
     /** End of the session, in the local time of the location, MySQL format. */
     dtl_end: string;
     /** Start of the session, in the local time of the location, MySQL format. */
@@ -7561,7 +7582,7 @@ export interface WlTicketTicketListResponse {
     i_sold: number;
     /** Whether the session has ended. */
     is_past: boolean;
-    /** Whether the current staff member can see the sales report. Money fields are always returned, the ... */
+    /** Whether the current user can see the sales report, by the same check as the page of the sales rep... */
     is_sales_report: boolean;
     /** Whether tickets of the session can still be sold: there are free seats, and the session has not e... */
     is_sell: boolean;
@@ -7628,6 +7649,28 @@ export interface WlTicketTicketUndoResponse {
     i_attend: number;
     /** Number of the tickets sold for the session: not cancelled ones, including those whose holders hav... */
     i_sold: number;
+}
+export interface WlTicketTicketContractParams {
+    /** Business key. */
+    k_business: string;
+    /** Key of the class period of the session that the check-in list is open for. */
+    k_class_period: string;
+    /** Number of the order: key of the purchase the tickets were bought with, the same as `k_purchase` of */
+    k_purchase: string;
+}
+export interface WlTicketTicketContractResponse {
+    /** Time of the decision on the contract, in the local time of the location of the session, MySQL for... */
+    dtl_contract: string | null;
+    /** Text of the contract that the order was sold with, ready for the output to a page. */
+    html_contract: string | null;
+    /** Status of the contract of a ticket order: the decision on the terms and conditions of the event t... @see WlTicketTicketContractStatusEnum */
+    id_contract_status: WlTicketTicketContractStatusEnum;
+    /** Full name of the staff member who skipped the contract: the user who was signed in at the sale. */
+    text_contract_skip_staff: string | null;
+    /** Number of the order, the same as {@link WlTicketNamespace#ticketContract}. */
+    text_order_number: string;
+    /** Name of the event, with no date in it. The current name of the event, not the one at the sale. `n... */
+    text_title: string | null;
 }
 export interface WlScheduleScheduleAvailableDateParams {
     /** Class keys to filter. */
@@ -16578,6 +16621,8 @@ export interface WlLoginMemberLoginMemberPostResponse {
     dt_member: string;
 }
 export interface WlLoginMailMailUseParams {
+    /** Whether to check the use of the email address by any account of `WellnessLiving` instead of the m... */
+    is_any_business: boolean;
     /** The business for which the email address search is being performed. */
     k_business: string;
     /** The email address to check for. */
@@ -16585,7 +16630,9 @@ export interface WlLoginMailMailUseParams {
 }
 export interface WlLoginMailMailUseResponse {
     /** If `true`, the user with the specified email address exists in specified business. Otherwise, thi... */
-    is_exists: boolean;
+    is_exists: boolean | null;
+    /** Whether the email address is used by an account of `WellnessLiving` that is not a virtual user, i... */
+    is_use: boolean | null;
     /** Key of the user who using email within the business. */
     uid_use: string | null;
 }
@@ -32702,6 +32749,8 @@ export interface WlPassportLoginEnterPassportOtpGetParams {
     k_business: string;
     /** Priority of delivery. */
     text_delivery_priority: string;
+    /** Email of an existing account, to use instead of {@link WlPassportLoginEnterNamespace#passportOtpG... */
+    text_mail: string;
     /** User key. */
     uid: string;
     /** Type of delivery strategy from {@link WlPassportLoginEnterOtpDeliveryStrategyEnum}. */
@@ -32716,6 +32765,8 @@ export interface WlPassportLoginEnterPassportOtpGetResponse {
 export interface WlPassportLoginEnterPassportOtpPostParams {
     /** Business key. */
     k_business: string;
+    /** Email of an existing account, to use instead of {@link WlPassportLoginEnterNamespace#passportOtpG... */
+    text_mail: string;
     /** User key. */
     uid: string;
 }
@@ -35631,6 +35682,8 @@ export declare class WlTicketNamespace {
     ticketMail(params?: WlTicketTicketMailParams): Promise<WlTicketTicketMailResponse>;
     /** Undoes the check-in of the ticket. */
     ticketUndo(params?: WlTicketTicketUndoParams): Promise<WlTicketTicketUndoResponse>;
+    /** Returns the contract of an order of the check-in list. */
+    ticketContract(params?: WlTicketTicketContractParams): Promise<WlTicketTicketContractResponse>;
 }
 export declare class WlScheduleWorkingTimeNamespace {
     private readonly _client;

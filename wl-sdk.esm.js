@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — stable channel
-// OpenAPI spec version: 1.1.20261202100811
+// OpenAPI spec version: 1.1.20261202184632
 // Build date: 2026-12-02
-// Endpoints: 712
-// Enums: 227
+// Endpoints: 713
+// Enums: 228
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (227 total) ---
+// --- Enum types (228 total) ---
 /** Possible states of the visit: book, attended, cancelled, etc. */
 export var WlVisitVisitSid;
 (function (WlVisitVisitSid) {
@@ -2936,6 +2936,16 @@ export var WlLoginMemberVaccinationStatusVaccinationStatusSid;
     /** Unknown */
     WlLoginMemberVaccinationStatusVaccinationStatusSid[WlLoginMemberVaccinationStatusVaccinationStatusSid["UNKNOWN"] = 4] = "UNKNOWN";
 })(WlLoginMemberVaccinationStatusVaccinationStatusSid || (WlLoginMemberVaccinationStatusVaccinationStatusSid = {}));
+/** Status of the contract of a ticket order: the decision on the terms and conditions of the event that the order was */
+export var WlTicketTicketContractStatusEnum;
+(function (WlTicketTicketContractStatusEnum) {
+    /** The buyer agreed to the terms and conditions of the event */
+    WlTicketTicketContractStatusEnum[WlTicketTicketContractStatusEnum["AGREE"] = 1] = "AGREE";
+    /** The event had no terms and conditions when the order was sold, so there was nothing to agree to */
+    WlTicketTicketContractStatusEnum[WlTicketTicketContractStatusEnum["NOT_REQUIRED"] = 3] = "NOT_REQUIRED";
+    /** The staff member who made the sale skipped the terms and conditions of the event */
+    WlTicketTicketContractStatusEnum[WlTicketTicketContractStatusEnum["SKIP"] = 2] = "SKIP";
+})(WlTicketTicketContractStatusEnum || (WlTicketTicketContractStatusEnum = {}));
 /** List of class tab objects. */
 export var WlClassesTabTabSid;
 (function (WlClassesTabTabSid) {
@@ -8349,6 +8359,10 @@ export class WlTicketNamespace {
     /** Undoes the check-in of the ticket. */
     ticketUndo(params) {
         return this._client._request('/Wl/Ticket/TicketUndo.json', params, 'POST');
+    }
+    /** Returns the contract of an order of the check-in list. */
+    ticketContract(params) {
+        return this._client._request('/Wl/Ticket/TicketContract.json', params, 'GET');
     }
 }
 export class WlScheduleWorkingTimeNamespace {

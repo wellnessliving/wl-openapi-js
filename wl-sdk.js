@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261202100811
+ * Spec version: 1.1.20261202184632
  * Build date:   2026-12-02
- * Endpoints:    712
+ * Endpoints:    713
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/stable/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261202100811';
+  WlClient.SPEC_VERSION = '1.1.20261202184632';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (712 total)
+  // Generated API methods (713 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -955,13 +955,15 @@
    *  `a_staff` {Object[]} Staff members of the session, who lead it. Every item has the next structure:
    *  `a_ticket` {Object[]} Tickets of the session, cancelled ones included. Every item has the next stru...
    *  `a_ticket_option` {Object[]} Ticket types of the event, including the ones with nothing sold. Hidden types...
+   *  `can_refund` {boolean} Whether the current user may refund a purchase in the business, by the same c...
+   *  `can_sell` {boolean} Whether the current user may sell in the store of the business for staff, whe...
    *  `dtl_end` {string} End of the session, in the local time of the location, MySQL format.
    *  `dtl_start` {string} Start of the session, in the local time of the location, MySQL format.
    *  `i_attend` {number} Number of tickets of the session that are checked in.
    *  `i_capacity` {number} Number of tickets that can be sold for the event.
    *  `i_sold` {number} Number of tickets sold for the session, not counting cancelled ones.
    *  `is_past` {boolean} Whether the session has ended.
-   *  `is_sales_report` {boolean} Whether the current staff member can see the sales report. Money fields are a...
+   *  `is_sales_report` {boolean} Whether the current user can see the sales report, by the same check as the p...
    *  `is_sell` {boolean} Whether tickets of the session can still be sold: there are free seats, and t...
    *  `k_currency` {string} Key of the currency of all amounts of the answer.
    *  `m_total` {string} Total paid for the tickets of the session, net of refunds. Decimal string, in...
@@ -1052,6 +1054,34 @@
   WlClient.prototype.wlTicketTicketUndo = function(params)
   {
     return this.request('/Wl/Ticket/TicketUndo.json', params || {}, 'POST');
+  };
+
+  /**
+   * Returns the contract of an order of the check-in list.
+   *
+   * Returns the status of the contract, the time of the decision, the staff member who skipped the contract, and
+   * the text of the contract: the copy saved at the sale, not the current terms of the event. The access is the same
+   * as for the check-in list: a staff member with access to the business and the attendance privilege for the
+   * session; the access to the sales report is not needed. Errors (`UserException`): `access-backend` if the user
+   * has no staff session or no access to the business; `class-period-nx` if the session does not exist in the
+   * business; `access` if the staff member has no attendance privilege for the session; `ticket-nx` if the session
+   * ...
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Business key.
+   * @param {string} params.k_class_period Key of the class period of the session that the check-in list is open for.
+   * @param {string} params.k_purchase Number of the order: key of the purchase the tickets were bought with, the same as `k_purchase` of
+   * @returns {Promise<Object>} Response data.
+   *  `dtl_contract` {?string} Time of the decision on the contract, in the local time of the location of th...
+   *  `html_contract` {?string} Text of the contract that the order was sold with, ready for the output to a ...
+   *  `id_contract_status` {number} Status of the contract of a ticket order: the decision on the terms and condi... See {@link WlClient.WlTicketTicketContractStatusEnum}.
+   *  `text_contract_skip_staff` {?string} Full name of the staff member who skipped the contract: the user who was sign...
+   *  `text_order_number` {string} Number of the order, the same as {@link WlClient#wlTicketTicketContract}.
+   *  `text_title` {?string} Name of the event, with no date in it. The current name of the event, not the...
+   */
+  WlClient.prototype.wlTicketTicketContract = function(params)
+  {
+    return this.request('/Wl/Ticket/TicketContract.json', params || {}, 'GET');
   };
 
   /**
@@ -5668,12 +5698,18 @@
    *
    * Accepts a business key and an email address, validates both, and returns `true` if a user with that email is an
    * active member of the business. Requests are rate-limited per IP unless the caller has the required privilege.
+   * 
+   * With {@link WlClient#wlLoginMailMailUse} set to `true`, the membership in the business is not checked: only
+   * {@link WlClient#wlLoginMailMailUse} is returned, `true` if the email address is used by an account of `WellnessLiving`
+   * that is not a virtual user. The business key is still required and validated, and the same rate limit applies.
    *
    * @param {Object} [params] Request parameters.
+   * @param {boolean} params.is_any_business Whether to check the use of the email address by any account of `WellnessLiving` instead of the m...
    * @param {string} params.k_business The business for which the email address search is being performed.
    * @param {string} params.text_mail The email address to check for.
    * @returns {Promise<Object>} Response data.
-   *  `is_exists` {boolean} If `true`, the user with the specified email address exists in specified busi...
+   *  `is_exists` {?boolean} If `true`, the user with the specified email address exists in specified busi...
+   *  `is_use` {?boolean} Whether the email address is used by an account of `WellnessLiving` that is n...
    *  `uid_use` {?string} Key of the user who using email within the business.
    */
   WlClient.prototype.wlLoginMailMailUse = function(params)
@@ -14133,9 +14169,9 @@
    * Checks the OTP rate limit, generates a new code for the given user, and dispatches it according to the
    * chosen delivery strategy. The user must not be already signed in and must not be an admin.
    * 
-   * There are two ways to specify the delivery channel:
-   * 
-   * **1. Broadcast strategy** (default)
+   * The user is given by {@link WlClient#wlPassportLoginEnterPassportOtpGet} or by {@link WlClient#wlPassportLoginEnterPassportOtpGet}. With the email, the
+   * limit of the requests from the IP address is checked and spent first; only then the request is refused when no
+   * account uses the email (`mail-nx`), when the account is an admin (`user-admin`) or a staff member of the
    * ...
    *
    * @param {Object} [params] Request parameters.
@@ -14144,6 +14180,7 @@
    * @param {boolean} params.is_phone Whether OTP code will be sending to user via email.
    * @param {string} params.k_business Business key.
    * @param {string} params.text_delivery_priority Priority of delivery.
+   * @param {string} params.text_mail Email of an existing account, to use instead of {@link WlClient#wlPassportLoginEnterPassportOtpGet}.
    * @param {string} params.uid User key.
    * @returns {Promise<Object>} Response data.
    *  `text_delivery_selected` {string} Delivery channel that was selected based on the given priorities and user data.
@@ -14159,9 +14196,15 @@
    *
    * Validates the OTP code for the given user, signs in the session, fires the post-login event,
    * completes business registration if applicable, and returns the redirect URL for the business frontend.
+   * 
+   * The user is given by {@link WlClient#wlPassportLoginEnterPassportOtpGet} or by {@link WlClient#wlPassportLoginEnterPassportOtpGet}. With the email, the
+   * limit of the submits from the IP address is checked and spent first; only then the request is refused when no
+   * account uses the email (`mail-nx`), when the account is an admin (`user-admin`) or a staff member of the
+   * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.
+   * @param {string} params.text_mail Email of an existing account, to use instead of {@link WlClient#wlPassportLoginEnterPassportOtpGet}.
    * @param {string} params.uid User key.
    * @returns {Promise<Object>} Response data.
    *  `i_attempt_left` {number} Number of attempts left to submit the correct otp code.
@@ -15574,7 +15617,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (245 total)
+  // Enum constants (246 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -18689,6 +18732,20 @@
     PARTIAL: 2,
     /** Unknown */
     UNKNOWN: 4,
+  });
+
+  /**
+   * Status of the contract of a ticket order: the decision on the terms and conditions of the event that the order was
+   *
+   * @enum {number}
+   */
+  WlClient.WlTicketTicketContractStatusEnum = Object.freeze({
+    /** The buyer agreed to the terms and conditions of the event */
+    AGREE: 1,
+    /** The event had no terms and conditions when the order was sold, so there was nothing to agree to */
+    NOT_REQUIRED: 3,
+    /** The staff member who made the sale skipped the terms and conditions of the event */
+    SKIP: 2,
   });
 
   /**
