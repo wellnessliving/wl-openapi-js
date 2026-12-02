@@ -804,14 +804,16 @@ export declare enum RsPayException {
     ACCOUNT_NUMBER_LONG = 62,
     /** Account number is too short */
     ACCOUNT_NUMBER_SHORT = 66,
+    /** Account owner name does not equal billing name */
+    ACCOUNT_OWNER_DOES_NOT_MATCH = 182,
     /** Account owner is empty */
     ACCOUNT_OWNER_EMPTY = 69,
     /** Account name is too long */
     ACCOUNT_OWNER_LONG = 70,
-    /** Account owner name does not equal billing name */
-    ACCOUNT_OWNER_DOES_NOT_MATCH = 182,
     /** Account type is empty */
     ACCOUNT_TYPE_EMPTY = 65,
+    /** ACH check type or account type is invalid */
+    ACH_ACCOUNT_TYPE = 185,
     /** ACH: Account Closed */
     ACH_E02 = 198,
     /** ACH: No Account / Unable to Locate Account */
@@ -998,8 +1000,6 @@ export declare enum RsPayException {
     ACH_R84 = 254,
     /** ACH: Incorrectly Coded Outbound International Payment */
     ACH_R85 = 255,
-    /** ACH check type or account type is invalid */
-    ACH_ACCOUNT_TYPE = 185,
     /** ACH payment method is not supported by processor */
     ACH_SUPPORT = 105,
     /** ACH error: uncollected */
@@ -1010,12 +1010,12 @@ export declare enum RsPayException {
     ADDRESS_NX = 40,
     /** Disagreement with the Payment Agreement */
     AGREEMENT_DISAGREE = 176,
+    /** Amount was unexpectedly changed during the purchase process */
+    AMOUNT_CHANGE = 179,
     /** Sum of amounts for all individual payment sources does not equal the total expected amount */
     AMOUNT_CONSOLIDATE = 35,
     /** Total package price can't be divided equally between package items without loosing cents */
     AMOUNT_CONSOLIDATE_PACKAGE = 191,
-    /** Amount was unexpectedly changed during the purchase process */
-    AMOUNT_CHANGE = 179,
     /** Amount is invalid */
     AMOUNT_INVALID = 34,
     /** Total price of cart greater than `1000000000.00` */
@@ -1036,10 +1036,14 @@ export declare enum RsPayException {
     BUSINESS_CHURN = 173,
     /** Client must call issuer for further information */
     CALL = 17,
+    /** Element which should be paid with this payment has been canceled and payment should be blocked */
+    CANCELED = 177,
     /** Card data is valid, but you can not pay with it (e.g. hold placed on card) */
     CARD_DECLINE = 5,
     /** Invalid payment card chosen */
     CARD_INVALID = 42,
+    /** No such card issuer */
+    CARD_ISSUER_INVALID = 184,
     /** Card over limit */
     CARD_LIMIT = 73,
     /** Payment card nickname is empty */
@@ -1054,12 +1058,8 @@ export declare enum RsPayException {
     CARD_NX = 43,
     /** User has chosen payment card but he had no such rights */
     CARD_SELECT = 44,
-    /** No such card issuer */
-    CARD_ISSUER_INVALID = 184,
     /** Card unsupported */
     CARD_UNSUPPORTED = 190,
-    /** Element which should be paid with this payment has been canceled and payment should be blocked */
-    CANCELED = 177,
     /** Comment for payment method too long */
     COMMENT_LONG = 99,
     /** Can't connect to payment gateway */
@@ -1238,6 +1238,12 @@ export declare enum RsPayException {
     REQUEST_THROTTLE = 172,
     /** Temporary service error. Repeat request */
     RETRY = 3,
+    /** The sale was approved, but the payment source could not be saved, and the reversal of the sale was not */
+    SAVE_FAIL_CHARGED = 169,
+    /** The sale was approved, but the payment source could not be saved, so the sale was refunded */
+    SAVE_FAIL_REFUNDED = 170,
+    /** The sale of a card was approved, but the card could not be saved, so the sale was voided: nothing was charged */
+    SAVE_FAIL_VOIDED = 171,
     /** Payment is blocked due security reasons (because payment amount is too large) */
     SECURITY_LARGE = 103,
     /** Only for test, when there is an error in the test that we cannot influence, for example: “server is not available” */
@@ -1246,6 +1252,8 @@ export declare enum RsPayException {
     STRIPE_EMPTY = 31,
     /** Invalid data on magnetic stripe. Maybe some part does not exist */
     STRIPE_INVALID = 16,
+    /** Incorrect payment card type specified */
+    TENDER_TYPE_INVALID = 195,
     /** This recurrent payment token belongs to a different account of this merchant */
     TOKEN_ACCOUNT = 161,
     /** Payment token belongs to a different merchant processor */
@@ -1271,9 +1279,7 @@ export declare enum RsPayException {
     /** Void operation is not supported by the merchant processor */
     VOID_SUPPORT = 101,
     /** Timeout waiting for settlement */
-    WAIT_TIMEOUT = 104,
-    /** Incorrect payment card type specified */
-    TENDER_TYPE_INVALID = 195
+    WAIT_TIMEOUT = 104
 }
 /** Paragon ticket status. */
 export declare enum ThothPayProcessorDirectConnectTicketDirectConnectTicketStatusSid {
@@ -5232,6 +5238,8 @@ export declare enum WlPageBackendFeatureFeatureSid {
     SELF_SIGNUP = 15,
     /** Page to config custom client's app */
     SKIN_APP = 13,
+    /** Staff check-in kiosk of gym visits: the staff member stays signed in */
+    STAFF_RECEPTION = 39,
     /** Link to the page of the support page */
     SUPPORT = 10,
     /** Creation of the user */

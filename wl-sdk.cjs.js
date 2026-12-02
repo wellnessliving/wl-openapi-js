@@ -1,7 +1,7 @@
 "use strict";
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — production channel
-// OpenAPI spec version: 1.1.20261127062304
+// OpenAPI spec version: 1.1.20261202061156
 // Build date: 2026-12-02
 // Endpoints: 693
 // Enums: 221
@@ -828,14 +828,16 @@ var RsPayException;
     RsPayException[RsPayException["ACCOUNT_NUMBER_LONG"] = 62] = "ACCOUNT_NUMBER_LONG";
     /** Account number is too short */
     RsPayException[RsPayException["ACCOUNT_NUMBER_SHORT"] = 66] = "ACCOUNT_NUMBER_SHORT";
+    /** Account owner name does not equal billing name */
+    RsPayException[RsPayException["ACCOUNT_OWNER_DOES_NOT_MATCH"] = 182] = "ACCOUNT_OWNER_DOES_NOT_MATCH";
     /** Account owner is empty */
     RsPayException[RsPayException["ACCOUNT_OWNER_EMPTY"] = 69] = "ACCOUNT_OWNER_EMPTY";
     /** Account name is too long */
     RsPayException[RsPayException["ACCOUNT_OWNER_LONG"] = 70] = "ACCOUNT_OWNER_LONG";
-    /** Account owner name does not equal billing name */
-    RsPayException[RsPayException["ACCOUNT_OWNER_DOES_NOT_MATCH"] = 182] = "ACCOUNT_OWNER_DOES_NOT_MATCH";
     /** Account type is empty */
     RsPayException[RsPayException["ACCOUNT_TYPE_EMPTY"] = 65] = "ACCOUNT_TYPE_EMPTY";
+    /** ACH check type or account type is invalid */
+    RsPayException[RsPayException["ACH_ACCOUNT_TYPE"] = 185] = "ACH_ACCOUNT_TYPE";
     /** ACH: Account Closed */
     RsPayException[RsPayException["ACH_E02"] = 198] = "ACH_E02";
     /** ACH: No Account / Unable to Locate Account */
@@ -1022,8 +1024,6 @@ var RsPayException;
     RsPayException[RsPayException["ACH_R84"] = 254] = "ACH_R84";
     /** ACH: Incorrectly Coded Outbound International Payment */
     RsPayException[RsPayException["ACH_R85"] = 255] = "ACH_R85";
-    /** ACH check type or account type is invalid */
-    RsPayException[RsPayException["ACH_ACCOUNT_TYPE"] = 185] = "ACH_ACCOUNT_TYPE";
     /** ACH payment method is not supported by processor */
     RsPayException[RsPayException["ACH_SUPPORT"] = 105] = "ACH_SUPPORT";
     /** ACH error: uncollected */
@@ -1034,12 +1034,12 @@ var RsPayException;
     RsPayException[RsPayException["ADDRESS_NX"] = 40] = "ADDRESS_NX";
     /** Disagreement with the Payment Agreement */
     RsPayException[RsPayException["AGREEMENT_DISAGREE"] = 176] = "AGREEMENT_DISAGREE";
+    /** Amount was unexpectedly changed during the purchase process */
+    RsPayException[RsPayException["AMOUNT_CHANGE"] = 179] = "AMOUNT_CHANGE";
     /** Sum of amounts for all individual payment sources does not equal the total expected amount */
     RsPayException[RsPayException["AMOUNT_CONSOLIDATE"] = 35] = "AMOUNT_CONSOLIDATE";
     /** Total package price can't be divided equally between package items without loosing cents */
     RsPayException[RsPayException["AMOUNT_CONSOLIDATE_PACKAGE"] = 191] = "AMOUNT_CONSOLIDATE_PACKAGE";
-    /** Amount was unexpectedly changed during the purchase process */
-    RsPayException[RsPayException["AMOUNT_CHANGE"] = 179] = "AMOUNT_CHANGE";
     /** Amount is invalid */
     RsPayException[RsPayException["AMOUNT_INVALID"] = 34] = "AMOUNT_INVALID";
     /** Total price of cart greater than `1000000000.00` */
@@ -1060,10 +1060,14 @@ var RsPayException;
     RsPayException[RsPayException["BUSINESS_CHURN"] = 173] = "BUSINESS_CHURN";
     /** Client must call issuer for further information */
     RsPayException[RsPayException["CALL"] = 17] = "CALL";
+    /** Element which should be paid with this payment has been canceled and payment should be blocked */
+    RsPayException[RsPayException["CANCELED"] = 177] = "CANCELED";
     /** Card data is valid, but you can not pay with it (e.g. hold placed on card) */
     RsPayException[RsPayException["CARD_DECLINE"] = 5] = "CARD_DECLINE";
     /** Invalid payment card chosen */
     RsPayException[RsPayException["CARD_INVALID"] = 42] = "CARD_INVALID";
+    /** No such card issuer */
+    RsPayException[RsPayException["CARD_ISSUER_INVALID"] = 184] = "CARD_ISSUER_INVALID";
     /** Card over limit */
     RsPayException[RsPayException["CARD_LIMIT"] = 73] = "CARD_LIMIT";
     /** Payment card nickname is empty */
@@ -1078,12 +1082,8 @@ var RsPayException;
     RsPayException[RsPayException["CARD_NX"] = 43] = "CARD_NX";
     /** User has chosen payment card but he had no such rights */
     RsPayException[RsPayException["CARD_SELECT"] = 44] = "CARD_SELECT";
-    /** No such card issuer */
-    RsPayException[RsPayException["CARD_ISSUER_INVALID"] = 184] = "CARD_ISSUER_INVALID";
     /** Card unsupported */
     RsPayException[RsPayException["CARD_UNSUPPORTED"] = 190] = "CARD_UNSUPPORTED";
-    /** Element which should be paid with this payment has been canceled and payment should be blocked */
-    RsPayException[RsPayException["CANCELED"] = 177] = "CANCELED";
     /** Comment for payment method too long */
     RsPayException[RsPayException["COMMENT_LONG"] = 99] = "COMMENT_LONG";
     /** Can't connect to payment gateway */
@@ -1262,6 +1262,12 @@ var RsPayException;
     RsPayException[RsPayException["REQUEST_THROTTLE"] = 172] = "REQUEST_THROTTLE";
     /** Temporary service error. Repeat request */
     RsPayException[RsPayException["RETRY"] = 3] = "RETRY";
+    /** The sale was approved, but the payment source could not be saved, and the reversal of the sale was not */
+    RsPayException[RsPayException["SAVE_FAIL_CHARGED"] = 169] = "SAVE_FAIL_CHARGED";
+    /** The sale was approved, but the payment source could not be saved, so the sale was refunded */
+    RsPayException[RsPayException["SAVE_FAIL_REFUNDED"] = 170] = "SAVE_FAIL_REFUNDED";
+    /** The sale of a card was approved, but the card could not be saved, so the sale was voided: nothing was charged */
+    RsPayException[RsPayException["SAVE_FAIL_VOIDED"] = 171] = "SAVE_FAIL_VOIDED";
     /** Payment is blocked due security reasons (because payment amount is too large) */
     RsPayException[RsPayException["SECURITY_LARGE"] = 103] = "SECURITY_LARGE";
     /** Only for test, when there is an error in the test that we cannot influence, for example: “server is not available” */
@@ -1270,6 +1276,8 @@ var RsPayException;
     RsPayException[RsPayException["STRIPE_EMPTY"] = 31] = "STRIPE_EMPTY";
     /** Invalid data on magnetic stripe. Maybe some part does not exist */
     RsPayException[RsPayException["STRIPE_INVALID"] = 16] = "STRIPE_INVALID";
+    /** Incorrect payment card type specified */
+    RsPayException[RsPayException["TENDER_TYPE_INVALID"] = 195] = "TENDER_TYPE_INVALID";
     /** This recurrent payment token belongs to a different account of this merchant */
     RsPayException[RsPayException["TOKEN_ACCOUNT"] = 161] = "TOKEN_ACCOUNT";
     /** Payment token belongs to a different merchant processor */
@@ -1296,8 +1304,6 @@ var RsPayException;
     RsPayException[RsPayException["VOID_SUPPORT"] = 101] = "VOID_SUPPORT";
     /** Timeout waiting for settlement */
     RsPayException[RsPayException["WAIT_TIMEOUT"] = 104] = "WAIT_TIMEOUT";
-    /** Incorrect payment card type specified */
-    RsPayException[RsPayException["TENDER_TYPE_INVALID"] = 195] = "TENDER_TYPE_INVALID";
 })(RsPayException || (exports.RsPayException = RsPayException = {}));
 /** Paragon ticket status. */
 var ThothPayProcessorDirectConnectTicketDirectConnectTicketStatusSid;
@@ -5444,6 +5450,8 @@ var WlPageBackendFeatureFeatureSid;
     WlPageBackendFeatureFeatureSid[WlPageBackendFeatureFeatureSid["SELF_SIGNUP"] = 15] = "SELF_SIGNUP";
     /** Page to config custom client's app */
     WlPageBackendFeatureFeatureSid[WlPageBackendFeatureFeatureSid["SKIN_APP"] = 13] = "SKIN_APP";
+    /** Staff check-in kiosk of gym visits: the staff member stays signed in */
+    WlPageBackendFeatureFeatureSid[WlPageBackendFeatureFeatureSid["STAFF_RECEPTION"] = 39] = "STAFF_RECEPTION";
     /** Link to the page of the support page */
     WlPageBackendFeatureFeatureSid[WlPageBackendFeatureFeatureSid["SUPPORT"] = 10] = "SUPPORT";
     /** Creation of the user */
