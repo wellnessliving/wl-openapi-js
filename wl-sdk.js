@@ -1,7 +1,7 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
  * Spec version: 1.1.20261201210828
- * Build date:   2026-12-01
+ * Build date:   2026-12-02
  * Endpoints:    754
  *
  * Auto-generated from:
