@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261202073152
+// OpenAPI spec version: 1.1.20261202110310
 // Build date: 2026-12-02
-// Endpoints: 754
-// Enums: 249
+// Endpoints: 763
+// Enums: 251
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (249 total) ---
+// --- Enum types (251 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -5844,6 +5844,40 @@ export var WlLoginAttendanceAddOptionSid;
     /** Add client to attendance list without payment */
     WlLoginAttendanceAddOptionSid[WlLoginAttendanceAddOptionSid["UNPAID"] = 1] = "UNPAID";
 })(WlLoginAttendanceAddOptionSid || (WlLoginAttendanceAddOptionSid = {}));
+/** Categories of purchases for which may be applied discounts via client/member types. */
+export var WlLoginTypeDiscountDiscountSid;
+(function (WlLoginTypeDiscountDiscountSid) {
+    /** Appointment Purchase Options */
+    WlLoginTypeDiscountDiscountSid[WlLoginTypeDiscountDiscountSid["APPOINTMENT"] = 1] = "APPOINTMENT";
+    /** Class/Event Purchase Options */
+    WlLoginTypeDiscountDiscountSid[WlLoginTypeDiscountDiscountSid["CLASSES"] = 2] = "CLASSES";
+    /** One visit of class */
+    WlLoginTypeDiscountDiscountSid[WlLoginTypeDiscountDiscountSid["ONE_CLASS"] = 6] = "ONE_CLASS";
+    /** One visit of event */
+    WlLoginTypeDiscountDiscountSid[WlLoginTypeDiscountDiscountSid["ONE_EVENT"] = 7] = "ONE_EVENT";
+    /** One bookable asset */
+    WlLoginTypeDiscountDiscountSid[WlLoginTypeDiscountDiscountSid["ONE_RESOURCE"] = 10] = "ONE_RESOURCE";
+    /** One appointment of service */
+    WlLoginTypeDiscountDiscountSid[WlLoginTypeDiscountDiscountSid["ONE_SERVICE"] = 8] = "ONE_SERVICE";
+    /** Packages */
+    WlLoginTypeDiscountDiscountSid[WlLoginTypeDiscountDiscountSid["PACKAGE"] = 3] = "PACKAGE";
+    /** Products */
+    WlLoginTypeDiscountDiscountSid[WlLoginTypeDiscountDiscountSid["PRODUCT"] = 4] = "PRODUCT";
+    /** Asset Purchase Options */
+    WlLoginTypeDiscountDiscountSid[WlLoginTypeDiscountDiscountSid["RESOURCE"] = 9] = "RESOURCE";
+    /** Gym visits */
+    WlLoginTypeDiscountDiscountSid[WlLoginTypeDiscountDiscountSid["VISIT"] = 5] = "VISIT";
+})(WlLoginTypeDiscountDiscountSid || (WlLoginTypeDiscountDiscountSid = {}));
+/** Shapes of type icons. */
+export var WlLoginTypeShapeSid;
+(function (WlLoginTypeShapeSid) {
+    /** Round */
+    WlLoginTypeShapeSid[WlLoginTypeShapeSid["CIRCLE"] = 2] = "CIRCLE";
+    /** Sector */
+    WlLoginTypeShapeSid[WlLoginTypeShapeSid["HEXAGON"] = 3] = "HEXAGON";
+    /** Rectangle */
+    WlLoginTypeShapeSid[WlLoginTypeShapeSid["STAR"] = 1] = "STAR";
+})(WlLoginTypeShapeSid || (WlLoginTypeShapeSid = {}));
 /** Term slots available on the Custom Terms settings page. */
 export var WlBusinessCustomTermsCustomTermSid;
 (function (WlBusinessCustomTermsCustomTermSid) {
@@ -7484,13 +7518,43 @@ export class WlLoginCouponNamespace {
         return this._client._request('/Wl/Login/Coupon/Coupon.json', params, 'GET');
     }
 }
+export class WlLoginTypeEditNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Deletes a client type with its discounts. */
+    loginTypeEditDelete(params) {
+        return this._client._request('/Wl/Login/Type/Edit/LoginTypeEdit.json', params, 'DELETE');
+    }
+    /** Gets a client type. */
+    loginTypeEditGet(params) {
+        return this._client._request('/Wl/Login/Type/Edit/LoginTypeEdit.json', params, 'GET');
+    }
+    /** Creates a client type. */
+    loginTypeEditPost(params) {
+        return this._client._request('/Wl/Login/Type/Edit/LoginTypeEdit.json', params, 'POST');
+    }
+    /** Changes a client type. */
+    loginTypeEditPut(params) {
+        return this._client._request('/Wl/Login/Type/Edit/LoginTypeEdit.json', params, 'PUT');
+    }
+}
 export class WlLoginTypeNamespace {
     constructor(_client) {
         this._client = _client;
+        this.edit = new WlLoginTypeEditNamespace(this._client);
     }
     /** Gets a login types list of a business. */
     loginType(params) {
         return this._client._request('/Wl/Login/Type/LoginType.json', params, 'GET');
+    }
+    /** Sets the order of the client types of one kind. */
+    loginTypeOrderPost(params) {
+        return this._client._request('/Wl/Login/Type/LoginTypeOrder.json', params, 'POST');
+    }
+    /** Moves a client type one step up or down. */
+    loginTypeOrderPut(params) {
+        return this._client._request('/Wl/Login/Type/LoginTypeOrder.json', params, 'PUT');
     }
 }
 export class WlLoginProductNamespace {
@@ -8392,10 +8456,24 @@ export class WlBusinessEditMailNamespace {
         return this._client._request('/Wl/Business/Edit/Mail/MailSetting.json', params, 'POST');
     }
 }
+export class WlBusinessEditUrlNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Returns the URLs of a business. */
+    businessUrlGet(params) {
+        return this._client._request('/Wl/Business/Edit/Url/BusinessUrl.json', params, 'GET');
+    }
+    /** Saves the URLs of a business. */
+    businessUrlPost(params) {
+        return this._client._request('/Wl/Business/Edit/Url/BusinessUrl.json', params, 'POST');
+    }
+}
 export class WlBusinessEditNamespace {
     constructor(_client) {
         this._client = _client;
         this.mail = new WlBusinessEditMailNamespace(this._client);
+        this.url = new WlBusinessEditUrlNamespace(this._client);
     }
 }
 export class WlBusinessRewardConfigNamespace {
@@ -8541,8 +8619,12 @@ export class WlLocationNamespace {
     listBulk(params) {
         return this._client._request('/Wl/Location/ListBulk.json', params, 'GET');
     }
+    /** Returns the fields of a location that a POST request takes. */
+    locationGet(params) {
+        return this._client._request('/Wl/Location/Location.json', params, 'GET');
+    }
     /** Creates new location or edits the existing location. */
-    location(params) {
+    locationPost(params) {
         return this._client._request('/Wl/Location/Location.json', params, 'POST');
     }
 }

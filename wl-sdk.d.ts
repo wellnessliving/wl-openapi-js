@@ -5656,6 +5656,38 @@ export declare enum WlLoginAttendanceAddOptionSid {
     /** Add client to attendance list without payment */
     UNPAID = 1
 }
+/** Categories of purchases for which may be applied discounts via client/member types. */
+export declare enum WlLoginTypeDiscountDiscountSid {
+    /** Appointment Purchase Options */
+    APPOINTMENT = 1,
+    /** Class/Event Purchase Options */
+    CLASSES = 2,
+    /** One visit of class */
+    ONE_CLASS = 6,
+    /** One visit of event */
+    ONE_EVENT = 7,
+    /** One bookable asset */
+    ONE_RESOURCE = 10,
+    /** One appointment of service */
+    ONE_SERVICE = 8,
+    /** Packages */
+    PACKAGE = 3,
+    /** Products */
+    PRODUCT = 4,
+    /** Asset Purchase Options */
+    RESOURCE = 9,
+    /** Gym visits */
+    VISIT = 5
+}
+/** Shapes of type icons. */
+export declare enum WlLoginTypeShapeSid {
+    /** Round */
+    CIRCLE = 2,
+    /** Sector */
+    HEXAGON = 3,
+    /** Rectangle */
+    STAR = 1
+}
 /** Term slots available on the Custom Terms settings page. */
 export declare enum WlBusinessCustomTermsCustomTermSid {
     /** Appointment */
@@ -7160,8 +7192,64 @@ export interface WlLocationListBulkResponse {
     /** A list of models with full information about each location. */
     a_location_full: Record<string, unknown>;
 }
-export type WlLocationLocationParams = Record<string, unknown>;
-export interface WlLocationLocationResponse {
+export interface WlLocationLocationGetParams {
+    /** The key of the business, for a GET request. */
+    k_business_get?: string | null;
+    /** The key of the location, for a GET request. */
+    k_location_get?: string | null;
+}
+export interface WlLocationLocationGetResponse {
+    /** The description of the location, in HTML. */
+    html_description: string | null;
+    /** `true` to list the location in Explorer, `false` to remove it from there. */
+    is_directory: boolean | null;
+    /** `true` to show the phone number of the location on its page, `false` to hide it. */
+    is_phone: boolean | null;
+    /** `true` to turn on the links to the social networks of the location, `false` to turn them off. */
+    is_social: boolean | null;
+    /** The key of the business. */
+    k_business: string;
+    /** The key of the city. */
+    k_city: string | null;
+    /** The key of the location. */
+    k_location: string | null;
+    /** The key of the time zone. */
+    k_timezone: string | null;
+    /** The address of the location. */
+    text_address: string | null;
+    /** The name of the page of the location in the address of the page, for example `my-location`. */
+    text_alias: string | null;
+    /** The mail address. */
+    text_email: string | null;
+    /** The first name of the contact person of the location. */
+    text_firstname: string | null;
+    /** The second line of the address of the location, for example the directions to it. */
+    text_guide: string | null;
+    /** The job title of the contact person of the location. */
+    text_job: string | null;
+    /** The last name of the contact person of the location. */
+    text_lastname: string | null;
+    /** The phone number. */
+    text_phone: string | null;
+    /** The postal code. */
+    text_postal: string | null;
+    /** The title of the location. */
+    text_title: string | null;
+    /** The link to the Facebook page of the location, for example `http://facebook.com/my-location`. */
+    url_facebook: string | null;
+    /** The link to the Instagram page of the location, for example `http://instagram.com/my-location`. */
+    url_instagram: string | null;
+    /** The link to the `LinkedIn` page of the location, for example `http://linkedin.com/my-location`. */
+    url_linkedin: string | null;
+    /** The link to the website of the location, for example `http://example.com`. */
+    url_site: string | null;
+    /** The link to the Twitter (X) page of the location, for example `http://x.com/my-location`. */
+    url_twitter: string | null;
+    /** The link to the `YouTube` page of the location, for example `http://youtube.com/my-location`. */
+    url_youtube: string | null;
+}
+export type WlLocationLocationPostParams = Record<string, unknown>;
+export interface WlLocationLocationPostResponse {
     /** The key of the location. */
     k_location: string | null;
 }
@@ -14010,6 +14098,10 @@ export interface WlLoginTypeLoginTypeResponse {
         text_title: string;
     }>;
 }
+export type WlLoginTypeLoginTypeOrderPostParams = Record<string, unknown>;
+export type WlLoginTypeLoginTypeOrderPostResponse = Record<string, unknown>;
+export type WlLoginTypeLoginTypeOrderPutParams = Record<string, unknown>;
+export type WlLoginTypeLoginTypeOrderPutResponse = Record<string, unknown>;
 export interface WlLoginProductProductParams {
     /** Maximal date and time of purchase in UTC. Empty string means no filter by maximal date. */
     dtu_end: string;
@@ -16514,6 +16606,10 @@ export interface WlLocationViewViewResponse {
     html_description_preview: string;
     /** List of different types for landing pages based on business types. @see RsHomeTourSid */
     id_industry: RsHomeTourSid | null;
+    /** `true` if the program `FitCircle` of Explorer is on for the location, `false` otherwise. It is on... */
+    is_fit_circle: boolean;
+    /** `true` if the program `FitPassport Discovery Pass` of Explorer is on for the location, `false` ot... */
+    is_fit_passport: boolean;
     /** `true` if to display phone number on location page. `false` otherwise. */
     is_phone: boolean;
     /** `true` if WellnessLiving identifies this is a top choice location, `false` otherwise. */
@@ -23293,7 +23389,7 @@ export interface WlMemberInfoInfoResponse {
             s_shape: string;
             /** Title. */
             s_title: string;
-            /** SID of the icon type shape. Constant from ShapeSid. */
+            /** SID of the icon type shape. Constant from {@link WlLoginTypeShapeSid}. */
             sid_shape: string;
         };
         /** Information about users vaccination status. */
@@ -23385,7 +23481,7 @@ export interface WlMemberInfoInfoResponse {
                 s_shape: string;
                 /** Title. */
                 s_title: string;
-                /** SID of the icon type shape. Constant from ShapeSid. */
+                /** SID of the icon type shape. Constant from {@link WlLoginTypeShapeSid}. */
                 sid_shape: string;
             };
             /** Information about users vaccination status. */
@@ -24343,7 +24439,7 @@ export interface WlReceptionApplicationMemberInfoResponse {
             s_shape: string;
             /** Title. */
             s_title: string;
-            /** SID of the icon type shape. Constant from ShapeSid. */
+            /** SID of the icon type shape. Constant from {@link WlLoginTypeShapeSid}. */
             sid_shape: string;
         };
         /** Information about users vaccination status. */
@@ -24448,7 +24544,7 @@ export interface WlReceptionApplicationMemberInfoResponse {
                 s_shape: string;
                 /** Title. */
                 s_title: string;
-                /** SID of the icon type shape. Constant from ShapeSid. */
+                /** SID of the icon type shape. Constant from {@link WlLoginTypeShapeSid}. */
                 sid_shape: string;
             };
             /** Information about users vaccination status. */
@@ -26084,6 +26180,65 @@ export interface WlLoginPermissionAccessAccessResponse {
     /** Whether user is traveller in current business. */
     is_traveller: boolean;
 }
+export interface WlLoginTypeEditLoginTypeEditDeleteParams {
+    /** Key of the business of the client type. */
+    k_business: string;
+    /** Key of the client type. */
+    k_login_type: string;
+}
+export type WlLoginTypeEditLoginTypeEditDeleteResponse = Record<string, unknown>;
+export interface WlLoginTypeEditLoginTypeEditGetParams {
+    /** Key of the business of the client type. */
+    k_business: string;
+    /** Key of the client type. */
+    k_login_type: string;
+}
+export interface WlLoginTypeEditLoginTypeEditGetResponse {
+    /** Discounts that the clients of the type get. */
+    a_discount: Array<{
+        /** Value of the discount: a percent, more than `0` and not more than `100`, if `is_percent` is `true... */
+        f_discount: string;
+        /** Categories of purchases for which may be applied discounts via client/member types. @see WlLoginTypeDiscountDiscountSid */
+        id_login_type_discount: WlLoginTypeDiscountDiscountSid;
+        /** `true` if `f_discount` is a percent, `false` if it is an amount of money. */
+        is_percent: boolean;
+        /** Key of the item of the category that the discount applies to. `0` applies the discount to all the... */
+        k_id: string;
+    }> | null;
+    /** A list of client type IDs. @see WlLoginTypeClientTypeSid */
+    id_client_type: WlLoginTypeClientTypeSid;
+    /** Shapes of type icons. @see WlLoginTypeShapeSid */
+    id_login_type_shape: WlLoginTypeShapeSid | null;
+    /** `true` if the clients of the type see their type in their profile, `false` otherwise. */
+    is_client_visible: boolean | null;
+    /** `true` if the clients of the type have priority over the other clients when they are promoted fro... */
+    is_waitlist: boolean | null;
+    /** Color of the shape of the icon, a hexadecimal color: `ff8800`. */
+    s_color_background: string | null;
+    /** Color of the letter of the icon, a hexadecimal color: `000000`. */
+    s_color_foreground: string | null;
+    /** Description of the type, up to 2048 characters. */
+    text_description: string | null;
+    /** Letter in the icon of the type: exactly one character. */
+    text_letter: string | null;
+    /** Title of the type, from 1 to 256 characters. */
+    text_title: string | null;
+}
+export interface WlLoginTypeEditLoginTypeEditPostParams {
+    /** Key of the business of the client type. */
+    k_business: string;
+}
+export interface WlLoginTypeEditLoginTypeEditPostResponse {
+    /** Key of the client type. */
+    k_login_type: string;
+}
+export interface WlLoginTypeEditLoginTypeEditPutParams {
+    /** Key of the business of the client type. */
+    k_business: string;
+    /** Key of the client type. */
+    k_login_type: string;
+}
+export type WlLoginTypeEditLoginTypeEditPutResponse = Record<string, unknown>;
 export interface WlProfileEditEmailEditEmail67GetParams {
     /** If `true`, the API is being used from backend. Otherwise, this will be `false`. */
     is_backend: boolean;
@@ -26685,6 +26840,46 @@ export interface WlBusinessEditMailMailSettingPostResponse {
     text_reply_name: string | null;
     /** Email signature of the business in the current language, in the markup of the visual editor. The ... */
     xml_signature: string | null;
+}
+export interface WlBusinessEditUrlBusinessUrlGetParams {
+    /** Key of the business. */
+    k_business: string;
+}
+export interface WlBusinessEditUrlBusinessUrlGetResponse {
+    /** Custom URL of the business: the name that the links of the sign-up, sign-in, schedule and catalog... */
+    text_file: string | null;
+    /** Link to the Facebook page of the business, for example `http://facebook.com/my-business`. */
+    url_facebook: string | null;
+    /** Link to the Instagram page of the business, for example `http://instagram.com/my-business`. */
+    url_instagram: string | null;
+    /** Link to the `LinkedIn` page of the business, for example `http://linkedin.com/my-business`. */
+    url_linkedin: string | null;
+    /** Link to the Twitter (X) page of the business, for example `http://x.com/my-business`. */
+    url_twitter: string | null;
+    /** Link to the website of the business, for example `http://example.com`. */
+    url_website: string | null;
+    /** Link to the YouTube page of the business, for example `http://youtube.com/my-business`. */
+    url_youtube: string | null;
+}
+export interface WlBusinessEditUrlBusinessUrlPostParams {
+    /** Key of the business. */
+    k_business: string;
+}
+export interface WlBusinessEditUrlBusinessUrlPostResponse {
+    /** Custom URL of the business: the name that the links of the sign-up, sign-in, schedule and catalog... */
+    text_file: string | null;
+    /** Link to the Facebook page of the business, for example `http://facebook.com/my-business`. */
+    url_facebook: string | null;
+    /** Link to the Instagram page of the business, for example `http://instagram.com/my-business`. */
+    url_instagram: string | null;
+    /** Link to the `LinkedIn` page of the business, for example `http://linkedin.com/my-business`. */
+    url_linkedin: string | null;
+    /** Link to the Twitter (X) page of the business, for example `http://x.com/my-business`. */
+    url_twitter: string | null;
+    /** Link to the website of the business, for example `http://example.com`. */
+    url_website: string | null;
+    /** Link to the YouTube page of the business, for example `http://youtube.com/my-business`. */
+    url_youtube: string | null;
 }
 export interface WlBusinessRewardConfigRewardConfigGetParams {
     /** Business key. */
@@ -29940,7 +30135,7 @@ export interface WlAppointmentBookScheduleCalendar73Params {
     k_resource: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
-    /** The service bundle whose services are booked by this request. Primary key in the */
+    /** The service bundle whose services are booked by this request. Primary key of the service bundle. ... */
     k_service_bundle: string;
     /** The staff key to show what days are available for booking. */
     s_appointment: string;
@@ -30079,7 +30274,7 @@ export interface WlAppointmentBookScheduleDayTime73Params {
     k_resource: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
-    /** The service bundle whose services are booked by this request. Primary key in the */
+    /** The service bundle whose services are booked by this request. Primary key of the service bundle. ... */
     k_service_bundle: string;
     /** The staff key to show what days are available for booking. */
     s_appointment: string;
@@ -30162,7 +30357,7 @@ export interface WlAppointmentBookScheduleDayTimeParams {
     k_resource: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
-    /** The service bundle whose services are booked by this request. Primary key in the */
+    /** The service bundle whose services are booked by this request. Primary key of the service bundle. ... */
     k_service_bundle: string;
     /** The staff member key used for showing the available appointment booking schedule. */
     k_staff: string;
@@ -30272,7 +30467,7 @@ export interface WlAppointmentBookScheduleCalendarParams {
     k_resource: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
-    /** The service bundle whose services are booked by this request. Primary key in the */
+    /** The service bundle whose services are booked by this request. Primary key of the service bundle. ... */
     k_service_bundle: string;
     /** The staff member key used for showing the available appointment booking schedule. */
     k_staff: string;
@@ -30411,7 +30606,7 @@ export interface WlAppointmentBookScheduleNextAvailableDayParams {
     k_resource: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
-    /** The service bundle whose services are booked by this request. Primary key in the */
+    /** The service bundle whose services are booked by this request. Primary key of the service bundle. ... */
     k_service_bundle: string;
     /** The staff key to show what days are available for booking. */
     s_appointment: string;
@@ -30477,7 +30672,7 @@ export interface WlAppointmentBookScheduleCalendar78Params {
     k_resource: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
-    /** The service bundle whose services are booked by this request. Primary key in the */
+    /** The service bundle whose services are booked by this request. Primary key of the service bundle. ... */
     k_service_bundle: string;
     /** The staff key to show what days are available for booking. */
     s_appointment: string;
@@ -30618,7 +30813,7 @@ export interface WlAppointmentBookScheduleDayTime78Params {
     k_resource: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
-    /** The service bundle whose services are booked by this request. Primary key in the */
+    /** The service bundle whose services are booked by this request. Primary key of the service bundle. ... */
     k_service_bundle: string;
     /** The staff key to show what days are available for booking. */
     s_appointment: string;
@@ -30701,7 +30896,7 @@ export interface WlAppointmentBookScheduleNextAvailableDay78Params {
     k_resource: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
-    /** The service bundle whose services are booked by this request. Primary key in the */
+    /** The service bundle whose services are booked by this request. Primary key of the service bundle. ... */
     k_service_bundle: string;
     /** The staff key to show what days are available for booking. */
     s_appointment: string;
@@ -36551,11 +36746,28 @@ export declare class WlLoginCouponNamespace {
     /** Retrieves the key and balance of a gift card by its code for the specified business. */
     coupon(params?: WlLoginCouponCouponParams): Promise<WlLoginCouponCouponResponse>;
 }
+export declare class WlLoginTypeEditNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Deletes a client type with its discounts. */
+    loginTypeEditDelete(params?: WlLoginTypeEditLoginTypeEditDeleteParams): Promise<WlLoginTypeEditLoginTypeEditDeleteResponse>;
+    /** Gets a client type. */
+    loginTypeEditGet(params?: WlLoginTypeEditLoginTypeEditGetParams): Promise<WlLoginTypeEditLoginTypeEditGetResponse>;
+    /** Creates a client type. */
+    loginTypeEditPost(params?: WlLoginTypeEditLoginTypeEditPostParams): Promise<WlLoginTypeEditLoginTypeEditPostResponse>;
+    /** Changes a client type. */
+    loginTypeEditPut(params?: WlLoginTypeEditLoginTypeEditPutParams): Promise<WlLoginTypeEditLoginTypeEditPutResponse>;
+}
 export declare class WlLoginTypeNamespace {
     private readonly _client;
+    readonly edit: WlLoginTypeEditNamespace;
     constructor(_client: WlClient);
     /** Gets a login types list of a business. */
     loginType(params?: WlLoginTypeLoginTypeParams): Promise<WlLoginTypeLoginTypeResponse>;
+    /** Sets the order of the client types of one kind. */
+    loginTypeOrderPost(params?: WlLoginTypeLoginTypeOrderPostParams): Promise<WlLoginTypeLoginTypeOrderPostResponse>;
+    /** Moves a client type one step up or down. */
+    loginTypeOrderPut(params?: WlLoginTypeLoginTypeOrderPutParams): Promise<WlLoginTypeLoginTypeOrderPutResponse>;
 }
 export declare class WlLoginProductNamespace {
     private readonly _client;
@@ -37141,9 +37353,18 @@ export declare class WlBusinessEditMailNamespace {
     /** Saves the email settings of a business. */
     mailSettingPost(params?: WlBusinessEditMailMailSettingPostParams): Promise<WlBusinessEditMailMailSettingPostResponse>;
 }
+export declare class WlBusinessEditUrlNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Returns the URLs of a business. */
+    businessUrlGet(params?: WlBusinessEditUrlBusinessUrlGetParams): Promise<WlBusinessEditUrlBusinessUrlGetResponse>;
+    /** Saves the URLs of a business. */
+    businessUrlPost(params?: WlBusinessEditUrlBusinessUrlPostParams): Promise<WlBusinessEditUrlBusinessUrlPostResponse>;
+}
 export declare class WlBusinessEditNamespace {
     private readonly _client;
     readonly mail: WlBusinessEditMailNamespace;
+    readonly url: WlBusinessEditUrlNamespace;
     constructor(_client: WlClient);
 }
 export declare class WlBusinessRewardConfigNamespace {
@@ -37248,8 +37469,10 @@ export declare class WlLocationNamespace {
     list(params?: WlLocationListParams): Promise<WlLocationListResponse>;
     /** Gets location lists for a bulk of businesses. */
     listBulk(params?: WlLocationListBulkParams): Promise<WlLocationListBulkResponse>;
+    /** Returns the fields of a location that a POST request takes. */
+    locationGet(params?: WlLocationLocationGetParams): Promise<WlLocationLocationGetResponse>;
     /** Creates new location or edits the existing location. */
-    location(params?: WlLocationLocationParams): Promise<WlLocationLocationResponse>;
+    locationPost(params?: WlLocationLocationPostParams): Promise<WlLocationLocationPostResponse>;
 }
 export declare class WlCollectorDebtStatusNamespace {
     private readonly _client;

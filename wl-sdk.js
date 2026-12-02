@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261202073152
+ * Spec version: 1.1.20261202110310
  * Build date:   2026-12-02
- * Endpoints:    754
+ * Endpoints:    763
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261202073152';
+  WlClient.SPEC_VERSION = '1.1.20261202110310';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (754 total)
+  // Generated API methods (763 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -705,21 +705,63 @@
   };
 
   /**
+   * Returns the fields of a location that a POST request takes.
+   *
+   * Takes the keys in {@link WlClient#wlLocationLocationGet} and {@link WlClient#wlLocationLocationGet}, and returns
+   * every field that a POST request takes, in the same form, so the answer can be posted back as it is: the keys in
+   * {@link WlClient#wlLocationLocationGet} and {@link WlClient#wlLocationLocationGet}, the stored values of the location, and an
+   * empty string for a text that the location does not have. The links to the social networks are empty strings
+   * while the links are off. {@link WlClient#wlLocationLocationGet} is `null` for a user without the privilege of
+   * `WellnessLiving` staff to edit locations, so that a POST request of the answer does not send it. The current
+   * ...
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {?string} [params.k_business_get] The key of the business, for a GET request.
+   * @param {?string} [params.k_location_get] The key of the location, for a GET request.
+   * @returns {Promise<Object>} Response data.
+   *  `html_description` {?string} The description of the location, in HTML.
+   *  `is_directory` {?boolean} `true` to list the location in Explorer, `false` to remove it from there.
+   *  `is_phone` {?boolean} `true` to show the phone number of the location on its page, `false` to hide it.
+   *  `is_social` {?boolean} `true` to turn on the links to the social networks of the location, `false` t...
+   *  `k_business` {string} The key of the business.
+   *  `k_city` {?string} The key of the city.
+   *  `k_location` {?string} The key of the location.
+   *  `k_timezone` {?string} The key of the time zone.
+   *  `text_address` {?string} The address of the location.
+   *  `text_alias` {?string} The name of the page of the location in the address of the page, for example ...
+   *  `text_email` {?string} The mail address.
+   *  `text_firstname` {?string} The first name of the contact person of the location.
+   *  `text_guide` {?string} The second line of the address of the location, for example the directions to...
+   *  `text_job` {?string} The job title of the contact person of the location.
+   *  `text_lastname` {?string} The last name of the contact person of the location.
+   *  `text_phone` {?string} The phone number.
+   *  `text_postal` {?string} The postal code.
+   *  `text_title` {?string} The title of the location.
+   *  `url_facebook` {?string} The link to the Facebook page of the location, for example `http://facebook.c...
+   *  `url_instagram` {?string} The link to the Instagram page of the location, for example `http://instagram...
+   *  `...` {*}
+   */
+  WlClient.prototype.wlLocationLocationGet = function(params)
+  {
+    return this.request('/Wl/Location/Location.json', params || {}, 'GET');
+  };
+
+  /**
    * Creates new location or edits the existing location.
    *
-   * When {@link WlClient#wlLocationLocation} is omitted, creates a new location requiring {@link WlClient#wlLocationLocation},
-   *  {@link WlClient#wlLocationLocation}, and {@link WlClient#wlLocationLocation}.
-   * When {@link WlClient#wlLocationLocation} is provided, updates only the supplied fields of the existing location.
+   * When {@link WlClient#wlLocationLocationGet} is omitted, creates a new location requiring {@link WlClient#wlLocationLocationGet},
+   *  {@link WlClient#wlLocationLocationGet}, and {@link WlClient#wlLocationLocationGet}.
+   * When {@link WlClient#wlLocationLocationGet} is provided, updates only the supplied fields of the existing location.
    *  Returns the key of the created or updated location.
-   * An empty string in {@link WlClient#wlLocationLocation}, {@link WlClient#wlLocationLocation} or
-   * {@link WlClient#wlLocationLocation} removes the stored value of that field.
+   * An empty string in {@link WlClient#wlLocationLocationGet}, {@link WlClient#wlLocationLocationGet} or
+   * {@link WlClient#wlLocationLocationGet} removes the stored value of that field.
    * ...
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
    *  `k_location` {?string} The key of the location.
    */
-  WlClient.prototype.wlLocationLocation = function(params)
+  WlClient.prototype.wlLocationLocationPost = function(params)
   {
     return this.request('/Wl/Location/Location.json', params || {}, 'POST');
   };
@@ -4160,6 +4202,34 @@
   };
 
   /**
+   * Sets the order of the client types of one kind.
+   *
+   * Takes the keys of all the client types of the kind that take part in the order, in the new order: the first key
+   * is shown at the top of the list. The list must hold every such type of the business and nothing else.
+   *
+   * @param {Object} [params] Request body fields.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlLoginTypeLoginTypeOrderPost = function(params)
+  {
+    return this.request('/Wl/Login/Type/LoginTypeOrder.json', params || {}, 'POST');
+  };
+
+  /**
+   * Moves a client type one step up or down.
+   *
+   * Swaps the place of the client type with the type next to it in the list of the types of its kind. The predefined
+   * types other than the active one can not be moved.
+   *
+   * @param {Object} [params] Request body fields.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlLoginTypeLoginTypeOrderPut = function(params)
+  {
+    return this.request('/Wl/Login/Type/LoginTypeOrder.json', params || {}, 'PUT');
+  };
+
+  /**
    * Returns information about products purchased by client.
    *
    * Accepts filters for business, user, location, payment method, product option, price range, and date range,
@@ -5983,6 +6053,8 @@
    *  `html_description_full` {string} The full description of the location.
    *  `html_description_preview` {string} A shorter description of the location. A preview of {@link WlClient#wlLocatio...
    *  `id_industry` {?number} List of different types for landing pages based on business types. See {@link WlClient.RsHomeTourSid}.
+   *  `is_fit_circle` {boolean} `true` if the program `FitCircle` of Explorer is on for the location, `false`...
+   *  `is_fit_passport` {boolean} `true` if the program `FitPassport Discovery Pass` of Explorer is on for the ...
    *  `is_phone` {boolean} `true` if to display phone number on location page. `false` otherwise.
    *  `is_top_choice` {boolean} `true` if WellnessLiving identifies this is a top choice location, `false` ot...
    *  `k_business` {string} The key of the business this location belongs to.
@@ -5990,8 +6062,6 @@
    *  `k_timezone` {string} The timezone.
    *  `s_address` {string} The physical address of the location.
    *  `s_map` {string} A string that can be used in navigator programs.
-   *  `s_phone` {string} The phone number for the location.
-   *  `s_timezone` {string} The system name of the time zone.
    *  `...` {*}
    */
   WlClient.prototype.wlLocationViewView = function(params)
@@ -11254,6 +11324,81 @@
   };
 
   /**
+   * Deletes a client type with its discounts.
+   *
+   * A system type is not deleted, and neither is a type that is set to a client.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business of the client type.
+   * @param {string} params.k_login_type Key of the client type.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlLoginTypeEditLoginTypeEditDelete = function(params)
+  {
+    return this.request('/Wl/Login/Type/Edit/LoginTypeEdit.json', params || {}, 'DELETE');
+  };
+
+  /**
+   * Gets a client type.
+   *
+   * Returns the title, the description, the icon, the flags and the discounts of the type. The answer can be sent
+   * back to `put()` as it is.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business of the client type.
+   * @param {string} params.k_login_type Key of the client type.
+   * @returns {Promise<Object>} Response data.
+   *  `a_discount` {?Object[]} Discounts that the clients of the type get.
+   *  `id_client_type` {number} A list of client type IDs. See {@link WlClient.WlLoginTypeClientTypeSid}.
+   *  `id_login_type_shape` {?number} Shapes of type icons. See {@link WlClient.WlLoginTypeShapeSid}.
+   *  `is_client_visible` {?boolean} `true` if the clients of the type see their type in their profile, `false` ot...
+   *  `is_waitlist` {?boolean} `true` if the clients of the type have priority over the other clients when t...
+   *  `s_color_background` {?string} Color of the shape of the icon, a hexadecimal color: `ff8800`.
+   *  `s_color_foreground` {?string} Color of the letter of the icon, a hexadecimal color: `000000`.
+   *  `text_description` {?string} Description of the type, up to 2048 characters.
+   *  `text_letter` {?string} Letter in the icon of the type: exactly one character.
+   *  `text_title` {?string} Title of the type, from 1 to 256 characters.
+   */
+  WlClient.prototype.wlLoginTypeEditLoginTypeEditGet = function(params)
+  {
+    return this.request('/Wl/Login/Type/Edit/LoginTypeEdit.json', params || {}, 'GET');
+  };
+
+  /**
+   * Creates a client type.
+   *
+   * Creates a pass holder type or a member type with the given title, description, icon, flags and discounts. The
+   * title, the letter, the shape and the colors of the icon are required. The new type is shown at the top of the
+   * list of the types of its kind. Returns the key of the new type.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business of the client type.
+   * @returns {Promise<Object>} Response data.
+   *  `k_login_type` {string} Key of the client type.
+   */
+  WlClient.prototype.wlLoginTypeEditLoginTypeEditPost = function(params)
+  {
+    return this.request('/Wl/Login/Type/Edit/LoginTypeEdit.json', params || {}, 'POST');
+  };
+
+  /**
+   * Changes a client type.
+   *
+   * Changes the fields that the request gives, and keeps the stored values of the fields that it does not give. The
+   * discounts are replaced only when the request gives them. The kind of the type is not changed. System types may
+   * be changed too.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business of the client type.
+   * @param {string} params.k_login_type Key of the client type.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlLoginTypeEditLoginTypeEditPut = function(params)
+  {
+    return this.request('/Wl/Login/Type/Edit/LoginTypeEdit.json', params || {}, 'PUT');
+  };
+
+  /**
    * Checks if specified email address is busy.
    *
    * Looks up whether the given email is already registered and returns user info, membership
@@ -11815,6 +11960,50 @@
   WlClient.prototype.wlBusinessEditMailMailSettingPost = function(params)
   {
     return this.request('/Wl/Business/Edit/Mail/MailSetting.json', params || {}, 'POST');
+  };
+
+  /**
+   * Returns the URLs of a business.
+   *
+   * Returns the Custom URL of the business and the links to its website, Facebook, Instagram, `LinkedIn`, Twitter (X)
+   * and YouTube pages, as they are saved. A value that is not set is an empty string.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `text_file` {?string} Custom URL of the business: the name that the links of the sign-up, sign-in, ...
+   *  `url_facebook` {?string} Link to the Facebook page of the business, for example `http://facebook.com/m...
+   *  `url_instagram` {?string} Link to the Instagram page of the business, for example `http://instagram.com...
+   *  `url_linkedin` {?string} Link to the `LinkedIn` page of the business, for example `http://linkedin.com...
+   *  `url_twitter` {?string} Link to the Twitter (X) page of the business, for example `http://x.com/my-bu...
+   *  `url_website` {?string} Link to the website of the business, for example `http://example.com`.
+   *  `url_youtube` {?string} Link to the YouTube page of the business, for example `http://youtube.com/my-...
+   */
+  WlClient.prototype.wlBusinessEditUrlBusinessUrlGet = function(params)
+  {
+    return this.request('/Wl/Business/Edit/Url/BusinessUrl.json', params || {}, 'GET');
+  };
+
+  /**
+   * Saves the URLs of a business.
+   *
+   * Saves only the fields that are sent: a field that is not sent keeps its value. Nothing is saved if any of the
+   * sent fields is invalid. Returns the saved values, as the GET request does.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `text_file` {?string} Custom URL of the business: the name that the links of the sign-up, sign-in, ...
+   *  `url_facebook` {?string} Link to the Facebook page of the business, for example `http://facebook.com/m...
+   *  `url_instagram` {?string} Link to the Instagram page of the business, for example `http://instagram.com...
+   *  `url_linkedin` {?string} Link to the `LinkedIn` page of the business, for example `http://linkedin.com...
+   *  `url_twitter` {?string} Link to the Twitter (X) page of the business, for example `http://x.com/my-bu...
+   *  `url_website` {?string} Link to the website of the business, for example `http://example.com`.
+   *  `url_youtube` {?string} Link to the YouTube page of the business, for example `http://youtube.com/my-...
+   */
+  WlClient.prototype.wlBusinessEditUrlBusinessUrlPost = function(params)
+  {
+    return this.request('/Wl/Business/Edit/Url/BusinessUrl.json', params || {}, 'POST');
   };
 
   /**
@@ -13270,7 +13459,7 @@
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource The resource key to show which days are available for booking.
    * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
-   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key in the
+   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key of the service bundle. ...
    * @param {?string} [params.k_timezone] Key of timezone.
    * @param {string} params.s_appointment The staff key to show what days are available for booking.
    * @param {string} params.s_product A list of service add-ons keys(encoded as JSON string).
@@ -13323,7 +13512,7 @@
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource The resource key to show which days are available for booking.
    * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
-   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key in the
+   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key of the service bundle. ...
    * @param {?string} [params.k_timezone] Key of timezone.
    * @param {string} params.s_appointment The staff key to show what days are available for booking.
    * @param {string} params.s_product A list of service add-ons keys(encoded as JSON string).
@@ -13371,7 +13560,7 @@
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource The resource key to show which days are available for booking.
    * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
-   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key in the
+   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key of the service bundle. ...
    * @param {string} params.k_staff The staff member key used for showing the available appointment booking schedule.
    * @param {?string} [params.k_timezone] Key of timezone.
    * @param {string} params.s_appointment The staff key to show what days are available for booking.
@@ -13441,7 +13630,7 @@
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource The resource key to show which days are available for booking.
    * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
-   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key in the
+   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key of the service bundle. ...
    * @param {string} params.k_staff The staff member key used for showing the available appointment booking schedule.
    * @param {?string} [params.k_timezone] Key of timezone.
    * @param {string} params.s_appointment The staff key to show what days are available for booking.
@@ -13495,7 +13684,7 @@
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource The resource key to show which days are available for booking.
    * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
-   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key in the
+   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key of the service bundle. ...
    * @param {?string} [params.k_timezone] Key of timezone.
    * @param {string} params.s_appointment The staff key to show what days are available for booking.
    * @param {string} params.s_product A list of service add-ons keys(encoded as JSON string).
@@ -13544,7 +13733,7 @@
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource The resource key to show which days are available for booking.
    * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
-   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key in the
+   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key of the service bundle. ...
    * @param {?string} [params.k_timezone] Key of timezone.
    * @param {string} params.s_appointment The staff key to show what days are available for booking.
    * @param {string} params.s_product A list of service add-ons keys(encoded as JSON string).
@@ -13598,7 +13787,7 @@
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource The resource key to show which days are available for booking.
    * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
-   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key in the
+   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key of the service bundle. ...
    * @param {?string} [params.k_timezone] Key of timezone.
    * @param {string} params.s_appointment The staff key to show what days are available for booking.
    * @param {string} params.s_product A list of service add-ons keys(encoded as JSON string).
@@ -13646,7 +13835,7 @@
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource The resource key to show which days are available for booking.
    * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
-   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key in the
+   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key of the service bundle. ...
    * @param {?string} [params.k_timezone] Key of timezone.
    * @param {string} params.s_appointment The staff key to show what days are available for booking.
    * @param {string} params.s_product A list of service add-ons keys(encoded as JSON string).
@@ -16633,7 +16822,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (268 total)
+  // Enum constants (270 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -23236,6 +23425,48 @@
     PAY: 3,
     /** Add client to attendance list without payment */
     UNPAID: 1,
+  });
+
+  /**
+   * Categories of purchases for which may be applied discounts via client/member types.
+   *
+   * @enum {number}
+   */
+  WlClient.WlLoginTypeDiscountDiscountSid = Object.freeze({
+    /** Appointment Purchase Options */
+    APPOINTMENT: 1,
+    /** Class/Event Purchase Options */
+    CLASSES: 2,
+    /** One visit of class */
+    ONE_CLASS: 6,
+    /** One visit of event */
+    ONE_EVENT: 7,
+    /** One bookable asset */
+    ONE_RESOURCE: 10,
+    /** One appointment of service */
+    ONE_SERVICE: 8,
+    /** Packages */
+    PACKAGE: 3,
+    /** Products */
+    PRODUCT: 4,
+    /** Asset Purchase Options */
+    RESOURCE: 9,
+    /** Gym visits */
+    VISIT: 5,
+  });
+
+  /**
+   * Shapes of type icons.
+   *
+   * @enum {number}
+   */
+  WlClient.WlLoginTypeShapeSid = Object.freeze({
+    /** Round */
+    CIRCLE: 2,
+    /** Sector */
+    HEXAGON: 3,
+    /** Rectangle */
+    STAR: 1,
   });
 
   /**
