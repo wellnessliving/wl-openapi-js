@@ -2648,6 +2648,8 @@ export declare enum RsMailSid {
     PAY_ACCOUNT_INVOICE = 85,
     /** Automatic payment success */
     PAY_AUTOMATIC_SUCCESS = 116,
+    /** A bank payment of a client to the studio failed */
+    PAY_BANK_FAIL_STUDIO = 236,
     /** Funds of a Stripe dispute must be moved by hand */
     PAY_DISPUTE_FUNDS_FAIL = 228,
     /** A client disputed a payment to the studio */

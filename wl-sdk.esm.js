@@ -1,6 +1,6 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — stable channel
-// OpenAPI spec version: 1.1.20261202060251
+// OpenAPI spec version: 1.1.20261202080601
 // Build date: 2026-12-02
 // Endpoints: 712
 // Enums: 227
@@ -2685,6 +2685,8 @@ export var RsMailSid;
     RsMailSid[RsMailSid["PAY_ACCOUNT_INVOICE"] = 85] = "PAY_ACCOUNT_INVOICE";
     /** Automatic payment success */
     RsMailSid[RsMailSid["PAY_AUTOMATIC_SUCCESS"] = 116] = "PAY_AUTOMATIC_SUCCESS";
+    /** A bank payment of a client to the studio failed */
+    RsMailSid[RsMailSid["PAY_BANK_FAIL_STUDIO"] = 236] = "PAY_BANK_FAIL_STUDIO";
     /** Funds of a Stripe dispute must be moved by hand */
     RsMailSid[RsMailSid["PAY_DISPUTE_FUNDS_FAIL"] = 228] = "PAY_DISPUTE_FUNDS_FAIL";
     /** A client disputed a payment to the studio */
