@@ -1,9 +1,9 @@
 "use strict";
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — stable channel
-// OpenAPI spec version: 1.1.20261202184632
-// Build date: 2026-12-02
-// Endpoints: 713
+// OpenAPI spec version: 1.1.20261202205415
+// Build date: 2026-12-03
+// Endpoints: 714
 // Enums: 228
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WlTicketTicketContractStatusEnum = exports.WlLoginMemberVaccinationStatusVaccinationStatusSid = exports.WlLoginMemberIntentsMemberIntentsSid = exports.CoreSidYesNoSid = exports.RsScheduleTimeSid = exports.ADateWeekSid = exports.WlEventDenyReasonSid = exports.RsMailSid = exports.WlBusinessAccountSubscriptionFitvidFitvidSubscriptionSid = exports.WlBusinessAccountWebsiteSid = exports.WlAiAgentPhoneCallOutcomeEnum = exports.ThothWlPayPayExceptionSid = exports.ThothWlPayDisputeFinanceMailFailEnum = exports.RsMailCopySid = exports.RsPurchaseItemSid = exports.RsServiceSid = exports.AGenderSid = exports.RsFieldTypeSid = exports.RsFieldGeneralSid = exports.RsProgramTypeSid = exports.WlPromotionPurchaseRestrictionSid = exports.RsProgramSid = exports.RsDurationTypeSid = exports.ADurationSid = exports.AFlagSid = exports.RsRankTypeSid = exports.CoreLocaleLanguageLocaleLanguageSid = exports.CoreLocaleCurrencySid = exports.WlBusinessClaimBusinessClaimStatusSid = exports.RsBusinessCategorySid = exports.WlServiceServiceSid = exports.CoreAmazonRegionAmazonRegionSid = exports.CoreGoogleCaptchaCaptchaVersionSid = exports.CoreLocaleLocaleSid = exports.WlImportCustomCustomSid = exports.ThothPayProcessorNuveiCodeCSResponseSid = exports.ThothWlPayBankCardCardTypeEnum = exports.ThothPayProcessorDirectConnectTicketDirectConnectTicketStatusSid = exports.RsPayException = exports.ACardSystemSid = exports.RsReportSid = exports.WlMailVerifyMailVerifyStatusSid = exports.WlMailDomainDomainVerifyStatusSid = exports.WlModeModeSid = exports.WlVisitVisitDenyReasonSid = exports.ThothReportCoreGeneratorReportGeneratorStatusSid = exports.WlTaskTaskStatusSid = exports.WlGenderGenderSid = exports.WlVisitVisitSid = exports.WlApiError = void 0;
@@ -8952,6 +8952,10 @@ class WlStaffPasskeyNamespace {
     /** Lists the passkeys of the active staff members of the business. */
     passkeyList(params) {
         return this._client._request('/Wl/Staff/Passkey/PasskeyList.json', params, 'GET');
+    }
+    /** Lists the additions and the removals of the passkeys of the business. */
+    passkeyActivity(params) {
+        return this._client._request('/Wl/Staff/Passkey/PasskeyActivity.json', params, 'GET');
     }
 }
 exports.WlStaffPasskeyNamespace = WlStaffPasskeyNamespace;

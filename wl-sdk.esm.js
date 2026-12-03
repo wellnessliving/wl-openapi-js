@@ -1,8 +1,8 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — stable channel
-// OpenAPI spec version: 1.1.20261202184632
-// Build date: 2026-12-02
-// Endpoints: 713
+// OpenAPI spec version: 1.1.20261202205415
+// Build date: 2026-12-03
+// Endpoints: 714
 // Enums: 228
 export class WlApiError extends Error {
     constructor(status, body) {
@@ -8752,6 +8752,10 @@ export class WlStaffPasskeyNamespace {
     /** Lists the passkeys of the active staff members of the business. */
     passkeyList(params) {
         return this._client._request('/Wl/Staff/Passkey/PasskeyList.json', params, 'GET');
+    }
+    /** Lists the additions and the removals of the passkeys of the business. */
+    passkeyActivity(params) {
+        return this._client._request('/Wl/Staff/Passkey/PasskeyActivity.json', params, 'GET');
     }
 }
 export class WlStaffScheduleAddNamespace {

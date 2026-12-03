@@ -21121,6 +21121,35 @@ export interface WlStaffPasskeyPasskeyListResponse {
         uid: string;
     }>;
 }
+export interface WlStaffPasskeyPasskeyActivityParams {
+    /** Number of the page to return, `1` for the first one. */
+    i_page: number;
+    /** Key of the business whose passkey activity to list. */
+    k_business: string;
+}
+export interface WlStaffPasskeyPasskeyActivityResponse {
+    /** Events of the requested page, the newest first. */
+    a_activity: Array<{
+        /** Date and time of the event, in UTC. */
+        dtu_date: string;
+        /** `true` if the passkey was added, `false` if it was removed. */
+        is_add: boolean;
+        /** Passkey key. */
+        k_passkey_credential: string;
+        /** Full name of the user who made the change. An empty string if the user is not known any more. */
+        text_actor: string;
+        /** Name of the passkey at the moment of the event. */
+        text_device: string;
+        /** Full name of the staff member whose passkey was changed. */
+        text_name: string;
+        /** Key of the staff member whose passkey was changed. */
+        uid: string;
+        /** Key of the user who made the change. */
+        uid_actor: string;
+    }>;
+    /** Number of the events of the business, the page not applied. */
+    i_count: number;
+}
 export interface WlTuitionEnrollmentTuitionEnrollmentListParams {
     /** Filters. */
     a_filter: {
@@ -35934,6 +35963,8 @@ export declare class WlStaffPasskeyNamespace {
     constructor(_client: WlClient);
     /** Lists the passkeys of the active staff members of the business. */
     passkeyList(params?: WlStaffPasskeyPasskeyListParams): Promise<WlStaffPasskeyPasskeyListResponse>;
+    /** Lists the additions and the removals of the passkeys of the business. */
+    passkeyActivity(params?: WlStaffPasskeyPasskeyActivityParams): Promise<WlStaffPasskeyPasskeyActivityResponse>;
 }
 export declare class WlStaffScheduleAddNamespace {
     private readonly _client;

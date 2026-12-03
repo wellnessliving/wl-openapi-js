@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261202184632
- * Build date:   2026-12-02
- * Endpoints:    713
+ * Spec version: 1.1.20261202205415
+ * Build date:   2026-12-03
+ * Endpoints:    714
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/stable/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261202184632';
+  WlClient.SPEC_VERSION = '1.1.20261202205415';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (713 total)
+  // Generated API methods (714 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -7939,6 +7939,25 @@
   WlClient.prototype.wlStaffPasskeyPasskeyList = function(params)
   {
     return this.request('/Wl/Staff/Passkey/PasskeyList.json', params || {}, 'GET');
+  };
+
+  /**
+   * Lists the additions and the removals of the passkeys of the business.
+   *
+   * The list is paged: a page holds `PAGE_SIZE` events, and the page with the number
+   * {@link WlClient#wlStaffPasskeyPasskeyActivity} is returned, the newest events first. The events are those of the passkeys
+   * that were registered in the business, whoever made the change and wherever it was made.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {number} params.i_page Number of the page to return, `1` for the first one.
+   * @param {string} params.k_business Key of the business whose passkey activity to list.
+   * @returns {Promise<Object>} Response data.
+   *  `a_activity` {Object[]} Events of the requested page, the newest first.
+   *  `i_count` {number} Number of the events of the business, the page not applied.
+   */
+  WlClient.prototype.wlStaffPasskeyPasskeyActivity = function(params)
+  {
+    return this.request('/Wl/Staff/Passkey/PasskeyActivity.json', params || {}, 'GET');
   };
 
   /**
