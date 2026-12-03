@@ -14877,9 +14877,9 @@ export interface WlLoginAttendanceAttendanceListResponse {
         sid_book_background: {
             /** No background task exists. Either all sessions were booked synchronously, or the background task ... */
             none: string;
-            /** A background task is queued and waiting to be processed. */
+            /** A background task is queued, waiting to be processed, or is being processed now. */
             pending: string;
-            /** A background task exists but has no scheduled date, indicating a failure. */
+            /** A background task has stopped with an error and is not being processed. */
             failed: string;
         };
         /** The expiry information for the Purchase Option. */
@@ -15150,9 +15150,9 @@ export interface WlLoginAttendanceAttendanceListResponse {
         sid_book_background: {
             /** No background task exists. Either all sessions were booked synchronously, or the background task ... */
             none: string;
-            /** A background task is queued and waiting to be processed. */
+            /** A background task is queued, waiting to be processed, or is being processed now. */
             pending: string;
-            /** A background task exists but has no scheduled date, indicating a failure. */
+            /** A background task has stopped with an error and is not being processed. */
             failed: string;
         };
         /** The expiry information for the Purchase Option. */
@@ -15423,9 +15423,9 @@ export interface WlLoginAttendanceAttendanceListResponse {
         sid_book_background: {
             /** No background task exists. Either all sessions were booked synchronously, or the background task ... */
             none: string;
-            /** A background task is queued and waiting to be processed. */
+            /** A background task is queued, waiting to be processed, or is being processed now. */
             pending: string;
-            /** A background task exists but has no scheduled date, indicating a failure. */
+            /** A background task has stopped with an error and is not being processed. */
             failed: string;
         };
         /** The expiry information for the Purchase Option. */
@@ -15722,9 +15722,9 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         sid_book_background: {
             /** No background task exists. Either all sessions were booked synchronously, or the background task ... */
             none: string;
-            /** A background task is queued and waiting to be processed. */
+            /** A background task is queued, waiting to be processed, or is being processed now. */
             pending: string;
-            /** A background task exists but has no scheduled date, indicating a failure. */
+            /** A background task has stopped with an error and is not being processed. */
             failed: string;
         };
         /** The expiry information for the Purchase Option. */
@@ -15995,9 +15995,9 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         sid_book_background: {
             /** No background task exists. Either all sessions were booked synchronously, or the background task ... */
             none: string;
-            /** A background task is queued and waiting to be processed. */
+            /** A background task is queued, waiting to be processed, or is being processed now. */
             pending: string;
-            /** A background task exists but has no scheduled date, indicating a failure. */
+            /** A background task has stopped with an error and is not being processed. */
             failed: string;
         };
         /** The expiry information for the Purchase Option. */
@@ -16268,9 +16268,9 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         sid_book_background: {
             /** No background task exists. Either all sessions were booked synchronously, or the background task ... */
             none: string;
-            /** A background task is queued and waiting to be processed. */
+            /** A background task is queued, waiting to be processed, or is being processed now. */
             pending: string;
-            /** A background task exists but has no scheduled date, indicating a failure. */
+            /** A background task has stopped with an error and is not being processed. */
             failed: string;
         };
         /** The expiry information for the Purchase Option. */

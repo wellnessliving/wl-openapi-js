@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261203074552
+ * Spec version: 1.1.20261203090136
  * Build date:   2026-12-03
  * Endpoints:    714
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261203074552';
+  WlClient.SPEC_VERSION = '1.1.20261203090136';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (714 total)
@@ -6897,8 +6897,8 @@
    * tickets and their QR codes to the buyer, or to `text_mail` if it is given. The email is not sent if the pattern
    * is turned off in the business, or if the buyer has turned it off in the notification settings and no address is
    * given. A guest, who is not signed in, gets the email at the address of the order.
-   *  The codes of the errors are listed in the description of
-   * the class.
+   *  Staff also need access to the sales report of the business
+   * of the purchase. The codes of the errors are listed in the description of the class.
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
@@ -8217,6 +8217,10 @@
    * Validates the business, optional location, and notification ID, then either dispatches the notification
    * immediately or schedules it at the UTC date and time provided in `$dtu_send` (must be within 7 days).
    * Optionally restricts recipients to specific UIDs via `$s_uid`. Requires the `rs.profile` privilege.
+   * 
+   * <p>Besides, API returns an error (`sid_exception`) when:</p>
+   * <ul>
+   * ...
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
