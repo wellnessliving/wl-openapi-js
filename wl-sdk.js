@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261203150311
+ * Spec version: 1.1.20261203193428
  * Build date:   2026-12-03
  * Endpoints:    788
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261203150311';
+  WlClient.SPEC_VERSION = '1.1.20261203193428';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (788 total)
@@ -5624,7 +5624,7 @@
    *
    * Returns the rules of signing the waiver, its text in the current language, the instructions shown with it, and
    * the number of the clients who signed the saved text. A franchisee whose franchisor makes the clients sign one
-   * waiver across all the locations gets the waiver of the franchisor.
+   * waiver across all the locations gets the waiver of the franchisor, without the number of the signed waivers.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Key of the business.
@@ -16941,14 +16941,15 @@
    * Returns the payment settings of the store of a business.
    *
    * Returns the accepted standard payment methods, the accepted card types, the settings of the tips with the preset
-   * tip percentages, and the surcharges of credit card and ACH payments. A business that has not chosen its payment
-   * methods gets the default ones.
+   * tip percentages, the surcharges of credit card and ACH payments, and the sales taxes with their locations. A
+   * business that has not chosen its payment methods gets the default ones.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Key of the business.
    * @returns {Promise<Object>} Response data.
    *  `a_card_system` {??number[]} The card types that the business accepts. Each is one of {@link WlClient.ACar...
    *  `a_pay_method` {??number[]} The standard payment methods that the business accepts. Each is one of {@link...
+   *  `a_tax` {?Object[]} The sales taxes of the business, each with the locations where it applies.
    *  `a_tip_percent` {?string[]} The preset tip percentages that are offered at checkout, for example `15.00`.
    *  `id_commission_type` {number} String identifiers for tax type. See {@link WlClient.RsCommissionTypeSid}.
    *  `id_commission_type_ach` {number} String identifiers for tax type. See {@link WlClient.RsCommissionTypeSid}.
@@ -16978,6 +16979,7 @@
    * @returns {Promise<Object>} Response data.
    *  `a_card_system` {??number[]} The card types that the business accepts. Each is one of {@link WlClient.ACar...
    *  `a_pay_method` {??number[]} The standard payment methods that the business accepts. Each is one of {@link...
+   *  `a_tax` {?Object[]} The sales taxes of the business, each with the locations where it applies.
    *  `a_tip_percent` {?string[]} The preset tip percentages that are offered at checkout, for example `15.00`.
    *  `id_commission_type` {number} String identifiers for tax type. See {@link WlClient.RsCommissionTypeSid}.
    *  `id_commission_type_ach` {number} String identifiers for tax type. See {@link WlClient.RsCommissionTypeSid}.

@@ -36317,6 +36317,21 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
     a_card_system: Array<ACardSystemSid | null> | null;
     /** The standard payment methods that the business accepts. Each is one of {@link RsPayMethodSid} con... */
     a_pay_method: Array<RsPayMethodSid | null> | null;
+    /** The sales taxes of the business, each with the locations where it applies. */
+    a_tax: Array<{
+        /** The keys of the locations where the tax applies. Empty, or not sent, when the tax applies to all the */
+        a_location?: Array<string>;
+        /** The value of the tax. Its meaning depends on `id_tax`: a percent of the price for a percent tax. */
+        f_value: number;
+        /** Types of taxes. @see RsTaxSid */
+        id_tax: RsTaxSid | null;
+        /** `true` if the tax applies to all the locations of the business, the locations added later include... */
+        is_location_all?: boolean;
+        /** The key of the tax. Not sent, or empty, in a POST request for a new tax. */
+        k_tax?: string;
+        /** The name of the tax. */
+        text_title: string;
+    }> | null;
     /** The preset tip percentages that are offered at checkout, for example `15.00`. */
     a_tip_percent: Array<string> | null;
     /** String identifiers for tax type. @see RsCommissionTypeSid */
@@ -36349,6 +36364,21 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
     a_card_system: Array<ACardSystemSid | null> | null;
     /** The standard payment methods that the business accepts. Each is one of {@link RsPayMethodSid} con... */
     a_pay_method: Array<RsPayMethodSid | null> | null;
+    /** The sales taxes of the business, each with the locations where it applies. */
+    a_tax: Array<{
+        /** The keys of the locations where the tax applies. Empty, or not sent, when the tax applies to all the */
+        a_location?: Array<string>;
+        /** The value of the tax. Its meaning depends on `id_tax`: a percent of the price for a percent tax. */
+        f_value: number;
+        /** Types of taxes. @see RsTaxSid */
+        id_tax: RsTaxSid | null;
+        /** `true` if the tax applies to all the locations of the business, the locations added later include... */
+        is_location_all?: boolean;
+        /** The key of the tax. Not sent, or empty, in a POST request for a new tax. */
+        k_tax?: string;
+        /** The name of the tax. */
+        text_title: string;
+    }> | null;
     /** The preset tip percentages that are offered at checkout, for example `15.00`. */
     a_tip_percent: Array<string> | null;
     /** String identifiers for tax type. @see RsCommissionTypeSid */
