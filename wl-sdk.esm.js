@@ -1,6 +1,6 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261203143946
+// OpenAPI spec version: 1.1.20261203150311
 // Build date: 2026-12-03
 // Endpoints: 788
 // Enums: 256
@@ -3871,6 +3871,8 @@ export var WlProfileRegisterSourceSid;
     WlProfileRegisterSourceSid[WlProfileRegisterSourceSid["BOOKING_AND_PURCHASE"] = 1] = "BOOKING_AND_PURCHASE";
     /** Source when a guest (an unregistered visitor) books a service or makes a purchase */
     WlProfileRegisterSourceSid[WlProfileRegisterSourceSid["GUEST"] = 6] = "GUEST";
+    /** Source when a user registers on the Self Registration Kiosk */
+    WlProfileRegisterSourceSid[WlProfileRegisterSourceSid["KIOSK"] = 9] = "KIOSK";
     /** Source when a user registers while making a purchase */
     WlProfileRegisterSourceSid[WlProfileRegisterSourceSid["PURCHASE"] = 5] = "PURCHASE";
     /** Source when a client adds a family member (a relative profile) - directly, or as part of booking or purchase */

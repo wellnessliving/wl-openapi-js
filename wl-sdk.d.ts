@@ -3773,6 +3773,8 @@ export declare enum WlProfileRegisterSourceSid {
     BOOKING_AND_PURCHASE = 1,
     /** Source when a guest (an unregistered visitor) books a service or makes a purchase */
     GUEST = 6,
+    /** Source when a user registers on the Self Registration Kiosk */
+    KIOSK = 9,
     /** Source when a user registers while making a purchase */
     PURCHASE = 5,
     /** Source when a client adds a family member (a relative profile) - directly, or as part of booking or purchase */
