@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (production)
- * Spec version: 1.1.20261202061156
+ * Spec version: 1.1.20261203035926
  * Build date:   2026-12-03
  * Endpoints:    693
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261202061156';
+  WlClient.SPEC_VERSION = '1.1.20261203035926';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (693 total)
@@ -10490,8 +10490,13 @@
    * When a search string is provided, returns clients whose name or email matches the query within the specified
    * business. When the search string is empty, returns recently viewed clients. Each result includes the client's
    * name, email, phone, member ID, and user key.
+   * 
+   * At a business with Dynamic ID the live dynamic barcode of a client is still matched first. While QUICK Auto
+   * Check-In of the current staff member is on, nothing else is matched, unless
+   * ...
    *
    * @param {Object} [params] Request parameters.
+   * @param {boolean} params.is_auto_check_in_ignore `true` - the search ignores the setting of QUICK Auto Check-In of the current staff member, so at...
    * @param {boolean} params.is_franchisee_search_wide `true` - search among whole franchise; `false` - search in specified business only.
    * @param {string} params.k_business The business key number used internally by WellnessLiving.
    * @param {string} params.text_search The search string. Clients can be matched by name or email.
@@ -10570,9 +10575,9 @@
    * Validates each item in `a_purchase_item` (type, key, installment eligibility, and prize applicability),
    * applies discount codes, login-type discounts, and installment adjustments, then accumulates price, subtotal,
    * discount, tax, and cost totals across all items and returns them as result fields. For tuition
-   * items the totals cover the full cost, so the amount that has to be charged right now, and the
-   * tax portion of it, are reported separately in {@link WlClient#wlBookProcessPurchasePurchaseElementGroup} and
-   * {@link WlClient#wlBookProcessPurchasePurchaseElementGroup}, and the per-component split is written back
+   * items the totals cover the full cost (the prorated first payment for a tuition billed as memberships),
+   * so the amount that has to be charged right now, and the tax portion of it, are reported separately in
+   * {@link WlClient#wlBookProcessPurchasePurchaseElementGroup} and
    * ...
    *
    * @param {Object} [params] Request parameters.
@@ -10606,8 +10611,8 @@
    * Validates the business, location, and user, then for each item in `a_purchase_item_request` computes the price,
    * applicable discount code reduction, login-type discount, and taxes, and returns per-item cost, discount,
    * price, tax, and subtotal amounts in `a_purchase_item_result`. For a tuition the amounts cover the
-   * full cost, and the split between what is charged right now and what is deferred is added to the
-   * same row.
+   * full cost (the prorated first payment for a tuition billed as memberships), and the split between what is
+   * charged right now and what is deferred is added to the same row.
    *
    * @param {Object} [params] Request parameters.
    * @param {Object[]} params.a_purchase_item_request A list of purchase items to get information for. Every element has the next keys:
@@ -11420,6 +11425,7 @@
    *  `a_business_member_key` {string[]} List of business keys where a user is already a member.
    *  `a_user` {Object} Information about the user who occupies the specified email.
    *  `is_added` {boolean} Shows, whether client was registered in the business: `true` if user was adde...
+   *  `is_business_foreign` {boolean} If `true`, the user who has the specified email is a client or a staff member...
    *  `is_current_member` {boolean} If `true`, user is already a member of current business, `false` - otherwise.
    *  `is_limit` {boolean} If `true`, then the number of requests has exceeded the rate limit. Otherwise...
    *  `is_password_set` {boolean} If `true`, user, who has the specified email, has password set, `false` - oth...
@@ -11468,6 +11474,7 @@
    *  `a_business_member_key` {string[]} List of business keys where a user is already a member.
    *  `a_user` {Object} Information about the user who occupies the specified email.
    *  `is_added` {boolean} Shows, whether client was registered in the business: `true` if user was adde...
+   *  `is_business_foreign` {boolean} If `true`, the user who has the specified email is a client or a staff member...
    *  `is_current_member` {boolean} If `true`, user is already a member of current business, `false` - otherwise.
    *  `is_limit` {boolean} If `true`, then the number of requests has exceeded the rate limit. Otherwise...
    *  `is_password_set` {boolean} If `true`, user, who has the specified email, has password set, `false` - oth...
@@ -11898,6 +11905,8 @@
    *
    * Used in the backend settings editor to show the current enabled or disabled state of the reward
    * program before the staff member makes a change. Always reads live data, bypassing the cache.
+   * 
+   * Anybody may read the state, a guest included: whether a business has a reward program is public information.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.
@@ -12218,6 +12227,9 @@
    * Returns available time slots for the specified service, location, staff member, and date range.
    *  Each slot includes the start time, duration, available capacity, and staff information. Supports
    *  both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
+   * 
+   * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
+   *  own confirmed bookings of the same service are excluded.
    * @deprecated Use {@link \Wl\Appointment\Book\Schedule\DayTime73Api}
    *
    * @param {Object} [params] Request parameters.
@@ -12281,6 +12293,9 @@
    * Returns each day in the requested month marked as available or unavailable for booking the given
    *  service at the given location. Availability is determined by the business schedule, holidays,
    *  and staff availability for the selected date range.
+   * 
+   * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
+   *  own confirmed bookings of the same service are excluded.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
@@ -12329,6 +12344,9 @@
    * Returns available time slots for the specified service, location, staff member, and date range.
    *  Each slot includes the start time, duration, available capacity, and staff information. Supports
    *  both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
+   * 
+   * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
+   *  own confirmed bookings of the same service are excluded.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
@@ -12370,6 +12388,9 @@
    * Returns each day in the requested month marked as available or unavailable for booking the given
    *  service at the given location. Availability is determined by the business schedule, holidays,
    *  and staff availability for the selected date range.
+   * 
+   * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
+   *  own confirmed bookings of the same service are excluded.
    * @deprecated Use {@link \Wl\Appointment\Book\Schedule\Calendar73Api}
    *
    * @param {Object} [params] Request parameters.
@@ -12421,6 +12442,9 @@
    *  time slot for the given service, location, and optional staff member. Returns the first available
    *  date so the client side can pre-select it in the booking calendar. This request may take longer
    *  than usual on production and uses an extended execution time limit.
+   * 
+   * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
+   * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.

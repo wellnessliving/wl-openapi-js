@@ -15573,7 +15573,7 @@ export interface WlCatalogCartCartParams {
             k_class?: string;
             /** The total amount that will be charged for the tuition item when during purchase. */
             m_checkout?: string;
-            /** The part of the tuition cost that is not charged during purchase. */
+            /** The part of the tuition cost that is not charged during purchase. Always `0.00` for a tuition */
             m_deferred?: string;
         };
         /** Key of login prize used on item. */
@@ -15615,7 +15615,7 @@ export interface WlCatalogCartCartResponse {
             k_class?: string;
             /** The total amount that will be charged for the tuition item when during purchase. */
             m_checkout?: string;
-            /** The part of the tuition cost that is not charged during purchase. */
+            /** The part of the tuition cost that is not charged during purchase. Always `0.00` for a tuition */
             m_deferred?: string;
         };
         /** Key of login prize used on item. */
@@ -23905,6 +23905,8 @@ export interface WlLoginAttendanceAddAddPostResponse {
     url_store: string;
 }
 export interface WlLoginSearchStaffAppListParams {
+    /** `true` - the search ignores the setting of QUICK Auto Check-In of the current staff member, so at... */
+    is_auto_check_in_ignore: boolean;
     /** `true` - search among whole franchise; `false` - search in specified business only. */
     is_franchisee_search_wide: boolean;
     /** The business key number used internally by WellnessLiving. */
@@ -26107,6 +26109,8 @@ export interface WlProfileEditEmailEditEmail67GetResponse {
     };
     /** Shows, whether client was registered in the business: `true` if user was added to the business, */
     is_added: boolean;
+    /** If `true`, the user who has the specified email is a client or a staff member of a business other... */
+    is_business_foreign: boolean;
     /** If `true`, user is already a member of current business, `false` - otherwise. */
     is_current_member: boolean;
     /** If `true`, then the number of requests has exceeded the rate limit. Otherwise, this will be `false`. */
@@ -26158,6 +26162,8 @@ export interface WlProfileEditEmailEditEmailGetResponse {
     };
     /** Shows, whether client was registered in the business: `true` if user was added to the business, */
     is_added: boolean;
+    /** If `true`, the user who has the specified email is a client or a staff member of a business other... */
+    is_business_foreign: boolean;
     /** If `true`, user is already a member of current business, `false` - otherwise. */
     is_current_member: boolean;
     /** If `true`, then the number of requests has exceeded the rate limit. Otherwise, this will be `false`. */
