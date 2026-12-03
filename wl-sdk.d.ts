@@ -11908,6 +11908,8 @@ export interface WlPurchaseReceiptPurchaseReceiptResponse {
     has_signature: boolean;
     /** HTML representation of the purchase receipt. */
     html_receipt: string;
+    /** Whether the payment of the purchase is a bank payment that the bank has not confirmed yet. */
+    is_wait_bank: boolean;
     /** The normalized purchase ID. */
     text_purchase_id: string;
     /** The receipt text set in the store settings. */

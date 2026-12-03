@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261203060818
+ * Spec version: 1.1.20261203074552
  * Build date:   2026-12-03
  * Endpoints:    714
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261203060818';
+  WlClient.SPEC_VERSION = '1.1.20261203074552';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (714 total)
@@ -3965,6 +3965,7 @@
    *  `dtl_purchase` {string} The local date of the purchase in MySQL format.
    *  `has_signature` {boolean} Determines whether the payment contained a signature.
    *  `html_receipt` {string} HTML representation of the purchase receipt.
+   *  `is_wait_bank` {boolean} Whether the payment of the purchase is a bank payment that the bank has not c...
    *  `text_purchase_id` {string} The normalized purchase ID.
    *  `text_receipt` {string} The receipt text set in the store settings.
    *  `uid_payor` {string} The key of the payor (money owner) of the purchase. Primary key in  table.
