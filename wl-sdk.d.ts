@@ -1216,6 +1216,8 @@ export declare enum RsPayException {
     PASSIVE = 165,
     /** Error during authentication of the payer */
     PAYER_AUTHENTICATION = 167,
+    /** The payment of a pre-authorized debit that waits for the bank was not stopped */
+    PAYMENT_NOT_STOPPED = 11,
     /** There is other process currently running to update payment. Failed to wait until it ends */
     PAYMENT_UPDATE_LOCK = 174,
     /** Phone number is not specified on user account */
@@ -2063,6 +2065,8 @@ export declare enum ThothWlPayPayExceptionSid {
     PASSIVE = 165,
     /** Error during authentication of the payer */
     PAYER_AUTHENTICATION = 167,
+    /** The payment of a pre-authorized debit that waits for the bank was not stopped */
+    PAYMENT_NOT_STOPPED = 11,
     /** There is other process currently running to update payment. Failed to wait until it ends */
     PAYMENT_UPDATE_LOCK = 174,
     /** Phone number is not specified on user account */
@@ -7065,6 +7069,36 @@ export interface WlLeadLeadPostResponse {
     /** The key of the new user. */
     uid: string;
 }
+export interface WlLeadLeadPageGetParams {
+    /** Business key, taken by the GET from the URL. */
+    k_business_get: string;
+}
+export interface WlLeadLeadPageGetResponse {
+    /** List of lead fields: the profile fields of the form of a new lead. */
+    a_lead_field: Array<{
+        /** Title of the field. Set in the answer of the GET; the POST ignores it. */
+        html_title?: string;
+        /** Field position on the lead page. */
+        i_sort: number;
+        /** `true` if the field is active and should be displayed on the lead form, `false` otherwise. */
+        is_active: boolean;
+        /** `true` if the field is required, `false` otherwise. */
+        is_require: boolean;
+        /** Field key. */
+        k_field: string;
+    }>;
+    /** Settings for added leads. */
+    o_lead_setting: {
+        /** `true` if a promotion is associated with the lead settings, `false` otherwise. */
+        is_promotion: boolean;
+        /** `true` if a welcome email should be sent after a new lead submits the form, `false` otherwise. */
+        is_welcome_email: boolean;
+        /** Promotion key associated with the widget that can be given to the registered user. */
+        k_promotion?: string | null;
+    } | Array<unknown> | null;
+}
+export type WlLeadLeadPagePostParams = Record<string, unknown>;
+export type WlLeadLeadPagePostResponse = Record<string, unknown>;
 export interface WlMailSendMailParams {
     /** The business key. */
     k_business: string;
@@ -12594,9 +12628,9 @@ export interface WlLoginAttendanceAttendanceListResponse {
         sid_book_background: {
             /** No background task exists. Either all sessions were booked synchronously, or the background task ... */
             none: string;
-            /** A background task is queued and waiting to be processed. */
+            /** A background task is queued, waiting to be processed, or is being processed now. */
             pending: string;
-            /** A background task exists but has no scheduled date, indicating a failure. */
+            /** A background task has stopped with an error and is not being processed. */
             failed: string;
         };
         /** The expiry information for the Purchase Option. */
@@ -12883,9 +12917,9 @@ export interface WlLoginAttendanceAttendanceListResponse {
         sid_book_background: {
             /** No background task exists. Either all sessions were booked synchronously, or the background task ... */
             none: string;
-            /** A background task is queued and waiting to be processed. */
+            /** A background task is queued, waiting to be processed, or is being processed now. */
             pending: string;
-            /** A background task exists but has no scheduled date, indicating a failure. */
+            /** A background task has stopped with an error and is not being processed. */
             failed: string;
         };
         /** The expiry information for the Purchase Option. */
@@ -13172,9 +13206,9 @@ export interface WlLoginAttendanceAttendanceListResponse {
         sid_book_background: {
             /** No background task exists. Either all sessions were booked synchronously, or the background task ... */
             none: string;
-            /** A background task is queued and waiting to be processed. */
+            /** A background task is queued, waiting to be processed, or is being processed now. */
             pending: string;
-            /** A background task exists but has no scheduled date, indicating a failure. */
+            /** A background task has stopped with an error and is not being processed. */
             failed: string;
         };
         /** The expiry information for the Purchase Option. */
@@ -13487,9 +13521,9 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         sid_book_background: {
             /** No background task exists. Either all sessions were booked synchronously, or the background task ... */
             none: string;
-            /** A background task is queued and waiting to be processed. */
+            /** A background task is queued, waiting to be processed, or is being processed now. */
             pending: string;
-            /** A background task exists but has no scheduled date, indicating a failure. */
+            /** A background task has stopped with an error and is not being processed. */
             failed: string;
         };
         /** The expiry information for the Purchase Option. */
@@ -13776,9 +13810,9 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         sid_book_background: {
             /** No background task exists. Either all sessions were booked synchronously, or the background task ... */
             none: string;
-            /** A background task is queued and waiting to be processed. */
+            /** A background task is queued, waiting to be processed, or is being processed now. */
             pending: string;
-            /** A background task exists but has no scheduled date, indicating a failure. */
+            /** A background task has stopped with an error and is not being processed. */
             failed: string;
         };
         /** The expiry information for the Purchase Option. */
@@ -14065,9 +14099,9 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         sid_book_background: {
             /** No background task exists. Either all sessions were booked synchronously, or the background task ... */
             none: string;
-            /** A background task is queued and waiting to be processed. */
+            /** A background task is queued, waiting to be processed, or is being processed now. */
             pending: string;
-            /** A background task exists but has no scheduled date, indicating a failure. */
+            /** A background task has stopped with an error and is not being processed. */
             failed: string;
         };
         /** The expiry information for the Purchase Option. */
@@ -18490,6 +18524,8 @@ export interface WlPurchaseReceiptPurchaseReceiptResponse {
     has_signature: boolean;
     /** HTML representation of the purchase receipt. */
     html_receipt: string;
+    /** Whether the payment of the purchase is a bank payment that the bank has not confirmed yet. */
+    is_wait_bank: boolean;
     /** The normalized purchase ID. */
     text_purchase_id: string;
     /** The receipt text set in the store settings. */
@@ -25929,6 +25965,8 @@ export interface WlPayAccountChargeChargeParams {
     uid: string;
 }
 export interface WlPayAccountChargeChargeResponse {
+    /** Whether the refill waits for a payment by a Stripe bank account (EFT) that the bank has not confi... */
+    is_wait_bank: boolean;
     /** The ID of the purchase that was created during payment. */
     k_purchase: string;
 }
@@ -27244,6 +27282,66 @@ export interface WlBusinessEditMailMailSettingPostResponse {
     text_reply_name: string | null;
     /** Email signature of the business in the current language, in the markup of the visual editor. The ... */
     xml_signature: string | null;
+}
+export interface WlBusinessEditGeneralGeneralGetParams {
+    /** Key of the business. */
+    k_business: string;
+}
+export interface WlBusinessEditGeneralGeneralGetResponse {
+    /** A list of all languages. @see CoreLocaleLanguageLocaleLanguageSid */
+    id_language: CoreLocaleLanguageLocaleLanguageSid;
+    /** Whether the business has a shipping address of its own, different from its legal address. */
+    is_ship_address: boolean | null;
+    /** Key of the business type. */
+    k_business_type: string | null;
+    /** Key of the city of the legal address of the business. The region and the country of the address a... */
+    k_office_city: string | null;
+    /** Key of the city of the shipping address of the business. The region and the country of the shippi... */
+    k_ship_city: string | null;
+    /** Copy email address of the business. This is the address of the business itself, not the email add... */
+    text_mail: string | null;
+    /** Street of the legal address of the business, in the current language. */
+    text_office_address: string | null;
+    /** Postal code of the legal address of the business. */
+    text_office_postal: string | null;
+    /** Phone number of the business. */
+    text_phone: string | null;
+    /** Street of the shipping address of the business, in the current language. */
+    text_ship_address: string | null;
+    /** Postal code of the shipping address of the business. */
+    text_ship_postal: string | null;
+    /** Legal name of the business, in the current language. */
+    text_title: string | null;
+}
+export interface WlBusinessEditGeneralGeneralPostParams {
+    /** Key of the business. */
+    k_business: string;
+}
+export interface WlBusinessEditGeneralGeneralPostResponse {
+    /** A list of all languages. @see CoreLocaleLanguageLocaleLanguageSid */
+    id_language: CoreLocaleLanguageLocaleLanguageSid;
+    /** Whether the business has a shipping address of its own, different from its legal address. */
+    is_ship_address: boolean | null;
+    /** Key of the business type. */
+    k_business_type: string | null;
+    /** Key of the city of the legal address of the business. The region and the country of the address a... */
+    k_office_city: string | null;
+    /** Key of the city of the shipping address of the business. The region and the country of the shippi... */
+    k_ship_city: string | null;
+    /** Copy email address of the business. This is the address of the business itself, not the email add... */
+    text_mail: string | null;
+    /** Street of the legal address of the business, in the current language. */
+    text_office_address: string | null;
+    /** Postal code of the legal address of the business. */
+    text_office_postal: string | null;
+    /** Phone number of the business. */
+    text_phone: string | null;
+    /** Street of the shipping address of the business, in the current language. */
+    text_ship_address: string | null;
+    /** Postal code of the shipping address of the business. */
+    text_ship_postal: string | null;
+    /** Legal name of the business, in the current language. */
+    text_title: string | null;
 }
 export interface WlBusinessEditUrlBusinessUrlGetParams {
     /** Key of the business. */
@@ -37627,6 +37725,10 @@ export declare class WlLeadNamespace {
     leadGet(params?: WlLeadLeadGetParams): Promise<WlLeadLeadGetResponse>;
     /** Saves new user via "Lead capture". */
     leadPost(params?: WlLeadLeadPostParams): Promise<WlLeadLeadPostResponse>;
+    /** Gets the lead creation settings and the lead fields of a business. */
+    leadPageGet(params?: WlLeadLeadPageGetParams): Promise<WlLeadLeadPageGetResponse>;
+    /** Saves the lead creation settings, the lead fields and the lead sources of a business. */
+    leadPagePost(params?: WlLeadLeadPagePostParams): Promise<WlLeadLeadPagePostResponse>;
 }
 export declare class WlMailDomainNamespace {
     private readonly _client;
@@ -37921,6 +38023,14 @@ export declare class WlBusinessEditMailNamespace {
     /** Saves the email settings of a business. */
     mailSettingPost(params?: WlBusinessEditMailMailSettingPostParams): Promise<WlBusinessEditMailMailSettingPostResponse>;
 }
+export declare class WlBusinessEditGeneralNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Returns the general information of a business. */
+    generalGet(params?: WlBusinessEditGeneralGeneralGetParams): Promise<WlBusinessEditGeneralGeneralGetResponse>;
+    /** Saves the general information of a business. */
+    generalPost(params?: WlBusinessEditGeneralGeneralPostParams): Promise<WlBusinessEditGeneralGeneralPostResponse>;
+}
 export declare class WlBusinessEditUrlNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -37932,6 +38042,7 @@ export declare class WlBusinessEditUrlNamespace {
 export declare class WlBusinessEditNamespace {
     private readonly _client;
     readonly mail: WlBusinessEditMailNamespace;
+    readonly general: WlBusinessEditGeneralNamespace;
     readonly url: WlBusinessEditUrlNamespace;
     constructor(_client: WlClient);
 }

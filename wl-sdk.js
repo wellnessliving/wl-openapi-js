@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261203122418
+ * Spec version: 1.1.20261203142227
  * Build date:   2026-12-03
- * Endpoints:    784
+ * Endpoints:    788
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261203122418';
+  WlClient.SPEC_VERSION = '1.1.20261203142227';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (784 total)
+  // Generated API methods (788 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -541,6 +541,41 @@
   WlClient.prototype.wlLeadLeadPost = function(params)
   {
     return this.request('/Wl/Lead/Lead.json', params || {}, 'POST');
+  };
+
+  /**
+   * Gets the lead creation settings and the lead fields of a business.
+   *
+   * Returns the settings applied to a new lead (the welcome email and the promotion given to the lead) and the
+   * profile fields of the form of a new lead, with their order and whether they are active and required. The values
+   * are returned whatever the plan of the business is. The business is taken from
+   * {@link WlClient#wlLeadLeadPageGet}.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business_get Business key, taken by the GET from the URL.
+   * @returns {Promise<Object>} Response data.
+   *  `a_lead_field` {Object[]} List of lead fields: the profile fields of the form of a new lead.
+   *  `o_lead_setting` {Object|*[]|null} Settings for added leads.
+   */
+  WlClient.prototype.wlLeadLeadPageGet = function(params)
+  {
+    return this.request('/Wl/Lead/LeadPage.json', params || {}, 'GET');
+  };
+
+  /**
+   * Saves the lead creation settings, the lead fields and the lead sources of a business.
+   *
+   * Saves only the parts that are sent; each part needs its own privilege of the Leads section. The lead creation
+   * settings and the lead fields need the Advanced plan or higher: a request with them for a business below it is
+   * refused, and nothing of the request is saved. The lead sources are saved only when Marketing Suite is active for
+   * the business, and are skipped otherwise.
+   *
+   * @param {Object} [params] Request body fields.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlLeadLeadPagePost = function(params)
+  {
+    return this.request('/Wl/Lead/LeadPage.json', params || {}, 'POST');
   };
 
   /**
@@ -6307,6 +6342,10 @@
    * Validates the business, optional location, and notification ID, then either dispatches the notification
    * immediately or schedules it at the UTC date and time provided in `$dtu_send` (must be within 7 days).
    * Optionally restricts recipients to specific UIDs via `$s_uid`. Requires the `rs.profile` privilege.
+   * 
+   * <p>Besides, API returns an error (`sid_exception`) when:</p>
+   * <ul>
+   * ...
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
@@ -6688,6 +6727,7 @@
    *  `dtl_purchase` {string} The local date of the purchase in MySQL format.
    *  `has_signature` {boolean} Determines whether the payment contained a signature.
    *  `html_receipt` {string} HTML representation of the purchase receipt.
+   *  `is_wait_bank` {boolean} Whether the payment of the purchase is a bank payment that the bank has not c...
    *  `text_purchase_id` {string} The normalized purchase ID.
    *  `text_receipt` {string} The receipt text set in the store settings.
    *  `uid_payor` {string} The key of the payor (money owner) of the purchase. Primary key in  table.
@@ -9696,8 +9736,8 @@
    * tickets and their QR codes to the buyer, or to `text_mail` if it is given. The email is not sent if the pattern
    * is turned off in the business, or if the buyer has turned it off in the notification settings and no address is
    * given. A guest, who is not signed in, gets the email at the address of the order.
-   *  The codes of the errors are listed in the description of
-   * the class.
+   *  Staff also need access to the sales report of the business
+   * of the purchase. The codes of the errors are listed in the description of the class.
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
@@ -11219,6 +11259,7 @@
    * @param {string} params.k_pay_account The ID of the user account to refill.
    * @param {string} params.uid The ID of the user whose account is being refilled.
    * @returns {Promise<Object>} Response data.
+   *  `is_wait_bank` {boolean} Whether the refill waits for a payment by a Stripe bank account (EFT) that th...
    *  `k_purchase` {string} The ID of the purchase that was created during payment.
    */
   WlClient.prototype.wlPayAccountChargeCharge = function(params)
@@ -12320,6 +12361,63 @@
   WlClient.prototype.wlBusinessEditMailMailSettingPost = function(params)
   {
     return this.request('/Wl/Business/Edit/Mail/MailSetting.json', params || {}, 'POST');
+  };
+
+  /**
+   * Returns the general information of a business.
+   *
+   * Returns the legal name, the business type, the phone number, the copy email address, the legal address, the
+   * shipping address and the default language, as they are saved. The name and the streets are given in the current
+   * language.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `id_language` {number} A list of all languages. See {@link WlClient.CoreLocaleLanguageLocaleLanguageSid}.
+   *  `is_ship_address` {?boolean} Whether the business has a shipping address of its own, different from its le...
+   *  `k_business_type` {?string} Key of the business type.
+   *  `k_office_city` {?string} Key of the city of the legal address of the business. The region and the coun...
+   *  `k_ship_city` {?string} Key of the city of the shipping address of the business. The region and the c...
+   *  `text_mail` {?string} Copy email address of the business. This is the address of the business itsel...
+   *  `text_office_address` {?string} Street of the legal address of the business, in the current language.
+   *  `text_office_postal` {?string} Postal code of the legal address of the business.
+   *  `text_phone` {?string} Phone number of the business.
+   *  `text_ship_address` {?string} Street of the shipping address of the business, in the current language.
+   *  `text_ship_postal` {?string} Postal code of the shipping address of the business.
+   *  `text_title` {?string} Legal name of the business, in the current language.
+   */
+  WlClient.prototype.wlBusinessEditGeneralGeneralGet = function(params)
+  {
+    return this.request('/Wl/Business/Edit/General/General.json', params || {}, 'GET');
+  };
+
+  /**
+   * Saves the general information of a business.
+   *
+   * Saves only the fields that are sent: a field that is not sent keeps its value. Nothing is saved if any of the
+   * sent fields is invalid, or if the business uses the shipping address after the request and its street, postal
+   * code or city, sent or saved, is invalid. A business that is being split from its franchise is not changed.
+   * Returns the saved values, as the GET request does.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `id_language` {number} A list of all languages. See {@link WlClient.CoreLocaleLanguageLocaleLanguageSid}.
+   *  `is_ship_address` {?boolean} Whether the business has a shipping address of its own, different from its le...
+   *  `k_business_type` {?string} Key of the business type.
+   *  `k_office_city` {?string} Key of the city of the legal address of the business. The region and the coun...
+   *  `k_ship_city` {?string} Key of the city of the shipping address of the business. The region and the c...
+   *  `text_mail` {?string} Copy email address of the business. This is the address of the business itsel...
+   *  `text_office_address` {?string} Street of the legal address of the business, in the current language.
+   *  `text_office_postal` {?string} Postal code of the legal address of the business.
+   *  `text_phone` {?string} Phone number of the business.
+   *  `text_ship_address` {?string} Street of the shipping address of the business, in the current language.
+   *  `text_ship_postal` {?string} Postal code of the shipping address of the business.
+   *  `text_title` {?string} Legal name of the business, in the current language.
+   */
+  WlClient.prototype.wlBusinessEditGeneralGeneralPost = function(params)
+  {
+    return this.request('/Wl/Business/Edit/General/General.json', params || {}, 'POST');
   };
 
   /**
@@ -18568,6 +18666,8 @@
     PASSIVE: 165,
     /** Error during authentication of the payer */
     PAYER_AUTHENTICATION: 167,
+    /** The payment of a pre-authorized debit that waits for the bank was not stopped */
+    PAYMENT_NOT_STOPPED: 11,
     /** There is other process currently running to update payment. Failed to wait until it ends */
     PAYMENT_UPDATE_LOCK: 174,
     /** Phone number is not specified on user account */
@@ -19490,6 +19590,8 @@
     PASSIVE: 165,
     /** Error during authentication of the payer */
     PAYER_AUTHENTICATION: 167,
+    /** The payment of a pre-authorized debit that waits for the bank was not stopped */
+    PAYMENT_NOT_STOPPED: 11,
     /** There is other process currently running to update payment. Failed to wait until it ends */
     PAYMENT_UPDATE_LOCK: 174,
     /** Phone number is not specified on user account */

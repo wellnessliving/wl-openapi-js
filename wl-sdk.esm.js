@@ -1,8 +1,8 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261203122418
+// OpenAPI spec version: 1.1.20261203142227
 // Build date: 2026-12-03
-// Endpoints: 784
+// Endpoints: 788
 // Enums: 256
 export class WlApiError extends Error {
     constructor(status, body) {
@@ -1223,6 +1223,8 @@ export var RsPayException;
     RsPayException[RsPayException["PASSIVE"] = 165] = "PASSIVE";
     /** Error during authentication of the payer */
     RsPayException[RsPayException["PAYER_AUTHENTICATION"] = 167] = "PAYER_AUTHENTICATION";
+    /** The payment of a pre-authorized debit that waits for the bank was not stopped */
+    RsPayException[RsPayException["PAYMENT_NOT_STOPPED"] = 11] = "PAYMENT_NOT_STOPPED";
     /** There is other process currently running to update payment. Failed to wait until it ends */
     RsPayException[RsPayException["PAYMENT_UPDATE_LOCK"] = 174] = "PAYMENT_UPDATE_LOCK";
     /** Phone number is not specified on user account */
@@ -2085,6 +2087,8 @@ export var ThothWlPayPayExceptionSid;
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["PASSIVE"] = 165] = "PASSIVE";
     /** Error during authentication of the payer */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["PAYER_AUTHENTICATION"] = 167] = "PAYER_AUTHENTICATION";
+    /** The payment of a pre-authorized debit that waits for the bank was not stopped */
+    ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["PAYMENT_NOT_STOPPED"] = 11] = "PAYMENT_NOT_STOPPED";
     /** There is other process currently running to update payment. Failed to wait until it ends */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["PAYMENT_UPDATE_LOCK"] = 174] = "PAYMENT_UPDATE_LOCK";
     /** Phone number is not specified on user account */
@@ -8110,6 +8114,14 @@ export class WlLeadNamespace {
     leadPost(params) {
         return this._client._request('/Wl/Lead/Lead.json', params, 'POST');
     }
+    /** Gets the lead creation settings and the lead fields of a business. */
+    leadPageGet(params) {
+        return this._client._request('/Wl/Lead/LeadPage.json', params, 'GET');
+    }
+    /** Saves the lead creation settings, the lead fields and the lead sources of a business. */
+    leadPagePost(params) {
+        return this._client._request('/Wl/Lead/LeadPage.json', params, 'POST');
+    }
 }
 export class WlMailDomainNamespace {
     constructor(_client) {
@@ -8558,6 +8570,19 @@ export class WlBusinessEditMailNamespace {
         return this._client._request('/Wl/Business/Edit/Mail/MailSetting.json', params, 'POST');
     }
 }
+export class WlBusinessEditGeneralNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Returns the general information of a business. */
+    generalGet(params) {
+        return this._client._request('/Wl/Business/Edit/General/General.json', params, 'GET');
+    }
+    /** Saves the general information of a business. */
+    generalPost(params) {
+        return this._client._request('/Wl/Business/Edit/General/General.json', params, 'POST');
+    }
+}
 export class WlBusinessEditUrlNamespace {
     constructor(_client) {
         this._client = _client;
@@ -8575,6 +8600,7 @@ export class WlBusinessEditNamespace {
     constructor(_client) {
         this._client = _client;
         this.mail = new WlBusinessEditMailNamespace(this._client);
+        this.general = new WlBusinessEditGeneralNamespace(this._client);
         this.url = new WlBusinessEditUrlNamespace(this._client);
     }
 }
