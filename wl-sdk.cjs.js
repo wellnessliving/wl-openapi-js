@@ -1,26 +1,26 @@
 "use strict";
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261202120345
+// OpenAPI spec version: 1.1.20261203024538
 // Build date: 2026-12-03
-// Endpoints: 770
-// Enums: 251
+// Endpoints: 784
+// Enums: 256
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ADateWeekSid = exports.WlPromotionPurchaseRestrictionSid = exports.RsDurationTypeSid = exports.AFlagSid = exports.RsProgramTypeSid = exports.RsProgramSid = exports.RsPrivilegeRoleSid = exports.RsPayMethodSid = exports.RsProjectSid = exports.RsHomeTourSid = exports.CoreAmazonRegionAmazonRegionSid = exports.RsRankTypeSid = exports.CoreLocaleLanguageLocaleLanguageSid = exports.CoreLocaleCurrencySid = exports.WlBusinessClaimBusinessClaimStatusSid = exports.RsBusinessCategorySid = exports.WlServiceServiceSid = exports.RsMailSid = exports.WlBusinessAccountSubscriptionFitvidFitvidSubscriptionSid = exports.ADurationSid = exports.WlBusinessAccountWebsiteSid = exports.WlAiAgentPhoneCallOutcomeEnum = exports.ThothWlPayPayExceptionSid = exports.ThothWlPayDisputeFinanceMailFailEnum = exports.RsMailCopySid = exports.RsPurchaseItemSid = exports.RsServiceSid = exports.RsFieldTypeSid = exports.RsFieldGeneralSid = exports.WlLoginMemberVaccinationStatusVaccinationStatusSid = exports.WlLoginMemberIntentsMemberIntentsSid = exports.AGenderSid = exports.CoreLocaleLocaleSid = exports.WlImportCustomCustomSid = exports.ThothPayProcessorNuveiCodeCSResponseSid = exports.ThothWlPayBankCardCardTypeEnum = exports.ThothPayProcessorDirectConnectTicketDirectConnectTicketStatusSid = exports.RsPayException = exports.ACardSystemSid = exports.RsReportSid = exports.WlModeModeSid = exports.WlVisitVisitDenyReasonSid = exports.WlMailVerifyMailVerifyStatusSid = exports.WlMailDomainDomainVerifyStatusSid = exports.ThothReportCoreGeneratorReportGeneratorStatusSid = exports.WlGenderGenderSid = exports.WlVisitVisitSid = exports.WlTaskTaskStatusSid = exports.CoreGoogleCaptchaCaptchaVersionSid = exports.WlApiError = void 0;
-exports.WlLoginTypeClientTypeSid = exports.WlVisitPassProspectSid = exports.WlProfileSensorSensorTypesSid = exports.CoreQuizResponseResponseStatusSid = exports.WlMemberProgressFieldTypeSid = exports.WlMemberProgressFieldMeasurementSid = exports.WlMemberProgressFieldProgressFieldSid = exports.WlVisitNoteSidNoteSid = exports.RsSaleSid = exports.WlPromotionPayPromotionPayHoldSid = exports.CoreGoogleCaptchaCaptchaResponseSid = exports.CoreDriveDriveTypeSid = exports.CorePassportPasskeyPasskeyCredentialStatusEnum = exports.CorePassportPasskeyPasskeyDeviceTypeEnum = exports.ThothPayProcessorPayProcessorSid = exports.ThothWlPayCordovaCordovaCcrDeviceSid = exports.ThothPayProcessorTerminalTerminalTypeSid = exports.ThothPayProcessorDirectConnectTerminalDirectConnectReaderModelSid = exports.ThothPayProcessorStripeComTerminalStripeTerminalTypeSid = exports.ThothPayProcessorNuveiTerminalNuveiTerminalTypeSid = exports.RsPayOwnerSid = exports.ThothPayProcessorStripeComPaymentIntentStatusSid = exports.RsPayActorSid = exports.ThothPayProcessorTerminalTerminalStatusSid = exports.ThothPayProcessorStripeComTerminalStripeReaderModelSid = exports.ThothExplorerSearchClassSessionSearchWordClassSessionExperienceTypeEnum = exports.WlAnnouncementSortFieldSid = exports.WlAnnouncementAnnouncementStatusEnum = exports.RsReviewStatusSid = exports.WlVideoCatalogFilterSortFilterSortSid = exports.CoreSidSortOrderSid = exports.WlVideoVideoSourceSid = exports.WlVideoVideoEmbedSourceSid = exports.WlBusinessFranchiseTravelTravelModeSid = exports.WlBusinessAccountSubscriptionMarketingSuiteMarketingSuiteSubscriptionSid = exports.WlBusinessAccountSubscriptionBaseBaseSubscriptionSid = exports.WlBusinessAccountSubscriptionAchieveAchieveSubscriptionSid = exports.RsPlaceSid = exports.RsCurrencySid = exports.RsSkinSid = exports.RsTaxSid = exports.RsReportChartViewSid = exports.RsReportPageSid = exports.RsReportGroupSid = exports.RsScheduleTimeSid = exports.WlEventDenyReasonSid = exports.WlQuizQuizFrequencySid = exports.WlQuizActivityActivitySid = exports.CoreSidYesNoSid = exports.WlClassesTabTabSid = void 0;
-exports.WlScheduleDesignCellSid = exports.WlScheduleDesignIntervalSid = exports.RsProgramCategorySid = exports.WlPromotionEditLimitCycleSid = exports.WlCouponTypeSid = exports.WlClassesStaffNoteStaffNoteLayerEnum = exports.WlServiceBookableSid = exports.WlPrivilegePrivilegeSid = exports.RsStaffPaySid = exports.ASocialSid = exports.WlCatalogQuickPurchaseTypeSid = exports.WlShopCategoryShopCategorySortSid = exports.WlCatalogPurchaseOptionViewSid = exports.WlPromotionGuestPassGuestPassResetTypeSid = exports.WlCouponEditDurationTypeSid = exports.WlCouponEditActivationSid = exports.WlCatalogTermsTermsActionSid = exports.WlCollectorDebtStatusSid = exports.RsFacilitySid = exports.RsAgeSid = exports.WlClassesRequirePaySid = exports.WlBookProcessProcessSpaSid = exports.RsRepeatEndSid = exports.WlPageBackendNavMenuThemeSid = exports.WlPageBackendLeftPanelThemeSid = exports.WlPageBackendHeaderButtonTypeSid = exports.WlPageBackendHeaderButtonSizeSid = exports.RsBusinessPanelSid = exports.RsBusinessDesignLogoStyleSid = exports.RsBusinessDesignLogoPositionSid = exports.RsPageFrontendHeaderLayoutSid = exports.WlBusinessPolicyChargeSid = exports.WlBusinessPolicyBlameSid = exports.WlMailDomainDomainTokenTypeSid = exports.WlLeadStageLeadStageManagerSid = exports.WlLeadStageLeadStageSystemSid = exports.WlLeadStageLeadStageTypeSid = exports.WlLeadStageLeadStageShapeSid = exports.WlLocationFlagFlagSourceEnum = exports.RsLoginNoteFlagSid = exports.RsLoginNoteAccessSid = exports.RsProfileNoteSid = exports.WlProfileAttachAttachPreviewSid = exports.RsLoginActivityTypeSid = exports.WlDesignIconSid = exports.RsCommissionTypeSid = exports.RsActivationSid = exports.WlProfileRegisterSourceSid = exports.RsFamilyRelationSid = exports.WlFieldFieldLevelEnum = void 0;
-exports.WlBusinessAccountSubscriptionAssetAssetSubscriptionSid = exports.WlBusinessAccountSubscriptionCollectionsCollectionsSubscriptionSid = exports.WlBusinessCustomTermsClientTermOptionSid = exports.WlBusinessCustomTermsCustomTermSid = exports.WlLoginTypeShapeSid = exports.WlLoginTypeDiscountDiscountSid = exports.WlLoginAttendanceAddOptionSid = exports.CoreQuizRenderModeSid = exports.WlLoginPromotionConvertConvertWhenSid = exports.WlPromotionConvertPromotionConvertSid = exports.RsPayAccountChargeSid = exports.RsPayBankAchTypeSid = exports.RsPayBankAchHolderSid = exports.WlBusinessPromotePromoteEnum = exports.WlSocialShareShareObjectSid = exports.WlReviewReviewListReviewOrderSid = exports.WlVideoWatchWatchSourceSid = exports.WlBusinessFranchiseLocationBusinessFranchiseLocationSid = exports.WlIntegrationAutymateAutymateAccessModeSid = exports.WlIntegrationAutymateAutymateStatusSid = exports.WlLogServiceLogServiceTypeEnum = exports.WlReceptionDesignCheckInSoundSid = exports.WlReceptionApplicationMemberInfoIconSid = exports.WlReceptionApplicationMemberInfoColorSid = exports.WlBusinessAccountSubscriptionFitbuilderFitbuilderSubscriptionSid = exports.RsReportCategorySid = exports.WlWidgetAnalyticsWidgetAnalyticsEventVersionSid = exports.WlWidgetAnalyticsWidgetAnalyticsEventSid = exports.WlWidgetAnalyticsWidgetAnalyticsCheckoutTypeSid = exports.WlTaskManagerTaskManagerViewEnum = exports.WlTaskManagerTaskManagerColumnEnum = exports.WlReportFilterTaskLocationTaskLocationSid = exports.WlTaskManagerManagerTabSid = exports.WlTaskRepeatTaskRepeatUnitEnum = exports.WlTaskRepeatTaskRepeatMonthEnum = exports.WlTaskRepeatTaskRepeatModeEnum = exports.WlTaskRepeatTaskRepeatOrderEnum = exports.RsRewardActionCategorySid = exports.WlVisitKioskScanResultSid = exports.RsRewardScoreSid = exports.WlResourceImageImageIconSid = exports.WlResourceLayoutShapeLayoutShapeSid = exports.WlQuizResponseSourceSid = exports.WlUserTrackingFlowSid = exports.RsAppointmentPaySid = exports.WlVirtualVirtualProviderSid = exports.WlScheduleClassViewDenyReasonSid = exports.WlResourceResourceCategoryEnum = exports.WlScheduleDesignWeekDaySid = exports.WlScheduleDesignOptionSid = void 0;
-exports.RsPayBankAchSecSid = exports.RsPayBankSid = exports.RsPayModeSid = exports.WlCardCardSystemSid = exports.WlSkinApplicationUpgradeAppUpdateTypeEnum = exports.WlSkinApplicationResourceApplicationCategorySid = exports.WlPassportLoginEnterOtpDeliveryStrategyEnum = exports.WlReceptionRosterDirectSid = exports.WlMemberProgressConfigMonthDateSid = exports.WlShareShareSid = exports.WlSearchSearchOperationSid = exports.WlMemberGroupShapeSid = exports.WlLeadConversionLeadConversionTypeSid = exports.RsServicePriceSid = exports.WlLoginLoginRoleSid = exports.RsAppointmentEditConflictSid = exports.RsServiceRequireSid = exports.WlServiceServiceBookFlowSid = exports.WlAppointmentEditEditRangeSid = exports.WlPageBackendFeatureFeatureSid = exports.WlPromotionEditorListListStatusEnum = exports.WlPromotionEditorListListSortEnum = exports.WlPromotionEditorListListColumnEnum = exports.WlPromotionEditorListListCreateTypeEnum = exports.RsClassModifyModeSid = exports.RsClassModifyActionSid = exports.WlShopProductPurchaseRestrictionSid = exports.WlDiscountDiscountRuleSid = exports.WlBookProcessProcessCheckSid = exports.WlBusinessAccountSubscriptionBridgeAthleticBridgeAthleticSubscriptionSid = exports.WlBusinessAccountSubscriptionReviewReviewSubscriptionSid = exports.WlBusinessAccountSubscriptionFitzoneFitzoneSubscriptionSid = exports.WlBusinessAccountSubscriptionZoomZoomSubscriptionSid = exports.WlBusinessAccountSubscriptionWebsiteWebsiteSubscriptionSid = exports.WlBusinessAccountSubscriptionQuizQuizSubscriptionSid = exports.WlBusinessAccountSubscriptionApiApiSubscriptionSid = exports.WlBusinessAccountSubscriptionRewardRewardSubscriptionSid = exports.WlBusinessAccountSubscriptionDoorDoorSubscriptionSid = exports.WlBusinessAccountSubscriptionBusinessCoachBusinessCoachSubscriptionSid = exports.WlBusinessAccountSubscriptionPostcardPostcardSubscriptionSid = exports.WlBusinessAccountSubscriptionFitliveFitliveSubscriptionSid = exports.WlBusinessAccountSubscriptionZapierZapierSubscriptionSid = exports.WlBusinessAccountSubscriptionGoHighLevelGoHighLevelSubscriptionSid = exports.WlBusinessAccountSubscriptionFinanceFinanceSubscriptionSid = exports.WlBusinessAccountSubscriptionSmsSmsSubscriptionSid = exports.WlBusinessAccountSubscriptionEmlMailchimpSubscriptionSid = exports.WlBusinessAccountSubscriptionEmlConstantContactSubscriptionSid = exports.WlBusinessAccountSubscriptionEmailEmailSubscriptionSid = exports.WlBusinessAccountSubscriptionAiAgentAiAgentSubscriptionSid = exports.WlBusinessAccountSubscriptionQuickBooksQuickBooksSubscriptionSid = void 0;
-exports.WlLoginPromotionGuestPassApplyNamespace = exports.WlLoginPromotionGuestPassInviteNamespace = exports.WlLoginMemberNamespace = exports.WlLoginMemberDynamicIdNamespace = exports.SocialNamespace = exports.SocialGoogleNamespace = exports.SocialGooglePlusNamespace = exports.SocialAppleNamespace = exports.SocialAppleLoginNamespace = exports.SocialFacebookNamespace = exports.SocialFacebookLoginNamespace = exports.SocialMicrosoftNamespace = exports.CoreNamespace = exports.CoreSpaNamespace = exports.CoreSpaApplicationNamespace = exports.CoreLocaleNamespace = exports.CoreLocaleLanguageNamespace = exports.CoreDriveNamespace = exports.CoreDriveImageUploadNamespace = exports.CorePassportNamespace = exports.CorePassportEnterNamespace = exports.CorePassportEnterJwtNamespace = exports.CorePassportUserNamespace = exports.CorePassportUserEmailNamespace = exports.CorePassportChangePasswordNamespace = exports.CorePassportPasskeyNamespace = exports.CorePassportLoginNamespace = exports.CorePassportLoginSignOutNamespace = exports.CorePassportLoginRegisterNamespace = exports.CorePassportLoginEnterNamespace = exports.CorePassportLoginEnterQuickNamespace = exports.CoreTestingNamespace = exports.CoreTestingAutomationNamespace = exports.CoreAINamespace = exports.CoreAILogTriageNamespace = exports.CoreGeoNamespace = exports.CoreGeoRegionNamespace = exports.CoreWebSocketNamespace = exports.CoreSidNamespace = exports.CoreGoogleNamespace = exports.CoreGoogleCaptchaNamespace = exports.CoreCaptchaNamespace = exports.CorePushNamespace = exports.CoreDebugNamespace = exports.CoreRequestNamespace = exports.CoreRequestTokenNamespace = exports.CoreRequestApiNamespace = exports.CoreRequestApiApplicationNamespace = exports.CoreRequestApiApplicationCredentialNamespace = exports.WlLoginPromotionGuestPassInviteInviteStatusEnum = void 0;
-exports.WlLeadStageNamespace = exports.WlProfileNamespace = exports.WlProfileFormNamespace = exports.WlProfileFormResponseNamespace = exports.WlProfileAccountNamespace = exports.WlProfileAccountSelectNamespace = exports.WlProfileTimezoneNamespace = exports.WlProfileAlertNamespace = exports.WlProfileSettingNamespace = exports.WlProfileSettingDeleteNamespace = exports.WlProfileAttachNamespace = exports.WlProfileTermNamespace = exports.WlProfileActivityNamespace = exports.WlProfilePurchaseListNamespace = exports.WlProfileWaiverNamespace = exports.WlProfileVisitNamespace = exports.WlProfileOverviewNamespace = exports.WlProfileOverviewQuickContactNamespace = exports.WlProfileAttendanceNamespace = exports.WlProfileAttendanceScheduleNamespace = exports.WlProfileAttendanceScheduleFrontendNamespace = exports.WlProfileContractNamespace = exports.WlProfileContractContractAllNamespace = exports.WlProfilePurchaseNamespace = exports.WlProfileRankNamespace = exports.WlProfileEditNamespace = exports.WlProfileEditEmailNamespace = exports.WlLoginNamespace = exports.WlLoginProductNamespace = exports.WlLoginTypeNamespace = exports.WlLoginTypeEditNamespace = exports.WlLoginCouponNamespace = exports.WlLoginAgreeNamespace = exports.WlLoginPermissionNamespace = exports.WlLoginPermissionAccessNamespace = exports.WlLoginCodeNamespace = exports.WlLoginMailNamespace = exports.WlLoginAttendanceNamespace = exports.WlLoginAttendanceStaffAppNamespace = exports.WlLoginAttendanceStaffAppVirtualNamespace = exports.WlLoginAttendanceAddNamespace = exports.WlLoginAttendanceRowNamespace = exports.WlLoginSearchNamespace = exports.WlLoginSearchStaffAppNamespace = exports.WlLoginRankNamespace = exports.WlLoginAddNamespace = exports.WlLoginPromotionNamespace = exports.WlLoginPromotionConvertNamespace = exports.WlLoginPromotionGuestPassNamespace = exports.WlLoginPromotionGuestPassClaimNamespace = void 0;
-exports.WlLocationViewNamespace = exports.WlBusinessNamespace = exports.WlBusinessUserNamespace = exports.WlBusinessUserSubscribeNamespace = exports.WlBusinessRewardNamespace = exports.WlBusinessRewardConfigNamespace = exports.WlBusinessEditNamespace = exports.WlBusinessEditUrlNamespace = exports.WlBusinessEditMailNamespace = exports.WlBusinessFranchiseNamespace = exports.WlBusinessFranchiseLocationNamespace = exports.WlBusinessCustomNamespace = exports.WlBusinessCustomTermsNamespace = exports.WlBusinessSkinNamespace = exports.WlBusinessSelectNamespace = exports.WlBusinessPhoneNamespace = exports.WlBusinessClaimNamespace = exports.WlBusinessAuthorizePartnerNamespace = exports.WlBusinessAmazonRegionNamespace = exports.WlBusinessTypeNamespace = exports.WlBusinessDesignNamespace = exports.WlBusinessServiceNamespace = exports.WlBusinessSearchNamespace = exports.WlBusinessWaiverNamespace = exports.WlBusinessConfigNamespace = exports.WlBusinessConfigEditNamespace = exports.WlBusinessConfigEditStoreSettingNamespace = exports.WlBusinessConfigOptionNamespace = exports.WlBusinessLeadNamespace = exports.WlBusinessPartnerNamespace = exports.WlBusinessAuthorizeSupportNamespace = exports.WlBusinessAuthorizeSupportResponseNamespace = exports.WlBusinessAuthorizeSupportRequestNamespace = exports.WlBusinessAccountNamespace = exports.WlBusinessAccountSubscriptionNamespace = exports.WlBusinessAccountSubscriptionAchieveNamespace = exports.WlBusinessAccountSubscriptionCollectionsNamespace = exports.WlBusinessSmsNamespace = exports.WlBusinessSmsChatNamespace = exports.WlBusinessSmsChatDialogNamespace = exports.WlBusinessSmsUnreadNamespace = exports.WlBusinessSmsReadsNamespace = exports.WlBusinessSmsPinNamespace = exports.WlMailNamespace = exports.WlMailPatternNamespace = exports.WlMailPatternAutomatedMarketingNamespace = exports.WlMailPatternAutomatedMarketingCustomTemplateNamespace = exports.WlMailDomainNamespace = exports.WlLeadNamespace = exports.WlLeadSourceNamespace = void 0;
-exports.WlVisitBillingCodeNamespace = exports.WlVisitNoteNamespace = exports.WlVisitNoteEditNamespace = exports.WlVisitKioskNamespace = exports.WlVisitBlameNamespace = exports.WlVisitPayNamespace = exports.WlSmsNamespace = exports.WlSmsPhoneNamespace = exports.WlQuizNamespace = exports.WlQuizResponseNamespace = exports.WlQuizLoginNamespace = exports.WlAlertNamespace = exports.WlScheduleNamespace = exports.WlScheduleScheduleListNamespace = exports.WlScheduleScheduleListStaffPeriodNamespace = exports.WlScheduleScheduleListStaffAppNamespace = exports.WlScheduleScheduleListStaffAppResourceNamespace = exports.WlScheduleScheduleListStaffAppLocationNamespace = exports.WlScheduleScheduleListStaffAppClassesNamespace = exports.WlScheduleScheduleListStaffAppStaffNamespace = exports.WlScheduleScheduleListStaffAppServiceNamespace = exports.WlScheduleScheduleListStaffAppFilterNamespace = exports.WlScheduleScheduleListStaffAppFilterEditNamespace = exports.WlSchedulePageNamespace = exports.WlScheduleClassListNamespace = exports.WlScheduleClassViewNamespace = exports.WlScheduleTabNamespace = exports.WlScheduleScheduleDesignNamespace = exports.WlScheduleWorkingTimeNamespace = exports.WlPromotionNamespace = exports.WlPromotionEditorNamespace = exports.WlPromotionEditorListNamespace = exports.WlPromotionIndexNamespace = exports.WlStaffNamespace = exports.WlStaffScheduleNamespace = exports.WlStaffScheduleAddNamespace = exports.WlStaffPasskeyNamespace = exports.WlStaffStaffListNamespace = exports.WlStaffStaffViewNamespace = exports.WlStaffPrivilegeNamespace = exports.WlStaffLocationNamespace = exports.WlStaffPayRateNamespace = exports.WlStaffLoadNamespace = exports.WlCollectorNamespace = exports.WlCollectorDebtStatusNamespace = exports.WlLocationNamespace = exports.WlLocationWorkTimeNamespace = exports.WlLocationFlagNamespace = exports.WlLocationFacilityNamespace = exports.WlLocationLocationRateNamespace = void 0;
-exports.WlPayFormSurchargeNamespace = exports.WlPayAddressNamespace = exports.WlPayAddressWidgetNamespace = exports.WlPayProcessorNamespace = exports.WlPayProcessorCyberSourceNamespace = exports.WlPayProcessorStripeComNamespace = exports.WlPayProcessorNuveiNamespace = exports.WlHardwareNamespace = exports.WlHardwareStripeComNamespace = exports.WlCurrencyNamespace = exports.WlDriveNamespace = exports.WlZoomNamespace = exports.WlAnnouncementNamespace = exports.WlReviewNamespace = exports.WlReviewReviewListNamespace = exports.WlVideoNamespace = exports.WlVideoTagNamespace = exports.WlVideoWatchNamespace = exports.WlVideoCategoryNamespace = exports.WlVideoLevelNamespace = exports.WlRankNamespace = exports.WlTagNamespace = exports.WlSessionNamespace = exports.WlSkinNamespace = exports.WlSkinWidgetNamespace = exports.WlSkinApplicationNamespace = exports.WlSkinApplicationConnectNamespace = exports.WlSkinApplicationResourceNamespace = exports.WlTaxNamespace = exports.WlVirtualNamespace = exports.WlVirtualMeetingNamespace = exports.WlVirtualMeetingZoomNamespace = exports.WlFitbuilderNamespace = exports.WlFitbuilderSubscriptionNamespace = exports.WlFeedbackNamespace = exports.WlReportNamespace = exports.WlReportSaveNamespace = exports.WlReportFavoriteNamespace = exports.WlReportCustomizationNamespace = exports.WlReportDashboardNamespace = exports.WlReportGeneratorNamespace = exports.WlEventNamespace = exports.WlEventBookNamespace = exports.WlEventBookEventListNamespace = exports.WlEventBookEventViewNamespace = exports.WlTicketNamespace = exports.WlTicketPurchaseNamespace = exports.WlHolidayNamespace = exports.WlVisitNamespace = exports.WlVisitBillingNamespace = void 0;
-exports.WlPurchaseShareNamespace = exports.WlPurchaseMailNamespace = exports.WlPurchaseReceiptNamespace = exports.WlPurchaseItemNamespace = exports.WlCatalogNamespace = exports.WlCatalogViewNamespace = exports.WlCatalogViewImageNamespace = exports.WlCatalogStaffAppNamespace = exports.WlCatalogStaffAppCatalogViewNamespace = exports.WlCatalogStaffAppCatalogListNamespace = exports.WlCatalogStaffAppCatalogCartNamespace = exports.WlCatalogStaffAppCatalogCouponNamespace = exports.WlCatalogStaffAppCatalogCartEditNamespace = exports.WlCatalogStaffAppCatalogCommissionNamespace = exports.WlCatalogTermsNamespace = exports.WlCatalogQuizNamespace = exports.WlCatalogCartNamespace = exports.WlCatalogCatalogListNamespace = exports.WlCatalogPaymentNamespace = exports.WlNotificationNamespace = exports.WlNotificationOtpNamespace = exports.WlNotificationSendNamespace = exports.WlBookNamespace = exports.WlBookCancelNamespace = exports.WlBookPromoteNamespace = exports.WlBookProcessNamespace = exports.WlBookProcessResourceNamespace = exports.WlBookProcessFrequencyNamespace = exports.WlBookProcessStoreNamespace = exports.WlBookProcessInfoNamespace = exports.WlBookProcessPurchaseNamespace = exports.WlBookProcessRelationNamespace = exports.WlBookProcessGuestNamespace = exports.WlBookProcessPaymentNamespace = exports.WlBookProcessQuizNamespace = exports.WlPayNamespace = exports.WlPayTransactionNamespace = exports.WlPayTransactionReportNamespace = exports.WlPayMethodNamespace = exports.WlPayOwnerNamespace = exports.WlPayAccountNamespace = exports.WlPayAccountChargeNamespace = exports.WlPayBankNamespace = exports.WlPayBankAchNamespace = exports.WlPayBankAchAddNamespace = exports.WlPayBankAchWidgetNamespace = exports.WlPayBankCardNamespace = exports.WlPayBankCardWidgetNamespace = exports.WlPayBankCardAddNamespace = exports.WlPayFormNamespace = void 0;
-exports.WlAppointmentBookAssetNamespace = exports.WlAppointmentBookAssetServiceNamespace = exports.WlAppointmentBookQuizNamespace = exports.WlAppointmentBookPaymentNamespace = exports.WlAppointmentBookStaffNamespace = exports.WlAppointmentBookFinishNamespace = exports.WlAppointmentBookServiceNamespace = exports.WlAppointmentBookPurchaseNamespace = exports.WlAppointmentBookPromoteNamespace = exports.WlAppointmentBookLocationNamespace = exports.WlAppointmentBookScheduleNamespace = exports.WlAppointmentBookQuestionNamespace = exports.WlAppointmentBookConflictNamespace = exports.WlAppointmentPhoneNamespace = exports.WlAppointmentRecentNamespace = exports.WlAppointmentInfoNamespace = exports.WlAppointmentEditNamespace = exports.WlAppointmentRequestNamespace = exports.WlAppointmentMarkNamespace = exports.WlAppointmentCancelNamespace = exports.WlAppointmentRepeatNamespace = exports.WlAppointmentViewNamespace = exports.WlAppointmentWaitListNamespace = exports.WlBillingNamespace = exports.WlBillingCodeNamespace = exports.WlBillingBulkNamespace = exports.WlShopNamespace = exports.WlShopProductNamespace = exports.WlShopProductOptionNamespace = exports.WlShopProductOptionInventoryNamespace = exports.WlShopProductOptionInventoryCountNamespace = exports.WlShopSupplierNamespace = exports.WlShopSupplierEditNamespace = exports.WlShopCategoryNamespace = exports.WlShopCategoryStaffAppNamespace = exports.WlCouponNamespace = exports.WlCouponCouponListNamespace = exports.WlClassesNamespace = exports.WlClassesPeriodNamespace = exports.WlClassesPeriodAddNamespace = exports.WlClassesPeriodStaffNamespace = exports.WlClassesPeriodModifyNamespace = exports.WlClassesCategoryNamespace = exports.WlClassesStaffNoteNamespace = exports.WlClassesPromotionNamespace = exports.WlClassesTabNamespace = exports.WlClassesClassViewNamespace = exports.WlClassesInfoNamespace = exports.WlClassesClassListNamespace = exports.WlPurchaseNamespace = void 0;
-exports.WlTaskManagerNamespace = exports.WlTaskEditNamespace = exports.WlMemberNamespace = exports.WlMemberProgressNamespace = exports.WlMemberProgressGoalNamespace = exports.WlMemberProgressGoalEditNamespace = exports.WlMemberProgressLogNamespace = exports.WlMemberProgressLogCompareNamespace = exports.WlMemberProgressLogImageNamespace = exports.WlMemberProgressLogEditNamespace = exports.WlMemberProgressConfigNamespace = exports.WlMemberProgressFieldNamespace = exports.WlMemberProgressFieldEditNamespace = exports.WlMemberGroupNamespace = exports.WlMemberGroupEditNamespace = exports.WlMemberGroupGroupListNamespace = exports.WlMemberGroupUserNamespace = exports.WlMemberInfoNamespace = exports.WlMemberPurchaseNamespace = exports.WlRewardNamespace = exports.WlRewardScoreNamespace = exports.WlRewardScoreCurrentNamespace = exports.WlRewardBoardNamespace = exports.WlRewardBoardBoardListNamespace = exports.WlRewardPrizeNamespace = exports.WlRewardActionNamespace = exports.WlRewardActionActionListNamespace = exports.WlRewardActionCategoryListNamespace = exports.WlUserNamespace = exports.WlUserReferrerNamespace = exports.WlUserInfoNamespace = exports.WlResourceNamespace = exports.WlResourceScheduleNamespace = exports.WlResourceScheduleAddNamespace = exports.WlResourceLayoutNamespace = exports.WlResourceResourceListNamespace = exports.WlResourceTypeNamespace = exports.WlResourceChangeNamespace = exports.WlFamilyNamespace = exports.WlFamilyRelationNamespace = exports.WlFamilyPayNamespace = exports.WlDiscountNamespace = exports.WlDiscountCodeNamespace = exports.WlDiscountCodeEditNamespace = exports.WlCalendarNamespace = exports.WlCalendarCordovaNamespace = exports.WlAppointmentNamespace = exports.WlAppointmentBookNamespace = exports.WlAppointmentBookBlockNamespace = exports.WlAppointmentBookProductNamespace = void 0;
-exports.WlExplorerNamespace = exports.WlExplorerProgramNamespace = exports.WlSocialNamespace = exports.WlSocialShareNamespace = exports.WlGoogleNamespace = exports.WlGoogleLoginNamespace = exports.WlFacebookNamespace = exports.WlFacebookLoginNamespace = exports.WlMicrosoftNamespace = exports.WlMicrosoftLoginNamespace = exports.WlGymNamespace = exports.WlGymVisitNamespace = exports.WlInsuranceNamespace = exports.WlInsuranceEnrollmentNamespace = exports.WlInsuranceEnrollmentFieldNamespace = exports.WlInsuranceCatalogNamespace = exports.WlSearchNamespace = exports.WlSearchTagNamespace = exports.WlIntegrationNamespace = exports.WlIntegrationDragonFlyNamespace = exports.WlIntegrationCurvesNamespace = exports.WlIntegrationSamlNamespace = exports.WlIntegrationAutymateNamespace = exports.WlLogNamespace = exports.WlLogServiceNamespace = exports.WlAiAgentNamespace = exports.WlAiAgentLinkNamespace = exports.WlAiAgentPhoneNamespace = exports.WlAiAgentAlertNamespace = exports.WlPassportNamespace = exports.WlPassportLoginNamespace = exports.WlPassportLoginRegisterNamespace = exports.WlPassportLoginEnterNamespace = exports.WlReceptionNamespace = exports.WlReceptionDesignNamespace = exports.WlReceptionDesignEditorNamespace = exports.WlReceptionRosterNamespace = exports.WlReceptionRosterDesignNamespace = exports.WlReceptionApplicationNamespace = exports.WlServiceNamespace = exports.WlServiceEditorNamespace = exports.WlServiceServiceListNamespace = exports.WlServiceAgeRestrictionNamespace = exports.WlTuitionNamespace = exports.WlTuitionEnrollmentNamespace = exports.WlWidgetNamespace = exports.WlWidgetAnalyticsNamespace = exports.WlTaskNamespace = exports.WlTaskRemindNamespace = exports.WlTaskStaffNamespace = void 0;
-exports.WlClient = exports.ThothNamespace = exports.ThothReportCoreNamespace = exports.ThothReportCoreQueryEngineNamespace = exports.ThothReportCoreQueryEngineReportNamespace = exports.ThothReportCoreQueryEngineReportCustomizationNamespace = exports.ThothReportNamespace = exports.ThothReportSalesReportNamespace = exports.ThothReportSalesReportClientNamespace = exports.ThothReportSalesReportClientClientStatementHistoryReportNamespace = exports.ThothReportSalesReportClientAccountReportNamespace = exports.ThothPayProcessorNamespace = exports.ThothPayProcessorNuveiNamespace = exports.ThothPayProcessorNuveiTerminalNamespace = exports.ThothPayProcessorNuveiTerminalOMNIChannelApiNamespace = exports.ThothLayoutBeNamespace = exports.ThothLayoutBeFooterNamespace = exports.ThothExplorerSearchNamespace = exports.ThothExplorerSearchClassSessionNamespace = exports.WlNamespace = exports.WlDoorAccessNamespace = exports.WlDoorAccessBrivoNamespace = exports.WlDoorAccessBrivoInvitationNamespace = exports.WlPageNamespace = exports.WlPageBackendNamespace = exports.WlPageBackendFeatureNamespace = void 0;
+exports.WlVisitPassProspectSid = exports.WlProfileSensorSensorTypesSid = exports.CoreQuizResponseResponseStatusSid = exports.WlMemberProgressFieldTypeSid = exports.WlMemberProgressFieldMeasurementSid = exports.WlMemberProgressFieldProgressFieldSid = exports.WlVisitNoteSidNoteSid = exports.RsSaleSid = exports.WlPromotionPayPromotionPayHoldSid = exports.CoreGoogleCaptchaCaptchaResponseSid = exports.CoreDriveDriveTypeSid = exports.CorePassportPasskeyPasskeyCredentialStatusEnum = exports.CorePassportPasskeyPasskeyDeviceTypeEnum = exports.ThothPayProcessorPayProcessorSid = exports.ThothWlPayCordovaCordovaCcrDeviceSid = exports.ThothPayProcessorTerminalTerminalTypeSid = exports.ThothPayProcessorDirectConnectTerminalDirectConnectReaderModelSid = exports.ThothPayProcessorStripeComTerminalStripeTerminalTypeSid = exports.ThothPayProcessorNuveiTerminalNuveiTerminalTypeSid = exports.RsPayOwnerSid = exports.ThothPayProcessorStripeComPaymentIntentStatusSid = exports.RsPayActorSid = exports.ThothPayProcessorTerminalTerminalStatusSid = exports.ThothPayProcessorStripeComTerminalStripeReaderModelSid = exports.ThothExplorerSearchClassSessionSearchWordClassSessionExperienceTypeEnum = exports.WlAnnouncementSortFieldSid = exports.WlAnnouncementAnnouncementStatusEnum = exports.RsReviewStatusSid = exports.WlVideoCatalogFilterSortFilterSortSid = exports.CoreSidSortOrderSid = exports.WlVideoVideoSourceSid = exports.WlVideoVideoEmbedSourceSid = exports.WlBusinessFranchiseTravelTravelModeSid = exports.WlBusinessAccountSubscriptionMarketingSuiteMarketingSuiteSubscriptionSid = exports.WlBusinessAccountSubscriptionBaseBaseSubscriptionSid = exports.WlBusinessAccountSubscriptionAchieveAchieveSubscriptionSid = exports.RsPlaceSid = exports.RsCurrencySid = exports.RsSkinSid = exports.RsTaxSid = exports.RsReportChartViewSid = exports.RsReportPageSid = exports.RsReportGroupSid = exports.RsScheduleTimeSid = exports.WlEventDenyReasonSid = exports.WlTicketTicketContractStatusEnum = exports.WlQuizQuizFrequencySid = exports.WlQuizActivityActivitySid = exports.CoreSidYesNoSid = exports.WlClassesTabTabSid = void 0;
+exports.WlPrivilegeButtonTypeSid = exports.RsReportCategorySid = exports.WlPrivilegePrivilegeSid = exports.RsStaffPaySid = exports.ASocialSid = exports.WlCatalogQuickPurchaseTypeSid = exports.WlShopCategoryShopCategorySortSid = exports.WlCatalogPurchaseOptionViewSid = exports.WlPromotionGuestPassGuestPassResetTypeSid = exports.WlCouponEditDurationTypeSid = exports.WlCouponEditActivationSid = exports.WlCatalogTermsTermsActionSid = exports.WlCollectorDebtStatusSid = exports.RsFacilitySid = exports.RsAgeSid = exports.WlClassesRequirePaySid = exports.WlBookProcessProcessSpaSid = exports.RsRepeatEndSid = exports.WlPageBackendNavMenuThemeSid = exports.WlPageBackendLeftPanelThemeSid = exports.WlPageBackendHeaderButtonTypeSid = exports.WlPageBackendHeaderButtonSizeSid = exports.RsBusinessPanelSid = exports.WlScheduleDesignWeekDaySid = exports.WlScheduleDesignStaffNameSid = exports.WlScheduleScheduleListShowDurationSid = exports.AImageRepeatSid = exports.RsBusinessDesignLogoStyleSid = exports.RsBusinessDesignLogoPositionSid = exports.RsPageFrontendHeaderLayoutSid = exports.WlBusinessPolicyChargeSid = exports.WlBusinessPolicyBlameSid = exports.WlMailDomainDomainTokenTypeSid = exports.WlLeadStageLeadStageManagerSid = exports.WlLeadStageLeadStageSystemSid = exports.WlLeadStageLeadStageTypeSid = exports.WlLeadStageLeadStageShapeSid = exports.WlLocationFlagFlagSourceEnum = exports.RsLoginNoteFlagSid = exports.RsLoginNoteAccessSid = exports.RsProfileNoteSid = exports.WlProfileAttachAttachPreviewSid = exports.RsLoginActivityTypeSid = exports.WlDesignIconSid = exports.RsCommissionTypeSid = exports.RsActivationSid = exports.WlProfileRegisterSourceSid = exports.RsFamilyRelationSid = exports.WlFieldFieldLevelEnum = exports.WlLoginTypeClientTypeSid = void 0;
+exports.WlLoginTypeDiscountDiscountSid = exports.WlLoginAttendanceAddOptionSid = exports.CoreQuizRenderModeSid = exports.WlLoginPromotionConvertConvertWhenSid = exports.WlPromotionConvertPromotionConvertSid = exports.RsPayAccountChargeSid = exports.RsPayBankAchTypeSid = exports.RsPayBankAchHolderSid = exports.WlBusinessPromotePromoteEnum = exports.WlSocialShareShareObjectSid = exports.WlReviewReviewListReviewOrderSid = exports.WlVideoWatchWatchSourceSid = exports.WlBusinessFranchiseLocationBusinessFranchiseLocationSid = exports.WlIntegrationAutymateAutymateAccessModeSid = exports.WlIntegrationAutymateAutymateStatusSid = exports.WlLogServiceLogServiceTypeEnum = exports.WlReceptionDesignCheckInSoundSid = exports.WlReceptionApplicationMemberInfoIconSid = exports.WlReceptionApplicationMemberInfoColorSid = exports.WlBusinessAccountSubscriptionFitbuilderFitbuilderSubscriptionSid = exports.WlWidgetAnalyticsWidgetAnalyticsEventVersionSid = exports.WlWidgetAnalyticsWidgetAnalyticsEventSid = exports.WlWidgetAnalyticsWidgetAnalyticsCheckoutTypeSid = exports.WlTaskManagerTaskManagerViewEnum = exports.WlTaskManagerTaskManagerColumnEnum = exports.WlReportFilterTaskLocationTaskLocationSid = exports.WlTaskManagerManagerTabSid = exports.WlTaskRepeatTaskRepeatUnitEnum = exports.WlTaskRepeatTaskRepeatMonthEnum = exports.WlTaskRepeatTaskRepeatModeEnum = exports.WlTaskRepeatTaskRepeatOrderEnum = exports.RsRewardActionCategorySid = exports.WlVisitKioskScanResultSid = exports.RsRewardScoreSid = exports.WlResourceImageImageIconSid = exports.WlResourceLayoutShapeLayoutShapeSid = exports.WlQuizResponseSourceSid = exports.WlUserTrackingFlowSid = exports.RsAppointmentPaySid = exports.WlVirtualVirtualProviderSid = exports.WlScheduleClassViewDenyReasonSid = exports.WlResourceResourceCategoryEnum = exports.WlScheduleDesignOptionSid = exports.WlScheduleDesignCellSid = exports.WlScheduleDesignIntervalSid = exports.RsProgramCategorySid = exports.WlPromotionEditLimitCycleSid = exports.WlCouponTypeSid = exports.WlClassesStaffNoteStaffNoteLayerEnum = exports.WlServiceBookableSid = void 0;
+exports.WlSkinApplicationResourceApplicationCategorySid = exports.WlPassportLoginEnterOtpDeliveryStrategyEnum = exports.WlReceptionRosterDirectSid = exports.WlMemberProgressConfigMonthDateSid = exports.WlShareShareSid = exports.WlSearchSearchOperationSid = exports.WlMemberGroupShapeSid = exports.WlLeadConversionLeadConversionTypeSid = exports.RsServicePriceSid = exports.WlLoginLoginRoleSid = exports.RsAppointmentEditConflictSid = exports.RsServiceRequireSid = exports.WlServiceServiceBookFlowSid = exports.WlAppointmentEditEditRangeSid = exports.WlPageBackendFeatureFeatureSid = exports.WlPromotionEditorListListStatusEnum = exports.WlPromotionEditorListListSortEnum = exports.WlPromotionEditorListListColumnEnum = exports.WlPromotionEditorListListCreateTypeEnum = exports.RsClassModifyModeSid = exports.RsClassModifyActionSid = exports.WlShopProductPurchaseRestrictionSid = exports.WlDiscountDiscountRuleSid = exports.WlBookProcessProcessCheckSid = exports.WlBusinessAccountSubscriptionBridgeAthleticBridgeAthleticSubscriptionSid = exports.WlBusinessAccountSubscriptionReviewReviewSubscriptionSid = exports.WlBusinessAccountSubscriptionFitzoneFitzoneSubscriptionSid = exports.WlBusinessAccountSubscriptionZoomZoomSubscriptionSid = exports.WlBusinessAccountSubscriptionWebsiteWebsiteSubscriptionSid = exports.WlBusinessAccountSubscriptionQuizQuizSubscriptionSid = exports.WlBusinessAccountSubscriptionApiApiSubscriptionSid = exports.WlBusinessAccountSubscriptionRewardRewardSubscriptionSid = exports.WlBusinessAccountSubscriptionDoorDoorSubscriptionSid = exports.WlBusinessAccountSubscriptionBusinessCoachBusinessCoachSubscriptionSid = exports.WlBusinessAccountSubscriptionPostcardPostcardSubscriptionSid = exports.WlBusinessAccountSubscriptionFitliveFitliveSubscriptionSid = exports.WlBusinessAccountSubscriptionZapierZapierSubscriptionSid = exports.WlBusinessAccountSubscriptionGoHighLevelGoHighLevelSubscriptionSid = exports.WlBusinessAccountSubscriptionFinanceFinanceSubscriptionSid = exports.WlBusinessAccountSubscriptionSmsSmsSubscriptionSid = exports.WlBusinessAccountSubscriptionEmlMailchimpSubscriptionSid = exports.WlBusinessAccountSubscriptionEmlConstantContactSubscriptionSid = exports.WlBusinessAccountSubscriptionEmailEmailSubscriptionSid = exports.WlBusinessAccountSubscriptionAiAgentAiAgentSubscriptionSid = exports.WlBusinessAccountSubscriptionQuickBooksQuickBooksSubscriptionSid = exports.WlBusinessAccountSubscriptionAssetAssetSubscriptionSid = exports.WlBusinessAccountSubscriptionCollectionsCollectionsSubscriptionSid = exports.WlBusinessCustomTermsClientTermOptionSid = exports.WlBusinessCustomTermsCustomTermSid = exports.WlLoginTypeShapeSid = void 0;
+exports.SocialGoogleNamespace = exports.SocialGooglePlusNamespace = exports.SocialAppleNamespace = exports.SocialAppleLoginNamespace = exports.SocialFacebookNamespace = exports.SocialFacebookLoginNamespace = exports.SocialMicrosoftNamespace = exports.CoreNamespace = exports.CoreSpaNamespace = exports.CoreSpaApplicationNamespace = exports.CoreLocaleNamespace = exports.CoreLocaleLanguageNamespace = exports.CoreDriveNamespace = exports.CoreDriveImageUploadNamespace = exports.CorePassportNamespace = exports.CorePassportEnterNamespace = exports.CorePassportEnterJwtNamespace = exports.CorePassportUserNamespace = exports.CorePassportUserEmailNamespace = exports.CorePassportChangePasswordNamespace = exports.CorePassportPasskeyNamespace = exports.CorePassportLoginNamespace = exports.CorePassportLoginSignOutNamespace = exports.CorePassportLoginRegisterNamespace = exports.CorePassportLoginEnterNamespace = exports.CorePassportLoginEnterQuickNamespace = exports.CoreTestingNamespace = exports.CoreTestingAutomationNamespace = exports.CoreAINamespace = exports.CoreAILogTriageNamespace = exports.CoreGeoNamespace = exports.CoreGeoRegionNamespace = exports.CoreWebSocketNamespace = exports.CoreSidNamespace = exports.CoreGoogleNamespace = exports.CoreGoogleCaptchaNamespace = exports.CoreCaptchaNamespace = exports.CorePushNamespace = exports.CoreDebugNamespace = exports.CoreRequestNamespace = exports.CoreRequestTokenNamespace = exports.CoreRequestApiNamespace = exports.CoreRequestApiApplicationNamespace = exports.CoreRequestApiApplicationCredentialNamespace = exports.WlLoginPromotionGuestPassInviteInviteStatusEnum = exports.RsPayBankAchSecSid = exports.RsPayBankSid = exports.RsPayModeSid = exports.WlCardCardSystemSid = exports.WlSkinApplicationUpgradeAppUpdateTypeEnum = void 0;
+exports.WlProfileAccountSelectNamespace = exports.WlProfileTimezoneNamespace = exports.WlProfileAlertNamespace = exports.WlProfileSettingNamespace = exports.WlProfileSettingDeleteNamespace = exports.WlProfileAttachNamespace = exports.WlProfileTermNamespace = exports.WlProfileActivityNamespace = exports.WlProfilePurchaseListNamespace = exports.WlProfileWaiverNamespace = exports.WlProfileVisitNamespace = exports.WlProfileOverviewNamespace = exports.WlProfileOverviewQuickContactNamespace = exports.WlProfileAttendanceNamespace = exports.WlProfileAttendanceScheduleNamespace = exports.WlProfileAttendanceScheduleFrontendNamespace = exports.WlProfileContractNamespace = exports.WlProfileContractContractAllNamespace = exports.WlProfilePurchaseNamespace = exports.WlProfileRankNamespace = exports.WlProfileEditNamespace = exports.WlProfileEditEmailNamespace = exports.WlLoginNamespace = exports.WlLoginProductNamespace = exports.WlLoginTypeNamespace = exports.WlLoginTypeEditNamespace = exports.WlLoginCouponNamespace = exports.WlLoginAgreeNamespace = exports.WlLoginPermissionNamespace = exports.WlLoginPermissionAccessNamespace = exports.WlLoginCodeNamespace = exports.WlLoginMailNamespace = exports.WlLoginAttendanceNamespace = exports.WlLoginAttendanceStaffAppNamespace = exports.WlLoginAttendanceStaffAppVirtualNamespace = exports.WlLoginAttendanceAddNamespace = exports.WlLoginAttendanceRowNamespace = exports.WlLoginSearchNamespace = exports.WlLoginSearchStaffAppNamespace = exports.WlLoginRankNamespace = exports.WlLoginAddNamespace = exports.WlLoginPromotionNamespace = exports.WlLoginPromotionConvertNamespace = exports.WlLoginPromotionGuestPassNamespace = exports.WlLoginPromotionGuestPassClaimNamespace = exports.WlLoginPromotionGuestPassApplyNamespace = exports.WlLoginPromotionGuestPassInviteNamespace = exports.WlLoginMemberNamespace = exports.WlLoginMemberDynamicIdNamespace = exports.SocialNamespace = void 0;
+exports.WlBusinessRewardConfigNamespace = exports.WlBusinessEditNamespace = exports.WlBusinessEditUrlNamespace = exports.WlBusinessEditMailNamespace = exports.WlBusinessFranchiseNamespace = exports.WlBusinessFranchiseLocationNamespace = exports.WlBusinessCustomNamespace = exports.WlBusinessCustomTermsNamespace = exports.WlBusinessSkinNamespace = exports.WlBusinessSelectNamespace = exports.WlBusinessPhoneNamespace = exports.WlBusinessClaimNamespace = exports.WlBusinessAuthorizePartnerNamespace = exports.WlBusinessAmazonRegionNamespace = exports.WlBusinessTypeNamespace = exports.WlBusinessDesignNamespace = exports.WlBusinessServiceNamespace = exports.WlBusinessSearchNamespace = exports.WlBusinessWaiverNamespace = exports.WlBusinessConfigNamespace = exports.WlBusinessConfigEditNamespace = exports.WlBusinessConfigEditStoreSettingNamespace = exports.WlBusinessConfigOptionNamespace = exports.WlBusinessLeadNamespace = exports.WlBusinessPartnerNamespace = exports.WlBusinessAuthorizeSupportNamespace = exports.WlBusinessAuthorizeSupportResponseNamespace = exports.WlBusinessAuthorizeSupportRequestNamespace = exports.WlBusinessAccountNamespace = exports.WlBusinessAccountSubscriptionNamespace = exports.WlBusinessAccountSubscriptionAchieveNamespace = exports.WlBusinessAccountSubscriptionCollectionsNamespace = exports.WlBusinessSmsNamespace = exports.WlBusinessSmsChatNamespace = exports.WlBusinessSmsChatDialogNamespace = exports.WlBusinessSmsUnreadNamespace = exports.WlBusinessSmsReadsNamespace = exports.WlBusinessSmsPinNamespace = exports.WlMailNamespace = exports.WlMailPatternNamespace = exports.WlMailPatternAutomatedMarketingNamespace = exports.WlMailPatternAutomatedMarketingCustomTemplateNamespace = exports.WlMailDomainNamespace = exports.WlLeadNamespace = exports.WlLeadSourceNamespace = exports.WlLeadStageNamespace = exports.WlProfileNamespace = exports.WlProfileFormNamespace = exports.WlProfileFormResponseNamespace = exports.WlProfileAccountNamespace = void 0;
+exports.WlSmsNamespace = exports.WlSmsPhoneNamespace = exports.WlQuizNamespace = exports.WlQuizResponseNamespace = exports.WlQuizLoginNamespace = exports.WlAlertNamespace = exports.WlScheduleNamespace = exports.WlScheduleScheduleListNamespace = exports.WlScheduleScheduleListStaffPeriodNamespace = exports.WlScheduleScheduleListStaffAppNamespace = exports.WlScheduleScheduleListStaffAppResourceNamespace = exports.WlScheduleScheduleListStaffAppLocationNamespace = exports.WlScheduleScheduleListStaffAppClassesNamespace = exports.WlScheduleScheduleListStaffAppStaffNamespace = exports.WlScheduleScheduleListStaffAppServiceNamespace = exports.WlScheduleScheduleListStaffAppFilterNamespace = exports.WlScheduleScheduleListStaffAppFilterEditNamespace = exports.WlSchedulePageNamespace = exports.WlScheduleClassListNamespace = exports.WlScheduleClassViewNamespace = exports.WlScheduleTabNamespace = exports.WlScheduleScheduleDesignNamespace = exports.WlScheduleWorkingTimeNamespace = exports.WlPromotionNamespace = exports.WlPromotionEditorNamespace = exports.WlPromotionEditorListNamespace = exports.WlPromotionIndexNamespace = exports.WlStaffNamespace = exports.WlStaffScheduleNamespace = exports.WlStaffScheduleAddNamespace = exports.WlStaffPasskeyNamespace = exports.WlStaffStaffListNamespace = exports.WlStaffRoleNamespace = exports.WlStaffStaffViewNamespace = exports.WlStaffPrivilegeNamespace = exports.WlStaffLocationNamespace = exports.WlStaffPayRateNamespace = exports.WlStaffLoadNamespace = exports.WlCollectorNamespace = exports.WlCollectorDebtStatusNamespace = exports.WlLocationNamespace = exports.WlLocationWorkTimeNamespace = exports.WlLocationFlagNamespace = exports.WlLocationFacilityNamespace = exports.WlLocationLocationRateNamespace = exports.WlLocationViewNamespace = exports.WlBusinessNamespace = exports.WlBusinessUserNamespace = exports.WlBusinessUserSubscribeNamespace = exports.WlBusinessRewardNamespace = void 0;
+exports.WlHardwareNamespace = exports.WlHardwareStripeComNamespace = exports.WlCurrencyNamespace = exports.WlDriveNamespace = exports.WlZoomNamespace = exports.WlAnnouncementNamespace = exports.WlReviewNamespace = exports.WlReviewReviewListNamespace = exports.WlVideoNamespace = exports.WlVideoTagNamespace = exports.WlVideoWatchNamespace = exports.WlVideoCategoryNamespace = exports.WlVideoLevelNamespace = exports.WlRankNamespace = exports.WlTagNamespace = exports.WlSessionNamespace = exports.WlSkinNamespace = exports.WlSkinWidgetNamespace = exports.WlSkinEditNamespace = exports.WlSkinApplicationNamespace = exports.WlSkinApplicationConnectNamespace = exports.WlSkinApplicationResourceNamespace = exports.WlTaxNamespace = exports.WlVirtualNamespace = exports.WlVirtualMeetingNamespace = exports.WlVirtualMeetingZoomNamespace = exports.WlFitbuilderNamespace = exports.WlFitbuilderSubscriptionNamespace = exports.WlFeedbackNamespace = exports.WlReportNamespace = exports.WlReportSaveNamespace = exports.WlReportFavoriteNamespace = exports.WlReportCustomizationNamespace = exports.WlReportDashboardNamespace = exports.WlReportGeneratorNamespace = exports.WlEventNamespace = exports.WlEventBookNamespace = exports.WlEventBookEventListNamespace = exports.WlEventBookEventViewNamespace = exports.WlTicketNamespace = exports.WlTicketPurchaseNamespace = exports.WlHolidayNamespace = exports.WlVisitNamespace = exports.WlVisitBillingNamespace = exports.WlVisitBillingCodeNamespace = exports.WlVisitNoteNamespace = exports.WlVisitNoteEditNamespace = exports.WlVisitKioskNamespace = exports.WlVisitBlameNamespace = exports.WlVisitPayNamespace = void 0;
+exports.WlCatalogStaffAppNamespace = exports.WlCatalogStaffAppCatalogViewNamespace = exports.WlCatalogStaffAppCatalogListNamespace = exports.WlCatalogStaffAppCatalogCartNamespace = exports.WlCatalogStaffAppCatalogCouponNamespace = exports.WlCatalogStaffAppCatalogCartEditNamespace = exports.WlCatalogStaffAppCatalogCommissionNamespace = exports.WlCatalogTermsNamespace = exports.WlCatalogQuizNamespace = exports.WlCatalogCartNamespace = exports.WlCatalogCatalogListNamespace = exports.WlCatalogPaymentNamespace = exports.WlNotificationNamespace = exports.WlNotificationOtpNamespace = exports.WlNotificationSendNamespace = exports.WlBookNamespace = exports.WlBookCancelNamespace = exports.WlBookPromoteNamespace = exports.WlBookProcessNamespace = exports.WlBookProcessResourceNamespace = exports.WlBookProcessFrequencyNamespace = exports.WlBookProcessStoreNamespace = exports.WlBookProcessInfoNamespace = exports.WlBookProcessPurchaseNamespace = exports.WlBookProcessRelationNamespace = exports.WlBookProcessGuestNamespace = exports.WlBookProcessPaymentNamespace = exports.WlBookProcessQuizNamespace = exports.WlPayNamespace = exports.WlPayTransactionNamespace = exports.WlPayTransactionReportNamespace = exports.WlPayMethodNamespace = exports.WlPayOwnerNamespace = exports.WlPayAccountNamespace = exports.WlPayAccountChargeNamespace = exports.WlPayBankNamespace = exports.WlPayBankAchNamespace = exports.WlPayBankAchAddNamespace = exports.WlPayBankAchWidgetNamespace = exports.WlPayBankCardNamespace = exports.WlPayBankCardWidgetNamespace = exports.WlPayBankCardAddNamespace = exports.WlPayFormNamespace = exports.WlPayFormSurchargeNamespace = exports.WlPayAddressNamespace = exports.WlPayAddressWidgetNamespace = exports.WlPayProcessorNamespace = exports.WlPayProcessorCyberSourceNamespace = exports.WlPayProcessorStripeComNamespace = exports.WlPayProcessorNuveiNamespace = void 0;
+exports.WlAppointmentBookPromoteNamespace = exports.WlAppointmentBookLocationNamespace = exports.WlAppointmentBookScheduleNamespace = exports.WlAppointmentBookQuestionNamespace = exports.WlAppointmentBookConflictNamespace = exports.WlAppointmentPhoneNamespace = exports.WlAppointmentRecentNamespace = exports.WlAppointmentInfoNamespace = exports.WlAppointmentEditNamespace = exports.WlAppointmentRequestNamespace = exports.WlAppointmentMarkNamespace = exports.WlAppointmentCancelNamespace = exports.WlAppointmentRepeatNamespace = exports.WlAppointmentViewNamespace = exports.WlAppointmentWaitListNamespace = exports.WlBillingNamespace = exports.WlBillingCodeNamespace = exports.WlBillingBulkNamespace = exports.WlShopNamespace = exports.WlShopProductNamespace = exports.WlShopProductOptionNamespace = exports.WlShopProductOptionInventoryNamespace = exports.WlShopProductOptionInventoryCountNamespace = exports.WlShopSupplierNamespace = exports.WlShopSupplierEditNamespace = exports.WlShopCategoryNamespace = exports.WlShopCategoryStaffAppNamespace = exports.WlCouponNamespace = exports.WlCouponCouponListNamespace = exports.WlClassesNamespace = exports.WlClassesPeriodNamespace = exports.WlClassesPeriodAddNamespace = exports.WlClassesPeriodEditNamespace = exports.WlClassesPeriodStaffNamespace = exports.WlClassesPeriodModifyNamespace = exports.WlClassesCategoryNamespace = exports.WlClassesStaffNoteNamespace = exports.WlClassesPromotionNamespace = exports.WlClassesTabNamespace = exports.WlClassesClassViewNamespace = exports.WlClassesInfoNamespace = exports.WlClassesClassListNamespace = exports.WlPurchaseNamespace = exports.WlPurchaseShareNamespace = exports.WlPurchaseMailNamespace = exports.WlPurchaseReceiptNamespace = exports.WlPurchaseItemNamespace = exports.WlCatalogNamespace = exports.WlCatalogViewNamespace = exports.WlCatalogViewImageNamespace = void 0;
+exports.WlMemberProgressLogImageNamespace = exports.WlMemberProgressLogEditNamespace = exports.WlMemberProgressConfigNamespace = exports.WlMemberProgressFieldNamespace = exports.WlMemberProgressFieldEditNamespace = exports.WlMemberGroupNamespace = exports.WlMemberGroupEditNamespace = exports.WlMemberGroupGroupListNamespace = exports.WlMemberGroupUserNamespace = exports.WlMemberInfoNamespace = exports.WlMemberPurchaseNamespace = exports.WlRewardNamespace = exports.WlRewardScoreNamespace = exports.WlRewardScoreCurrentNamespace = exports.WlRewardBoardNamespace = exports.WlRewardBoardBoardListNamespace = exports.WlRewardPrizeNamespace = exports.WlRewardActionNamespace = exports.WlRewardActionActionListNamespace = exports.WlRewardActionCategoryListNamespace = exports.WlUserNamespace = exports.WlUserReferrerNamespace = exports.WlUserInfoNamespace = exports.WlResourceNamespace = exports.WlResourceScheduleNamespace = exports.WlResourceScheduleAddNamespace = exports.WlResourceLayoutNamespace = exports.WlResourceResourceListNamespace = exports.WlResourceTypeNamespace = exports.WlResourceChangeNamespace = exports.WlFamilyNamespace = exports.WlFamilyRelationNamespace = exports.WlFamilyPayNamespace = exports.WlDiscountNamespace = exports.WlDiscountCodeNamespace = exports.WlDiscountCodeEditNamespace = exports.WlCalendarNamespace = exports.WlCalendarCordovaNamespace = exports.WlAppointmentNamespace = exports.WlAppointmentBookNamespace = exports.WlAppointmentBookBlockNamespace = exports.WlAppointmentBookProductNamespace = exports.WlAppointmentBookAssetNamespace = exports.WlAppointmentBookAssetServiceNamespace = exports.WlAppointmentBookQuizNamespace = exports.WlAppointmentBookPaymentNamespace = exports.WlAppointmentBookStaffNamespace = exports.WlAppointmentBookFinishNamespace = exports.WlAppointmentBookServiceNamespace = exports.WlAppointmentBookPurchaseNamespace = void 0;
+exports.WlMicrosoftNamespace = exports.WlMicrosoftLoginNamespace = exports.WlGymNamespace = exports.WlGymVisitNamespace = exports.WlInsuranceNamespace = exports.WlInsuranceEnrollmentNamespace = exports.WlInsuranceEnrollmentFieldNamespace = exports.WlInsuranceCatalogNamespace = exports.WlSearchNamespace = exports.WlSearchTagNamespace = exports.WlIntegrationNamespace = exports.WlIntegrationDragonFlyNamespace = exports.WlIntegrationCurvesNamespace = exports.WlIntegrationSamlNamespace = exports.WlIntegrationAutymateNamespace = exports.WlLogNamespace = exports.WlLogServiceNamespace = exports.WlAiAgentNamespace = exports.WlAiAgentLinkNamespace = exports.WlAiAgentPhoneNamespace = exports.WlAiAgentAlertNamespace = exports.WlPassportNamespace = exports.WlPassportLoginNamespace = exports.WlPassportLoginRegisterNamespace = exports.WlPassportLoginEnterNamespace = exports.WlReceptionNamespace = exports.WlReceptionDesignNamespace = exports.WlReceptionDesignEditorNamespace = exports.WlReceptionRosterNamespace = exports.WlReceptionRosterDesignNamespace = exports.WlReceptionApplicationNamespace = exports.WlServiceNamespace = exports.WlServiceEditorNamespace = exports.WlServiceServiceListNamespace = exports.WlServiceAgeRestrictionNamespace = exports.WlTuitionNamespace = exports.WlTuitionEnrollmentNamespace = exports.WlWidgetNamespace = exports.WlWidgetAnalyticsNamespace = exports.WlTaskNamespace = exports.WlTaskRemindNamespace = exports.WlTaskStaffNamespace = exports.WlTaskManagerNamespace = exports.WlTaskEditNamespace = exports.WlMemberNamespace = exports.WlMemberProgressNamespace = exports.WlMemberProgressGoalNamespace = exports.WlMemberProgressGoalEditNamespace = exports.WlMemberProgressLogNamespace = exports.WlMemberProgressLogCompareNamespace = void 0;
+exports.WlClient = exports.ThothNamespace = exports.ThothReportCoreNamespace = exports.ThothReportCoreQueryEngineNamespace = exports.ThothReportCoreQueryEngineReportNamespace = exports.ThothReportCoreQueryEngineReportCustomizationNamespace = exports.ThothReportNamespace = exports.ThothReportSalesReportNamespace = exports.ThothReportSalesReportClientNamespace = exports.ThothReportSalesReportClientClientStatementHistoryReportNamespace = exports.ThothReportSalesReportClientAccountReportNamespace = exports.ThothPayProcessorNamespace = exports.ThothPayProcessorNuveiNamespace = exports.ThothPayProcessorNuveiTerminalNamespace = exports.ThothPayProcessorNuveiTerminalOMNIChannelApiNamespace = exports.ThothLayoutBeNamespace = exports.ThothLayoutBeFooterNamespace = exports.ThothExplorerSearchNamespace = exports.ThothExplorerSearchClassSessionNamespace = exports.WlNamespace = exports.WlDoorAccessNamespace = exports.WlDoorAccessBrivoNamespace = exports.WlDoorAccessBrivoInvitationNamespace = exports.WlPageNamespace = exports.WlPageBackendNamespace = exports.WlPageBackendFeatureNamespace = exports.WlExplorerNamespace = exports.WlExplorerProgramNamespace = exports.WlSocialNamespace = exports.WlSocialShareNamespace = exports.WlGoogleNamespace = exports.WlGoogleLoginNamespace = exports.WlFacebookNamespace = exports.WlFacebookLoginNamespace = void 0;
 class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -31,7 +31,7 @@ class WlApiError extends Error {
     }
 }
 exports.WlApiError = WlApiError;
-// --- Enum types (251 total) ---
+// --- Enum types (256 total) ---
 /** List of Google reCaptcha versions. */
 var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -2543,6 +2543,8 @@ var RsMailSid;
     RsMailSid[RsMailSid["PAY_ACCOUNT_INVOICE"] = 85] = "PAY_ACCOUNT_INVOICE";
     /** Automatic payment success */
     RsMailSid[RsMailSid["PAY_AUTOMATIC_SUCCESS"] = 116] = "PAY_AUTOMATIC_SUCCESS";
+    /** A bank payment of a client to the studio failed */
+    RsMailSid[RsMailSid["PAY_BANK_FAIL_STUDIO"] = 236] = "PAY_BANK_FAIL_STUDIO";
     /** Funds of a Stripe dispute must be moved by hand */
     RsMailSid[RsMailSid["PAY_DISPUTE_FUNDS_FAIL"] = 228] = "PAY_DISPUTE_FUNDS_FAIL";
     /** A client disputed a payment to the studio */
@@ -3054,6 +3056,16 @@ var WlQuizQuizFrequencySid;
     /** Client will be asked to complete the quiz only one time when they book a service or purchase item */
     WlQuizQuizFrequencySid[WlQuizQuizFrequencySid["ONCE"] = 3] = "ONCE";
 })(WlQuizQuizFrequencySid || (exports.WlQuizQuizFrequencySid = WlQuizQuizFrequencySid = {}));
+/** Status of the contract of a ticket order: the decision on the terms and conditions of the event that the order was */
+var WlTicketTicketContractStatusEnum;
+(function (WlTicketTicketContractStatusEnum) {
+    /** The buyer agreed to the terms and conditions of the event */
+    WlTicketTicketContractStatusEnum[WlTicketTicketContractStatusEnum["AGREE"] = 1] = "AGREE";
+    /** The event had no terms and conditions when the order was sold, so there was nothing to agree to */
+    WlTicketTicketContractStatusEnum[WlTicketTicketContractStatusEnum["NOT_REQUIRED"] = 3] = "NOT_REQUIRED";
+    /** The staff member who made the sale skipped the terms and conditions of the event */
+    WlTicketTicketContractStatusEnum[WlTicketTicketContractStatusEnum["SKIP"] = 2] = "SKIP";
+})(WlTicketTicketContractStatusEnum || (exports.WlTicketTicketContractStatusEnum = WlTicketTicketContractStatusEnum = {}));
 /** Reasons why the client can't book this event. */
 var WlEventDenyReasonSid;
 (function (WlEventDenyReasonSid) {
@@ -4250,6 +4262,66 @@ var RsBusinessDesignLogoStyleSid;
     /** Logo is a square */
     RsBusinessDesignLogoStyleSid[RsBusinessDesignLogoStyleSid["SQUARE"] = 2] = "SQUARE";
 })(RsBusinessDesignLogoStyleSid || (exports.RsBusinessDesignLogoStyleSid = RsBusinessDesignLogoStyleSid = {}));
+/** Class to work with image repeat types. See more: */
+var AImageRepeatSid;
+(function (AImageRepeatSid) {
+    /** The image is repeated in this direction as often as needed to cover the background painting area */
+    AImageRepeatSid[AImageRepeatSid["REPEAT"] = 1] = "REPEAT";
+    /** The image is placed once and not repeated in this direction */
+    AImageRepeatSid[AImageRepeatSid["REPEAT_NO"] = 2] = "REPEAT_NO";
+    /** Computes to `repeat no-repeat` */
+    AImageRepeatSid[AImageRepeatSid["REPEAT_X"] = 3] = "REPEAT_X";
+    /** Computes to `no-repeat repeat` */
+    AImageRepeatSid[AImageRepeatSid["REPEAT_Y"] = 4] = "REPEAT_Y";
+    /** The image is repeated as often as will fit within the background positioning area */
+    AImageRepeatSid[AImageRepeatSid["ROUND"] = 5] = "ROUND";
+    /** The image is repeated as often as will fit within the background positioning area without being clipped */
+    AImageRepeatSid[AImageRepeatSid["SPACE"] = 6] = "SPACE";
+})(AImageRepeatSid || (exports.AImageRepeatSid = AImageRepeatSid = {}));
+/** List of types to show duration. */
+var WlScheduleScheduleListShowDurationSid;
+(function (WlScheduleScheduleListShowDurationSid) {
+    /** Duration will be showed in hours */
+    WlScheduleScheduleListShowDurationSid[WlScheduleScheduleListShowDurationSid["HOURS"] = 1] = "HOURS";
+    /** Duration will be showed in format hh:mm */
+    WlScheduleScheduleListShowDurationSid[WlScheduleScheduleListShowDurationSid["HOURS_MINUTES"] = 2] = "HOURS_MINUTES";
+    /** Duration will be showed in minutes */
+    WlScheduleScheduleListShowDurationSid[WlScheduleScheduleListShowDurationSid["MINUTES"] = 3] = "MINUTES";
+})(WlScheduleScheduleListShowDurationSid || (exports.WlScheduleScheduleListShowDurationSid = WlScheduleScheduleListShowDurationSid = {}));
+/** Staff name display options. */
+var WlScheduleDesignStaffNameSid;
+(function (WlScheduleDesignStaffNameSid) {
+    /** Show initial first name and full last name staff */
+    WlScheduleDesignStaffNameSid[WlScheduleDesignStaffNameSid["FULL_FIRST_INITIAL_LAST_NAME"] = 3] = "FULL_FIRST_INITIAL_LAST_NAME";
+    /** Show full first and last name staff */
+    WlScheduleDesignStaffNameSid[WlScheduleDesignStaffNameSid["FULL_FIRST_LAST_NAME"] = 1] = "FULL_FIRST_LAST_NAME";
+    /** Show initial first name and full last name staff */
+    WlScheduleDesignStaffNameSid[WlScheduleDesignStaffNameSid["INITIAL_FIRST_FULL_LAST_NAME"] = 2] = "INITIAL_FIRST_FULL_LAST_NAME";
+    /** Show only first name staff */
+    WlScheduleDesignStaffNameSid[WlScheduleDesignStaffNameSid["ONLY_FIST_NAME"] = 4] = "ONLY_FIST_NAME";
+    /** Display job title instead staff member's name */
+    WlScheduleDesignStaffNameSid[WlScheduleDesignStaffNameSid["POSITION"] = 5] = "POSITION";
+})(WlScheduleDesignStaffNameSid || (exports.WlScheduleDesignStaffNameSid = WlScheduleDesignStaffNameSid = {}));
+/** Start day of the week on the schedule. */
+var WlScheduleDesignWeekDaySid;
+(function (WlScheduleDesignWeekDaySid) {
+    /** Current day */
+    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["CURRENT_DAY"] = 8] = "CURRENT_DAY";
+    /** Friday */
+    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["FRIDAY"] = 5] = "FRIDAY";
+    /** Monday */
+    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["MONDAY"] = 1] = "MONDAY";
+    /** Saturday */
+    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["SATURDAY"] = 6] = "SATURDAY";
+    /** Sunday */
+    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["SUNDAY"] = 7] = "SUNDAY";
+    /** Thursday */
+    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["THURSDAY"] = 4] = "THURSDAY";
+    /** Tuesday */
+    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["TUESDAY"] = 2] = "TUESDAY";
+    /** Wednesday */
+    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["WEDNESDAY"] = 3] = "WEDNESDAY";
+})(WlScheduleDesignWeekDaySid || (exports.WlScheduleDesignWeekDaySid = WlScheduleDesignWeekDaySid = {}));
 /** String identifiers for all left panel types. */
 var RsBusinessPanelSid;
 (function (RsBusinessPanelSid) {
@@ -5164,6 +5236,38 @@ var WlPrivilegePrivilegeSid;
     /** Allow access to manage integration with Zapier */
     WlPrivilegePrivilegeSid[WlPrivilegePrivilegeSid["ZAPIER"] = 180] = "ZAPIER";
 })(WlPrivilegePrivilegeSid || (exports.WlPrivilegePrivilegeSid = WlPrivilegePrivilegeSid = {}));
+/** A list of report categories. */
+var RsReportCategorySid;
+(function (RsReportCategorySid) {
+    /** Category reports on attendance */
+    RsReportCategorySid[RsReportCategorySid["ATTENDANCE"] = 2] = "ATTENDANCE";
+    /** Category reports on clients */
+    RsReportCategorySid[RsReportCategorySid["CLIENT"] = 1] = "CLIENT";
+    /** Category on dashboards */
+    RsReportCategorySid[RsReportCategorySid["DASHBOARD"] = 9] = "DASHBOARD";
+    /** Corporate reports */
+    RsReportCategorySid[RsReportCategorySid["FRANCHISE"] = 6] = "FRANCHISE";
+    /** Insurance and reimbursements reports */
+    RsReportCategorySid[RsReportCategorySid["INSURANCE"] = 7] = "INSURANCE";
+    /** Category reports on mail */
+    RsReportCategorySid[RsReportCategorySid["MAIL"] = 5] = "MAIL";
+    /** Metrics category */
+    RsReportCategorySid[RsReportCategorySid["METRIC"] = 8] = "METRIC";
+    /** Category reports on sales */
+    RsReportCategorySid[RsReportCategorySid["SALE"] = 4] = "SALE";
+    /** Category reports on staff */
+    RsReportCategorySid[RsReportCategorySid["STAFF"] = 3] = "STAFF";
+})(RsReportCategorySid || (exports.RsReportCategorySid = RsReportCategorySid = {}));
+/** A list of buttons' apply to types. */
+var WlPrivilegeButtonTypeSid;
+(function (WlPrivilegeButtonTypeSid) {
+    /** Apply to all schedules */
+    WlPrivilegeButtonTypeSid[WlPrivilegeButtonTypeSid["ALL"] = 2] = "ALL";
+    /** Custom possibility to set for classes, appointments, enrollments and assets */
+    WlPrivilegeButtonTypeSid[WlPrivilegeButtonTypeSid["CUSTOM"] = 3] = "CUSTOM";
+    /** Apply to my schedules */
+    WlPrivilegeButtonTypeSid[WlPrivilegeButtonTypeSid["MY"] = 1] = "MY";
+})(WlPrivilegeButtonTypeSid || (exports.WlPrivilegeButtonTypeSid = WlPrivilegeButtonTypeSid = {}));
 /** A list of bookable types. */
 var WlServiceBookableSid;
 (function (WlServiceBookableSid) {
@@ -5254,26 +5358,6 @@ var WlScheduleDesignOptionSid;
     /** Staff name in header */
     WlScheduleDesignOptionSid[WlScheduleDesignOptionSid["STAFF_NAME"] = 2] = "STAFF_NAME";
 })(WlScheduleDesignOptionSid || (exports.WlScheduleDesignOptionSid = WlScheduleDesignOptionSid = {}));
-/** Start day of the week on the schedule. */
-var WlScheduleDesignWeekDaySid;
-(function (WlScheduleDesignWeekDaySid) {
-    /** Current day */
-    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["CURRENT_DAY"] = 8] = "CURRENT_DAY";
-    /** Friday */
-    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["FRIDAY"] = 5] = "FRIDAY";
-    /** Monday */
-    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["MONDAY"] = 1] = "MONDAY";
-    /** Saturday */
-    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["SATURDAY"] = 6] = "SATURDAY";
-    /** Sunday */
-    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["SUNDAY"] = 7] = "SUNDAY";
-    /** Thursday */
-    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["THURSDAY"] = 4] = "THURSDAY";
-    /** Tuesday */
-    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["TUESDAY"] = 2] = "TUESDAY";
-    /** Wednesday */
-    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["WEDNESDAY"] = 3] = "WEDNESDAY";
-})(WlScheduleDesignWeekDaySid || (exports.WlScheduleDesignWeekDaySid = WlScheduleDesignWeekDaySid = {}));
 /** List of resource categories. */
 var WlResourceResourceCategoryEnum;
 (function (WlResourceResourceCategoryEnum) {
@@ -5614,28 +5698,6 @@ var WlWidgetAnalyticsWidgetAnalyticsEventVersionSid;
     /** Initial event schema */
     WlWidgetAnalyticsWidgetAnalyticsEventVersionSid[WlWidgetAnalyticsWidgetAnalyticsEventVersionSid["V1"] = 1] = "V1";
 })(WlWidgetAnalyticsWidgetAnalyticsEventVersionSid || (exports.WlWidgetAnalyticsWidgetAnalyticsEventVersionSid = WlWidgetAnalyticsWidgetAnalyticsEventVersionSid = {}));
-/** A list of report categories. */
-var RsReportCategorySid;
-(function (RsReportCategorySid) {
-    /** Category reports on attendance */
-    RsReportCategorySid[RsReportCategorySid["ATTENDANCE"] = 2] = "ATTENDANCE";
-    /** Category reports on clients */
-    RsReportCategorySid[RsReportCategorySid["CLIENT"] = 1] = "CLIENT";
-    /** Category on dashboards */
-    RsReportCategorySid[RsReportCategorySid["DASHBOARD"] = 9] = "DASHBOARD";
-    /** Corporate reports */
-    RsReportCategorySid[RsReportCategorySid["FRANCHISE"] = 6] = "FRANCHISE";
-    /** Insurance and reimbursements reports */
-    RsReportCategorySid[RsReportCategorySid["INSURANCE"] = 7] = "INSURANCE";
-    /** Category reports on mail */
-    RsReportCategorySid[RsReportCategorySid["MAIL"] = 5] = "MAIL";
-    /** Metrics category */
-    RsReportCategorySid[RsReportCategorySid["METRIC"] = 8] = "METRIC";
-    /** Category reports on sales */
-    RsReportCategorySid[RsReportCategorySid["SALE"] = 4] = "SALE";
-    /** Category reports on staff */
-    RsReportCategorySid[RsReportCategorySid["STAFF"] = 3] = "STAFF";
-})(RsReportCategorySid || (exports.RsReportCategorySid = RsReportCategorySid = {}));
 /** List of possible plans for FitbuilderSubscription subscription. */
 var WlBusinessAccountSubscriptionFitbuilderFitbuilderSubscriptionSid;
 (function (WlBusinessAccountSubscriptionFitbuilderFitbuilderSubscriptionSid) {
@@ -8499,6 +8561,10 @@ class WlBusinessDesignNamespace {
     businessDesign(params) {
         return this._client._request('/Wl/Business/Design/BusinessDesign.json', params, 'GET');
     }
+    /** Saves the design of the Client Web App of the business. */
+    businessDesignEdit(params) {
+        return this._client._request('/Wl/Business/Design/BusinessDesignEdit.json', params, 'POST');
+    }
 }
 exports.WlBusinessDesignNamespace = WlBusinessDesignNamespace;
 class WlBusinessTypeNamespace {
@@ -8918,6 +8984,20 @@ class WlStaffStaffViewNamespace {
     }
 }
 exports.WlStaffStaffViewNamespace = WlStaffStaffViewNamespace;
+class WlStaffRoleNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Returns a staff role of a business. */
+    staffRoleElementGet(params) {
+        return this._client._request('/Wl/Staff/Role/StaffRoleElement.json', params, 'GET');
+    }
+    /** Creates or changes a staff role of a business. */
+    staffRoleElementPost(params) {
+        return this._client._request('/Wl/Staff/Role/StaffRoleElement.json', params, 'POST');
+    }
+}
+exports.WlStaffRoleNamespace = WlStaffRoleNamespace;
 class WlStaffStaffListNamespace {
     constructor(_client) {
         this._client = _client;
@@ -8935,6 +9015,10 @@ class WlStaffPasskeyNamespace {
     /** Lists the passkeys of the active staff members of the business. */
     passkeyList(params) {
         return this._client._request('/Wl/Staff/Passkey/PasskeyList.json', params, 'GET');
+    }
+    /** Lists the additions and the removals of the passkeys of the business. */
+    passkeyActivity(params) {
+        return this._client._request('/Wl/Staff/Passkey/PasskeyActivity.json', params, 'GET');
     }
 }
 exports.WlStaffPasskeyNamespace = WlStaffPasskeyNamespace;
@@ -8963,6 +9047,7 @@ class WlStaffNamespace {
         this.location = new WlStaffLocationNamespace(this._client);
         this.privilege = new WlStaffPrivilegeNamespace(this._client);
         this.staffView = new WlStaffStaffViewNamespace(this._client);
+        this.role = new WlStaffRoleNamespace(this._client);
         this.staffList = new WlStaffStaffListNamespace(this._client);
         this.passkey = new WlStaffPasskeyNamespace(this._client);
         this.schedule = new WlStaffScheduleNamespace(this._client);
@@ -9566,6 +9651,10 @@ class WlTicketNamespace {
     ticketScanList(params) {
         return this._client._request('/Wl/Ticket/TicketScanList.json', params, 'POST');
     }
+    /** Returns the contract of an order of the check-in list. */
+    ticketContract(params) {
+        return this._client._request('/Wl/Ticket/TicketContract.json', params, 'GET');
+    }
 }
 exports.WlTicketNamespace = WlTicketNamespace;
 class WlEventBookEventViewNamespace {
@@ -9857,6 +9946,20 @@ class WlSkinApplicationNamespace {
     }
 }
 exports.WlSkinApplicationNamespace = WlSkinApplicationNamespace;
+class WlSkinEditNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Gets the editable values of a widget skin of the business. */
+    skinEditGet(params) {
+        return this._client._request('/Wl/Skin/Edit/SkinEdit.json', params, 'GET');
+    }
+    /** Saves a widget skin of the business. */
+    skinEditPost(params) {
+        return this._client._request('/Wl/Skin/Edit/SkinEdit.json', params, 'POST');
+    }
+}
+exports.WlSkinEditNamespace = WlSkinEditNamespace;
 class WlSkinWidgetNamespace {
     constructor(_client) {
         this._client = _client;
@@ -9871,6 +9974,7 @@ class WlSkinNamespace {
     constructor(_client) {
         this._client = _client;
         this.application = new WlSkinApplicationNamespace(this._client);
+        this.edit = new WlSkinEditNamespace(this._client);
         this.widget = new WlSkinWidgetNamespace(this._client);
     }
     /** Gets skin data. */
@@ -11055,6 +11159,20 @@ class WlClassesPeriodStaffNamespace {
     }
 }
 exports.WlClassesPeriodStaffNamespace = WlClassesPeriodStaffNamespace;
+class WlClassesPeriodEditNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Removes an instance of an event with all its sessions. */
+    periodEditDelete(params) {
+        return this._client._request('/Wl/Classes/Period/Edit/PeriodEdit.json', params, 'DELETE');
+    }
+    /** Adds schedules of a class or of an event, with their sessions. */
+    periodEditPost(params) {
+        return this._client._request('/Wl/Classes/Period/Edit/PeriodEdit.json', params, 'POST');
+    }
+}
+exports.WlClassesPeriodEditNamespace = WlClassesPeriodEditNamespace;
 class WlClassesPeriodAddNamespace {
     constructor(_client) {
         this._client = _client;
@@ -11070,6 +11188,7 @@ class WlClassesPeriodNamespace {
         this._client = _client;
         this.modify = new WlClassesPeriodModifyNamespace(this._client);
         this.staff = new WlClassesPeriodStaffNamespace(this._client);
+        this.edit = new WlClassesPeriodEditNamespace(this._client);
         this.add = new WlClassesPeriodAddNamespace(this._client);
     }
 }
@@ -11127,6 +11246,18 @@ class WlShopCategoryNamespace {
     /** Creates new shop category. */
     categoryPost(params) {
         return this._client._request('/Wl/Shop/Category/Category.json', params, 'POST');
+    }
+    /** Removes a store category. */
+    categoryElementDelete(params) {
+        return this._client._request('/Wl/Shop/Category/CategoryElement.json', params, 'DELETE');
+    }
+    /** Edits a store category. */
+    categoryElementPost(params) {
+        return this._client._request('/Wl/Shop/Category/CategoryElement.json', params, 'POST');
+    }
+    /** Sets the order of the store categories. */
+    categoryOrder(params) {
+        return this._client._request('/Wl/Shop/Category/CategoryOrder.json', params, 'POST');
     }
 }
 exports.WlShopCategoryNamespace = WlShopCategoryNamespace;
@@ -11960,9 +12091,17 @@ class WlRewardActionNamespace {
     elementPost(params) {
         return this._client._request('/Wl/Reward/Action/Element.json', params, 'POST');
     }
+    /** Deletes one rule of the points, or turns off a type of the rules. */
+    actionWriteDelete(params) {
+        return this._client._request('/Wl/Reward/Action/ActionWrite.json', params, 'DELETE');
+    }
     /** Updates configuration fields for the specified reward action. */
-    actionWrite(params) {
+    actionWritePost(params) {
         return this._client._request('/Wl/Reward/Action/ActionWrite.json', params, 'POST');
+    }
+    /** Turns on a type of the rules of the points in the business. */
+    actionWritePut(params) {
+        return this._client._request('/Wl/Reward/Action/ActionWrite.json', params, 'PUT');
     }
 }
 exports.WlRewardActionNamespace = WlRewardActionNamespace;

@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261202120345
+ * Spec version: 1.1.20261203024538
  * Build date:   2026-12-03
- * Endpoints:    770
+ * Endpoints:    784
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261202120345';
+  WlClient.SPEC_VERSION = '1.1.20261203024538';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (770 total)
+  // Generated API methods (784 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -1464,13 +1464,15 @@
    *  `a_staff` {Object[]} Staff members of the session, who lead it. Every item has the next structure:
    *  `a_ticket` {Object[]} Tickets of the session, cancelled ones included. Every item has the next stru...
    *  `a_ticket_option` {Object[]} Ticket types of the event, including the ones with nothing sold. Hidden types...
+   *  `can_refund` {boolean} Whether the current user may refund a purchase in the business, by the same c...
+   *  `can_sell` {boolean} Whether the current user may sell in the store of the business for staff, whe...
    *  `dtl_end` {string} End of the session, in the local time of the location, MySQL format.
    *  `dtl_start` {string} Start of the session, in the local time of the location, MySQL format.
    *  `i_attend` {number} Number of tickets of the session that are checked in.
    *  `i_capacity` {number} Number of tickets that can be sold for the event.
    *  `i_sold` {number} Number of tickets sold for the session, not counting cancelled ones.
    *  `is_past` {boolean} Whether the session has ended.
-   *  `is_sales_report` {boolean} Whether the current staff member can see the sales report. Money fields are a...
+   *  `is_sales_report` {boolean} Whether the current user can see the sales report, by the same check as the p...
    *  `is_sell` {boolean} Whether tickets of the session can still be sold: there are free seats, and t...
    *  `k_currency` {string} Key of the currency of all amounts of the answer.
    *  `m_total` {string} Total paid for the tickets of the session, net of refunds. Decimal string, in...
@@ -1535,6 +1537,34 @@
   WlClient.prototype.wlTicketTicketScanList = function(params)
   {
     return this.request('/Wl/Ticket/TicketScanList.json', params || {}, 'POST');
+  };
+
+  /**
+   * Returns the contract of an order of the check-in list.
+   *
+   * Returns the status of the contract, the time of the decision, the staff member who skipped the contract, and
+   * the text of the contract: the copy saved at the sale, not the current terms of the event. The access is the same
+   * as for the check-in list: a staff member with access to the business and the attendance privilege for the
+   * session; the access to the sales report is not needed. Errors (`UserException`): `access-backend` if the user
+   * has no staff session or no access to the business; `class-period-nx` if the session does not exist in the
+   * business; `access` if the staff member has no attendance privilege for the session; `ticket-nx` if the session
+   * ...
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Business key.
+   * @param {string} params.k_class_period Key of the class period of the session that the check-in list is open for.
+   * @param {string} params.k_purchase Number of the order: key of the purchase the tickets were bought with, the same as `k_purchase` of
+   * @returns {Promise<Object>} Response data.
+   *  `dtl_contract` {?string} Time of the decision on the contract, in the local time of the location of th...
+   *  `html_contract` {?string} Text of the contract that the order was sold with, ready for the output to a ...
+   *  `id_contract_status` {number} Status of the contract of a ticket order: the decision on the terms and condi... See {@link WlClient.WlTicketTicketContractStatusEnum}.
+   *  `text_contract_skip_staff` {?string} Full name of the staff member who skipped the contract: the user who was sign...
+   *  `text_order_number` {string} Number of the order, the same as {@link WlClient#wlTicketTicketContract}.
+   *  `text_title` {?string} Name of the event, with no date in it. The current name of the event, not the...
+   */
+  WlClient.prototype.wlTicketTicketContract = function(params)
+  {
+    return this.request('/Wl/Ticket/TicketContract.json', params || {}, 'GET');
   };
 
   /**
@@ -1872,11 +1902,12 @@
    * Saves the specified skin fields.
    *
    * Applies the given field values to the skin data and logs the change when any field value has
-   *  actually changed.
+   *  actually changed. The other values of the skin and its name, custom LESS, location, redirect and thank-you
+   *  text keep their stored values.
    * 
    * The skin of a schedule widget keeps the list of its staff members in the option `a_uid_staff` of the field
    *  `filter-show`, by their user keys. The deprecated option `a_staff`, by their staff keys, is still taken: it is
-   *  saved as `a_uid_staff`.
+   * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_skin Skin key.
@@ -5672,6 +5703,47 @@
   };
 
   /**
+   * Saves the design of the Client Web App of the business.
+   *
+   * Only the fields that are sent are changed: a field that is not sent, or is `null`, keeps the value that the
+   * business has. The checks are the ones of the page "Client Web App" of the setup of the business: besides the
+   * format of each field, the position of the logo must fit the layout, every website domain must be a valid domain
+   * name, the crop of an uploaded image must fit the image, and a container of Google Tag Manager must be published.
+   * A stored value that does not pass these checks has to be sent anew. The result holds the whole design after the
+   * change, under the names that {@link WlClient#wlBusinessDesignBusinessDesign} uses. The current user needs the privilege to edit the
+   * ...
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `a_website_domains` {?string[]} Website domains of the business, for example `example.com`.
+   *  `hide_past_days` {?boolean} Whether the clients see only the sessions of today and of the days to come.
+   *  `id_background_repeat` {?number} Class to work with image repeat types. See more: See {@link WlClient.AImageRepeatSid}.
+   *  `id_layout` {number} List of layouts for client's header. See {@link WlClient.RsPageFrontendHeaderLayoutSid}.
+   *  `id_logo_position` {number} A position of logo. See {@link WlClient.RsBusinessDesignLogoPositionSid}.
+   *  `id_logo_style` {number} A style of logo. See {@link WlClient.RsBusinessDesignLogoStyleSid}.
+   *  `id_show_duration` {?number} List of types to show duration. See {@link WlClient.WlScheduleScheduleListShowDurationSid}.
+   *  `id_show_staff_name` {?number} Staff name display options. See {@link WlClient.WlScheduleDesignStaffNameSid}.
+   *  `id_start_day` {?number} Start day of the week on the schedule. See {@link WlClient.WlScheduleDesignWeekDaySid}.
+   *  `is_appointment_capacity` {?boolean} Whether the capacity of an appointment and the number of the clients booked f...
+   *  `is_attend_self` {boolean} Whether the clients may check in by themselves in the Client Web App and in t...
+   *  `is_attend_self_reception` {boolean} Whether the clients may check in through the Attendance Web App.
+   *  `is_background_image` {?boolean} Whether the background image is shown.
+   *  `is_class_capacity` {?boolean} Whether the capacity of a class and the number of the clients booked for it a...
+   *  `is_class_quick` {?boolean} Whether the quick filter of the classes is shown.
+   *  `is_class_spot_only` {?boolean} Whether only the available spots of a class are shown.
+   *  `is_fb_capi_access_token` {boolean} Whether the business has an access token of the Meta Conversions API.
+   *  `is_location_all` {?boolean} Whether all the locations are selected on the schedule by default.
+   *  `is_self_reception` {boolean} Whether the clients may check in through the Self Check-In Kiosk.
+   *  `is_share_facebook` {?boolean} Whether the clients may share a service on Facebook.
+   *  `...` {*}
+   */
+  WlClient.prototype.wlBusinessDesignBusinessDesignEdit = function(params)
+  {
+    return this.request('/Wl/Business/Design/BusinessDesignEdit.json', params || {}, 'POST');
+  };
+
+  /**
    * Returns the list of available business types with their categories and images.
    *
    * Used during the new business signup flow so the prospective client can select the type of business
@@ -6813,6 +6885,55 @@
   };
 
   /**
+   * Returns a staff role of a business.
+   *
+   * Returns the title, the description, whether the role is active, every permission with its value, the choices of
+   * Services and schedules and of Amending forms, and the reports of every report category that the role may open.
+   * A default role that the business never changed is returned with its default values. The role is named by its key
+   * or, for a default role, by its ID.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {?number} [params.id_privilege_role] ID of a default role that the business never changed. See {@link WlClient.RsPrivilegeRoleSid}.
+   * @param {string} params.k_business Key of the business.
+   * @param {?string} [params.k_business_role] Key of the role.
+   * @returns {Promise<Object>} Response data.
+   *  `a_privilege` {Object[]} The permissions of the role.
+   *  `a_report` {Object[]} The reports that the role may open, for every report category.
+   *  `id_form_amend` {?number} A list of buttons' apply to types. See {@link WlClient.WlPrivilegeButtonTypeSid}.
+   *  `id_service_apply` {?number} A list of buttons' apply to types. See {@link WlClient.WlPrivilegeButtonTypeSid}.
+   *  `is_active` {?boolean} Whether the role is active.
+   *  `text_description` {?string} Description of the role.
+   *  `text_title` {?string} Title of the role.
+   */
+  WlClient.prototype.wlStaffRoleStaffRoleElementGet = function(params)
+  {
+    return this.request('/Wl/Staff/Role/StaffRoleElement.json', params || {}, 'GET');
+  };
+
+  /**
+   * Creates or changes a staff role of a business.
+   *
+   * Without the key and the ID of a role, creates a custom role, which is active unless the request says otherwise
+   * and must have a title. With the key, changes that role; with the ID of a default role, changes the copy of the
+   * default role that the business has, or makes the copy when the business has none. Only the fields that are sent
+   * are changed: a permission and a report category that are not sent keep their values. Nothing is saved if a check
+   * fails. A role that staff members have is turned off only together with the role to move them to; the staff
+   * members who are moved are returned. Returns the key of the saved role.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {?number} [params.id_privilege_role] ID of a default role that the business never changed. See {@link WlClient.RsPrivilegeRoleSid}.
+   * @param {string} params.k_business Key of the business.
+   * @param {?string} [params.k_business_role] Key of the role.
+   * @returns {Promise<Object>} Response data.
+   *  `a_staff_move` {Object[]} The staff members who had the role and were moved to the role of
+   *  `k_business_role_save` {string} Key of the saved role: the key of the new role when a POST request creates a ...
+   */
+  WlClient.prototype.wlStaffRoleStaffRoleElementPost = function(params)
+  {
+    return this.request('/Wl/Staff/Role/StaffRoleElement.json', params || {}, 'POST');
+  };
+
+  /**
    * Returns the list of staff members for the given business.
    *
    * Returns all active (or optionally inactive) staff members for the business, including
@@ -6849,6 +6970,25 @@
   WlClient.prototype.wlStaffPasskeyPasskeyList = function(params)
   {
     return this.request('/Wl/Staff/Passkey/PasskeyList.json', params || {}, 'GET');
+  };
+
+  /**
+   * Lists the additions and the removals of the passkeys of the business.
+   *
+   * The list is paged: a page holds `PAGE_SIZE` events, and the page with the number
+   * {@link WlClient#wlStaffPasskeyPasskeyActivity} is returned, the newest events first. The events are those of the passkeys
+   * that were registered in the business, whoever made the change and wherever it was made.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {number} params.i_page Number of the page to return, `1` for the first one.
+   * @param {string} params.k_business Key of the business whose passkey activity to list.
+   * @returns {Promise<Object>} Response data.
+   *  `a_activity` {Object[]} Events of the requested page, the newest first.
+   *  `i_count` {number} Number of the events of the business, the page not applied.
+   */
+  WlClient.prototype.wlStaffPasskeyPasskeyActivity = function(params)
+  {
+    return this.request('/Wl/Staff/Passkey/PasskeyActivity.json', params || {}, 'GET');
   };
 
   /**
@@ -7162,6 +7302,66 @@
   };
 
   /**
+   * Removes a store category.
+   *
+   * With a substitute category, the products, the discount codes, the Purchase Options and the classes of the
+   * removed category are moved to it. Without it, they are only taken out of the removed category. In both cases the
+   * result lists the items that were in the removed category. The last category of the business that holds items
+   * can not be removed.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business that the category belongs to.
+   * @param {?string} [params.k_shop_category] Key of the category to edit or to remove. The result of an edit repeats it.
+   * @param {?string} [params.k_shop_category_substitute] Key of the category to move the items of the removed category to. An item that is in both categor...
+   * @returns {Promise<Object>} Response data.
+   *  `a_class` {string[]} Keys of the classes and the events that were in the removed category. With a ...
+   *  `a_coupon` {string[]} Keys of the discount codes that were in the removed category. With a substitu...
+   *  `a_promotion` {string[]} Keys of the Purchase Options that were in the removed category. With a substi...
+   *  `a_shop_product` {string[]} Keys of the products that were in the removed category. With a substitute cat...
+   */
+  WlClient.prototype.wlShopCategoryCategoryElementDelete = function(params)
+  {
+    return this.request('/Wl/Shop/Category/CategoryElement.json', params || {}, 'DELETE');
+  };
+
+  /**
+   * Edits a store category.
+   *
+   * Changes the title, the description, the default flag and the sort of the items of a category, or the default
+   * flag and the sort of the system "Unassigned" category. Only the values that are sent change, the others are kept.
+   * The title and the description are those of the language of the user. Every value is checked before anything is
+   * saved.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {boolean} params.is_unassigned `true` to edit the system "Unassigned" category, the one that holds the items without a category....
+   * @param {string} params.k_business Key of the business that the category belongs to.
+   * @param {?string} [params.k_shop_category] Key of the category to edit or to remove. The result of an edit repeats it.
+   * @returns {Promise<Object>} Response data.
+   *  `k_shop_category` {?string} Key of the category to edit or to remove. The result of an edit repeats it.
+   */
+  WlClient.prototype.wlShopCategoryCategoryElementPost = function(params)
+  {
+    return this.request('/Wl/Shop/Category/CategoryElement.json', params || {}, 'POST');
+  };
+
+  /**
+   * Sets the order of the store categories.
+   *
+   * The given categories come first, in the given order. The categories of the business that are not given, the
+   * inactive ones among them, follow in their current order, so a list of all the categories sets the whole order and
+   * a shorter list moves the given categories to the top. The system "Unassigned" category is not ordered: it is
+   * always the last one, and it has no key to give.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business whose store categories are ordered.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlShopCategoryCategoryOrder = function(params)
+  {
+    return this.request('/Wl/Shop/Category/CategoryOrder.json', params || {}, 'POST');
+  };
+
+  /**
    * Gets working hours for some staff.
    *
    * Returns the working and break periods, with time already occupied cut out, for the requested
@@ -7202,7 +7402,7 @@
    *  `i_interval` {number} Time intervals on schedule for cells. See {@link WlClient.WlScheduleDesignIntervalSid}.
    *  `id_cell` {number} Height of cells on schedule. See {@link WlClient.WlScheduleDesignCellSid}.
    *  `id_option` {number} Appointment display option. See {@link WlClient.WlScheduleDesignOptionSid}.
-   *  `id_start_week` {number} Start day of the week on the schedule. See {@link WlClient.WlScheduleDesignWeekDaySid}.
+   *  `id_start_week` {?number} Start day of the week on the schedule. See {@link WlClient.WlScheduleDesignWeekDaySid}.
    *  `is_appointment_alert` {?boolean} Determines whether to show the first profile alert on the schedule.
    *  `is_appointment_cancel_recurring` {?boolean} `true` - If needed to show recurring canceled appointments on schedule. `fals...
    *  `is_appointment_cancel_single` {?boolean} `true` - If needed to show single canceled appointments on schedule. `false` ...
@@ -8925,17 +9125,57 @@
   };
 
   /**
+   * Deletes one rule of the points, or turns off a type of the rules.
+   *
+   * With `k_reward_action`, deletes that rule together with the points that the clients earned by it, which can not
+   * be undone, and returns how many records of the points, how many points and how many clients were removed. Only
+   * a rule of a type that may have several rules is deleted.
+   * 
+   * With `id_reward_score`, turns off all the rules of that type (of the given category for a custom rule) and keeps
+   * their settings and the earned points; PUT of the same type turns them on again.
+   * ...
+   *
+   * @param {Object} [params] Request body fields.
+   * @returns {Promise<Object>} Response data.
+   *  `i_client_remove` {?number} The number of the clients whose earned points DELETE removed with the deleted...
+   *  `i_reward_score_remove` {?number} The number of the records of the earned points that DELETE removed with the d...
+   *  `i_score_remove` {?number} The sum of the points that DELETE removed with the deleted rule: the points t...
+   */
+  WlClient.prototype.wlRewardActionActionWriteDelete = function(params)
+  {
+    return this.request('/Wl/Reward/Action/ActionWrite.json', params || {}, 'DELETE');
+  };
+
+  /**
    * Updates configuration fields for the specified reward action.
    *
    * Accepts changes to fields such as auto-renewal flag, point cap, point value, and linked promotions, and
-   * persists only the provided fields while logging the changes.
+   * persists only the provided fields while logging the changes. The title of a custom rule and whether the clients
+   * see it are changed for a custom rule alone.
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
    */
-  WlClient.prototype.wlRewardActionActionWrite = function(params)
+  WlClient.prototype.wlRewardActionActionWritePost = function(params)
   {
     return this.request('/Wl/Reward/Action/ActionWrite.json', params || {}, 'POST');
+  };
+
+  /**
+   * Turns on a type of the rules of the points in the business.
+   *
+   * Creates a rule of the type with its default settings. A type that was turned off before is restored with all
+   * its old rules and their settings instead, and the keys of all of them are returned. A type that may have several
+   * rules gets one more rule each time. A custom rule is created in the category that is sent. A type that belongs to
+   * a service, such as visits of classes, is refused when that service is turned off in the business.
+   *
+   * @param {Object} [params] Request body fields.
+   * @returns {Promise<Object>} Response data.
+   *  `a_reward_action` {string[]} The keys of the rules that PUT turned on.
+   */
+  WlClient.prototype.wlRewardActionActionWritePut = function(params)
+  {
+    return this.request('/Wl/Reward/Action/ActionWrite.json', params || {}, 'PUT');
   };
 
   /**
@@ -10310,6 +10550,49 @@
   WlClient.prototype.wlSkinApplicationSkinPost = function(params)
   {
     return this.request('/Wl/Skin/Application/Skin.json', params || {}, 'POST');
+  };
+
+  /**
+   * Gets the editable values of a widget skin of the business.
+   *
+   * Returns the type of the skin, every element of the skin with its stored value under the key that
+   * `post()` takes, and the stored name, custom LESS, location, redirect and thank-you text. The
+   * staff members who may view or edit the widgets of the business have access.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business of the skin.
+   * @param {string} params.k_skin Key of the skin.
+   * @returns {Promise<Object>} Response data.
+   *  `a_field` {?Object} The values of the skin elements.
+   *  `id_skin` {number} A list of skin types. See {@link WlClient.RsSkinSid}.
+   *  `is_redirect_self` {?boolean} Whether the redirect after the form is made in the same tab: `true` in the sa...
+   *  `k_location` {?string} Key of the location of the skin. The location belongs to the business of the ...
+   *  `s_less` {?string} Custom LESS of the skin. At most 131072 bytes, and `@import` is not allowed.
+   *  `s_skin` {?string} Name of the skin. Not blank, at most 32 characters.
+   *  `text_confirmation` {?string} Thank-you text shown after the form.
+   *  `url_redirect` {?string} URL of the redirect after the form, at most 65535 characters. An empty string...
+   */
+  WlClient.prototype.wlSkinEditSkinEditGet = function(params)
+  {
+    return this.request('/Wl/Skin/Edit/SkinEdit.json', params || {}, 'GET');
+  };
+
+  /**
+   * Saves a widget skin of the business.
+   *
+   * Saves the sent values of the skin elements and the sent name, custom LESS, location, redirect and thank-you
+   * text. Everything that is not sent keeps its stored value. A value that the type of the skin does not have is
+   * refused. Fires the effects of the skin editor of the back office, and logs the change. The staff members who may
+   * edit the widgets of the business have access.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business of the skin.
+   * @param {string} params.k_skin Key of the skin.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlSkinEditSkinEditPost = function(params)
+  {
+    return this.request('/Wl/Skin/Edit/SkinEdit.json', params || {}, 'POST');
   };
 
   /**
@@ -13177,6 +13460,52 @@
   WlClient.prototype.wlClassesPeriodStaffSubstitute = function(params)
   {
     return this.request('/Wl/Classes/Period/Staff/Substitute.json', params || {}, 'POST');
+  };
+
+  /**
+   * Removes an instance of an event with all its sessions.
+   *
+   * Removes an instance of an event whose enrollment block has another active instance, as the Remove button of the
+   * list of the schedules of an event does. The requirements of the visits of the instance pass to another active
+   * instance, which is returned. An instance with a visit that is not cancelled is refused with the error `visit-x`,
+   * and a class that is not an event and the last active instance of an event with the error `instance-last`.
+   * Requires the access to the backend of the business and the right to edit the class or the event.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business.
+   * @param {string} params.k_class Key of a class or of an event instance of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `a_class_period_remove` {string[]} Keys of the schedules of the removed instance.
+   *  `k_class_take` {?string} Key of the instance of the event that took over the requirements of the visit...
+   */
+  WlClient.prototype.wlClassesPeriodEditPeriodEditDelete = function(params)
+  {
+    return this.request('/Wl/Classes/Period/Edit/PeriodEdit.json', params || {}, 'DELETE');
+  };
+
+  /**
+   * Adds schedules of a class or of an event, with their sessions.
+   *
+   * Adds a schedule for every day of the week and every start time, as the form that adds a schedule in the back
+   * office does, with the same checks and the same effects: the clients enrolled in the whole event are booked into
+   * the new sessions of a block event, and the new sessions are promoted by the automations of the business, unless
+   * `is_notify_skip` is set. With `is_block_new` a new instance of the event is added, and the schedules are added
+   * to it. A schedule of one date on a closed day of the location needs the confirmation `is_confirm`: without it
+   * the request is refused with the error `holiday`. Requires the access to the backend of the business and the
+   * ...
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business.
+   * @param {string} params.k_class Key of a class or of an event instance of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `a_class_period` {Object[]} The added schedules, one for every day of the week and every start time.
+   *  `is_postpone` {boolean} Whether the clients enrolled in the whole event are booked into the new sessi...
+   *  `is_tuition_fail` {boolean} Whether the new instance of the event is added, but it could not be linked to...
+   *  `k_class_new` {?string} Key of the new instance of the event, with {@link WlClient#wlClassesPeriodEdi...
+   */
+  WlClient.prototype.wlClassesPeriodEditPeriodEditPost = function(params)
+  {
+    return this.request('/Wl/Classes/Period/Edit/PeriodEdit.json', params || {}, 'POST');
   };
 
   /**
@@ -16739,6 +17068,9 @@
    *
    * Updates the configuration of the specified progress field, validating measurement unit, type, and title
    * constraints before persisting the changes. Logs the change when the field data is modified.
+   * 
+   * This is a partial update: only the values that are sent change. A value that is not sent keeps the saved one,
+   * so a flag is switched off only by sending `false`.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.
@@ -16977,7 +17309,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (270 total)
+  // Enum constants (275 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -19618,6 +19950,8 @@
     PAY_ACCOUNT_INVOICE: 85,
     /** Automatic payment success */
     PAY_AUTOMATIC_SUCCESS: 116,
+    /** A bank payment of a client to the studio failed */
+    PAY_BANK_FAIL_STUDIO: 236,
     /** Funds of a Stripe dispute must be moved by hand */
     PAY_DISPUTE_FUNDS_FAIL: 228,
     /** A client disputed a payment to the studio */
@@ -20212,6 +20546,20 @@
     FIRST: 2,
     /** Client will be asked to complete the quiz only one time when they book a service or purchase item */
     ONCE: 3,
+  });
+
+  /**
+   * Status of the contract of a ticket order: the decision on the terms and conditions of the event that the order was
+   *
+   * @enum {number}
+   */
+  WlClient.WlTicketTicketContractStatusEnum = Object.freeze({
+    /** The buyer agreed to the terms and conditions of the event */
+    AGREE: 1,
+    /** The event had no terms and conditions when the order was sold, so there was nothing to agree to */
+    NOT_REQUIRED: 3,
+    /** The staff member who made the sale skipped the terms and conditions of the event */
+    SKIP: 2,
   });
 
   /**
@@ -21683,6 +22031,82 @@
   });
 
   /**
+   * Class to work with image repeat types. See more:
+   *
+   * @enum {number}
+   */
+  WlClient.AImageRepeatSid = Object.freeze({
+    /** The image is repeated in this direction as often as needed to cover the background painting area */
+    REPEAT: 1,
+    /** The image is placed once and not repeated in this direction */
+    REPEAT_NO: 2,
+    /** Computes to `repeat no-repeat` */
+    REPEAT_X: 3,
+    /** Computes to `no-repeat repeat` */
+    REPEAT_Y: 4,
+    /** The image is repeated as often as will fit within the background positioning area */
+    ROUND: 5,
+    /** The image is repeated as often as will fit within the background positioning area without being clipped */
+    SPACE: 6,
+  });
+
+  /**
+   * List of types to show duration.
+   *
+   * @enum {number}
+   */
+  WlClient.WlScheduleScheduleListShowDurationSid = Object.freeze({
+    /** Duration will be showed in hours */
+    HOURS: 1,
+    /** Duration will be showed in format hh:mm */
+    HOURS_MINUTES: 2,
+    /** Duration will be showed in minutes */
+    MINUTES: 3,
+  });
+
+  /**
+   * Staff name display options.
+   *
+   * @enum {number}
+   */
+  WlClient.WlScheduleDesignStaffNameSid = Object.freeze({
+    /** Show initial first name and full last name staff */
+    FULL_FIRST_INITIAL_LAST_NAME: 3,
+    /** Show full first and last name staff */
+    FULL_FIRST_LAST_NAME: 1,
+    /** Show initial first name and full last name staff */
+    INITIAL_FIRST_FULL_LAST_NAME: 2,
+    /** Show only first name staff */
+    ONLY_FIST_NAME: 4,
+    /** Display job title instead staff member's name */
+    POSITION: 5,
+  });
+
+  /**
+   * Start day of the week on the schedule.
+   *
+   * @enum {number}
+   */
+  WlClient.WlScheduleDesignWeekDaySid = Object.freeze({
+    /** Current day */
+    CURRENT_DAY: 8,
+    /** Friday */
+    FRIDAY: 5,
+    /** Monday */
+    MONDAY: 1,
+    /** Saturday */
+    SATURDAY: 6,
+    /** Sunday */
+    SUNDAY: 7,
+    /** Thursday */
+    THURSDAY: 4,
+    /** Tuesday */
+    TUESDAY: 2,
+    /** Wednesday */
+    WEDNESDAY: 3,
+  });
+
+  /**
    * String identifiers for all left panel types.
    *
    * @enum {number}
@@ -22681,6 +23105,46 @@
   });
 
   /**
+   * A list of report categories.
+   *
+   * @enum {number}
+   */
+  WlClient.RsReportCategorySid = Object.freeze({
+    /** Category reports on attendance */
+    ATTENDANCE: 2,
+    /** Category reports on clients */
+    CLIENT: 1,
+    /** Category on dashboards */
+    DASHBOARD: 9,
+    /** Corporate reports */
+    FRANCHISE: 6,
+    /** Insurance and reimbursements reports */
+    INSURANCE: 7,
+    /** Category reports on mail */
+    MAIL: 5,
+    /** Metrics category */
+    METRIC: 8,
+    /** Category reports on sales */
+    SALE: 4,
+    /** Category reports on staff */
+    STAFF: 3,
+  });
+
+  /**
+   * A list of buttons' apply to types.
+   *
+   * @enum {number}
+   */
+  WlClient.WlPrivilegeButtonTypeSid = Object.freeze({
+    /** Apply to all schedules */
+    ALL: 2,
+    /** Custom possibility to set for classes, appointments, enrollments and assets */
+    CUSTOM: 3,
+    /** Apply to my schedules */
+    MY: 1,
+  });
+
+  /**
    * A list of bookable types.
    *
    * @enum {number}
@@ -22800,30 +23264,6 @@
     CLIENT_NAME: 3,
     /** Staff name in header */
     STAFF_NAME: 2,
-  });
-
-  /**
-   * Start day of the week on the schedule.
-   *
-   * @enum {number}
-   */
-  WlClient.WlScheduleDesignWeekDaySid = Object.freeze({
-    /** Current day */
-    CURRENT_DAY: 8,
-    /** Friday */
-    FRIDAY: 5,
-    /** Monday */
-    MONDAY: 1,
-    /** Saturday */
-    SATURDAY: 6,
-    /** Sunday */
-    SUNDAY: 7,
-    /** Thursday */
-    THURSDAY: 4,
-    /** Tuesday */
-    TUESDAY: 2,
-    /** Wednesday */
-    WEDNESDAY: 3,
   });
 
   /**
@@ -23252,32 +23692,6 @@
   WlClient.WlWidgetAnalyticsWidgetAnalyticsEventVersionSid = Object.freeze({
     /** Initial event schema */
     V1: 1,
-  });
-
-  /**
-   * A list of report categories.
-   *
-   * @enum {number}
-   */
-  WlClient.RsReportCategorySid = Object.freeze({
-    /** Category reports on attendance */
-    ATTENDANCE: 2,
-    /** Category reports on clients */
-    CLIENT: 1,
-    /** Category on dashboards */
-    DASHBOARD: 9,
-    /** Corporate reports */
-    FRANCHISE: 6,
-    /** Insurance and reimbursements reports */
-    INSURANCE: 7,
-    /** Category reports on mail */
-    MAIL: 5,
-    /** Metrics category */
-    METRIC: 8,
-    /** Category reports on sales */
-    SALE: 4,
-    /** Category reports on staff */
-    STAFF: 3,
   });
 
   /**

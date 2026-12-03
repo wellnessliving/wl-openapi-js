@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261202120345
+// OpenAPI spec version: 1.1.20261203024538
 // Build date: 2026-12-03
-// Endpoints: 770
-// Enums: 251
+// Endpoints: 784
+// Enums: 256
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (251 total) ---
+// --- Enum types (256 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -2525,6 +2525,8 @@ export var RsMailSid;
     RsMailSid[RsMailSid["PAY_ACCOUNT_INVOICE"] = 85] = "PAY_ACCOUNT_INVOICE";
     /** Automatic payment success */
     RsMailSid[RsMailSid["PAY_AUTOMATIC_SUCCESS"] = 116] = "PAY_AUTOMATIC_SUCCESS";
+    /** A bank payment of a client to the studio failed */
+    RsMailSid[RsMailSid["PAY_BANK_FAIL_STUDIO"] = 236] = "PAY_BANK_FAIL_STUDIO";
     /** Funds of a Stripe dispute must be moved by hand */
     RsMailSid[RsMailSid["PAY_DISPUTE_FUNDS_FAIL"] = 228] = "PAY_DISPUTE_FUNDS_FAIL";
     /** A client disputed a payment to the studio */
@@ -3036,6 +3038,16 @@ export var WlQuizQuizFrequencySid;
     /** Client will be asked to complete the quiz only one time when they book a service or purchase item */
     WlQuizQuizFrequencySid[WlQuizQuizFrequencySid["ONCE"] = 3] = "ONCE";
 })(WlQuizQuizFrequencySid || (WlQuizQuizFrequencySid = {}));
+/** Status of the contract of a ticket order: the decision on the terms and conditions of the event that the order was */
+export var WlTicketTicketContractStatusEnum;
+(function (WlTicketTicketContractStatusEnum) {
+    /** The buyer agreed to the terms and conditions of the event */
+    WlTicketTicketContractStatusEnum[WlTicketTicketContractStatusEnum["AGREE"] = 1] = "AGREE";
+    /** The event had no terms and conditions when the order was sold, so there was nothing to agree to */
+    WlTicketTicketContractStatusEnum[WlTicketTicketContractStatusEnum["NOT_REQUIRED"] = 3] = "NOT_REQUIRED";
+    /** The staff member who made the sale skipped the terms and conditions of the event */
+    WlTicketTicketContractStatusEnum[WlTicketTicketContractStatusEnum["SKIP"] = 2] = "SKIP";
+})(WlTicketTicketContractStatusEnum || (WlTicketTicketContractStatusEnum = {}));
 /** Reasons why the client can't book this event. */
 export var WlEventDenyReasonSid;
 (function (WlEventDenyReasonSid) {
@@ -4232,6 +4244,66 @@ export var RsBusinessDesignLogoStyleSid;
     /** Logo is a square */
     RsBusinessDesignLogoStyleSid[RsBusinessDesignLogoStyleSid["SQUARE"] = 2] = "SQUARE";
 })(RsBusinessDesignLogoStyleSid || (RsBusinessDesignLogoStyleSid = {}));
+/** Class to work with image repeat types. See more: */
+export var AImageRepeatSid;
+(function (AImageRepeatSid) {
+    /** The image is repeated in this direction as often as needed to cover the background painting area */
+    AImageRepeatSid[AImageRepeatSid["REPEAT"] = 1] = "REPEAT";
+    /** The image is placed once and not repeated in this direction */
+    AImageRepeatSid[AImageRepeatSid["REPEAT_NO"] = 2] = "REPEAT_NO";
+    /** Computes to `repeat no-repeat` */
+    AImageRepeatSid[AImageRepeatSid["REPEAT_X"] = 3] = "REPEAT_X";
+    /** Computes to `no-repeat repeat` */
+    AImageRepeatSid[AImageRepeatSid["REPEAT_Y"] = 4] = "REPEAT_Y";
+    /** The image is repeated as often as will fit within the background positioning area */
+    AImageRepeatSid[AImageRepeatSid["ROUND"] = 5] = "ROUND";
+    /** The image is repeated as often as will fit within the background positioning area without being clipped */
+    AImageRepeatSid[AImageRepeatSid["SPACE"] = 6] = "SPACE";
+})(AImageRepeatSid || (AImageRepeatSid = {}));
+/** List of types to show duration. */
+export var WlScheduleScheduleListShowDurationSid;
+(function (WlScheduleScheduleListShowDurationSid) {
+    /** Duration will be showed in hours */
+    WlScheduleScheduleListShowDurationSid[WlScheduleScheduleListShowDurationSid["HOURS"] = 1] = "HOURS";
+    /** Duration will be showed in format hh:mm */
+    WlScheduleScheduleListShowDurationSid[WlScheduleScheduleListShowDurationSid["HOURS_MINUTES"] = 2] = "HOURS_MINUTES";
+    /** Duration will be showed in minutes */
+    WlScheduleScheduleListShowDurationSid[WlScheduleScheduleListShowDurationSid["MINUTES"] = 3] = "MINUTES";
+})(WlScheduleScheduleListShowDurationSid || (WlScheduleScheduleListShowDurationSid = {}));
+/** Staff name display options. */
+export var WlScheduleDesignStaffNameSid;
+(function (WlScheduleDesignStaffNameSid) {
+    /** Show initial first name and full last name staff */
+    WlScheduleDesignStaffNameSid[WlScheduleDesignStaffNameSid["FULL_FIRST_INITIAL_LAST_NAME"] = 3] = "FULL_FIRST_INITIAL_LAST_NAME";
+    /** Show full first and last name staff */
+    WlScheduleDesignStaffNameSid[WlScheduleDesignStaffNameSid["FULL_FIRST_LAST_NAME"] = 1] = "FULL_FIRST_LAST_NAME";
+    /** Show initial first name and full last name staff */
+    WlScheduleDesignStaffNameSid[WlScheduleDesignStaffNameSid["INITIAL_FIRST_FULL_LAST_NAME"] = 2] = "INITIAL_FIRST_FULL_LAST_NAME";
+    /** Show only first name staff */
+    WlScheduleDesignStaffNameSid[WlScheduleDesignStaffNameSid["ONLY_FIST_NAME"] = 4] = "ONLY_FIST_NAME";
+    /** Display job title instead staff member's name */
+    WlScheduleDesignStaffNameSid[WlScheduleDesignStaffNameSid["POSITION"] = 5] = "POSITION";
+})(WlScheduleDesignStaffNameSid || (WlScheduleDesignStaffNameSid = {}));
+/** Start day of the week on the schedule. */
+export var WlScheduleDesignWeekDaySid;
+(function (WlScheduleDesignWeekDaySid) {
+    /** Current day */
+    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["CURRENT_DAY"] = 8] = "CURRENT_DAY";
+    /** Friday */
+    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["FRIDAY"] = 5] = "FRIDAY";
+    /** Monday */
+    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["MONDAY"] = 1] = "MONDAY";
+    /** Saturday */
+    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["SATURDAY"] = 6] = "SATURDAY";
+    /** Sunday */
+    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["SUNDAY"] = 7] = "SUNDAY";
+    /** Thursday */
+    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["THURSDAY"] = 4] = "THURSDAY";
+    /** Tuesday */
+    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["TUESDAY"] = 2] = "TUESDAY";
+    /** Wednesday */
+    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["WEDNESDAY"] = 3] = "WEDNESDAY";
+})(WlScheduleDesignWeekDaySid || (WlScheduleDesignWeekDaySid = {}));
 /** String identifiers for all left panel types. */
 export var RsBusinessPanelSid;
 (function (RsBusinessPanelSid) {
@@ -5146,6 +5218,38 @@ export var WlPrivilegePrivilegeSid;
     /** Allow access to manage integration with Zapier */
     WlPrivilegePrivilegeSid[WlPrivilegePrivilegeSid["ZAPIER"] = 180] = "ZAPIER";
 })(WlPrivilegePrivilegeSid || (WlPrivilegePrivilegeSid = {}));
+/** A list of report categories. */
+export var RsReportCategorySid;
+(function (RsReportCategorySid) {
+    /** Category reports on attendance */
+    RsReportCategorySid[RsReportCategorySid["ATTENDANCE"] = 2] = "ATTENDANCE";
+    /** Category reports on clients */
+    RsReportCategorySid[RsReportCategorySid["CLIENT"] = 1] = "CLIENT";
+    /** Category on dashboards */
+    RsReportCategorySid[RsReportCategorySid["DASHBOARD"] = 9] = "DASHBOARD";
+    /** Corporate reports */
+    RsReportCategorySid[RsReportCategorySid["FRANCHISE"] = 6] = "FRANCHISE";
+    /** Insurance and reimbursements reports */
+    RsReportCategorySid[RsReportCategorySid["INSURANCE"] = 7] = "INSURANCE";
+    /** Category reports on mail */
+    RsReportCategorySid[RsReportCategorySid["MAIL"] = 5] = "MAIL";
+    /** Metrics category */
+    RsReportCategorySid[RsReportCategorySid["METRIC"] = 8] = "METRIC";
+    /** Category reports on sales */
+    RsReportCategorySid[RsReportCategorySid["SALE"] = 4] = "SALE";
+    /** Category reports on staff */
+    RsReportCategorySid[RsReportCategorySid["STAFF"] = 3] = "STAFF";
+})(RsReportCategorySid || (RsReportCategorySid = {}));
+/** A list of buttons' apply to types. */
+export var WlPrivilegeButtonTypeSid;
+(function (WlPrivilegeButtonTypeSid) {
+    /** Apply to all schedules */
+    WlPrivilegeButtonTypeSid[WlPrivilegeButtonTypeSid["ALL"] = 2] = "ALL";
+    /** Custom possibility to set for classes, appointments, enrollments and assets */
+    WlPrivilegeButtonTypeSid[WlPrivilegeButtonTypeSid["CUSTOM"] = 3] = "CUSTOM";
+    /** Apply to my schedules */
+    WlPrivilegeButtonTypeSid[WlPrivilegeButtonTypeSid["MY"] = 1] = "MY";
+})(WlPrivilegeButtonTypeSid || (WlPrivilegeButtonTypeSid = {}));
 /** A list of bookable types. */
 export var WlServiceBookableSid;
 (function (WlServiceBookableSid) {
@@ -5236,26 +5340,6 @@ export var WlScheduleDesignOptionSid;
     /** Staff name in header */
     WlScheduleDesignOptionSid[WlScheduleDesignOptionSid["STAFF_NAME"] = 2] = "STAFF_NAME";
 })(WlScheduleDesignOptionSid || (WlScheduleDesignOptionSid = {}));
-/** Start day of the week on the schedule. */
-export var WlScheduleDesignWeekDaySid;
-(function (WlScheduleDesignWeekDaySid) {
-    /** Current day */
-    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["CURRENT_DAY"] = 8] = "CURRENT_DAY";
-    /** Friday */
-    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["FRIDAY"] = 5] = "FRIDAY";
-    /** Monday */
-    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["MONDAY"] = 1] = "MONDAY";
-    /** Saturday */
-    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["SATURDAY"] = 6] = "SATURDAY";
-    /** Sunday */
-    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["SUNDAY"] = 7] = "SUNDAY";
-    /** Thursday */
-    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["THURSDAY"] = 4] = "THURSDAY";
-    /** Tuesday */
-    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["TUESDAY"] = 2] = "TUESDAY";
-    /** Wednesday */
-    WlScheduleDesignWeekDaySid[WlScheduleDesignWeekDaySid["WEDNESDAY"] = 3] = "WEDNESDAY";
-})(WlScheduleDesignWeekDaySid || (WlScheduleDesignWeekDaySid = {}));
 /** List of resource categories. */
 export var WlResourceResourceCategoryEnum;
 (function (WlResourceResourceCategoryEnum) {
@@ -5596,28 +5680,6 @@ export var WlWidgetAnalyticsWidgetAnalyticsEventVersionSid;
     /** Initial event schema */
     WlWidgetAnalyticsWidgetAnalyticsEventVersionSid[WlWidgetAnalyticsWidgetAnalyticsEventVersionSid["V1"] = 1] = "V1";
 })(WlWidgetAnalyticsWidgetAnalyticsEventVersionSid || (WlWidgetAnalyticsWidgetAnalyticsEventVersionSid = {}));
-/** A list of report categories. */
-export var RsReportCategorySid;
-(function (RsReportCategorySid) {
-    /** Category reports on attendance */
-    RsReportCategorySid[RsReportCategorySid["ATTENDANCE"] = 2] = "ATTENDANCE";
-    /** Category reports on clients */
-    RsReportCategorySid[RsReportCategorySid["CLIENT"] = 1] = "CLIENT";
-    /** Category on dashboards */
-    RsReportCategorySid[RsReportCategorySid["DASHBOARD"] = 9] = "DASHBOARD";
-    /** Corporate reports */
-    RsReportCategorySid[RsReportCategorySid["FRANCHISE"] = 6] = "FRANCHISE";
-    /** Insurance and reimbursements reports */
-    RsReportCategorySid[RsReportCategorySid["INSURANCE"] = 7] = "INSURANCE";
-    /** Category reports on mail */
-    RsReportCategorySid[RsReportCategorySid["MAIL"] = 5] = "MAIL";
-    /** Metrics category */
-    RsReportCategorySid[RsReportCategorySid["METRIC"] = 8] = "METRIC";
-    /** Category reports on sales */
-    RsReportCategorySid[RsReportCategorySid["SALE"] = 4] = "SALE";
-    /** Category reports on staff */
-    RsReportCategorySid[RsReportCategorySid["STAFF"] = 3] = "STAFF";
-})(RsReportCategorySid || (RsReportCategorySid = {}));
 /** List of possible plans for FitbuilderSubscription subscription. */
 export var WlBusinessAccountSubscriptionFitbuilderFitbuilderSubscriptionSid;
 (function (WlBusinessAccountSubscriptionFitbuilderFitbuilderSubscriptionSid) {
@@ -8353,6 +8415,10 @@ export class WlBusinessDesignNamespace {
     businessDesign(params) {
         return this._client._request('/Wl/Business/Design/BusinessDesign.json', params, 'GET');
     }
+    /** Saves the design of the Client Web App of the business. */
+    businessDesignEdit(params) {
+        return this._client._request('/Wl/Business/Design/BusinessDesignEdit.json', params, 'POST');
+    }
 }
 export class WlBusinessTypeNamespace {
     constructor(_client) {
@@ -8739,6 +8805,19 @@ export class WlStaffStaffViewNamespace {
         return this._client._request('/Wl/Staff/StaffView/StaffView.json', params, 'GET');
     }
 }
+export class WlStaffRoleNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Returns a staff role of a business. */
+    staffRoleElementGet(params) {
+        return this._client._request('/Wl/Staff/Role/StaffRoleElement.json', params, 'GET');
+    }
+    /** Creates or changes a staff role of a business. */
+    staffRoleElementPost(params) {
+        return this._client._request('/Wl/Staff/Role/StaffRoleElement.json', params, 'POST');
+    }
+}
 export class WlStaffStaffListNamespace {
     constructor(_client) {
         this._client = _client;
@@ -8755,6 +8834,10 @@ export class WlStaffPasskeyNamespace {
     /** Lists the passkeys of the active staff members of the business. */
     passkeyList(params) {
         return this._client._request('/Wl/Staff/Passkey/PasskeyList.json', params, 'GET');
+    }
+    /** Lists the additions and the removals of the passkeys of the business. */
+    passkeyActivity(params) {
+        return this._client._request('/Wl/Staff/Passkey/PasskeyActivity.json', params, 'GET');
     }
 }
 export class WlStaffScheduleAddNamespace {
@@ -8780,6 +8863,7 @@ export class WlStaffNamespace {
         this.location = new WlStaffLocationNamespace(this._client);
         this.privilege = new WlStaffPrivilegeNamespace(this._client);
         this.staffView = new WlStaffStaffViewNamespace(this._client);
+        this.role = new WlStaffRoleNamespace(this._client);
         this.staffList = new WlStaffStaffListNamespace(this._client);
         this.passkey = new WlStaffPasskeyNamespace(this._client);
         this.schedule = new WlStaffScheduleNamespace(this._client);
@@ -9345,6 +9429,10 @@ export class WlTicketNamespace {
     ticketScanList(params) {
         return this._client._request('/Wl/Ticket/TicketScanList.json', params, 'POST');
     }
+    /** Returns the contract of an order of the check-in list. */
+    ticketContract(params) {
+        return this._client._request('/Wl/Ticket/TicketContract.json', params, 'GET');
+    }
 }
 export class WlEventBookEventViewNamespace {
     constructor(_client) {
@@ -9615,6 +9703,19 @@ export class WlSkinApplicationNamespace {
         return this._client._request('/Wl/Skin/Application/Skin.json', params, 'POST');
     }
 }
+export class WlSkinEditNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Gets the editable values of a widget skin of the business. */
+    skinEditGet(params) {
+        return this._client._request('/Wl/Skin/Edit/SkinEdit.json', params, 'GET');
+    }
+    /** Saves a widget skin of the business. */
+    skinEditPost(params) {
+        return this._client._request('/Wl/Skin/Edit/SkinEdit.json', params, 'POST');
+    }
+}
 export class WlSkinWidgetNamespace {
     constructor(_client) {
         this._client = _client;
@@ -9628,6 +9729,7 @@ export class WlSkinNamespace {
     constructor(_client) {
         this._client = _client;
         this.application = new WlSkinApplicationNamespace(this._client);
+        this.edit = new WlSkinEditNamespace(this._client);
         this.widget = new WlSkinWidgetNamespace(this._client);
     }
     /** Gets skin data. */
@@ -10728,6 +10830,19 @@ export class WlClassesPeriodStaffNamespace {
         return this._client._request('/Wl/Classes/Period/Staff/Substitute.json', params, 'POST');
     }
 }
+export class WlClassesPeriodEditNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Removes an instance of an event with all its sessions. */
+    periodEditDelete(params) {
+        return this._client._request('/Wl/Classes/Period/Edit/PeriodEdit.json', params, 'DELETE');
+    }
+    /** Adds schedules of a class or of an event, with their sessions. */
+    periodEditPost(params) {
+        return this._client._request('/Wl/Classes/Period/Edit/PeriodEdit.json', params, 'POST');
+    }
+}
 export class WlClassesPeriodAddNamespace {
     constructor(_client) {
         this._client = _client;
@@ -10742,6 +10857,7 @@ export class WlClassesPeriodNamespace {
         this._client = _client;
         this.modify = new WlClassesPeriodModifyNamespace(this._client);
         this.staff = new WlClassesPeriodStaffNamespace(this._client);
+        this.edit = new WlClassesPeriodEditNamespace(this._client);
         this.add = new WlClassesPeriodAddNamespace(this._client);
     }
 }
@@ -10794,6 +10910,18 @@ export class WlShopCategoryNamespace {
     /** Creates new shop category. */
     categoryPost(params) {
         return this._client._request('/Wl/Shop/Category/Category.json', params, 'POST');
+    }
+    /** Removes a store category. */
+    categoryElementDelete(params) {
+        return this._client._request('/Wl/Shop/Category/CategoryElement.json', params, 'DELETE');
+    }
+    /** Edits a store category. */
+    categoryElementPost(params) {
+        return this._client._request('/Wl/Shop/Category/CategoryElement.json', params, 'POST');
+    }
+    /** Sets the order of the store categories. */
+    categoryOrder(params) {
+        return this._client._request('/Wl/Shop/Category/CategoryOrder.json', params, 'POST');
     }
 }
 export class WlShopSupplierEditNamespace {
@@ -11569,9 +11697,17 @@ export class WlRewardActionNamespace {
     elementPost(params) {
         return this._client._request('/Wl/Reward/Action/Element.json', params, 'POST');
     }
+    /** Deletes one rule of the points, or turns off a type of the rules. */
+    actionWriteDelete(params) {
+        return this._client._request('/Wl/Reward/Action/ActionWrite.json', params, 'DELETE');
+    }
     /** Updates configuration fields for the specified reward action. */
-    actionWrite(params) {
+    actionWritePost(params) {
         return this._client._request('/Wl/Reward/Action/ActionWrite.json', params, 'POST');
+    }
+    /** Turns on a type of the rules of the points in the business. */
+    actionWritePut(params) {
+        return this._client._request('/Wl/Reward/Action/ActionWrite.json', params, 'PUT');
     }
 }
 export class WlRewardPrizeNamespace {

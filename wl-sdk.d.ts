@@ -2498,6 +2498,8 @@ export declare enum RsMailSid {
     PAY_ACCOUNT_INVOICE = 85,
     /** Automatic payment success */
     PAY_AUTOMATIC_SUCCESS = 116,
+    /** A bank payment of a client to the studio failed */
+    PAY_BANK_FAIL_STUDIO = 236,
     /** Funds of a Stripe dispute must be moved by hand */
     PAY_DISPUTE_FUNDS_FAIL = 228,
     /** A client disputed a payment to the studio */
@@ -2987,6 +2989,15 @@ export declare enum WlQuizQuizFrequencySid {
     FIRST = 2,
     /** Client will be asked to complete the quiz only one time when they book a service or purchase item */
     ONCE = 3
+}
+/** Status of the contract of a ticket order: the decision on the terms and conditions of the event that the order was */
+export declare enum WlTicketTicketContractStatusEnum {
+    /** The buyer agreed to the terms and conditions of the event */
+    AGREE = 1,
+    /** The event had no terms and conditions when the order was sold, so there was nothing to agree to */
+    NOT_REQUIRED = 3,
+    /** The staff member who made the sale skipped the terms and conditions of the event */
+    SKIP = 2
 }
 /** Reasons why the client can't book this event. */
 export declare enum WlEventDenyReasonSid {
@@ -4116,6 +4127,62 @@ export declare enum RsBusinessDesignLogoStyleSid {
     /** Logo is a square */
     SQUARE = 2
 }
+/** Class to work with image repeat types. See more: */
+export declare enum AImageRepeatSid {
+    /** The image is repeated in this direction as often as needed to cover the background painting area */
+    REPEAT = 1,
+    /** The image is placed once and not repeated in this direction */
+    REPEAT_NO = 2,
+    /** Computes to `repeat no-repeat` */
+    REPEAT_X = 3,
+    /** Computes to `no-repeat repeat` */
+    REPEAT_Y = 4,
+    /** The image is repeated as often as will fit within the background positioning area */
+    ROUND = 5,
+    /** The image is repeated as often as will fit within the background positioning area without being clipped */
+    SPACE = 6
+}
+/** List of types to show duration. */
+export declare enum WlScheduleScheduleListShowDurationSid {
+    /** Duration will be showed in hours */
+    HOURS = 1,
+    /** Duration will be showed in format hh:mm */
+    HOURS_MINUTES = 2,
+    /** Duration will be showed in minutes */
+    MINUTES = 3
+}
+/** Staff name display options. */
+export declare enum WlScheduleDesignStaffNameSid {
+    /** Show initial first name and full last name staff */
+    FULL_FIRST_INITIAL_LAST_NAME = 3,
+    /** Show full first and last name staff */
+    FULL_FIRST_LAST_NAME = 1,
+    /** Show initial first name and full last name staff */
+    INITIAL_FIRST_FULL_LAST_NAME = 2,
+    /** Show only first name staff */
+    ONLY_FIST_NAME = 4,
+    /** Display job title instead staff member's name */
+    POSITION = 5
+}
+/** Start day of the week on the schedule. */
+export declare enum WlScheduleDesignWeekDaySid {
+    /** Current day */
+    CURRENT_DAY = 8,
+    /** Friday */
+    FRIDAY = 5,
+    /** Monday */
+    MONDAY = 1,
+    /** Saturday */
+    SATURDAY = 6,
+    /** Sunday */
+    SUNDAY = 7,
+    /** Thursday */
+    THURSDAY = 4,
+    /** Tuesday */
+    TUESDAY = 2,
+    /** Wednesday */
+    WEDNESDAY = 3
+}
 /** String identifiers for all left panel types. */
 export declare enum RsBusinessPanelSid {
     /** Left panel in dark style */
@@ -5009,6 +5076,36 @@ export declare enum WlPrivilegePrivilegeSid {
     /** Allow access to manage integration with Zapier */
     ZAPIER = 180
 }
+/** A list of report categories. */
+export declare enum RsReportCategorySid {
+    /** Category reports on attendance */
+    ATTENDANCE = 2,
+    /** Category reports on clients */
+    CLIENT = 1,
+    /** Category on dashboards */
+    DASHBOARD = 9,
+    /** Corporate reports */
+    FRANCHISE = 6,
+    /** Insurance and reimbursements reports */
+    INSURANCE = 7,
+    /** Category reports on mail */
+    MAIL = 5,
+    /** Metrics category */
+    METRIC = 8,
+    /** Category reports on sales */
+    SALE = 4,
+    /** Category reports on staff */
+    STAFF = 3
+}
+/** A list of buttons' apply to types. */
+export declare enum WlPrivilegeButtonTypeSid {
+    /** Apply to all schedules */
+    ALL = 2,
+    /** Custom possibility to set for classes, appointments, enrollments and assets */
+    CUSTOM = 3,
+    /** Apply to my schedules */
+    MY = 1
+}
 /** A list of bookable types. */
 export declare enum WlServiceBookableSid {
     /** All users can book */
@@ -5090,25 +5187,6 @@ export declare enum WlScheduleDesignOptionSid {
     CLIENT_NAME = 3,
     /** Staff name in header */
     STAFF_NAME = 2
-}
-/** Start day of the week on the schedule. */
-export declare enum WlScheduleDesignWeekDaySid {
-    /** Current day */
-    CURRENT_DAY = 8,
-    /** Friday */
-    FRIDAY = 5,
-    /** Monday */
-    MONDAY = 1,
-    /** Saturday */
-    SATURDAY = 6,
-    /** Sunday */
-    SUNDAY = 7,
-    /** Thursday */
-    THURSDAY = 4,
-    /** Tuesday */
-    TUESDAY = 2,
-    /** Wednesday */
-    WEDNESDAY = 3
 }
 /** List of resource categories. */
 export declare enum WlResourceResourceCategoryEnum {
@@ -5427,27 +5505,6 @@ export declare enum WlWidgetAnalyticsWidgetAnalyticsEventSid {
 export declare enum WlWidgetAnalyticsWidgetAnalyticsEventVersionSid {
     /** Initial event schema */
     V1 = 1
-}
-/** A list of report categories. */
-export declare enum RsReportCategorySid {
-    /** Category reports on attendance */
-    ATTENDANCE = 2,
-    /** Category reports on clients */
-    CLIENT = 1,
-    /** Category on dashboards */
-    DASHBOARD = 9,
-    /** Corporate reports */
-    FRANCHISE = 6,
-    /** Insurance and reimbursements reports */
-    INSURANCE = 7,
-    /** Category reports on mail */
-    MAIL = 5,
-    /** Metrics category */
-    METRIC = 8,
-    /** Category reports on sales */
-    SALE = 4,
-    /** Category reports on staff */
-    STAFF = 3
 }
 /** List of possible plans for FitbuilderSubscription subscription. */
 export declare enum WlBusinessAccountSubscriptionFitbuilderFitbuilderSubscriptionSid {
@@ -9050,6 +9107,8 @@ export interface WlTicketTicketListResponse {
             /** Name of the ticket type. */
             text_title: string;
         };
+        /** Time of the decision on the contract, in the local time of the location like `dtl_purchase`, MySQL */
+        dtl_contract: string | null;
         /** Time when the order was bought, in the local time of the location, MySQL format. */
         dtl_purchase: string;
         /** `true` if the buyer agreed to the terms and conditions of the event. `false` if the terms were sk... */
@@ -9058,6 +9117,8 @@ export interface WlTicketTicketListResponse {
         i_attend: number;
         /** Number of tickets in the order, cancelled ones included. */
         i_ticket: number;
+        /** Status of the contract of a ticket order: the decision on the terms and conditions of the event t... @see WlTicketTicketContractStatusEnum */
+        id_contract_status: WlTicketTicketContractStatusEnum;
         /** `true` if the buyer has an email address on file. `false` for a guest. */
         is_email: boolean;
         /** `true` if the order was bought by a guest, who has no profile. In this case `text_name` is the na... */
@@ -9076,10 +9137,14 @@ export interface WlTicketTicketListResponse {
         m_tax: string;
         /** Total paid for the tickets of the order after discounts and with taxes, net of refunds, with the ... */
         m_total: string;
+        /** Full name of the staff member who skipped the contract, see `uid_contract_skip`. The name is read... */
+        text_contract_skip_staff: string | null;
         /** Full name of the buyer. For a guest, the name given at the time of the order. Empty if a guest gave */
         text_name: string;
         /** Key of the buyer, for the link to the profile. `null` for a guest. */
         uid: string | null;
+        /** Key of the staff member who skipped the contract: the user who was signed in at the sale. `null` ... */
+        uid_contract_skip: string | null;
         /** Link to the PDF file with the tickets of the order for the event of the list, not for its other i... */
         url_pdf: string;
         /** Link to the page with the tickets of the order for the event of the list, not for its other insta... */
@@ -9140,6 +9205,10 @@ export interface WlTicketTicketListResponse {
         /** Name of the ticket type. */
         text_title: string;
     }>;
+    /** Whether the current user may refund a purchase in the business, by the same check as the refund p... */
+    can_refund: boolean;
+    /** Whether the current user may sell in the store of the business for staff, where tickets of the se... */
+    can_sell: boolean;
     /** End of the session, in the local time of the location, MySQL format. */
     dtl_end: string;
     /** Start of the session, in the local time of the location, MySQL format. */
@@ -9152,7 +9221,7 @@ export interface WlTicketTicketListResponse {
     i_sold: number;
     /** Whether the session has ended. */
     is_past: boolean;
-    /** Whether the current staff member can see the sales report. Money fields are always returned, the ... */
+    /** Whether the current user can see the sales report, by the same check as the page of the sales rep... */
     is_sales_report: boolean;
     /** Whether tickets of the session can still be sold: there are free seats, and the session has not e... */
     is_sell: boolean;
@@ -9192,6 +9261,28 @@ export interface WlTicketTicketScanListResponse {
     i_attend: number;
     /** Number of the tickets sold for the session, after the call: not cancelled ones, including those w... */
     i_sold: number;
+}
+export interface WlTicketTicketContractParams {
+    /** Business key. */
+    k_business: string;
+    /** Key of the class period of the session that the check-in list is open for. */
+    k_class_period: string;
+    /** Number of the order: key of the purchase the tickets were bought with, the same as `k_purchase` of */
+    k_purchase: string;
+}
+export interface WlTicketTicketContractResponse {
+    /** Time of the decision on the contract, in the local time of the location of the session, MySQL for... */
+    dtl_contract: string | null;
+    /** Text of the contract that the order was sold with, ready for the output to a page. */
+    html_contract: string | null;
+    /** Status of the contract of a ticket order: the decision on the terms and conditions of the event t... @see WlTicketTicketContractStatusEnum */
+    id_contract_status: WlTicketTicketContractStatusEnum;
+    /** Full name of the staff member who skipped the contract: the user who was signed in at the sale. */
+    text_contract_skip_staff: string | null;
+    /** Number of the order, the same as {@link WlTicketNamespace#ticketContract}. */
+    text_order_number: string;
+    /** Name of the event, with no date in it. The current name of the event, not the one at the sale. `n... */
+    text_title: string | null;
 }
 export interface WlEventEventCancelParams {
     /** `true` is late cancel, `false` reservation is not late cancel. */
@@ -16165,6 +16256,96 @@ export interface WlBusinessDesignBusinessDesignResponse {
         s_url_background: string;
     };
 }
+export interface WlBusinessDesignBusinessDesignEditParams {
+    /** Key of the business. */
+    k_business: string;
+}
+export interface WlBusinessDesignBusinessDesignEditResponse {
+    /** Website domains of the business, for example `example.com`. */
+    a_website_domains: Array<string> | null;
+    /** Whether the clients see only the sessions of today and of the days to come. */
+    hide_past_days: boolean | null;
+    /** Class to work with image repeat types. See more: @see AImageRepeatSid */
+    id_background_repeat: AImageRepeatSid | null;
+    /** List of layouts for client's header. @see RsPageFrontendHeaderLayoutSid */
+    id_layout: RsPageFrontendHeaderLayoutSid;
+    /** A position of logo. @see RsBusinessDesignLogoPositionSid */
+    id_logo_position: RsBusinessDesignLogoPositionSid;
+    /** A style of logo. @see RsBusinessDesignLogoStyleSid */
+    id_logo_style: RsBusinessDesignLogoStyleSid;
+    /** List of types to show duration. @see WlScheduleScheduleListShowDurationSid */
+    id_show_duration: WlScheduleScheduleListShowDurationSid | null;
+    /** Staff name display options. @see WlScheduleDesignStaffNameSid */
+    id_show_staff_name: WlScheduleDesignStaffNameSid | null;
+    /** Start day of the week on the schedule. @see WlScheduleDesignWeekDaySid */
+    id_start_day: WlScheduleDesignWeekDaySid | null;
+    /** Whether the capacity of an appointment and the number of the clients booked for it are shown. */
+    is_appointment_capacity: boolean | null;
+    /** Whether the clients may check in by themselves in the Client Web App and in the Achieve Web App. */
+    is_attend_self: boolean;
+    /** Whether the clients may check in through the Attendance Web App. */
+    is_attend_self_reception: boolean;
+    /** Whether the background image is shown. */
+    is_background_image: boolean | null;
+    /** Whether the capacity of a class and the number of the clients booked for it are shown. */
+    is_class_capacity: boolean | null;
+    /** Whether the quick filter of the classes is shown. */
+    is_class_quick: boolean | null;
+    /** Whether only the available spots of a class are shown. */
+    is_class_spot_only: boolean | null;
+    /** Whether the business has an access token of the Meta Conversions API. */
+    is_fb_capi_access_token: boolean;
+    /** Whether all the locations are selected on the schedule by default. */
+    is_location_all: boolean | null;
+    /** Whether the clients may check in through the Self Check-In Kiosk. */
+    is_self_reception: boolean;
+    /** Whether the clients may share a service on Facebook. */
+    is_share_facebook: boolean | null;
+    /** Whether the clients may share a service on Twitter. */
+    is_share_twitter: boolean | null;
+    /** Whether the lifetime totals of the visits of a client are shown. */
+    is_show_lifetime_visit_totals: boolean | null;
+    /** Whether the name of the business is shown in the header. */
+    is_show_name: boolean | null;
+    /** Background color of the page. Six hexadecimal digits without `#`, for example `302b63`. */
+    s_color_background: string | null;
+    /** Color of the header. Six hexadecimal digits without `#`, for example `053742`. */
+    s_color_header: string | null;
+    /** Color of the border of the menu. Six hexadecimal digits without `#`, for example `02272f`. */
+    s_color_menu_border: string | null;
+    /** Color of an item of the menu. Six hexadecimal digits without `#`, for example `a2dbfa`. */
+    s_color_menu_element: string | null;
+    /** Color of an item of the menu under the mouse pointer. Six hexadecimal digits without `#`, for exa... */
+    s_color_menu_hover: string | null;
+    /** Background color of an item of the menu under the mouse pointer. Six hexadecimal digits without `... */
+    s_color_menu_hover_background: string | null;
+    /** Color of an item of the menu that is pressed. Six hexadecimal digits without `#`, for example `05... */
+    s_color_menu_press: string | null;
+    /** Color of the name of the business in the header. Six hexadecimal digits without `#`, for example ... */
+    s_color_name: string | null;
+    /** Color of the submenu. Six hexadecimal digits without `#`, for example `39a2db`. */
+    s_color_submenu: string | null;
+    /** Color of an item of the submenu. Six hexadecimal digits without `#`, for example `ffffff`. */
+    s_color_submenu_element: string | null;
+    /** Color of an item of the submenu under the mouse pointer. Six hexadecimal digits without `#`, for ... */
+    s_color_submenu_hover: string | null;
+    /** Color of an item of the submenu that is pressed. Six hexadecimal digits without `#`, for example ... */
+    s_color_submenu_press: string | null;
+    /** Test event code of the Meta Conversions API, 255 characters at most. It is used to check the even... */
+    s_fb_capi_test_event_code: string | null;
+    /** ID of Meta Pixel: 15 to 20 digits, for example `123456789012345`. An empty string turns the track... */
+    s_fb_pixel_id: string | null;
+    /** ID of Google Analytics: a measurement ID, for example `G-AB12CD34EF`, or an old tracking ID, for ... */
+    s_ga_tracking_id: string | null;
+    /** ID of the container of Google Tag Manager, for example `GTM-AB12CD3`. An empty string turns the t... */
+    s_gtm_container_id: string | null;
+    /** Whether the days without services are shown on the schedule. */
+    show_days_no_services: boolean | null;
+    /** URL of the background image. `null` if the business has no background image. */
+    url_background: string | null;
+    /** URL of the logo shown in the header. The main logo of the business if the header has no logo of i... */
+    url_logo: string | null;
+}
 export type WlBusinessTypeBusinessTypeListParams = Record<string, unknown>;
 export interface WlBusinessTypeBusinessTypeListResponse {
     /** A list of business types. Each element has the next structure: */
@@ -18791,6 +18972,59 @@ export interface WlStaffStaffViewStaffViewResponse {
         url_schedule: string;
     };
 }
+export interface WlStaffRoleStaffRoleElementGetParams {
+    /** Key of the business. */
+    k_business: string;
+    /** ID of a default role that the business never changed. @see RsPrivilegeRoleSid */
+    id_privilege_role?: RsPrivilegeRoleSid | null;
+    /** Key of the role. */
+    k_business_role?: string | null;
+}
+export interface WlStaffRoleStaffRoleElementGetResponse {
+    /** The permissions of the role. */
+    a_privilege: Array<{
+        /** Wellnessliving-wide privileges. @see WlPrivilegePrivilegeSid */
+        id_privilege: WlPrivilegePrivilegeSid;
+        /** `true` if the role grants the permission, `false` if it does not. */
+        is_on: boolean;
+    }>;
+    /** The reports that the role may open, for every report category. */
+    a_report: Array<{
+        /** The IDs of the reports of the category that the role may open. */
+        a_report_id: Array<number>;
+        /** A list of report categories. @see RsReportCategorySid */
+        id_report_category: RsReportCategorySid;
+    }>;
+    /** A list of buttons' apply to types. @see WlPrivilegeButtonTypeSid */
+    id_form_amend: WlPrivilegeButtonTypeSid | null;
+    /** A list of buttons' apply to types. @see WlPrivilegeButtonTypeSid */
+    id_service_apply: WlPrivilegeButtonTypeSid | null;
+    /** Whether the role is active. */
+    is_active: boolean | null;
+    /** Description of the role. */
+    text_description: string | null;
+    /** Title of the role. */
+    text_title: string | null;
+}
+export interface WlStaffRoleStaffRoleElementPostParams {
+    /** Key of the business. */
+    k_business: string;
+    /** ID of a default role that the business never changed. @see RsPrivilegeRoleSid */
+    id_privilege_role?: RsPrivilegeRoleSid | null;
+    /** Key of the role. */
+    k_business_role?: string | null;
+}
+export interface WlStaffRoleStaffRoleElementPostResponse {
+    /** The staff members who had the role and were moved to the role of */
+    a_staff_move: Array<{
+        /** Key of the staff member. */
+        k_staff: string;
+        /** Name of the staff member. */
+        text_name: string;
+    }>;
+    /** Key of the saved role: the key of the new role when a POST request creates a role or makes the co... */
+    k_business_role_save: string;
+}
 export interface WlStaffStaffListStaffListParams {
     /** A list of privileges to filter staff members by. */
     a_privilege: Array<WlPrivilegePrivilegeSid>;
@@ -18870,6 +19104,35 @@ export interface WlStaffPasskeyPasskeyListResponse {
         /** Staff member key. */
         uid: string;
     }>;
+}
+export interface WlStaffPasskeyPasskeyActivityParams {
+    /** Number of the page to return, `1` for the first one. */
+    i_page: number;
+    /** Key of the business whose passkey activity to list. */
+    k_business: string;
+}
+export interface WlStaffPasskeyPasskeyActivityResponse {
+    /** Events of the requested page, the newest first. */
+    a_activity: Array<{
+        /** Date and time of the event, in UTC. */
+        dtu_date: string;
+        /** `true` if the passkey was added, `false` if it was removed. */
+        is_add: boolean;
+        /** Passkey key. */
+        k_passkey_credential: string;
+        /** Full name of the user who made the change. An empty string if the user is not known any more. */
+        text_actor: string;
+        /** Name of the passkey at the moment of the event. */
+        text_device: string;
+        /** Full name of the staff member whose passkey was changed. */
+        text_name: string;
+        /** Key of the staff member whose passkey was changed. */
+        uid: string;
+        /** Key of the user who made the change. */
+        uid_actor: string;
+    }>;
+    /** Number of the events of the business, the page not applied. */
+    i_count: number;
 }
 export interface WlClassesClassListListParams {
     /** Direct booking link parameters. */
@@ -19399,6 +19662,41 @@ export interface WlShopCategoryCategoryPostResponse {
     /** Key of the created shop category. */
     k_shop_category: string;
 }
+export interface WlShopCategoryCategoryElementDeleteParams {
+    /** Key of the business that the category belongs to. */
+    k_business: string;
+    /** Key of the category to edit or to remove. The result of an edit repeats it. */
+    k_shop_category?: string | null;
+    /** Key of the category to move the items of the removed category to. An item that is in both categor... */
+    k_shop_category_substitute?: string | null;
+}
+export interface WlShopCategoryCategoryElementDeleteResponse {
+    /** Keys of the classes and the events that were in the removed category. With a substitute category ... */
+    a_class: Array<string>;
+    /** Keys of the discount codes that were in the removed category. With a substitute category they are... */
+    a_coupon: Array<string>;
+    /** Keys of the Purchase Options that were in the removed category. With a substitute category they a... */
+    a_promotion: Array<string>;
+    /** Keys of the products that were in the removed category. With a substitute category they are in th... */
+    a_shop_product: Array<string>;
+}
+export interface WlShopCategoryCategoryElementPostParams {
+    /** `true` to edit the system "Unassigned" category, the one that holds the items without a category.... */
+    is_unassigned: boolean;
+    /** Key of the business that the category belongs to. */
+    k_business: string;
+    /** Key of the category to edit or to remove. The result of an edit repeats it. */
+    k_shop_category?: string | null;
+}
+export interface WlShopCategoryCategoryElementPostResponse {
+    /** Key of the category to edit or to remove. The result of an edit repeats it. */
+    k_shop_category: string | null;
+}
+export interface WlShopCategoryCategoryOrderParams {
+    /** Key of the business whose store categories are ordered. */
+    k_business: string;
+}
+export type WlShopCategoryCategoryOrderResponse = Record<string, unknown>;
 export interface WlScheduleWorkingTimeStaffWorkingParams {
     /** End date of the staff working. */
     dl_end: string;
@@ -19471,7 +19769,7 @@ export interface WlScheduleScheduleDesignScheduleDesignGetResponse {
     /** Appointment display option. @see WlScheduleDesignOptionSid */
     id_option: WlScheduleDesignOptionSid;
     /** Start day of the week on the schedule. @see WlScheduleDesignWeekDaySid */
-    id_start_week: WlScheduleDesignWeekDaySid;
+    id_start_week: WlScheduleDesignWeekDaySid | null;
     /** Determines whether to show the first profile alert on the schedule. */
     is_appointment_alert: boolean | null;
     /** `true` - If needed to show recurring canceled appointments on schedule. `false` - otherwise. */
@@ -23259,8 +23557,22 @@ export interface WlRewardActionElementPostParams {
     uid: string;
 }
 export type WlRewardActionElementPostResponse = Record<string, unknown>;
-export type WlRewardActionActionWriteParams = Record<string, unknown>;
-export type WlRewardActionActionWriteResponse = Record<string, unknown>;
+export type WlRewardActionActionWriteDeleteParams = Record<string, unknown>;
+export interface WlRewardActionActionWriteDeleteResponse {
+    /** The number of the clients whose earned points DELETE removed with the deleted rule. */
+    i_client_remove: number | null;
+    /** The number of the records of the earned points that DELETE removed with the deleted rule. */
+    i_reward_score_remove: number | null;
+    /** The sum of the points that DELETE removed with the deleted rule: the points that the clients had ... */
+    i_score_remove: number | null;
+}
+export type WlRewardActionActionWritePostParams = Record<string, unknown>;
+export type WlRewardActionActionWritePostResponse = Record<string, unknown>;
+export type WlRewardActionActionWritePutParams = Record<string, unknown>;
+export interface WlRewardActionActionWritePutResponse {
+    /** The keys of the rules that PUT turned on. */
+    a_reward_action: Array<string>;
+}
 export interface WlRewardPrizeElementGetParams {
     /** Business to show information for. */
     k_business: string;
@@ -25053,6 +25365,37 @@ export interface WlSkinApplicationSkinPostResponse {
     /** Name of the link to default application skin. */
     s_link: string;
 }
+export interface WlSkinEditSkinEditGetParams {
+    /** Key of the business of the skin. */
+    k_business: string;
+    /** Key of the skin. */
+    k_skin: string;
+}
+export interface WlSkinEditSkinEditGetResponse {
+    /** The values of the skin elements. */
+    a_field: Record<string, unknown> | null;
+    /** A list of skin types. @see RsSkinSid */
+    id_skin: RsSkinSid;
+    /** Whether the redirect after the form is made in the same tab: `true` in the same tab, `false` in a... */
+    is_redirect_self: boolean | null;
+    /** Key of the location of the skin. The location belongs to the business of the skin. */
+    k_location: string | null;
+    /** Custom LESS of the skin. At most 131072 bytes, and `@import` is not allowed. */
+    s_less: string | null;
+    /** Name of the skin. Not blank, at most 32 characters. */
+    s_skin: string | null;
+    /** Thank-you text shown after the form. */
+    text_confirmation: string | null;
+    /** URL of the redirect after the form, at most 65535 characters. An empty string for no redirect. */
+    url_redirect: string | null;
+}
+export interface WlSkinEditSkinEditPostParams {
+    /** Key of the business of the skin. */
+    k_business: string;
+    /** Key of the skin. */
+    k_skin: string;
+}
+export type WlSkinEditSkinEditPostResponse = Record<string, unknown>;
 export interface WlSkinWidgetSkinWidgetListParams {
     /** Business key. */
     k_business: string;
@@ -29381,6 +29724,41 @@ export interface WlClassesPeriodStaffSubstituteResponse {
     /** Whether the call changed the instructors of the session. */
     is_change: boolean;
 }
+export interface WlClassesPeriodEditPeriodEditDeleteParams {
+    /** Key of the business. */
+    k_business: string;
+    /** Key of a class or of an event instance of the business. */
+    k_class: string;
+}
+export interface WlClassesPeriodEditPeriodEditDeleteResponse {
+    /** Keys of the schedules of the removed instance. */
+    a_class_period_remove: Array<string>;
+    /** Key of the instance of the event that took over the requirements of the visits of the removed ins... */
+    k_class_take: string | null;
+}
+export interface WlClassesPeriodEditPeriodEditPostParams {
+    /** Key of the business. */
+    k_business: string;
+    /** Key of a class or of an event instance of the business. */
+    k_class: string;
+}
+export interface WlClassesPeriodEditPeriodEditPostResponse {
+    /** The added schedules, one for every day of the week and every start time. */
+    a_class_period: Array<{
+        /** The start time of the sessions of the schedule, local, in MySQL format: `18:30:00`. */
+        dt_time: string;
+        /** The day of the week of the sessions. One of {@link ADateWeekSid} constants. */
+        i_day: number;
+        /** Key of the schedule. */
+        k_class_period: string;
+    }>;
+    /** Whether the clients enrolled in the whole event are booked into the new sessions later, by a back... */
+    is_postpone: boolean;
+    /** Whether the new instance of the event is added, but it could not be linked to the tuition plan */
+    is_tuition_fail: boolean;
+    /** Key of the new instance of the event, with {@link WlClassesPeriodEditNamespace#periodEditPost}. */
+    k_class_new: string | null;
+}
 export interface WlClassesPeriodAddEventListParams {
     /** Business key. */
     k_business: string;
@@ -29486,6 +29864,8 @@ export interface WlPromotionEditorListListResponse {
         i_quantity_limit: number | null;
         /** Program types. @see RsProgramSid */
         id_program: RsProgramSid;
+        /** Program type categories. @see RsProgramCategorySid */
+        id_program_category: RsProgramCategorySid;
         /** Program types. @see RsProgramTypeSid */
         id_program_type: RsProgramTypeSid;
         /** Whether the Purchase Option is active now: it is switched on and has not expired. */
@@ -37446,6 +37826,8 @@ export declare class WlBusinessDesignNamespace {
     constructor(_client: WlClient);
     /** API method to get business design data. */
     businessDesign(params?: WlBusinessDesignBusinessDesignParams): Promise<WlBusinessDesignBusinessDesignResponse>;
+    /** Saves the design of the Client Web App of the business. */
+    businessDesignEdit(params?: WlBusinessDesignBusinessDesignEditParams): Promise<WlBusinessDesignBusinessDesignEditResponse>;
 }
 export declare class WlBusinessTypeNamespace {
     private readonly _client;
@@ -37706,6 +38088,14 @@ export declare class WlStaffStaffViewNamespace {
     /** @deprecated */
     staffView(params?: WlStaffStaffViewStaffViewParams): Promise<WlStaffStaffViewStaffViewResponse>;
 }
+export declare class WlStaffRoleNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Returns a staff role of a business. */
+    staffRoleElementGet(params?: WlStaffRoleStaffRoleElementGetParams): Promise<WlStaffRoleStaffRoleElementGetResponse>;
+    /** Creates or changes a staff role of a business. */
+    staffRoleElementPost(params?: WlStaffRoleStaffRoleElementPostParams): Promise<WlStaffRoleStaffRoleElementPostResponse>;
+}
 export declare class WlStaffStaffListNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -37717,6 +38107,8 @@ export declare class WlStaffPasskeyNamespace {
     constructor(_client: WlClient);
     /** Lists the passkeys of the active staff members of the business. */
     passkeyList(params?: WlStaffPasskeyPasskeyListParams): Promise<WlStaffPasskeyPasskeyListResponse>;
+    /** Lists the additions and the removals of the passkeys of the business. */
+    passkeyActivity(params?: WlStaffPasskeyPasskeyActivityParams): Promise<WlStaffPasskeyPasskeyActivityResponse>;
 }
 export declare class WlStaffScheduleAddNamespace {
     private readonly _client;
@@ -37736,6 +38128,7 @@ export declare class WlStaffNamespace {
     readonly location: WlStaffLocationNamespace;
     readonly privilege: WlStaffPrivilegeNamespace;
     readonly staffView: WlStaffStaffViewNamespace;
+    readonly role: WlStaffRoleNamespace;
     readonly staffList: WlStaffStaffListNamespace;
     readonly passkey: WlStaffPasskeyNamespace;
     readonly schedule: WlStaffScheduleNamespace;
@@ -38097,6 +38490,8 @@ export declare class WlTicketNamespace {
     ticketMail(params?: WlTicketTicketMailParams): Promise<WlTicketTicketMailResponse>;
     /** Checks in the tickets. */
     ticketScanList(params?: WlTicketTicketScanListParams): Promise<WlTicketTicketScanListResponse>;
+    /** Returns the contract of an order of the check-in list. */
+    ticketContract(params?: WlTicketTicketContractParams): Promise<WlTicketTicketContractResponse>;
 }
 export declare class WlEventBookEventViewNamespace {
     private readonly _client;
@@ -38269,6 +38664,14 @@ export declare class WlSkinApplicationNamespace {
     /** Saves the given values of the client application skin of the business. */
     skinPost(params?: WlSkinApplicationSkinPostParams): Promise<WlSkinApplicationSkinPostResponse>;
 }
+export declare class WlSkinEditNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Gets the editable values of a widget skin of the business. */
+    skinEditGet(params?: WlSkinEditSkinEditGetParams): Promise<WlSkinEditSkinEditGetResponse>;
+    /** Saves a widget skin of the business. */
+    skinEditPost(params?: WlSkinEditSkinEditPostParams): Promise<WlSkinEditSkinEditPostResponse>;
+}
 export declare class WlSkinWidgetNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -38278,6 +38681,7 @@ export declare class WlSkinWidgetNamespace {
 export declare class WlSkinNamespace {
     private readonly _client;
     readonly application: WlSkinApplicationNamespace;
+    readonly edit: WlSkinEditNamespace;
     readonly widget: WlSkinWidgetNamespace;
     constructor(_client: WlClient);
     /** Gets skin data. */
@@ -38989,6 +39393,14 @@ export declare class WlClassesPeriodStaffNamespace {
     /** Replaces the instructors of one session of a class or an event. */
     substitute(params?: WlClassesPeriodStaffSubstituteParams): Promise<WlClassesPeriodStaffSubstituteResponse>;
 }
+export declare class WlClassesPeriodEditNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Removes an instance of an event with all its sessions. */
+    periodEditDelete(params?: WlClassesPeriodEditPeriodEditDeleteParams): Promise<WlClassesPeriodEditPeriodEditDeleteResponse>;
+    /** Adds schedules of a class or of an event, with their sessions. */
+    periodEditPost(params?: WlClassesPeriodEditPeriodEditPostParams): Promise<WlClassesPeriodEditPeriodEditPostResponse>;
+}
 export declare class WlClassesPeriodAddNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -38999,6 +39411,7 @@ export declare class WlClassesPeriodNamespace {
     private readonly _client;
     readonly modify: WlClassesPeriodModifyNamespace;
     readonly staff: WlClassesPeriodStaffNamespace;
+    readonly edit: WlClassesPeriodEditNamespace;
     readonly add: WlClassesPeriodAddNamespace;
     constructor(_client: WlClient);
 }
@@ -39039,6 +39452,12 @@ export declare class WlShopCategoryNamespace {
     categoryGet(params?: WlShopCategoryCategoryGetParams): Promise<WlShopCategoryCategoryGetResponse>;
     /** Creates new shop category. */
     categoryPost(params?: WlShopCategoryCategoryPostParams): Promise<WlShopCategoryCategoryPostResponse>;
+    /** Removes a store category. */
+    categoryElementDelete(params?: WlShopCategoryCategoryElementDeleteParams): Promise<WlShopCategoryCategoryElementDeleteResponse>;
+    /** Edits a store category. */
+    categoryElementPost(params?: WlShopCategoryCategoryElementPostParams): Promise<WlShopCategoryCategoryElementPostResponse>;
+    /** Sets the order of the store categories. */
+    categoryOrder(params?: WlShopCategoryCategoryOrderParams): Promise<WlShopCategoryCategoryOrderResponse>;
 }
 export declare class WlShopSupplierEditNamespace {
     private readonly _client;
@@ -39543,8 +39962,12 @@ export declare class WlRewardActionNamespace {
     elementGet(params?: WlRewardActionElementGetParams): Promise<WlRewardActionElementGetResponse>;
     /** Requests points earning. */
     elementPost(params?: WlRewardActionElementPostParams): Promise<WlRewardActionElementPostResponse>;
+    /** Deletes one rule of the points, or turns off a type of the rules. */
+    actionWriteDelete(params?: WlRewardActionActionWriteDeleteParams): Promise<WlRewardActionActionWriteDeleteResponse>;
     /** Updates configuration fields for the specified reward action. */
-    actionWrite(params?: WlRewardActionActionWriteParams): Promise<WlRewardActionActionWriteResponse>;
+    actionWritePost(params?: WlRewardActionActionWritePostParams): Promise<WlRewardActionActionWritePostResponse>;
+    /** Turns on a type of the rules of the points in the business. */
+    actionWritePut(params?: WlRewardActionActionWritePutParams): Promise<WlRewardActionActionWritePutResponse>;
 }
 export declare class WlRewardPrizeNamespace {
     private readonly _client;
