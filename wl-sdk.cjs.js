@@ -1,7 +1,7 @@
 "use strict";
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261203115700
+// OpenAPI spec version: 1.1.20261203122418
 // Build date: 2026-12-03
 // Endpoints: 784
 // Enums: 256
@@ -5765,12 +5765,20 @@ var WlLogServiceLogServiceTypeEnum;
     WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["AMOUNT"] = 3] = "AMOUNT";
     /** A boolean value */
     WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["BOOL"] = 4] = "BOOL";
+    /** A value that only says that it changed, for example a hash of an image or of a style sheet. The value is any text, */
+    WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["CHANGED"] = 9] = "CHANGED";
+    /** A colour. The value is six hexadecimal digits with or without `#` before them, for example `#ff0000`, or */
+    WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["COLOR"] = 8] = "COLOR";
     /** A date without a time, always local. The value is a date in the MySQL format, for example `2026-12-01` */
     WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["DATE"] = 5] = "DATE";
     /** A date and a time, always in UTC. The value is a date and a time in the MySQL format, for example */
     WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["DATETIME"] = 6] = "DATETIME";
     /** A number. The value is a numeric string, for example `5` */
     WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["NUMBER"] = 2] = "NUMBER";
+    /** One of the options of a choice. The value is the key of the option, lowercase Latin letters, digits and */
+    WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["OPTION"] = 11] = "OPTION";
+    /** A percent from 0 to 100. The value is a numeric string, for example `55.5`, and the log shows it with `%` */
+    WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["PERCENT"] = 10] = "PERCENT";
     /** A text. Any other value is sent as a text */
     WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["TEXT"] = 1] = "TEXT";
     /** A list of plain strings */

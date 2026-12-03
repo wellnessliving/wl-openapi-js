@@ -5568,12 +5568,20 @@ export declare enum WlLogServiceLogServiceTypeEnum {
     AMOUNT = 3,
     /** A boolean value */
     BOOL = 4,
+    /** A value that only says that it changed, for example a hash of an image or of a style sheet. The value is any text, */
+    CHANGED = 9,
+    /** A colour. The value is six hexadecimal digits with or without `#` before them, for example `#ff0000`, or */
+    COLOR = 8,
     /** A date without a time, always local. The value is a date in the MySQL format, for example `2026-12-01` */
     DATE = 5,
     /** A date and a time, always in UTC. The value is a date and a time in the MySQL format, for example */
     DATETIME = 6,
     /** A number. The value is a numeric string, for example `5` */
     NUMBER = 2,
+    /** One of the options of a choice. The value is the key of the option, lowercase Latin letters, digits and */
+    OPTION = 11,
+    /** A percent from 0 to 100. The value is a numeric string, for example `55.5`, and the log shows it with `%` */
+    PERCENT = 10,
     /** A text. Any other value is sent as a text */
     TEXT = 1,
     /** A list of plain strings */
