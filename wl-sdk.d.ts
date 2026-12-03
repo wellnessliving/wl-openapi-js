@@ -27807,6 +27807,12 @@ export interface WlAppointmentBookPaymentPaymentMultipleGetParams {
     uid: string;
 }
 export interface WlAppointmentBookPaymentPaymentMultipleGetResponse {
+    /** The list of amounts that the client pays at the appointments from the batch, with taxes. */
+    a_due_visit: Array<string>;
+    /** The list of amounts of tax that the client pays at the appointments from the batch. */
+    a_due_visit_tax: Array<string>;
+    /** The list of flags whether the price of the service is unknown in the amounts due at the appointme... */
+    a_due_visit_unknown: Array<boolean>;
     /** Information about the selected login promotion. */
     a_promotion_data: {
         /** The visit count limit of the promotion. */
@@ -27858,21 +27864,35 @@ export interface WlAppointmentBookPaymentPaymentMultipleGetResponse {
         /** The price of the promotion (or single visit). */
         m_price: string;
     }>;
-    /** The list of amounts to pay for appointments from the batch, with taxes and without surcharges. */
+    /** The list of amounts to pay at booking for appointments from the batch, with taxes and without sur... */
     a_total: Array<string>;
+    /** `true` if the price of the service is unknown for any appointment from the batch, so */
+    is_due_visit_unknown: boolean;
     /** Location to show available appointment booking schedule. */
     k_location: string;
     /** The gift card amount. */
     m_coupon: string;
     /** The discount amount. */
     m_discount: string;
+    /** The amount that the client pays at the appointments from the batch, with taxes. */
+    m_due_visit: string;
+    /** The amount of tax that the client pays at the appointments from the batch. */
+    m_due_visit_tax: string;
+    /** The discount of the whole order: the discount of the amount paid at booking. */
+    m_order_discount: string;
+    /** The subtotal of the whole order by the prices of the items, before discounts. */
+    m_order_subtotal: string;
+    /** The tax of the whole order: {@link WlAppointmentBookPaymentPaymentMultipleGetResponse.m_tax} plus... */
+    m_order_tax: string;
+    /** The total of the whole order, with taxes and without surcharges: {@link WlAppointmentBookPaymentP... */
+    m_order_total: string;
     /** Surcharge amount calculated for credit cards (Virtual Terminal and Card Swiper). */
     m_surcharge: string;
     /** Surcharge amount calculated for money transfers from account: ACH, Direct Entry. */
     m_surcharge_ach: string;
-    /** The amount of tax to pay. */
+    /** The amount of tax to pay at booking. */
     m_tax: string;
-    /** The price of the service, with taxes and without surcharges. */
+    /** The amount to pay at booking, with taxes and without surcharges. */
     m_total: string;
 }
 export interface WlAppointmentBookPaymentPaymentMultiplePostParams {

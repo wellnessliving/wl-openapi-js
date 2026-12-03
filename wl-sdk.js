@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261203090136
+ * Spec version: 1.1.20261203094948
  * Build date:   2026-12-03
  * Endpoints:    714
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261203090136';
+  WlClient.SPEC_VERSION = '1.1.20261203094948';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (714 total)
@@ -11833,17 +11833,27 @@
    * @param {string} params.text_discount_code The discount code.
    * @param {string} params.uid The user key.
    * @returns {Promise<Object>} Response data.
+   *  `a_due_visit` {string[]} The list of amounts that the client pays at the appointments from the batch, ...
+   *  `a_due_visit_tax` {string[]} The list of amounts of tax that the client pays at the appointments from the ...
+   *  `a_due_visit_unknown` {boolean[]} The list of flags whether the price of the service is unknown in the amounts ...
    *  `a_promotion_data` {Object} Information about the selected login promotion.
    *  `a_purchase` {Object} List of purchase options to be purchased.
    *  `a_purchase_provider` {Object[]} A list of purchase options grouped by provider.
-   *  `a_total` {string[]} The list of amounts to pay for appointments from the batch, with taxes and wi...
+   *  `a_total` {string[]} The list of amounts to pay at booking for appointments from the batch, with t...
+   *  `is_due_visit_unknown` {boolean} `true` if the price of the service is unknown for any appointment from the ba...
    *  `k_location` {string} Location to show available appointment booking schedule.
    *  `m_coupon` {string} The gift card amount.
    *  `m_discount` {string} The discount amount.
+   *  `m_due_visit` {string} The amount that the client pays at the appointments from the batch, with taxes.
+   *  `m_due_visit_tax` {string} The amount of tax that the client pays at the appointments from the batch.
+   *  `m_order_discount` {string} The discount of the whole order: the discount of the amount paid at booking.
+   *  `m_order_subtotal` {string} The subtotal of the whole order by the prices of the items, before discounts.
+   *  `m_order_tax` {string} The tax of the whole order: {@link WlClient#wlAppointmentBookPaymentPaymentMu...
+   *  `m_order_total` {string} The total of the whole order, with taxes and without surcharges: {@link WlCli...
    *  `m_surcharge` {string} Surcharge amount calculated for credit cards (Virtual Terminal and Card Swiper).
    *  `m_surcharge_ach` {string} Surcharge amount calculated for money transfers from account: ACH, Direct Entry.
-   *  `m_tax` {string} The amount of tax to pay.
-   *  `m_total` {string} The price of the service, with taxes and without surcharges.
+   *  `m_tax` {string} The amount of tax to pay at booking.
+   *  `...` {*}
    */
   WlClient.prototype.wlAppointmentBookPaymentPaymentMultipleGet = function(params)
   {
