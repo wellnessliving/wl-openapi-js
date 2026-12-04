@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261204094142
+ * Spec version: 1.1.20261204101337
  * Build date:   2026-12-04
- * Endpoints:    714
+ * Endpoints:    715
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/stable/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261204094142';
+  WlClient.SPEC_VERSION = '1.1.20261204101337';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (714 total)
+  // Generated API methods (715 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -3008,6 +3008,20 @@
   WlClient.prototype.corePassportLoginInfo = function(params)
   {
     return this.request('/Core/Passport/Login/Info.json', params || {}, 'GET');
+  };
+
+  /**
+   * Makes the address of the sign-in on `FusionAuth`.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {?string} [params.k_business] The key of the business whose sign-in form the application shows.
+   * @param {string} params.url_return The URL to which the user must return after the sign-in: the address of the view that has asked f...
+   * @returns {Promise<Object>} Response data.
+   *  `url_sign_in` {string} The address to which the browser must be redirected to sign in.
+   */
+  WlClient.prototype.corePassportFusionAuthSignInUrl = function(params)
+  {
+    return this.request('/Core/Passport/FusionAuth/SignInUrl.json', params || {}, 'GET');
   };
 
   /**
@@ -10327,9 +10341,13 @@
    * Requires the user to be signed in, fires a before-logout event allowing listeners to intercept or
    * handle the logout, then clears the current session. Throws an error if the user is authenticated
    * via SAML SSO, as API-based logout is not supported in that case.
+   * 
+   * A user who has signed in through `FusionAuth` is not signed out here when the client can redirect the window
+   * ({@link WlClient#corePassportLoginSignOutSignOut}): the sign-out is done by the controller, to which the address is returned.
    *
-   * @param {Object} [params] Request parameters.
+   * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
+   *  `url_sign_out` {string} The address to which the whole window must be redirected to sign the user out...
    */
   WlClient.prototype.corePassportLoginSignOutSignOut = function(params)
   {
