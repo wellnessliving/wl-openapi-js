@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261204090548
+ * Spec version: 1.1.20261204111924
  * Build date:   2026-12-04
  * Endpoints:    789
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261204090548';
+  WlClient.SPEC_VERSION = '1.1.20261204111924';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (789 total)
@@ -548,8 +548,8 @@
    *
    * Returns the settings applied to a new lead (the welcome email and the promotion given to the lead) and the
    * profile fields of the form of a new lead, with their order and whether they are active and required. The values
-   * are returned whatever the plan of the business is. The business is taken from
-   * {@link WlClient#wlLeadLeadPageGet}.
+   * are returned only for a business on the Advanced plan or higher, the same as the POST saves them. The business
+   * is taken from {@link WlClient#wlLeadLeadPageGet}.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business_get Business key, taken by the GET from the URL.
@@ -2984,7 +2984,7 @@
    *  `is_tip` {boolean} Whether tips are accepted.
    *  `m_surcharge` {?string} Surcharge amount for payment with card represented as a fixed amount.
    *  `m_surcharge_ach` {?string} Surcharge amount for payment with ACH represented as a fixed amount.
-   *  `text_surcharge_disclosure` {string} The disclosure that the payer sees at the checkout next to the surcharge line...
+   *  `text_surcharge_disclosure` {string} The disclosure that the payer sees at the checkout next to the surcharge line .
    */
   WlClient.prototype.wlPayFormEnvironment = function(params)
   {
@@ -3021,7 +3021,7 @@
    *  `is_tip` {boolean} Whether tips are accepted.
    *  `m_surcharge` {?string} Surcharge amount for payment with card represented as a fixed amount.
    *  `m_surcharge_ach` {?string} Surcharge amount for payment with ACH represented as a fixed amount.
-   *  `text_surcharge_disclosure` {string} The disclosure that the payer sees at the checkout next to the surcharge line...
+   *  `text_surcharge_disclosure` {string} The disclosure that the payer sees at the checkout next to the surcharge line .
    */
   WlClient.prototype.wlPayFormEnvironmentUser = function(params)
   {

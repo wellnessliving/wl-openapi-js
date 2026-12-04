@@ -11176,7 +11176,7 @@ export interface WlPayFormEnvironmentResponse {
     m_surcharge: string | null;
     /** Surcharge amount for payment with ACH represented as a fixed amount. */
     m_surcharge_ach: string | null;
-    /** The disclosure that the payer sees at the checkout next to the surcharge line (SAL-1411). */
+    /** The disclosure that the payer sees at the checkout next to the surcharge line . */
     text_surcharge_disclosure: string;
 }
 export interface WlPayFormEnvironmentUserParams {
@@ -11309,7 +11309,7 @@ export interface WlPayFormEnvironmentUserResponse {
     m_surcharge: string | null;
     /** Surcharge amount for payment with ACH represented as a fixed amount. */
     m_surcharge_ach: string | null;
-    /** The disclosure that the payer sees at the checkout next to the surcharge line (SAL-1411). */
+    /** The disclosure that the payer sees at the checkout next to the surcharge line . */
     text_surcharge_disclosure: string;
 }
 export type WlPayBankPrimaryParams = Record<string, unknown>;

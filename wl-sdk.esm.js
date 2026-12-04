@@ -1,6 +1,6 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261204090548
+// OpenAPI spec version: 1.1.20261204111924
 // Build date: 2026-12-04
 // Endpoints: 789
 // Enums: 256
