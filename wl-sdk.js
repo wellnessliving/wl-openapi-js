@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261204121010
+ * Spec version: 1.1.20261204142337
  * Build date:   2026-12-04
- * Endpoints:    789
+ * Endpoints:    792
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261204121010';
+  WlClient.SPEC_VERSION = '1.1.20261204142337';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (789 total)
+  // Generated API methods (792 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -11323,6 +11323,61 @@
   WlClient.prototype.wlPayTransactionReportTransactionAllPayment = function(params)
   {
     return this.request('/Wl/Pay/Transaction/Report/TransactionAllPayment.json', params || {}, 'GET');
+  };
+
+  /**
+   * Deletes a custom payment method of the business.
+   *
+   * The method is deleted at once, and the deletion is written to the log of the store settings. A method that any
+   * payment was ever recorded with can not be deleted: it can be turned off instead.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business.
+   * @param {string} params.k_pay_method The key of the custom payment method to change or to delete.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.thothWlPayMethodEditMethodEditDelete = function(params)
+  {
+    return this.request('/Thoth/WlPay/Method/Edit/MethodEdit.json', params || {}, 'DELETE');
+  };
+
+  /**
+   * Returns the custom payment methods of the business and the options of the payment from the account balance.
+   *
+   * Returns each custom method with its name, the standard method that it works like, whether it is turned on,
+   * whether clients may pay with it online and go into a negative balance with it, and whether it may be deleted.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `a_account` {Object} The options of the payment from the account balance.
+   *  `a_method` {Object[]} The custom payment methods of the business, in the order of their creation.
+   */
+  WlClient.prototype.thothWlPayMethodEditMethodEditGet = function(params)
+  {
+    return this.request('/Thoth/WlPay/Method/Edit/MethodEdit.json', params || {}, 'GET');
+  };
+
+  /**
+   * Adds a custom payment method, or changes one, or changes the options of the payment from the account balance.
+   *
+   * A new method is added when {@link WlClient#thothWlPayMethodEditMethodEditGet} is `''`: then its name and the standard method
+   * that it works like are required, and it is turned on. For an existing method every field that is not sent keeps
+   * its saved value; the standard method that it works like can not be changed. With
+   * {@link WlClient#thothWlPayMethodEditMethodEditGet} the options of the account balance are changed. With
+   * {@link WlClient#thothWlPayMethodEditMethodEditGet} and {@link WlClient#thothWlPayMethodEditMethodEditGet} the methods of the
+   * lists are turned on and off, which the button Save changes of the page does. The change applies at once and is
+   * ...
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business.
+   * @param {string} params.k_pay_method The key of the custom payment method to change or to delete.
+   * @returns {Promise<Object>} Response data.
+   *  `k_pay_method_save` {string} The key of the saved custom payment method: the key of the new method when a ...
+   */
+  WlClient.prototype.thothWlPayMethodEditMethodEditPost = function(params)
+  {
+    return this.request('/Thoth/WlPay/Method/Edit/MethodEdit.json', params || {}, 'POST');
   };
 
   /**

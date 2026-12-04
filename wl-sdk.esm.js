@@ -1,8 +1,8 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261204121010
+// OpenAPI spec version: 1.1.20261204142337
 // Build date: 2026-12-04
-// Endpoints: 789
+// Endpoints: 792
 // Enums: 256
 export class WlApiError extends Error {
     constructor(status, body) {
@@ -12777,6 +12777,35 @@ export class ThothPayProcessorNamespace {
         this.nuvei = new ThothPayProcessorNuveiNamespace(this._client);
     }
 }
+export class ThothWlPayMethodEditNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Deletes a custom payment method of the business. */
+    methodEditDelete(params) {
+        return this._client._request('/Thoth/WlPay/Method/Edit/MethodEdit.json', params, 'DELETE');
+    }
+    /** Returns the custom payment methods of the business and the options of the payment from the account balance. */
+    methodEditGet(params) {
+        return this._client._request('/Thoth/WlPay/Method/Edit/MethodEdit.json', params, 'GET');
+    }
+    /** Adds a custom payment method, or changes one, or changes the options of the payment from the account balance. */
+    methodEditPost(params) {
+        return this._client._request('/Thoth/WlPay/Method/Edit/MethodEdit.json', params, 'POST');
+    }
+}
+export class ThothWlPayMethodNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.edit = new ThothWlPayMethodEditNamespace(this._client);
+    }
+}
+export class ThothWlPayNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.method = new ThothWlPayMethodNamespace(this._client);
+    }
+}
 export class ThothReportSalesReportClientAccountReportNamespace {
     constructor(_client) {
         this._client = _client;
@@ -12855,6 +12884,7 @@ export class ThothNamespace {
         this.explorerSearch = new ThothExplorerSearchNamespace(this._client);
         this.layoutBe = new ThothLayoutBeNamespace(this._client);
         this.payProcessor = new ThothPayProcessorNamespace(this._client);
+        this.wlPay = new ThothWlPayNamespace(this._client);
         this.report = new ThothReportNamespace(this._client);
         this.reportCore = new ThothReportCoreNamespace(this._client);
     }

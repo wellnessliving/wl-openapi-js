@@ -26134,6 +26134,53 @@ export interface WlPayTransactionReportTransactionAllPaymentResponse {
     /** Determines whether the report is complete. */
     is_report_complete: boolean;
 }
+export interface ThothWlPayMethodEditMethodEditDeleteParams {
+    /** The key of the business. */
+    k_business: string;
+    /** The key of the custom payment method to change or to delete. */
+    k_pay_method: string;
+}
+export type ThothWlPayMethodEditMethodEditDeleteResponse = Record<string, unknown>;
+export interface ThothWlPayMethodEditMethodEditGetParams {
+    /** The key of the business. */
+    k_business: string;
+}
+export interface ThothWlPayMethodEditMethodEditGetResponse {
+    /** The options of the payment from the account balance. */
+    a_account: {
+        /** Whether clients may go into a negative account balance when they pay online. Always `false` while */
+        is_account_negative: boolean;
+        /** Whether clients may pay from their account balance in the online store. */
+        is_client: boolean;
+    };
+    /** The custom payment methods of the business, in the order of their creation. */
+    a_method: Array<{
+        /** Whether the method may be deleted: `false` if any payment was ever recorded with it. */
+        can_remove: boolean;
+        /** A list of payment methods. @see RsPayMethodSid */
+        id_pay_method: RsPayMethodSid | null;
+        /** Whether clients may go into a negative account balance with this method. Always `false` while `is... */
+        is_account_negative: boolean;
+        /** Whether the method is turned on. */
+        is_active: boolean;
+        /** Whether clients may pay with this method in the online store. */
+        is_client: boolean;
+        /** The key of the method. */
+        k_pay_method: string;
+        /** The name of the method. */
+        text_title: string;
+    }>;
+}
+export interface ThothWlPayMethodEditMethodEditPostParams {
+    /** The key of the business. */
+    k_business: string;
+    /** The key of the custom payment method to change or to delete. */
+    k_pay_method: string;
+}
+export interface ThothWlPayMethodEditMethodEditPostResponse {
+    /** The key of the saved custom payment method: the key of the new method when a method is added. */
+    k_pay_method_save: string;
+}
 export type CoreRequestApiApplicationOriginDeleteParams = Record<string, unknown>;
 export type CoreRequestApiApplicationOriginDeleteResponse = Record<string, unknown>;
 export type CoreRequestApiApplicationOriginGetParams = Record<string, unknown>;
@@ -40944,6 +40991,26 @@ export declare class ThothPayProcessorNamespace {
     readonly nuvei: ThothPayProcessorNuveiNamespace;
     constructor(_client: WlClient);
 }
+export declare class ThothWlPayMethodEditNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Deletes a custom payment method of the business. */
+    methodEditDelete(params?: ThothWlPayMethodEditMethodEditDeleteParams): Promise<ThothWlPayMethodEditMethodEditDeleteResponse>;
+    /** Returns the custom payment methods of the business and the options of the payment from the account balance. */
+    methodEditGet(params?: ThothWlPayMethodEditMethodEditGetParams): Promise<ThothWlPayMethodEditMethodEditGetResponse>;
+    /** Adds a custom payment method, or changes one, or changes the options of the payment from the account balance. */
+    methodEditPost(params?: ThothWlPayMethodEditMethodEditPostParams): Promise<ThothWlPayMethodEditMethodEditPostResponse>;
+}
+export declare class ThothWlPayMethodNamespace {
+    private readonly _client;
+    readonly edit: ThothWlPayMethodEditNamespace;
+    constructor(_client: WlClient);
+}
+export declare class ThothWlPayNamespace {
+    private readonly _client;
+    readonly method: ThothWlPayMethodNamespace;
+    constructor(_client: WlClient);
+}
 export declare class ThothReportSalesReportClientAccountReportNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -41002,6 +41069,7 @@ export declare class ThothNamespace {
     readonly explorerSearch: ThothExplorerSearchNamespace;
     readonly layoutBe: ThothLayoutBeNamespace;
     readonly payProcessor: ThothPayProcessorNamespace;
+    readonly wlPay: ThothWlPayNamespace;
     readonly report: ThothReportNamespace;
     readonly reportCore: ThothReportCoreNamespace;
     constructor(_client: WlClient);
