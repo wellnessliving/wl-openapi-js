@@ -2922,6 +2922,17 @@ export declare enum RsDurationTypeSid {
     /** Examples: 12 days, 2 months, 2 hours etc */
     PERIOD = 1
 }
+/** Contains a list of schemes of processing of on-hold periods. */
+export declare enum WlPromotionPayPromotionPayHoldSid {
+    /** Mindbody scheme */
+    MINDBODY = 2,
+    /** WellnessLiving scheme (default) */
+    WL = 1,
+    /** WellnessLiving scheme in which payments that fall on a suspended day, are not skipped */
+    WL_STICK = 3,
+    /** Scheme in which payments continue on schedule with standard amount regardless of pauses */
+    WL_STRICT_SCHEDULE = 4
+}
 /** Purchase restrictions. */
 export declare enum WlPromotionPurchaseRestrictionSid {
     /** Purchase option available for all clients */
@@ -3558,17 +3569,6 @@ export declare enum CoreGoogleCaptchaCaptchaResponseSid {
     VALID = 3,
     /** Token is valid but score is risky */
     VALID_BLOCK = 4
-}
-/** Contains a list of schemes of processing of on-hold periods. */
-export declare enum WlPromotionPayPromotionPayHoldSid {
-    /** Mindbody scheme */
-    MINDBODY = 2,
-    /** WellnessLiving scheme (default) */
-    WL = 1,
-    /** WellnessLiving scheme in which payments that fall on a suspended day, are not skipped */
-    WL_STICK = 3,
-    /** Scheme in which payments continue on schedule with standard amount regardless of pauses */
-    WL_STRICT_SCHEDULE = 4
 }
 /** List of sale categories on the store page. */
 export declare enum RsSaleSid {
@@ -5574,7 +5574,7 @@ export declare enum WlLogServiceLogServiceTypeEnum {
     AMOUNT = 3,
     /** A boolean value */
     BOOL = 4,
-    /** A value that only says that it changed, for example a hash of an image or of a style sheet. The value is any text, */
+    /** A value that only says that it changed, for example a hash of an image or of a style sheet. The value is any text: */
     CHANGED = 9,
     /** A colour. The value is six hexadecimal digits with or without `#` before them, for example `#ff0000`, or */
     COLOR = 8,
@@ -5584,7 +5584,7 @@ export declare enum WlLogServiceLogServiceTypeEnum {
     DATETIME = 6,
     /** A number. The value is a numeric string, for example `5` */
     NUMBER = 2,
-    /** One of the options of a choice. The value is the key of the option, lowercase Latin letters, digits and */
+    /** One of the options of a choice. The value is the identifier of the option, lowercase Latin letters, digits and */
     OPTION = 11,
     /** A percent from 0 to 100. The value is a numeric string, for example `55.5`, and the log shows it with `%` */
     PERCENT = 10,
@@ -7579,6 +7579,8 @@ export interface WlPromotionPromotionGetResponse {
         id_duration: ADurationSid;
         /** Class to process string identifiers for duration types @see RsDurationTypeSid */
         id_duration_type: RsDurationTypeSid;
+        /** Contains a list of schemes of processing of on-hold periods. @see WlPromotionPayPromotionPayHoldSid */
+        id_hold?: WlPromotionPayPromotionPayHoldSid;
         /** Program types. @see RsProgramSid */
         id_program: RsProgramSid;
         /** Purchase restrictions. @see WlPromotionPurchaseRestrictionSid */
@@ -7587,6 +7589,8 @@ export interface WlPromotionPromotionGetResponse {
         is_active: boolean;
         /** Whether this promotion is available for all locations of the business. */
         is_business_wide: boolean;
+        /** `true` if new holds can be added to the purchases of this Purchase Option, `false` otherwise. */
+        is_hold?: boolean;
         /** If `true`, this promotion is for introductory clients. Otherwise, this will be `false`. */
         is_introductory: boolean;
         /** If `true`, this promotion is available for online purchase. Otherwise, this will be `false`. */
@@ -12201,6 +12205,10 @@ export interface WlLoginAttendanceAttendanceInfoResponse {
         };
         /** deprecated Legacy staff key. Returned only for applications from allow-list. */
         k_staff?: string;
+        /** Key of the pay rate that pays the staff member for the session: the pay rate of the staff member ... */
+        k_staff_pay?: string | null;
+        /** Title of the pay rate `k_staff_pay`. An empty string if `k_staff_pay` is `null`. */
+        text_staff_pay?: string;
         /** Staff user key. */
         uid_staff: string;
         /** Staff member's first name. */
@@ -12324,6 +12332,10 @@ export interface WlLoginAttendanceAttendanceInfoByTokenResponse {
         };
         /** deprecated Legacy staff key. Returned only for applications from allow-list. */
         k_staff?: string;
+        /** Key of the pay rate that pays the staff member for the session: the pay rate of the staff member ... */
+        k_staff_pay?: string | null;
+        /** Title of the pay rate `k_staff_pay`. An empty string if `k_staff_pay` is `null`. */
+        text_staff_pay?: string;
         /** Staff user key. */
         uid_staff: string;
         /** Staff member's first name. */
@@ -18633,6 +18645,39 @@ export interface WlStaffPayRateListParams {
 export interface WlStaffPayRateListResponse {
     /** Pay rate list: */
     a_pay_rate: Array<{
+        /** The settings of the pay rate, as they were saved with the pay rate. */
+        a_data?: {
+            /** The ranges of the count of clients of a range pay rate. Each range: */
+            a_range?: Record<string, unknown>;
+            /** Bonus per client above `i_client` clients. Paid when `is_bonus` is set. */
+            f_bonus?: string;
+            /** The maximum amount paid for a session. Applied when `is_cap` is set. */
+            f_cap?: string;
+            /** The maximum amount paid per day. Applied when `is_cap_day` is set. */
+            f_cap_day?: string;
+            /** Base rate per client. */
+            f_client?: string;
+            /** Rate for a session without clients. Paid when `is_empty` is set. */
+            f_empty?: string;
+            /** Base rate: per session, per hour or the commission, depending on `id_staff_pay`. */
+            f_rate?: string;
+            /** The count of clients above which `f_bonus` is paid. */
+            i_client?: number;
+            /** String identifiers for tax type. @see RsCommissionTypeSid */
+            id_commission_type?: RsCommissionTypeSid;
+            /** Whether the bonus `f_bonus` is paid. */
+            is_bonus?: boolean;
+            /** Whether the cap `f_cap` is applied. */
+            is_cap?: boolean;
+            /** Whether the cap per day `f_cap_day` is applied. */
+            is_cap_day?: boolean;
+            /** Whether a session without clients is paid by `f_empty`. */
+            is_empty?: boolean;
+            /** Whether the base rate `f_rate` is paid. */
+            is_rate?: boolean;
+        };
+        /** Keys of the services that are assigned this pay rate. */
+        a_service?: Array<string>;
         /** List of possible pay roles. @see RsStaffPaySid */
         id_staff_pay: RsStaffPaySid;
         /** Whether commission pay rate used as default for staff with `k_staff`. */
@@ -18679,8 +18724,14 @@ export interface WlStaffPrivilegePrivilegeListResponse {
     a_privilege_passport: Record<string, unknown>;
     /** List of privileges, if the given user is a staff member in the give business. */
     a_privilege_staff: Array<WlPrivilegePrivilegeSid>;
+    /** String identifiers for rs.privilege.role. @see RsPrivilegeRoleSid */
+    id_privilege_role: RsPrivilegeRoleSid | null;
     /** Whether this user is a super-administrator because he is a studio staff member. */
     is_admin: boolean;
+    /** Key of the staff role that the business set for the user. */
+    k_business_role: string | null;
+    /** Title of the staff role of the user in the business. */
+    text_business_role: string | null;
 }
 export interface WlStaffStaffViewStaffView74Params {
     /** Image height in pixels. Please specify this value if you need image to be returned in specific size. */
@@ -19347,6 +19398,10 @@ export interface WlClassesClassViewElementResponse {
             /** List of allowed relation types specific to a given business. */
             a_family_relation_login_allow: Array<number>;
         } | null;
+        /** Keys are client type keys. */
+        a_login_type_restriction?: Record<string, unknown>;
+        /** Keys are client group keys. */
+        a_member_group_restriction?: Record<string, unknown>;
         /** Tags for quick search. */
         a_search_tag: {
             /** Search tag key. */
@@ -19383,6 +19438,8 @@ export interface WlClassesClassViewElementResponse {
         i_age_to_month: number;
         /** The maximum age restriction (years). */
         i_age_to_year: number;
+        /** A list of bookable types. @see WlServiceBookableSid */
+        id_bookable?: WlServiceBookableSid;
         /** Determines whether age restriction exist and should be taken into account prior to booking this c... */
         is_age_public: boolean;
         /** Determines whether clients can book the class or event online. */
@@ -19679,6 +19736,29 @@ export interface WlPromotionIndexPromotionIndexResponse {
         text_title: string;
         /** The direct URL to the promotion purchase page. */
         url_buy: string;
+    }>;
+}
+export interface WlPromotionStaffPromotionStaffListParams {
+    /** The key of the business. */
+    k_business: string;
+    /** The key of the Purchase Option. The Purchase Option must belong to the business `k_business`. */
+    k_promotion: string;
+}
+export interface WlPromotionStaffPromotionStaffListResponse {
+    /** The automatic commissions that the Purchase Option gives the staff members: one element for each ... */
+    a_staff: Array<{
+        /** The rate of the commission: an amount of money when `id_commission_type` is the flat type, a perc... */
+        f_rate: string;
+        /** String identifiers for tax type. @see RsCommissionTypeSid */
+        id_commission_type: RsCommissionTypeSid;
+        /** The key of the pay rate. */
+        k_staff_pay: string;
+        /** The full name of the staff member, as plain text. */
+        text_full_name: string;
+        /** The title of the pay rate, as plain text. */
+        text_title: string;
+        /** The key of the user of the staff member. */
+        uid_staff: string;
     }>;
 }
 export interface WlShopCategoryCategoryGetParams {
@@ -26413,14 +26493,18 @@ export interface WlLoginSearchStaffAppListParams {
     is_auto_check_in_ignore: boolean;
     /** `true` - search among whole franchise; `false` - search in specified business only. */
     is_franchisee_search_wide: boolean;
+    /** `true` - deactivated clients of the business are found together with the active ones. */
+    is_inactive: boolean;
     /** The business key number used internally by WellnessLiving. */
     k_business: string;
-    /** The search string. Clients can be matched by name or email. */
+    /** The search string. Clients can be matched by name, email or phone. */
     text_search: string;
 }
 export interface WlLoginSearchStaffAppListResponse {
     /** A list of users matching the search string. */
     a_list: Array<{
+        /** `true` if the client is an active client of the business, `false` if the client is deactivated th... */
+        is_active: boolean;
         /** Client's email. */
         text_mail: string;
         /** Client's first name. */
@@ -38227,7 +38311,7 @@ export declare class WlStaffLocationNamespace {
 export declare class WlStaffPrivilegeNamespace {
     private readonly _client;
     constructor(_client: WlClient);
-    /** Returns the list of privileges for the current user in the given business. */
+    /** Returns the list of privileges and the staff role of the user in the given business. */
     privilegeList(params?: WlStaffPrivilegePrivilegeListParams): Promise<WlStaffPrivilegePrivilegeListResponse>;
 }
 export declare class WlStaffStaffViewNamespace {
@@ -38293,6 +38377,12 @@ export declare class WlPromotionIndexNamespace {
     /** Gets a list of packages/passes/memberships. */
     promotionIndex(params?: WlPromotionIndexPromotionIndexParams): Promise<WlPromotionIndexPromotionIndexResponse>;
 }
+export declare class WlPromotionStaffNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Returns the automatic commissions that the Purchase Option gives the staff members. */
+    promotionStaffList(params?: WlPromotionStaffPromotionStaffListParams): Promise<WlPromotionStaffPromotionStaffListResponse>;
+}
 export declare class WlPromotionEditorListNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -38307,6 +38397,7 @@ export declare class WlPromotionEditorNamespace {
 export declare class WlPromotionNamespace {
     private readonly _client;
     readonly index: WlPromotionIndexNamespace;
+    readonly staff: WlPromotionStaffNamespace;
     readonly editor: WlPromotionEditorNamespace;
     constructor(_client: WlClient);
     /** Returns promotion list of the specified business. */

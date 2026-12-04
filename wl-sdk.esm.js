@@ -1,8 +1,8 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261203193428
+// OpenAPI spec version: 1.1.20261204090548
 // Build date: 2026-12-04
-// Endpoints: 788
+// Endpoints: 789
 // Enums: 256
 export class WlApiError extends Error {
     constructor(status, body) {
@@ -2964,6 +2964,18 @@ export var RsDurationTypeSid;
     /** Examples: 12 days, 2 months, 2 hours etc */
     RsDurationTypeSid[RsDurationTypeSid["PERIOD"] = 1] = "PERIOD";
 })(RsDurationTypeSid || (RsDurationTypeSid = {}));
+/** Contains a list of schemes of processing of on-hold periods. */
+export var WlPromotionPayPromotionPayHoldSid;
+(function (WlPromotionPayPromotionPayHoldSid) {
+    /** Mindbody scheme */
+    WlPromotionPayPromotionPayHoldSid[WlPromotionPayPromotionPayHoldSid["MINDBODY"] = 2] = "MINDBODY";
+    /** WellnessLiving scheme (default) */
+    WlPromotionPayPromotionPayHoldSid[WlPromotionPayPromotionPayHoldSid["WL"] = 1] = "WL";
+    /** WellnessLiving scheme in which payments that fall on a suspended day, are not skipped */
+    WlPromotionPayPromotionPayHoldSid[WlPromotionPayPromotionPayHoldSid["WL_STICK"] = 3] = "WL_STICK";
+    /** Scheme in which payments continue on schedule with standard amount regardless of pauses */
+    WlPromotionPayPromotionPayHoldSid[WlPromotionPayPromotionPayHoldSid["WL_STRICT_SCHEDULE"] = 4] = "WL_STRICT_SCHEDULE";
+})(WlPromotionPayPromotionPayHoldSid || (WlPromotionPayPromotionPayHoldSid = {}));
 /** Purchase restrictions. */
 export var WlPromotionPurchaseRestrictionSid;
 (function (WlPromotionPurchaseRestrictionSid) {
@@ -3644,18 +3656,6 @@ export var CoreGoogleCaptchaCaptchaResponseSid;
     /** Token is valid but score is risky */
     CoreGoogleCaptchaCaptchaResponseSid[CoreGoogleCaptchaCaptchaResponseSid["VALID_BLOCK"] = 4] = "VALID_BLOCK";
 })(CoreGoogleCaptchaCaptchaResponseSid || (CoreGoogleCaptchaCaptchaResponseSid = {}));
-/** Contains a list of schemes of processing of on-hold periods. */
-export var WlPromotionPayPromotionPayHoldSid;
-(function (WlPromotionPayPromotionPayHoldSid) {
-    /** Mindbody scheme */
-    WlPromotionPayPromotionPayHoldSid[WlPromotionPayPromotionPayHoldSid["MINDBODY"] = 2] = "MINDBODY";
-    /** WellnessLiving scheme (default) */
-    WlPromotionPayPromotionPayHoldSid[WlPromotionPayPromotionPayHoldSid["WL"] = 1] = "WL";
-    /** WellnessLiving scheme in which payments that fall on a suspended day, are not skipped */
-    WlPromotionPayPromotionPayHoldSid[WlPromotionPayPromotionPayHoldSid["WL_STICK"] = 3] = "WL_STICK";
-    /** Scheme in which payments continue on schedule with standard amount regardless of pauses */
-    WlPromotionPayPromotionPayHoldSid[WlPromotionPayPromotionPayHoldSid["WL_STRICT_SCHEDULE"] = 4] = "WL_STRICT_SCHEDULE";
-})(WlPromotionPayPromotionPayHoldSid || (WlPromotionPayPromotionPayHoldSid = {}));
 /** List of sale categories on the store page. */
 export var RsSaleSid;
 (function (RsSaleSid) {
@@ -5753,7 +5753,7 @@ export var WlLogServiceLogServiceTypeEnum;
     WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["AMOUNT"] = 3] = "AMOUNT";
     /** A boolean value */
     WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["BOOL"] = 4] = "BOOL";
-    /** A value that only says that it changed, for example a hash of an image or of a style sheet. The value is any text, */
+    /** A value that only says that it changed, for example a hash of an image or of a style sheet. The value is any text: */
     WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["CHANGED"] = 9] = "CHANGED";
     /** A colour. The value is six hexadecimal digits with or without `#` before them, for example `#ff0000`, or */
     WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["COLOR"] = 8] = "COLOR";
@@ -5763,7 +5763,7 @@ export var WlLogServiceLogServiceTypeEnum;
     WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["DATETIME"] = 6] = "DATETIME";
     /** A number. The value is a numeric string, for example `5` */
     WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["NUMBER"] = 2] = "NUMBER";
-    /** One of the options of a choice. The value is the key of the option, lowercase Latin letters, digits and */
+    /** One of the options of a choice. The value is the identifier of the option, lowercase Latin letters, digits and */
     WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["OPTION"] = 11] = "OPTION";
     /** A percent from 0 to 100. The value is a numeric string, for example `55.5`, and the log shows it with `%` */
     WlLogServiceLogServiceTypeEnum[WlLogServiceLogServiceTypeEnum["PERCENT"] = 10] = "PERCENT";
@@ -8822,7 +8822,7 @@ export class WlStaffPrivilegeNamespace {
     constructor(_client) {
         this._client = _client;
     }
-    /** Returns the list of privileges for the current user in the given business. */
+    /** Returns the list of privileges and the staff role of the user in the given business. */
     privilegeList(params) {
         return this._client._request('/Wl/Staff/Privilege/PrivilegeList.json', params, 'GET');
     }
@@ -8918,6 +8918,15 @@ export class WlPromotionIndexNamespace {
         return this._client._request('/Wl/Promotion/Index/PromotionIndex.json', params, 'GET');
     }
 }
+export class WlPromotionStaffNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Returns the automatic commissions that the Purchase Option gives the staff members. */
+    promotionStaffList(params) {
+        return this._client._request('/Wl/Promotion/Staff/PromotionStaffList.json', params, 'GET');
+    }
+}
 export class WlPromotionEditorListNamespace {
     constructor(_client) {
         this._client = _client;
@@ -8937,6 +8946,7 @@ export class WlPromotionNamespace {
     constructor(_client) {
         this._client = _client;
         this.index = new WlPromotionIndexNamespace(this._client);
+        this.staff = new WlPromotionStaffNamespace(this._client);
         this.editor = new WlPromotionEditorNamespace(this._client);
     }
     /** Returns promotion list of the specified business. */

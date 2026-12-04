@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261203193428
+ * Spec version: 1.1.20261204090548
  * Build date:   2026-12-04
- * Endpoints:    788
+ * Endpoints:    789
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261203193428';
+  WlClient.SPEC_VERSION = '1.1.20261204090548';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (788 total)
+  // Generated API methods (789 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -6824,7 +6824,8 @@
    * When both `uid_staff` and `id_staff_pay` are given, returns the pay rates of that type
    *  available to the specified staff member at the given location. Otherwise, returns the
    *  full business pay-rate list. Applications outside the legacy allow-list do not receive
-   *  the `k_staff` field in the result.
+   *  the `k_staff` field in the result. A user with the {@link WlClient.WlPrivilegePrivilegeSid} privilege in the
+   *  business also gets the settings of each pay rate and the services that are assigned it.
    *
    * @param {Object} [params] Request parameters.
    * @param {number} params.id_staff_pay Pay rate type. One of {@link WlClient.RsStaffPaySid} constants.
@@ -6858,11 +6859,15 @@
   };
 
   /**
-   * Returns the list of privileges for the current user in the given business.
+   * Returns the list of privileges and the staff role of the user in the given business.
    *
-   * Returns the complete access profile of the signed-in user for the given business: staff
-   * privileges by ID, named admin privileges, and a flag indicating super-admin status. Can
-   * only be called for the currently authenticated user, not on behalf of another user.
+   * Returns the access profile of the user for the given business: staff privileges by ID, named admin
+   * privileges, a flag indicating super-admin status, and the staff role of the user in the business.
+   * 
+   * The API can be called:
+   * * by the signed-in user, to check their own privileges;
+   * * by a `WellnessLiving` administrator , to check
+   * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Key of business to get privileges for.
@@ -6870,7 +6875,10 @@
    * @returns {Promise<Object>} Response data.
    *  `a_privilege_passport` {Object} List of privileges, if user is administrator.
    *  `a_privilege_staff` {number[]} List of privileges, if the given user is a staff member in the give business.
+   *  `id_privilege_role` {?number} String identifiers for rs.privilege.role. See {@link WlClient.RsPrivilegeRoleSid}.
    *  `is_admin` {boolean} Whether this user is a super-administrator because he is a studio staff member.
+   *  `k_business_role` {?string} Key of the staff role that the business set for the user.
+   *  `text_business_role` {?string} Title of the staff role of the user in the business.
    */
   WlClient.prototype.wlStaffPrivilegePrivilegeList = function(params)
   {
@@ -7306,6 +7314,26 @@
   WlClient.prototype.wlPromotionIndexPromotionIndex = function(params)
   {
     return this.request('/Wl/Promotion/Index/PromotionIndex.json', params || {}, 'GET');
+  };
+
+  /**
+   * Returns the automatic commissions that the Purchase Option gives the staff members.
+   *
+   * The result has the same staff members and commissions that the page of the Purchase Option shows: the active
+   * staff members whose commission is for the online store. The caller must be a staff member of the business with
+   * the privilege to modify the commission rates of the products and the privilege to manage the Purchase Option
+   * (for a Daily Deal, the privilege of the Daily Deals). The list is empty when the business does not give automatic
+   * commissions for the products. Nothing is saved.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business.
+   * @param {string} params.k_promotion The key of the Purchase Option. The Purchase Option must belong to the business `k_business`.
+   * @returns {Promise<Object>} Response data.
+   *  `a_staff` {Object[]} The automatic commissions that the Purchase Option gives the staff members: o...
+   */
+  WlClient.prototype.wlPromotionStaffPromotionStaffList = function(params)
+  {
+    return this.request('/Wl/Promotion/Staff/PromotionStaffList.json', params || {}, 'GET');
   };
 
   /**
@@ -11610,19 +11638,20 @@
   /**
    * Performs access checks and returns a list of users, depending on the search query.
    *
-   * When a search string is provided, returns clients whose name or email matches the query within the specified
-   * business. When the search string is empty, returns recently viewed clients. Each result includes the client's
-   * name, email, phone, member ID, and user key.
+   * When a search string is provided, returns clients whose name, email or phone matches the query within the
+   * specified business. Only active clients are found, unless {@link WlClient#wlLoginSearchStaffAppList} is `true`: then
+   * deactivated clients are found too. When the search string is empty, returns recently viewed clients. Each
+   * result includes the client's name, email, phone, member ID, user key, and whether the client is active.
    * 
-   * At a business with Dynamic ID the live dynamic barcode of a client is still matched first. While QUICK Auto
-   * Check-In of the current staff member is on, nothing else is matched, unless
+   * The search settings of the request are not saved in the session, so they do not change the client search of
    * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {boolean} params.is_auto_check_in_ignore `true` - the search ignores the setting of QUICK Auto Check-In of the current staff member, so at...
    * @param {boolean} params.is_franchisee_search_wide `true` - search among whole franchise; `false` - search in specified business only.
+   * @param {boolean} params.is_inactive `true` - deactivated clients of the business are found together with the active ones.
    * @param {string} params.k_business The business key number used internally by WellnessLiving.
-   * @param {string} params.text_search The search string. Clients can be matched by name or email.
+   * @param {string} params.text_search The search string. Clients can be matched by name, email or phone.
    * @returns {Promise<Object>} Response data.
    *  `a_list` {Object[]} A list of users matching the search string.
    *  `can_add` {boolean} If `true`, then this user can add other users via the Add Client page.
@@ -20551,6 +20580,22 @@
   });
 
   /**
+   * Contains a list of schemes of processing of on-hold periods.
+   *
+   * @enum {number}
+   */
+  WlClient.WlPromotionPayPromotionPayHoldSid = Object.freeze({
+    /** Mindbody scheme */
+    MINDBODY: 2,
+    /** WellnessLiving scheme (default) */
+    WL: 1,
+    /** WellnessLiving scheme in which payments that fall on a suspended day, are not skipped */
+    WL_STICK: 3,
+    /** Scheme in which payments continue on schedule with standard amount regardless of pauses */
+    WL_STRICT_SCHEDULE: 4,
+  });
+
+  /**
    * Purchase restrictions.
    *
    * @enum {number}
@@ -21400,22 +21445,6 @@
     VALID: 3,
     /** Token is valid but score is risky */
     VALID_BLOCK: 4,
-  });
-
-  /**
-   * Contains a list of schemes of processing of on-hold periods.
-   *
-   * @enum {number}
-   */
-  WlClient.WlPromotionPayPromotionPayHoldSid = Object.freeze({
-    /** Mindbody scheme */
-    MINDBODY: 2,
-    /** WellnessLiving scheme (default) */
-    WL: 1,
-    /** WellnessLiving scheme in which payments that fall on a suspended day, are not skipped */
-    WL_STICK: 3,
-    /** Scheme in which payments continue on schedule with standard amount regardless of pauses */
-    WL_STRICT_SCHEDULE: 4,
   });
 
   /**
@@ -23886,7 +23915,7 @@
     AMOUNT: 3,
     /** A boolean value */
     BOOL: 4,
-    /** A value that only says that it changed, for example a hash of an image or of a style sheet. The value is any text, */
+    /** A value that only says that it changed, for example a hash of an image or of a style sheet. The value is any text: */
     CHANGED: 9,
     /** A colour. The value is six hexadecimal digits with or without `#` before them, for example `#ff0000`, or */
     COLOR: 8,
@@ -23896,7 +23925,7 @@
     DATETIME: 6,
     /** A number. The value is a numeric string, for example `5` */
     NUMBER: 2,
-    /** One of the options of a choice. The value is the key of the option, lowercase Latin letters, digits and */
+    /** One of the options of a choice. The value is the identifier of the option, lowercase Latin letters, digits and */
     OPTION: 11,
     /** A percent from 0 to 100. The value is a numeric string, for example `55.5`, and the log shows it with `%` */
     PERCENT: 10,
