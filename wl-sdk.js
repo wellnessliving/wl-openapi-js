@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261204101337
+ * Spec version: 1.1.20261204103502
  * Build date:   2026-12-04
  * Endpoints:    715
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261204101337';
+  WlClient.SPEC_VERSION = '1.1.20261204103502';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (715 total)
@@ -3012,6 +3012,9 @@
 
   /**
    * Makes the address of the sign-in on `FusionAuth`.
+   *
+   * Signs the return URL, so that the sign-in page of `FusionAuth` accepts it, and gives the address of the page that
+   * starts the sign-in. The address is empty if the application must show its own sign-in form.
    *
    * @param {Object} [params] Request parameters.
    * @param {?string} [params.k_business] The key of the business whose sign-in form the application shows.
