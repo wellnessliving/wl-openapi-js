@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261204142337
+ * Spec version: 1.1.20261204162351
  * Build date:   2026-12-04
- * Endpoints:    792
+ * Endpoints:    796
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261204142337';
+  WlClient.SPEC_VERSION = '1.1.20261204162351';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (792 total)
+  // Generated API methods (796 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -3353,6 +3353,23 @@
   WlClient.prototype.corePassportChangePasswordChangePasswordBegin = function(params)
   {
     return this.request('/Core/Passport/ChangePassword/ChangePasswordBegin.json', params || {}, 'POST');
+  };
+
+  /**
+   * Makes the address of the sign-in on `FusionAuth`.
+   *
+   * Signs the return URL, so that the sign-in page of `FusionAuth` accepts it, and gives the address of the page that
+   * starts the sign-in. The address is empty if the application must show its own sign-in form.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {?string} [params.k_business] The key of the business whose sign-in form the application shows.
+   * @param {string} params.url_return The URL to which the user must return after the sign-in: the address of the view that has asked f...
+   * @returns {Promise<Object>} Response data.
+   *  `url_sign_in` {string} The address to which the browser must be redirected to sign in.
+   */
+  WlClient.prototype.corePassportFusionAuthSignInUrl = function(params)
+  {
+    return this.request('/Core/Passport/FusionAuth/SignInUrl.json', params || {}, 'GET');
   };
 
   /**
@@ -8119,7 +8136,8 @@
    * Replaces the add-ons for the appointment with the provided list, optionally updating the appointment duration.
    *
    * Removes all existing add-ons from the appointment and attaches the provided set in their place.
-   *  When add-ons with a duration are included, the appointment end time is recalculated accordingly.
+   *  When add-ons with a duration are included, the appointment end time is recalculated accordingly, and every staff
+   *  member of the appointment is busy for the new time.
    *  The operation runs inside a database transaction to ensure consistency.
    *
    * @param {Object} [params] Request parameters.
@@ -8146,8 +8164,10 @@
    *  `a_previous` {Object} Previous appointment data, or empty array if there are no appointments in the...
    *  `a_question` {Object[]} List of questions and answers:
    *  `a_repeat` {Object} Repeat settings for appointment reschedule.
+   *  `a_request_answer` {?Object} How the request of the appointment was answered and who answered it, or `null...
    *  `a_resource` {Object[]} List of assets used by this appointment. Each element contains:
    *  `a_shop_product_option` {Object[]} List of appointment add-ons. Every element has next keys:
+   *  `a_uid_staff_list` {string[]} Staff members who conduct this appointment: the main staff member first (the ...
    *  `dt_date_local` {string} Date/time of appointment in location timezone.
    *  `i_color_background` {number} Background color of the appointment on the schedule (RGB).
    *  `i_color_border` {number} Border color of the appointment on the schedule (RGB).
@@ -8160,8 +8180,6 @@
    *  `k_location` {string} Location key.
    *  `k_login_promotion` {?string} Purchased promotion which provides this appointment.
    *  `k_resource` {?string} Asset key.
-   *  `k_resource_type` {?string} Asset category key.
-   *  `k_service` {?string} Service key.
    *  `...` {*}
    */
   WlClient.prototype.wlAppointmentInfoInfo = function(params)
@@ -11500,9 +11518,13 @@
    * Requires the user to be signed in, fires a before-logout event allowing listeners to intercept or
    * handle the logout, then clears the current session. Throws an error if the user is authenticated
    * via SAML SSO, as API-based logout is not supported in that case.
+   * 
+   * A user who has signed in through `FusionAuth` is not signed out here when the client can redirect the window
+   * ({@link WlClient#corePassportLoginSignOutSignOut}): the sign-out is done by the controller, to which the address is returned.
    *
-   * @param {Object} [params] Request parameters.
+   * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
+   *  `url_sign_out` {string} The address to which the whole window must be redirected to sign the user out...
    */
   WlClient.prototype.corePassportLoginSignOutSignOut = function(params)
   {
@@ -13962,6 +13984,7 @@
    * @param {?Object} [params.a_repeat] Data of appointment repeat.
    * @param {Object[]} params.a_resource List of assets.
    * @param {string[]} params.a_uid List of user keys to book appointments.
+   * @param {string[]} params.a_uid_staff_list The staff members who conduct the appointment together, in their order, the main one first.
    * @param {number[]} params.a_week New weekdays for a weekly forward reschedule, constants of {@link WlClient.ADateWeekSid}.
    * @param {string} params.dl_edit_from First local date of the bounded reschedule range, in MySQL format.
    * @param {string} params.dl_edit_to Last local date of the bounded reschedule range, in MySQL format.
@@ -14443,6 +14466,160 @@
   };
 
   /**
+   * Retrieves a list with all calendar days in specified period with available and unavailable appointment booking schedule.
+   *
+   * Returns each day in the requested month marked as available or unavailable for booking the given
+   *  service at the given location. Availability is determined by the business schedule, holidays,
+   *  and staff availability for the selected date range.
+   * 
+   * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
+   *  own confirmed bookings of the same service are excluded.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
+   * @param {string[]} params.a_uid List of user keys to book appointments.
+   * @param {string[]} params.a_uid_staff_list The staff members who conduct the appointment together, in their order, the main one first.
+   * @param {string} params.dt_date The date to show the available appointment booking schedule.
+   * @param {number} params.i_duration The duration of the asset booking or custom appointment duration in minutes. Zero in case of serv...
+   * @param {number} params.i_index An index of the selected asset. `0` for booking of service or if asset is not on layout.
+   * @param {number} params.id_gender_staff The ID of the staff member's gender. See {@link WlClient.AGenderSid}.
+   * @param {boolean} params.is_back_to_back Determines whether multiple appointments are booked in back-to-back mode.
+   * @param {boolean} params.is_month_view If calendar should be displayed in month view mode.
+   * @param {boolean} params.is_same_time `true` if the services of {@link WlClient#wlAppointmentBookScheduleDayTime} are booked at one tim...
+   * @param {boolean} params.is_staff `true` if the request is made by staff member; in this case booking policy restrictions are ignored.
+   * @param {boolean} params.is_staff_same `true` if one staff member provides every service of {@link WlClient#wlAppointmentBookScheduleDay...
+   * @param {boolean} params.is_tab_all `true` - search in all tabs.
+   * @param {boolean} params.is_unavailable `true` - return service categories that have no staff members able to conduct them.
+   * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
+   * @param {string} params.json_service_addon Keys of the selected add-ons of the appointment, in JSON.
+   * @param {?string} [params.k_class_tab] Current booking tab.
+   * @param {string} params.k_location Location to show available appointment booking schedule.
+   * @param {string} params.k_resource The resource key to show which days are available for booking.
+   * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
+   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key of the service bundle. ...
+   * @param {?string} [params.k_timezone] Key of timezone.
+   * @param {string} params.s_appointment The staff key to show what days are available for booking.
+   * @param {string} params.s_product A list of service add-ons keys(encoded as JSON string).
+   * @param {string} params.uid The user key.
+   * @param {string} params.uid_staff The staff user key used for showing the available appointment booking schedule.
+   * @returns {Promise<Object>} Response data.
+   *  `a_date` {Object[]} A list with all calendar days in the specified month with
+   *  `a_time` {Object} An array with a schedule of available appointment booking times.
+   *  `a_timezone_data` {Object} Information about timezone.
+   *  `a_week_name` {Object} Array with short week day's names (2 letters, i.e. 'Fr') for calendar month v...
+   *  `can_backwards` {boolean} Whether previous calendar period can be shown (start of shown period later th...
+   *  `dt_date` {string} The date to show the available appointment booking schedule.
+   *  `i_capacity` {?number} Maximum number of clients that can simultaneously book this service.
+   *  `i_capacity_waitlist` {?number} Maximum number of clients that can be placed on the waitlist for this service.
+   *  `i_week_end` {number} A class for the days of the week. See {@link WlClient.ADateWeekSid}.
+   *  `i_week_start` {number} A class for the days of the week. See {@link WlClient.ADateWeekSid}.
+   *  `is_waitlist` {boolean} Whether list of available times contains slots with only waitlist booking ava...
+   *  `k_location` {string} Location to show available appointment booking schedule.
+   */
+  WlClient.prototype.wlAppointmentBookScheduleCalendar79 = function(params)
+  {
+    return this.request('/Wl/Appointment/Book/Schedule/Calendar79.json', params || {}, 'GET');
+  };
+
+  /**
+   * Retrieves a list of available appointment booking schedule.
+   *
+   * Returns available time slots for the specified service, location, staff member, and date range.
+   *  Each slot includes the start time, duration, available capacity, and staff information. Supports
+   *  both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
+   * 
+   * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
+   *  own confirmed bookings of the same service are excluded.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
+   * @param {string[]} params.a_uid List of user keys to book appointments.
+   * @param {string[]} params.a_uid_staff_list The staff members who conduct the appointment together, in their order, the main one first.
+   * @param {string} params.dt_date The date to show the available appointment booking schedule.
+   * @param {number} params.i_duration The duration of the asset booking or custom appointment duration in minutes. Zero in case of serv...
+   * @param {number} params.i_index An index of the selected asset. `0` for booking of service or if asset is not on layout.
+   * @param {number} params.id_gender_staff The ID of the staff member's gender. See {@link WlClient.AGenderSid}.
+   * @param {boolean} params.is_back_to_back Determines whether multiple appointments are booked in back-to-back mode.
+   * @param {boolean} params.is_same_time `true` if the services of {@link WlClient#wlAppointmentBookScheduleDayTime} are booked at one tim...
+   * @param {boolean} params.is_staff `true` if the request is made by staff member; in this case booking policy restrictions are ignored.
+   * @param {boolean} params.is_staff_same `true` if one staff member provides every service of {@link WlClient#wlAppointmentBookScheduleDay...
+   * @param {boolean} params.is_tab_all `true` - search in all tabs.
+   * @param {boolean} params.is_unavailable `true` - return service categories that have no staff members able to conduct them.
+   * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
+   * @param {string} params.json_service_addon Keys of the selected add-ons of the appointment, in JSON.
+   * @param {?string} [params.k_class_tab] Current booking tab.
+   * @param {string} params.k_location Location to show available appointment booking schedule.
+   * @param {string} params.k_resource The resource key to show which days are available for booking.
+   * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
+   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key of the service bundle. ...
+   * @param {?string} [params.k_timezone] Key of timezone.
+   * @param {string} params.s_appointment The staff key to show what days are available for booking.
+   * @param {string} params.s_product A list of service add-ons keys(encoded as JSON string).
+   * @param {string} params.uid The user key.
+   * @param {string} params.uid_staff The staff user key used for showing the available appointment booking schedule.
+   * @returns {Promise<Object>} Response data.
+   *  `a_time` {Object} An array with a schedule of available appointment booking times.
+   *  `dt_date` {string} The date to show the available appointment booking schedule.
+   *  `i_capacity` {?number} Maximum number of clients that can simultaneously book this service.
+   *  `i_capacity_waitlist` {?number} Maximum number of clients that can be placed on the waitlist for this service.
+   *  `is_waitlist` {boolean} Whether list of available times contains slots with only waitlist booking ava...
+   *  `k_location` {string} Location to show available appointment booking schedule.
+   */
+  WlClient.prototype.wlAppointmentBookScheduleDayTime79 = function(params)
+  {
+    return this.request('/Wl/Appointment/Book/Schedule/DayTime79.json', params || {}, 'GET');
+  };
+
+  /**
+   * Finds and returns the next available date for appointment booking starting from the given date.
+   *
+   * Searches forward from the specified start date until it finds a day with at least one available
+   *  time slot for the given service, location, and optional staff member. Returns the first available
+   *  date so the client side can pre-select it in the booking calendar. This request may take longer
+   *  than usual on production and uses an extended execution time limit.
+   * 
+   * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
+   * ...
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
+   * @param {string[]} params.a_uid List of user keys to book appointments.
+   * @param {string[]} params.a_uid_staff_list The staff members who conduct the appointment together, in their order, the main one first.
+   * @param {string} params.dt_date Start date to search next available date in MySQL format. If empty, the search will start from th...
+   * @param {number} params.i_duration The duration of the asset booking or custom appointment duration in minutes. Zero in case of serv...
+   * @param {number} params.i_index An index of the selected asset. `0` for booking of service or if asset is not on layout.
+   * @param {number} params.id_gender_staff The ID of the staff member's gender. See {@link WlClient.AGenderSid}.
+   * @param {boolean} params.is_back_to_back Determines whether multiple appointments are booked in back-to-back mode.
+   * @param {boolean} params.is_same_time `true` if the services of {@link WlClient#wlAppointmentBookScheduleDayTime} are booked at one tim...
+   * @param {boolean} params.is_staff `true` if the request is made by staff member; in this case booking policy restrictions are ignored.
+   * @param {boolean} params.is_staff_same `true` if one staff member provides every service of {@link WlClient#wlAppointmentBookScheduleDay...
+   * @param {boolean} params.is_tab_all `true` - search in all tabs.
+   * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
+   * @param {string} params.json_service_addon Keys of the selected add-ons of the appointment, in JSON.
+   * @param {?string} [params.k_class_tab] Current booking tab.
+   * @param {string} params.k_location Location to show available appointment booking schedule.
+   * @param {string} params.k_resource The resource key to show which days are available for booking.
+   * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
+   * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key of the service bundle. ...
+   * @param {?string} [params.k_timezone] Key of timezone.
+   * @param {string} params.s_appointment The staff key to show what days are available for booking.
+   * @param {string} params.s_product A list of service add-ons keys(encoded as JSON string).
+   * @param {string} params.uid The user key.
+   * @param {string} params.uid_staff The staff user key used for showing the available appointment booking schedule.
+   * @returns {Promise<Object>} Response data.
+   *  `dt_date` {string} Start date to search next available date in MySQL format. If empty, the searc...
+   *  `dt_next` {string} Next available date in MySQL format.
+   *  `i_capacity` {?number} Maximum number of clients that can simultaneously book this service.
+   *  `i_capacity_waitlist` {?number} Maximum number of clients that can be placed on the waitlist for this service.
+   *  `is_waitlist` {boolean} Whether list of available times contains slots with only waitlist booking ava...
+   *  `k_location` {string} Location to show available appointment booking schedule.
+   */
+  WlClient.prototype.wlAppointmentBookScheduleNextAvailableDay79 = function(params)
+  {
+    return this.request('/Wl/Appointment/Book/Schedule/NextAvailableDay79.json', params || {}, 'GET');
+  };
+
+  /**
    * Retrieves a list of information about locations on the appointment booking page.
    *
    * Validates the business, class tab, and specified user, then loads the business locations
@@ -14806,7 +14983,7 @@
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.uid The user key.
    * @returns {Promise<Object>} Response data.
-   *  `a_appointment` {Object[]} The booked appointments. Every element has the key:
+   *  `a_appointment` {Object[]} The booked appointments. Every element has the keys:
    *  `a_login_activity_visit` {string[]} The activity IDs of bookings that have been made.
    *  `a_visit` {string[]} The visit IDs.
    *  `a_visit_provider` {string[][]} Keys of booked visits.
@@ -14997,6 +15174,7 @@
    *  `can_book_unavailable_staff` {boolean} Can staff booked unavailable staff.
    *  `has_gender` {boolean} Determines whether to select the staff member's gender for the appointment.
    *  `has_staff` {boolean} Determines whether to select staff member(s) for the appointment.
+   *  `i_staff_appointment` {number} The number of the staff members who conduct one appointment of the service to...
    *  `is_gender_different` {boolean} Determines if the staff list has male and female members.
    */
   WlClient.prototype.wlAppointmentBookStaffStaffList78 = function(params)
@@ -17035,8 +17213,9 @@
    * Returns the payment settings of the store of a business.
    *
    * Returns the accepted standard payment methods, the accepted card types, the settings of the tips with the preset
-   * tip percentages, the surcharges of credit card and ACH payments, and the sales taxes with their locations. A
-   * business that has not chosen its payment methods gets the default ones.
+   * tip percentages, the surcharges of credit card and ACH payments, the sales taxes with their locations, the kinds
+   * of items the taxes apply to, and the name of the currency. A business that has not chosen its payment methods
+   * gets the default ones.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Key of the business.
@@ -17049,12 +17228,16 @@
    *  `id_commission_type_ach` {number} String identifiers for tax type. See {@link WlClient.RsCommissionTypeSid}.
    *  `is_apply_surcharge` {?boolean} Whether a surcharge is added to credit card payments.
    *  `is_apply_surcharge_ach` {?boolean} Whether a surcharge is added to ACH payments.
+   *  `is_tax_product` {?boolean} Whether the sales taxes apply to products by default.
+   *  `is_tax_promotion` {?boolean} Whether the sales taxes apply to purchase options by default.
+   *  `is_tax_visit` {?boolean} Whether the sales taxes apply to services by default.
    *  `is_tip` {?boolean} Whether the business accepts tips at checkout.
    *  `is_tip_no` {?boolean} Whether the "No tip" option is offered at checkout.
    *  `is_tip_predefine` {?boolean} Whether the preset tip percentages ({@link WlClient#wlBusinessConfigEditStore...
    *  `is_tip_sign` {?boolean} Whether the client must sign after selecting a tip.
    *  `m_surcharge` {?string} The surcharge of credit card payments: the amount for the type {@link WlClien...
    *  `m_surcharge_ach` {?string} The surcharge of ACH payments: the amount for the type {@link WlClient.RsComm...
+   *  `text_currency` {string} The name of the currency of the business, for example `Canadian dollars`.
    */
   WlClient.prototype.wlBusinessConfigEditStoreSettingStoreSettingGet = function(params)
   {
@@ -17079,12 +17262,16 @@
    *  `id_commission_type_ach` {number} String identifiers for tax type. See {@link WlClient.RsCommissionTypeSid}.
    *  `is_apply_surcharge` {?boolean} Whether a surcharge is added to credit card payments.
    *  `is_apply_surcharge_ach` {?boolean} Whether a surcharge is added to ACH payments.
+   *  `is_tax_product` {?boolean} Whether the sales taxes apply to products by default.
+   *  `is_tax_promotion` {?boolean} Whether the sales taxes apply to purchase options by default.
+   *  `is_tax_visit` {?boolean} Whether the sales taxes apply to services by default.
    *  `is_tip` {?boolean} Whether the business accepts tips at checkout.
    *  `is_tip_no` {?boolean} Whether the "No tip" option is offered at checkout.
    *  `is_tip_predefine` {?boolean} Whether the preset tip percentages ({@link WlClient#wlBusinessConfigEditStore...
    *  `is_tip_sign` {?boolean} Whether the client must sign after selecting a tip.
    *  `m_surcharge` {?string} The surcharge of credit card payments: the amount for the type {@link WlClien...
    *  `m_surcharge_ach` {?string} The surcharge of ACH payments: the amount for the type {@link WlClient.RsComm...
+   *  `text_currency` {string} The name of the currency of the business, for example `Canadian dollars`.
    */
   WlClient.prototype.wlBusinessConfigEditStoreSettingStoreSettingPost = function(params)
   {
@@ -17503,7 +17690,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (275 total)
+  // Enum constants (276 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -23552,6 +23739,24 @@
     PHONE_CALL: 3,
     /** Virtual Zoom service integration */
     ZOOM: 1,
+  });
+
+  /**
+   * States of the requests for appointments.
+   *
+   * @enum {number}
+   */
+  WlClient.RsAppointmentRequestSid = Object.freeze({
+    /** Request is approved */
+    APPROVE: 1,
+    /** Request is cancelled */
+    CANCEL: 5,
+    /** Request is denied */
+    DENY: 2,
+    /** Not requested */
+    NONE: 4,
+    /** Wait for approve or deny */
+    WAIT: 3,
   });
 
   /**

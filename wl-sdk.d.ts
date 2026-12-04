@@ -5267,6 +5267,19 @@ export declare enum WlVirtualVirtualProviderSid {
     /** Virtual Zoom service integration */
     ZOOM = 1
 }
+/** States of the requests for appointments. */
+export declare enum RsAppointmentRequestSid {
+    /** Request is approved */
+    APPROVE = 1,
+    /** Request is cancelled */
+    CANCEL = 5,
+    /** Request is denied */
+    DENY = 2,
+    /** Not requested */
+    NONE = 4,
+    /** Wait for approve or deny */
+    WAIT = 3
+}
 /** The possible payment types an appointment can have. */
 export declare enum RsAppointmentPaySid {
     /** A deposit was paid */
@@ -11553,6 +11566,16 @@ export type CorePassportChangePasswordChangePasswordBeginParams = Record<string,
 export interface CorePassportChangePasswordChangePasswordBeginResponse {
     /** The error code. This will be an empty string if the email has been sent successfully. */
     text_error: string;
+}
+export interface CorePassportFusionAuthSignInUrlParams {
+    /** The URL to which the user must return after the sign-in: the address of the view that has asked f... */
+    url_return: string;
+    /** The key of the business whose sign-in form the application shows. */
+    k_business?: string | null;
+}
+export interface CorePassportFusionAuthSignInUrlResponse {
+    /** The address to which the browser must be redirected to sign in. */
+    url_sign_in: string;
 }
 export interface CoreDriveImageUploadImageUploadTemporaryParams {
     /** The key of the image within {@link CoreDriveImageUploadNamespace#imageUploadTemporary}. */
@@ -21811,6 +21834,15 @@ export interface WlAppointmentInfoInfoResponse {
         /** Current appointment local start time in MySQL time format (`HH:MM:SS`). */
         s_time: string;
     };
+    /** How the request of the appointment was answered and who answered it, or `null` if the appointment... */
+    a_request_answer: {
+        /** States of the requests for appointments. @see RsAppointmentRequestSid */
+        id_request_status: RsAppointmentRequestSid;
+        /** Full name of the user who answered, `null` if the answer came without a user. */
+        text_name: string | null;
+        /** Key of the user who answered, a staff member of the appointment as a rule, `null` if the answer came */
+        uid_answer: string | null;
+    } | null;
     /** List of assets used by this appointment. Each element contains: */
     a_resource: Array<{
         /** Background color of the asset as an integer (RGB). */
@@ -21848,6 +21880,8 @@ export interface WlAppointmentInfoInfoResponse {
         /** Price that it adds to an appointment. */
         m_amount: string;
     }>;
+    /** Staff members who conduct this appointment: the main staff member first (the one of `uid_staff`),... */
+    a_uid_staff_list: Array<string>;
     /** Date/time of appointment in location timezone. */
     dt_date_local: string;
     /** Background color of the appointment on the schedule (RGB). */
@@ -26229,7 +26263,10 @@ export interface CorePassportLoginRegisterRegisterConfirmResponse {
     uid: string;
 }
 export type CorePassportLoginSignOutSignOutParams = Record<string, unknown>;
-export type CorePassportLoginSignOutSignOutResponse = Record<string, unknown>;
+export interface CorePassportLoginSignOutSignOutResponse {
+    /** The address to which the whole window must be redirected to sign the user out of the site and of ... */
+    url_sign_out: string;
+}
 export interface CorePassportUserEmailEmailExistParams {
     /** The email address. */
     text_email: string;
@@ -27022,6 +27059,8 @@ export interface WlProfileAttendanceSchedulePaymentMultipleGetResponse {
                 /** Promotion title with number of remaining sessions. */
                 text_title_remain: string;
             };
+            /** The staff members of the appointment, the main one first, for the tip rows of a shared appointment */
+            a_uid_staff_list: Array<string>;
             /** `true` if appointment has unpaid add-ons, otherwise `false`. */
             has_unpaid_addon: boolean;
             /** `true` if the appointment is not free and not paid, otherwise `false`. */
@@ -27068,6 +27107,13 @@ export interface WlProfileAttendanceSchedulePaymentMultiplePostParams {
     a_visit_pay: Array<{
         /** Selected for payment products options keys. */
         a_shop_product_option: Array<string>;
+        /** Shares of the tip of a shared appointment, one for each staff member of */
+        a_tip_share?: {
+            /** Amount of the share. */
+            m_amount: string;
+            /** User key of the staff member of the share: a staff member of the appointment or an active staff m... */
+            uid_staff: string;
+        };
         /** The visit key. */
         k_visit: string;
         /** Selected pay option to apply. The key has structure {@link WlVisitPayNamespace#payChangeGet}, plu... */
@@ -30671,6 +30717,8 @@ export interface WlAppointmentBookConflictConflict78Params {
     }>;
     /** List of user keys to book appointments. */
     a_uid: Array<string>;
+    /** The staff members who conduct the appointment together, in their order, the main one first. */
+    a_uid_staff_list: Array<string>;
     /** New weekdays for a weekly forward reschedule, constants of {@link ADateWeekSid}. */
     a_week: Array<ADateWeekSid>;
     /** First local date of the bounded reschedule range, in MySQL format. */
@@ -31584,6 +31632,302 @@ export interface WlAppointmentBookScheduleNextAvailableDay78Params {
     k_timezone?: string | null;
 }
 export interface WlAppointmentBookScheduleNextAvailableDay78Response {
+    /** Start date to search next available date in MySQL format. If empty, the search will start from th... */
+    dt_date: string;
+    /** Next available date in MySQL format. */
+    dt_next: string;
+    /** Maximum number of clients that can simultaneously book this service. */
+    i_capacity: number | null;
+    /** Maximum number of clients that can be placed on the waitlist for this service. */
+    i_capacity_waitlist: number | null;
+    /** Whether list of available times contains slots with only waitlist booking available. */
+    is_waitlist: boolean;
+    /** Location to show available appointment booking schedule. */
+    k_location: string;
+}
+export interface WlAppointmentBookScheduleCalendar79Params {
+    /** The list of staff members to limit the availability to. Empty means no limit. */
+    a_staff: Array<string>;
+    /** List of user keys to book appointments. */
+    a_uid: Array<string>;
+    /** The staff members who conduct the appointment together, in their order, the main one first. */
+    a_uid_staff_list: Array<string>;
+    /** The date to show the available appointment booking schedule. */
+    dt_date: string;
+    /** The duration of the asset booking or custom appointment duration in minutes. Zero in case of serv... */
+    i_duration: number;
+    /** An index of the selected asset. `0` for booking of service or if asset is not on layout. */
+    i_index: number;
+    /** The ID of the staff member's gender. @see AGenderSid */
+    id_gender_staff: AGenderSid;
+    /** Determines whether multiple appointments are booked in back-to-back mode. */
+    is_back_to_back: boolean;
+    /** If calendar should be displayed in month view mode. */
+    is_month_view: boolean;
+    /** `true` if the services of {@link WlAppointmentBookScheduleNamespace#dayTime} are booked at one ti... */
+    is_same_time: boolean;
+    /** `true` if the request is made by staff member; in this case booking policy restrictions are ignored. */
+    is_staff: boolean;
+    /** `true` if one staff member provides every service of {@link WlAppointmentBookScheduleNamespace#da... */
+    is_staff_same: boolean;
+    /** `true` - search in all tabs. */
+    is_tab_all: boolean;
+    /** `true` - return service categories that have no staff members able to conduct them. */
+    is_unavailable: boolean;
+    /** If `true`, the client is a walk-in. Otherwise, this will be `false`. */
+    is_walk_in: boolean;
+    /** Keys of the selected add-ons of the appointment, in JSON. */
+    json_service_addon: string;
+    /** Location to show available appointment booking schedule. */
+    k_location: string;
+    /** The resource key to show which days are available for booking. */
+    k_resource: string;
+    /** The service key used for showing the available appointment booking schedule. */
+    k_service: string;
+    /** The service bundle whose services are booked by this request. Primary key of the service bundle. ... */
+    k_service_bundle: string;
+    /** The staff key to show what days are available for booking. */
+    s_appointment: string;
+    /** A list of service add-ons keys(encoded as JSON string). */
+    s_product: string;
+    /** The user key. */
+    uid: string;
+    /** The staff user key used for showing the available appointment booking schedule. */
+    uid_staff: string;
+    /** Current booking tab. */
+    k_class_tab?: string | null;
+    /** Key of timezone. */
+    k_timezone?: string | null;
+}
+export interface WlAppointmentBookScheduleCalendar79Response {
+    /** A list with all calendar days in the specified month with */
+    a_date: Array<{
+        /** Date item of the calendar. */
+        dt_date: string;
+        /** Number of day in week. */
+        i_week: number;
+        /** Whether booking is available for this day. */
+        is_available: boolean;
+        /** Whether date is current. */
+        is_current: boolean;
+        /** Whether date is out of current month or it's business/location closed date. */
+        is_out: boolean;
+        /** Whether booking for this day available only in wait list. */
+        is_waitlist_only: boolean;
+        /** Whether date is last day of the week. */
+        is_week_end: boolean;
+        /** Whether date is first day of the week. */
+        is_week_start: boolean;
+        /** String representation of day number with leading zeroes. */
+        s_day: string;
+        /** String representation of week day (one letter, i.e. "F"). */
+        s_week: string;
+    }>;
+    /** An array with a schedule of available appointment booking times. */
+    a_time: {
+        /** Date of the calendar. */
+        dt_date: string;
+        /** Same moment as `dt_date`, converted to real UTC date and time, in MySQL format. */
+        dtu_date: string;
+        /** The count of clients that have already booked this appointment. */
+        i_count: number;
+        /** Integer representation of appointment schedule time. */
+        i_time: number;
+        /** The count of clients on the waiting list for this appointment. */
+        i_wait: number;
+        /** Whether the appointment can be booked only in a wait list. */
+        is_waitlist: boolean;
+        /** **DEPRECATED** If this time is already occupied by any client and staff member */
+        k_staff: string;
+        /** If this time is already occupied by any client and staff member (but service capacity is not exha... */
+        uid_staff: string;
+        /** String representation of appointment schedule time. */
+        s_title: string;
+        /** User key of the staff member the system would assign for this time if the client booked with any ... */
+        uid_staff_suggest: string;
+    };
+    /** Information about timezone. */
+    a_timezone_data: {
+        /** `null` if business settings doesn't allow client to adjust timezone, otherwise list of timezones: */
+        a_timezone: {
+            /** Timezone order. */
+            i_order: number;
+            /** Timezone shift from UTC in hours. */
+            i_shift: number;
+            /** `true` for selected timezone - from {@link WlAppointmentBookScheduleNamespace#calendar} param or ... */
+            is_select: boolean;
+            /** Timezone key. */
+            k_timezone: string;
+            /** Timezone name. */
+            s_title: string;
+            /** Timezone abbreviation. */
+            text_abbr: string;
+        } | null;
+        /** `null` if business settings doesn't allow client to adjust timezone, otherwise timezone input name. */
+        name: string | null;
+    };
+    /** Array with short week day's names (2 letters, i.e. 'Fr') for calendar month view. Week days order... */
+    a_week_name: {
+        /** Week day, one of the {@link ADateWeekSid} constants. */
+        i_day: number;
+        /** Short week day's name (2 letters, i.e. 'Fr'). */
+        html_week_day: string;
+    };
+    /** Whether previous calendar period can be shown (start of shown period later than current date). */
+    can_backwards: boolean;
+    /** The date to show the available appointment booking schedule. */
+    dt_date: string;
+    /** Maximum number of clients that can simultaneously book this service. */
+    i_capacity: number | null;
+    /** Maximum number of clients that can be placed on the waitlist for this service. */
+    i_capacity_waitlist: number | null;
+    /** A class for the days of the week. @see ADateWeekSid */
+    i_week_end: ADateWeekSid;
+    /** A class for the days of the week. @see ADateWeekSid */
+    i_week_start: ADateWeekSid;
+    /** Whether list of available times contains slots with only waitlist booking available. */
+    is_waitlist: boolean;
+    /** Location to show available appointment booking schedule. */
+    k_location: string;
+}
+export interface WlAppointmentBookScheduleDayTime79Params {
+    /** The list of staff members to limit the availability to. Empty means no limit. */
+    a_staff: Array<string>;
+    /** List of user keys to book appointments. */
+    a_uid: Array<string>;
+    /** The staff members who conduct the appointment together, in their order, the main one first. */
+    a_uid_staff_list: Array<string>;
+    /** The date to show the available appointment booking schedule. */
+    dt_date: string;
+    /** The duration of the asset booking or custom appointment duration in minutes. Zero in case of serv... */
+    i_duration: number;
+    /** An index of the selected asset. `0` for booking of service or if asset is not on layout. */
+    i_index: number;
+    /** The ID of the staff member's gender. @see AGenderSid */
+    id_gender_staff: AGenderSid;
+    /** Determines whether multiple appointments are booked in back-to-back mode. */
+    is_back_to_back: boolean;
+    /** `true` if the services of {@link WlAppointmentBookScheduleNamespace#dayTime} are booked at one ti... */
+    is_same_time: boolean;
+    /** `true` if the request is made by staff member; in this case booking policy restrictions are ignored. */
+    is_staff: boolean;
+    /** `true` if one staff member provides every service of {@link WlAppointmentBookScheduleNamespace#da... */
+    is_staff_same: boolean;
+    /** `true` - search in all tabs. */
+    is_tab_all: boolean;
+    /** `true` - return service categories that have no staff members able to conduct them. */
+    is_unavailable: boolean;
+    /** If `true`, the client is a walk-in. Otherwise, this will be `false`. */
+    is_walk_in: boolean;
+    /** Keys of the selected add-ons of the appointment, in JSON. */
+    json_service_addon: string;
+    /** Location to show available appointment booking schedule. */
+    k_location: string;
+    /** The resource key to show which days are available for booking. */
+    k_resource: string;
+    /** The service key used for showing the available appointment booking schedule. */
+    k_service: string;
+    /** The service bundle whose services are booked by this request. Primary key of the service bundle. ... */
+    k_service_bundle: string;
+    /** The staff key to show what days are available for booking. */
+    s_appointment: string;
+    /** A list of service add-ons keys(encoded as JSON string). */
+    s_product: string;
+    /** The user key. */
+    uid: string;
+    /** The staff user key used for showing the available appointment booking schedule. */
+    uid_staff: string;
+    /** Current booking tab. */
+    k_class_tab?: string | null;
+    /** Key of timezone. */
+    k_timezone?: string | null;
+}
+export interface WlAppointmentBookScheduleDayTime79Response {
+    /** An array with a schedule of available appointment booking times. */
+    a_time: {
+        /** Date of the calendar. */
+        dt_date: string;
+        /** Same moment as `dt_date`, converted to real UTC date and time, in MySQL format. */
+        dtu_date: string;
+        /** The count of clients that have already booked this appointment. */
+        i_count: number;
+        /** Integer representation of appointment schedule time. */
+        i_time: number;
+        /** The count of clients on the waiting list for this appointment. */
+        i_wait: number;
+        /** Whether the appointment can be booked only in a wait list. */
+        is_waitlist: boolean;
+        /** **DEPRECATED** If this time is already occupied by any client and staff member */
+        k_staff: string;
+        /** If this time is already occupied by any client and staff member (but service capacity is not exha... */
+        uid_staff: string;
+        /** String representation of appointment schedule time. */
+        s_title: string;
+        /** User key of the staff member the system would assign for this time if the client booked with any ... */
+        uid_staff_suggest: string;
+    };
+    /** The date to show the available appointment booking schedule. */
+    dt_date: string;
+    /** Maximum number of clients that can simultaneously book this service. */
+    i_capacity: number | null;
+    /** Maximum number of clients that can be placed on the waitlist for this service. */
+    i_capacity_waitlist: number | null;
+    /** Whether list of available times contains slots with only waitlist booking available. */
+    is_waitlist: boolean;
+    /** Location to show available appointment booking schedule. */
+    k_location: string;
+}
+export interface WlAppointmentBookScheduleNextAvailableDay79Params {
+    /** The list of staff members to limit the availability to. Empty means no limit. */
+    a_staff: Array<string>;
+    /** List of user keys to book appointments. */
+    a_uid: Array<string>;
+    /** The staff members who conduct the appointment together, in their order, the main one first. */
+    a_uid_staff_list: Array<string>;
+    /** Start date to search next available date in MySQL format. If empty, the search will start from th... */
+    dt_date: string;
+    /** The duration of the asset booking or custom appointment duration in minutes. Zero in case of serv... */
+    i_duration: number;
+    /** An index of the selected asset. `0` for booking of service or if asset is not on layout. */
+    i_index: number;
+    /** The ID of the staff member's gender. @see AGenderSid */
+    id_gender_staff: AGenderSid;
+    /** Determines whether multiple appointments are booked in back-to-back mode. */
+    is_back_to_back: boolean;
+    /** `true` if the services of {@link WlAppointmentBookScheduleNamespace#dayTime} are booked at one ti... */
+    is_same_time: boolean;
+    /** `true` if the request is made by staff member; in this case booking policy restrictions are ignored. */
+    is_staff: boolean;
+    /** `true` if one staff member provides every service of {@link WlAppointmentBookScheduleNamespace#da... */
+    is_staff_same: boolean;
+    /** `true` - search in all tabs. */
+    is_tab_all: boolean;
+    /** If `true`, the client is a walk-in. Otherwise, this will be `false`. */
+    is_walk_in: boolean;
+    /** Keys of the selected add-ons of the appointment, in JSON. */
+    json_service_addon: string;
+    /** Location to show available appointment booking schedule. */
+    k_location: string;
+    /** The resource key to show which days are available for booking. */
+    k_resource: string;
+    /** The service key used for showing the available appointment booking schedule. */
+    k_service: string;
+    /** The service bundle whose services are booked by this request. Primary key of the service bundle. ... */
+    k_service_bundle: string;
+    /** The staff key to show what days are available for booking. */
+    s_appointment: string;
+    /** A list of service add-ons keys(encoded as JSON string). */
+    s_product: string;
+    /** The user key. */
+    uid: string;
+    /** The staff user key used for showing the available appointment booking schedule. */
+    uid_staff: string;
+    /** Current booking tab. */
+    k_class_tab?: string | null;
+    /** Key of timezone. */
+    k_timezone?: string | null;
+}
+export interface WlAppointmentBookScheduleNextAvailableDay79Response {
     /** Start date to search next available date in MySQL format. If empty, the search will start from th... */
     dt_date: string;
     /** Next available date in MySQL format. */
@@ -33004,10 +33348,24 @@ export interface WlAppointmentBookFinishFinishMultipleParams {
     uid: string;
 }
 export interface WlAppointmentBookFinishFinishMultipleResponse {
-    /** The booked appointments. Every element has the key: */
+    /** The booked appointments. Every element has the keys: */
     a_appointment: Array<{
+        /** The staff members who conduct the appointment, in their order, the main one first. Every element ... */
+        a_uid_staff_list: Array<string>;
+        /** The date and time of the visit of the appointment, in MySQL format in UTC. */
+        dt_date: string;
         /** The appointment key. */
         k_appointment: string;
+        /** The recurring series of the appointment. */
+        k_appointment_repeat: string | null;
+        /** The location of the appointment. */
+        k_location: string;
+        /** The appointment type, or `null` for an asset booking. */
+        k_service: string | null;
+        /** The visit of the client. */
+        k_visit: string;
+        /** The client of the visit. */
+        uid: string;
     }>;
     /** The activity IDs of bookings that have been made. */
     a_login_activity_visit: Array<string>;
@@ -33329,6 +33687,8 @@ export interface WlAppointmentBookStaffStaffList78Response {
     has_gender: boolean;
     /** Determines whether to select staff member(s) for the appointment. */
     has_staff: boolean;
+    /** The number of the staff members who conduct one appointment of the service together. */
+    i_staff_appointment: number;
     /** Determines if the staff list has male and female members. */
     is_gender_different: boolean;
 }
@@ -36493,6 +36853,12 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
     is_apply_surcharge: boolean | null;
     /** Whether a surcharge is added to ACH payments. */
     is_apply_surcharge_ach: boolean | null;
+    /** Whether the sales taxes apply to products by default. */
+    is_tax_product: boolean | null;
+    /** Whether the sales taxes apply to purchase options by default. */
+    is_tax_promotion: boolean | null;
+    /** Whether the sales taxes apply to services by default. */
+    is_tax_visit: boolean | null;
     /** Whether the business accepts tips at checkout. */
     is_tip: boolean | null;
     /** Whether the "No tip" option is offered at checkout. */
@@ -36505,6 +36871,8 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
     m_surcharge: string | null;
     /** The surcharge of ACH payments: the amount for the type {@link RsCommissionTypeSid}, or the percen... */
     m_surcharge_ach: string | null;
+    /** The name of the currency of the business, for example `Canadian dollars`. */
+    text_currency: string;
 }
 export interface WlBusinessConfigEditStoreSettingStoreSettingPostParams {
     /** Key of the business. */
@@ -36540,6 +36908,12 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
     is_apply_surcharge: boolean | null;
     /** Whether a surcharge is added to ACH payments. */
     is_apply_surcharge_ach: boolean | null;
+    /** Whether the sales taxes apply to products by default. */
+    is_tax_product: boolean | null;
+    /** Whether the sales taxes apply to purchase options by default. */
+    is_tax_promotion: boolean | null;
+    /** Whether the sales taxes apply to services by default. */
+    is_tax_visit: boolean | null;
     /** Whether the business accepts tips at checkout. */
     is_tip: boolean | null;
     /** Whether the "No tip" option is offered at checkout. */
@@ -36552,6 +36926,8 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
     m_surcharge: string | null;
     /** The surcharge of ACH payments: the amount for the type {@link RsCommissionTypeSid}, or the percen... */
     m_surcharge_ach: string | null;
+    /** The name of the currency of the business, for example `Canadian dollars`. */
+    text_currency: string;
 }
 export interface WlScheduleScheduleListStaffAppFilterScheduleListFilterParams {
     /** Business key. */
@@ -37235,6 +37611,12 @@ export declare class CorePassportChangePasswordNamespace {
     /** Sends to user "password recovery" mail. */
     changePasswordBegin(params?: CorePassportChangePasswordChangePasswordBeginParams): Promise<CorePassportChangePasswordChangePasswordBeginResponse>;
 }
+export declare class CorePassportFusionAuthNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Makes the address of the sign-in on `FusionAuth`. */
+    signInUrl(params?: CorePassportFusionAuthSignInUrlParams): Promise<CorePassportFusionAuthSignInUrlResponse>;
+}
 export declare class CorePassportUserEmailNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -37262,6 +37644,7 @@ export declare class CorePassportNamespace {
     readonly login: CorePassportLoginNamespace;
     readonly passkey: CorePassportPasskeyNamespace;
     readonly changePassword: CorePassportChangePasswordNamespace;
+    readonly fusionAuth: CorePassportFusionAuthNamespace;
     readonly user: CorePassportUserNamespace;
     readonly enter: CorePassportEnterNamespace;
     constructor(_client: WlClient);
@@ -39957,6 +40340,12 @@ export declare class WlAppointmentBookScheduleNamespace {
     dayTime78(params?: WlAppointmentBookScheduleDayTime78Params): Promise<WlAppointmentBookScheduleDayTime78Response>;
     /** Finds and returns the next available date for appointment booking starting from the given date. */
     nextAvailableDay78(params?: WlAppointmentBookScheduleNextAvailableDay78Params): Promise<WlAppointmentBookScheduleNextAvailableDay78Response>;
+    /** Retrieves a list with all calendar days in specified period with available and unavailable appointment booking schedule. */
+    calendar79(params?: WlAppointmentBookScheduleCalendar79Params): Promise<WlAppointmentBookScheduleCalendar79Response>;
+    /** Retrieves a list of available appointment booking schedule. */
+    dayTime79(params?: WlAppointmentBookScheduleDayTime79Params): Promise<WlAppointmentBookScheduleDayTime79Response>;
+    /** Finds and returns the next available date for appointment booking starting from the given date. */
+    nextAvailableDay79(params?: WlAppointmentBookScheduleNextAvailableDay79Params): Promise<WlAppointmentBookScheduleNextAvailableDay79Response>;
 }
 export declare class WlAppointmentBookLocationNamespace {
     private readonly _client;

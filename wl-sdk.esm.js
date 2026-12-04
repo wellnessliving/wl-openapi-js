@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261204142337
+// OpenAPI spec version: 1.1.20261204162351
 // Build date: 2026-12-04
-// Endpoints: 792
-// Enums: 256
+// Endpoints: 796
+// Enums: 257
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (256 total) ---
+// --- Enum types (257 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -5422,6 +5422,20 @@ export var WlVirtualVirtualProviderSid;
     /** Virtual Zoom service integration */
     WlVirtualVirtualProviderSid[WlVirtualVirtualProviderSid["ZOOM"] = 1] = "ZOOM";
 })(WlVirtualVirtualProviderSid || (WlVirtualVirtualProviderSid = {}));
+/** States of the requests for appointments. */
+export var RsAppointmentRequestSid;
+(function (RsAppointmentRequestSid) {
+    /** Request is approved */
+    RsAppointmentRequestSid[RsAppointmentRequestSid["APPROVE"] = 1] = "APPROVE";
+    /** Request is cancelled */
+    RsAppointmentRequestSid[RsAppointmentRequestSid["CANCEL"] = 5] = "CANCEL";
+    /** Request is denied */
+    RsAppointmentRequestSid[RsAppointmentRequestSid["DENY"] = 2] = "DENY";
+    /** Not requested */
+    RsAppointmentRequestSid[RsAppointmentRequestSid["NONE"] = 4] = "NONE";
+    /** Wait for approve or deny */
+    RsAppointmentRequestSid[RsAppointmentRequestSid["WAIT"] = 3] = "WAIT";
+})(RsAppointmentRequestSid || (RsAppointmentRequestSid = {}));
 /** The possible payment types an appointment can have. */
 export var RsAppointmentPaySid;
 (function (RsAppointmentPaySid) {
@@ -7087,6 +7101,15 @@ export class CorePassportChangePasswordNamespace {
         return this._client._request('/Core/Passport/ChangePassword/ChangePasswordBegin.json', params, 'POST');
     }
 }
+export class CorePassportFusionAuthNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Makes the address of the sign-in on `FusionAuth`. */
+    signInUrl(params) {
+        return this._client._request('/Core/Passport/FusionAuth/SignInUrl.json', params, 'GET');
+    }
+}
 export class CorePassportUserEmailNamespace {
     constructor(_client) {
         this._client = _client;
@@ -7123,6 +7146,7 @@ export class CorePassportNamespace {
         this.login = new CorePassportLoginNamespace(this._client);
         this.passkey = new CorePassportPasskeyNamespace(this._client);
         this.changePassword = new CorePassportChangePasswordNamespace(this._client);
+        this.fusionAuth = new CorePassportFusionAuthNamespace(this._client);
         this.user = new CorePassportUserNamespace(this._client);
         this.enter = new CorePassportEnterNamespace(this._client);
     }
@@ -11267,6 +11291,18 @@ export class WlAppointmentBookScheduleNamespace {
     /** Finds and returns the next available date for appointment booking starting from the given date. */
     nextAvailableDay78(params) {
         return this._client._request('/Wl/Appointment/Book/Schedule/NextAvailableDay78.json', params, 'GET');
+    }
+    /** Retrieves a list with all calendar days in specified period with available and unavailable appointment booking schedule. */
+    calendar79(params) {
+        return this._client._request('/Wl/Appointment/Book/Schedule/Calendar79.json', params, 'GET');
+    }
+    /** Retrieves a list of available appointment booking schedule. */
+    dayTime79(params) {
+        return this._client._request('/Wl/Appointment/Book/Schedule/DayTime79.json', params, 'GET');
+    }
+    /** Finds and returns the next available date for appointment booking starting from the given date. */
+    nextAvailableDay79(params) {
+        return this._client._request('/Wl/Appointment/Book/Schedule/NextAvailableDay79.json', params, 'GET');
     }
 }
 export class WlAppointmentBookLocationNamespace {
