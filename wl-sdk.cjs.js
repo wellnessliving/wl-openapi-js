@@ -1,8 +1,8 @@
 "use strict";
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — stable channel
-// OpenAPI spec version: 1.1.20261204103502
-// Build date: 2026-12-04
+// OpenAPI spec version: 1.1.20261205023618
+// Build date: 2026-12-05
 // Endpoints: 715
 // Enums: 228
 Object.defineProperty(exports, "__esModule", { value: true });
