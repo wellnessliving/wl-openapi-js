@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261205023618
+ * Spec version: 1.1.20261205031701
  * Build date:   2026-12-05
- * Endpoints:    715
+ * Endpoints:    716
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/stable/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261205023618';
+  WlClient.SPEC_VERSION = '1.1.20261205031701';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (715 total)
+  // Generated API methods (716 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -12994,6 +12994,27 @@
   WlClient.prototype.wlClassesPeriodModifyModifyPost = function(params)
   {
     return this.request('/Wl/Classes/Period/Modify/Modify.json', params || {}, 'POST');
+  };
+
+  /**
+   * Replaces the instructors of one session of a class or an event.
+   *
+   * Sets the given instructors for the session of {@link WlClient#wlClassesPeriodStaffSubstitute} that takes place at
+   * {@link WlClient#wlClassesPeriodStaffSubstitute}. The other sessions of the series keep their instructors: the series is
+   * split around the date, so that the session gets a class period of its own, and the sessions before and after it
+   * get new class periods. Every instructor must work for the business and teach the kind of the session, a class or
+   * an event. The clients booked into the session and the instructors who are added or removed are notified. A call
+   * with the instructors that the session already has changes nothing and notifies nobody.
+   *
+   * @param {Object} [params] Request body fields.
+   * @returns {Promise<Object>} Response data.
+   *  `a_class_period` {string[]} Keys of the class periods that the call created or changed.
+   *  `a_staff` {Object[]} The instructors of the session.
+   *  `is_change` {boolean} Whether the call changed the instructors of the session.
+   */
+  WlClient.prototype.wlClassesPeriodStaffSubstitute = function(params)
+  {
+    return this.request('/Wl/Classes/Period/Staff/Substitute.json', params || {}, 'POST');
   };
 
   /**

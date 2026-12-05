@@ -29652,6 +29652,20 @@ export interface WlClassesPeriodModifyModifyPostResponse {
     /** The unique hash string. */
     s_id: string;
 }
+export type WlClassesPeriodStaffSubstituteParams = Record<string, unknown>;
+export interface WlClassesPeriodStaffSubstituteResponse {
+    /** Keys of the class periods that the call created or changed. */
+    a_class_period: Array<string>;
+    /** The instructors of the session. */
+    a_staff: Array<{
+        /** Key of the pay rate of the instructor for the session. `null` if the session uses no pay rate of ... */
+        k_staff_pay?: string | null;
+        /** Key of the user of the instructor. */
+        uid_staff: string;
+    }>;
+    /** Whether the call changed the instructors of the session. */
+    is_change: boolean;
+}
 export interface WlClassesPeriodAddEventListParams {
     /** Business key. */
     k_business: string;
@@ -37215,6 +37229,12 @@ export declare class WlClassesPeriodModifyNamespace {
     /** Makes step in wizard. */
     modifyPost(params?: WlClassesPeriodModifyModifyPostParams): Promise<WlClassesPeriodModifyModifyPostResponse>;
 }
+export declare class WlClassesPeriodStaffNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Replaces the instructors of one session of a class or an event. */
+    substitute(params?: WlClassesPeriodStaffSubstituteParams): Promise<WlClassesPeriodStaffSubstituteResponse>;
+}
 export declare class WlClassesPeriodAddNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -37224,6 +37244,7 @@ export declare class WlClassesPeriodAddNamespace {
 export declare class WlClassesPeriodNamespace {
     private readonly _client;
     readonly modify: WlClassesPeriodModifyNamespace;
+    readonly staff: WlClassesPeriodStaffNamespace;
     readonly add: WlClassesPeriodAddNamespace;
     constructor(_client: WlClient);
 }
