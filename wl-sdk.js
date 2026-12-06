@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261204162351
+ * Spec version: 1.1.20261206232551
  * Build date:   2026-12-06
  * Endpoints:    796
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261204162351';
+  WlClient.SPEC_VERSION = '1.1.20261206232551';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (796 total)
@@ -8175,11 +8175,11 @@
    *  `i_index` {?number} Index of booked asset.
    *  `id_appointment_pay` {number} The possible payment types an appointment can have. See {@link WlClient.RsAppointmentPaySid}.
    *  `id_virtual_provider` {?number} List of possible value of virtual integrations. See {@link WlClient.WlVirtualVirtualProviderSid}.
+   *  `is_cancel_staff` {boolean} Whether a user marked the appointment as cancelled or as a no-show.
    *  `is_phone_call` {boolean} Whether the booking was made as a Phone Call.
    *  `is_virtual` {boolean} Whether the service is virtual.
    *  `k_location` {string} Location key.
    *  `k_login_promotion` {?string} Purchased promotion which provides this appointment.
-   *  `k_resource` {?string} Asset key.
    *  `...` {*}
    */
   WlClient.prototype.wlAppointmentInfoInfo = function(params)
@@ -17214,8 +17214,10 @@
    *
    * Returns the accepted standard payment methods, the accepted card types, the settings of the tips with the preset
    * tip percentages, the surcharges of credit card and ACH payments, the sales taxes with their locations, the kinds
-   * of items the taxes apply to, and the name of the currency. A business that has not chosen its payment methods
-   * gets the default ones.
+   * of items the taxes apply to, the selection of a location at checkout with the location selected by default, the
+   * list of the discount codes at staff checkout, the purchases as a guest, the name of the currency, and the links of
+   * the pages of the discount codes and of the fields of the client profile. A business
+   * that has not chosen its payment methods gets the default ones.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Key of the business.
@@ -17226,18 +17228,21 @@
    *  `a_tip_percent` {?string[]} The preset tip percentages that are offered at checkout, for example `15.00`.
    *  `id_commission_type` {number} String identifiers for tax type. See {@link WlClient.RsCommissionTypeSid}.
    *  `id_commission_type_ach` {number} String identifiers for tax type. See {@link WlClient.RsCommissionTypeSid}.
+   *  `id_location_default` {?number} Actual only for staff's account view when staff members must select a locatio... See {@link WlClient.WlBusinessConfigLocationDefaultSid}.
    *  `is_apply_surcharge` {?boolean} Whether a surcharge is added to credit card payments.
    *  `is_apply_surcharge_ach` {?boolean} Whether a surcharge is added to ACH payments.
+   *  `is_discount_code_mode_select` {?boolean} Whether staff members choose a discount code from a list of the discount code...
+   *  `is_guest_purchase` {?boolean} Whether clients may buy in the online store as a guest, without signing in or...
+   *  `is_location_client_select` {?boolean} Whether clients must select a location at checkout in the online store.
+   *  `is_location_regardless` {?boolean} Whether the online store shows the purchase options of all the locations, not...
+   *  `is_location_select` {?boolean} Whether staff members must select a location at checkout.
    *  `is_tax_product` {?boolean} Whether the sales taxes apply to products by default.
    *  `is_tax_promotion` {?boolean} Whether the sales taxes apply to purchase options by default.
    *  `is_tax_visit` {?boolean} Whether the sales taxes apply to services by default.
    *  `is_tip` {?boolean} Whether the business accepts tips at checkout.
    *  `is_tip_no` {?boolean} Whether the "No tip" option is offered at checkout.
    *  `is_tip_predefine` {?boolean} Whether the preset tip percentages ({@link WlClient#wlBusinessConfigEditStore...
-   *  `is_tip_sign` {?boolean} Whether the client must sign after selecting a tip.
-   *  `m_surcharge` {?string} The surcharge of credit card payments: the amount for the type {@link WlClien...
-   *  `m_surcharge_ach` {?string} The surcharge of ACH payments: the amount for the type {@link WlClient.RsComm...
-   *  `text_currency` {string} The name of the currency of the business, for example `Canadian dollars`.
+   *  `...` {*}
    */
   WlClient.prototype.wlBusinessConfigEditStoreSettingStoreSettingGet = function(params)
   {
@@ -17260,18 +17265,21 @@
    *  `a_tip_percent` {?string[]} The preset tip percentages that are offered at checkout, for example `15.00`.
    *  `id_commission_type` {number} String identifiers for tax type. See {@link WlClient.RsCommissionTypeSid}.
    *  `id_commission_type_ach` {number} String identifiers for tax type. See {@link WlClient.RsCommissionTypeSid}.
+   *  `id_location_default` {?number} Actual only for staff's account view when staff members must select a locatio... See {@link WlClient.WlBusinessConfigLocationDefaultSid}.
    *  `is_apply_surcharge` {?boolean} Whether a surcharge is added to credit card payments.
    *  `is_apply_surcharge_ach` {?boolean} Whether a surcharge is added to ACH payments.
+   *  `is_discount_code_mode_select` {?boolean} Whether staff members choose a discount code from a list of the discount code...
+   *  `is_guest_purchase` {?boolean} Whether clients may buy in the online store as a guest, without signing in or...
+   *  `is_location_client_select` {?boolean} Whether clients must select a location at checkout in the online store.
+   *  `is_location_regardless` {?boolean} Whether the online store shows the purchase options of all the locations, not...
+   *  `is_location_select` {?boolean} Whether staff members must select a location at checkout.
    *  `is_tax_product` {?boolean} Whether the sales taxes apply to products by default.
    *  `is_tax_promotion` {?boolean} Whether the sales taxes apply to purchase options by default.
    *  `is_tax_visit` {?boolean} Whether the sales taxes apply to services by default.
    *  `is_tip` {?boolean} Whether the business accepts tips at checkout.
    *  `is_tip_no` {?boolean} Whether the "No tip" option is offered at checkout.
    *  `is_tip_predefine` {?boolean} Whether the preset tip percentages ({@link WlClient#wlBusinessConfigEditStore...
-   *  `is_tip_sign` {?boolean} Whether the client must sign after selecting a tip.
-   *  `m_surcharge` {?string} The surcharge of credit card payments: the amount for the type {@link WlClien...
-   *  `m_surcharge_ach` {?string} The surcharge of ACH payments: the amount for the type {@link WlClient.RsComm...
-   *  `text_currency` {string} The name of the currency of the business, for example `Canadian dollars`.
+   *  `...` {*}
    */
   WlClient.prototype.wlBusinessConfigEditStoreSettingStoreSettingPost = function(params)
   {
@@ -17690,7 +17698,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (276 total)
+  // Enum constants (277 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -21679,6 +21687,8 @@
     JPEG: 2,
     /** Png image */
     PNG: 3,
+    /** Svg image */
+    SVG: 5,
   });
 
   /**
@@ -25507,6 +25517,20 @@
     PENDING: 12,
     /** Guest is on the waitlist for the class session booked with the guest pass */
     WAITLISTED: 11,
+  });
+
+  /**
+   * Actual only for staff's account view when staff members must select a location at checkout
+   *
+   * @enum {number}
+   */
+  WlClient.WlBusinessConfigLocationDefaultSid = Object.freeze({
+    /** No location is selected by default */
+    BLANK: 1,
+    /** The client's home location is selected by default */
+    CLIENT: 3,
+    /** The staff's home location is selected by default */
+    STAFF: 2,
   });
 
   return WlClient;

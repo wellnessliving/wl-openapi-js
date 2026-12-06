@@ -3555,7 +3555,9 @@ export declare enum CoreDriveDriveTypeSid {
     /** Jpeg image */
     JPEG = 2,
     /** Png image */
-    PNG = 3
+    PNG = 3,
+    /** Svg image */
+    SVG = 5
 }
 /** List of responses for Google Captcha token. */
 export declare enum CoreGoogleCaptchaCaptchaResponseSid {
@@ -6554,6 +6556,15 @@ export declare enum WlLoginPromotionGuestPassInviteInviteStatusEnum {
     PENDING = 12,
     /** Guest is on the waitlist for the class session booked with the guest pass */
     WAITLISTED = 11
+}
+/** Actual only for staff's account view when staff members must select a location at checkout */
+export declare enum WlBusinessConfigLocationDefaultSid {
+    /** No location is selected by default */
+    BLANK = 1,
+    /** The client's home location is selected by default */
+    CLIENT = 3,
+    /** The staff's home location is selected by default */
+    STAFF = 2
 }
 export interface CoreRequestExampleParams {
     /** Example argument. */
@@ -21896,6 +21907,8 @@ export interface WlAppointmentInfoInfoResponse {
     id_appointment_pay: RsAppointmentPaySid;
     /** List of possible value of virtual integrations. @see WlVirtualVirtualProviderSid */
     id_virtual_provider: WlVirtualVirtualProviderSid | null;
+    /** Whether a user marked the appointment as cancelled or as a no-show. */
+    is_cancel_staff: boolean;
     /** Whether the booking was made as a Phone Call. */
     is_phone_call: boolean;
     /** Whether the service is virtual. */
@@ -21916,6 +21929,10 @@ export interface WlAppointmentInfoInfoResponse {
     k_session_pass: string | null;
     /** Staff member who conducts this appointment. */
     k_staff: string | null;
+    /** Who marked the appointment as cancelled or as a no-show, translated to the language of the curren... */
+    text_cancel_name: string;
+    /** The reason of the cancel, as it was entered when the appointment was cancelled. */
+    text_cancel_reason: string;
     /** Phone number the staff calls for this Phone Call booking. */
     text_phone: string | null;
     /** Title of the appointment. */
@@ -21924,6 +21941,8 @@ export interface WlAppointmentInfoInfoResponse {
     uid_appointment: string;
     /** Staff member who conducts this appointment. */
     uid_staff: string | null;
+    /** The absolute URL of the profile of the staff member named in `text_cancel_name`, for example */
+    url_cancel_staff: string;
 }
 export interface WlAppointmentRecentRecentServiceParams {
     /** Count of last booked services to return. Default value is 5. */
@@ -36849,10 +36868,22 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
     id_commission_type: RsCommissionTypeSid;
     /** String identifiers for tax type. @see RsCommissionTypeSid */
     id_commission_type_ach: RsCommissionTypeSid;
+    /** Actual only for staff's account view when staff members must select a location at checkout @see WlBusinessConfigLocationDefaultSid */
+    id_location_default: WlBusinessConfigLocationDefaultSid | null;
     /** Whether a surcharge is added to credit card payments. */
     is_apply_surcharge: boolean | null;
     /** Whether a surcharge is added to ACH payments. */
     is_apply_surcharge_ach: boolean | null;
+    /** Whether staff members choose a discount code from a list of the discount codes of the business at... */
+    is_discount_code_mode_select: boolean | null;
+    /** Whether clients may buy in the online store as a guest, without signing in or creating an account. */
+    is_guest_purchase: boolean | null;
+    /** Whether clients must select a location at checkout in the online store. */
+    is_location_client_select: boolean | null;
+    /** Whether the online store shows the purchase options of all the locations, not only of the locatio... */
+    is_location_regardless: boolean | null;
+    /** Whether staff members must select a location at checkout. */
+    is_location_select: boolean | null;
     /** Whether the sales taxes apply to products by default. */
     is_tax_product: boolean | null;
     /** Whether the sales taxes apply to purchase options by default. */
@@ -36873,6 +36904,10 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
     m_surcharge_ach: string | null;
     /** The name of the currency of the business, for example `Canadian dollars`. */
     text_currency: string;
+    /** The URL of the page of the discount codes of the business, where the codes listed at staff checko... */
+    url_discount_code: string;
+    /** The URL of the page of the fields of the client profile, where the fields that a guest fills in a... */
+    url_field: string;
 }
 export interface WlBusinessConfigEditStoreSettingStoreSettingPostParams {
     /** Key of the business. */
@@ -36904,10 +36939,22 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
     id_commission_type: RsCommissionTypeSid;
     /** String identifiers for tax type. @see RsCommissionTypeSid */
     id_commission_type_ach: RsCommissionTypeSid;
+    /** Actual only for staff's account view when staff members must select a location at checkout @see WlBusinessConfigLocationDefaultSid */
+    id_location_default: WlBusinessConfigLocationDefaultSid | null;
     /** Whether a surcharge is added to credit card payments. */
     is_apply_surcharge: boolean | null;
     /** Whether a surcharge is added to ACH payments. */
     is_apply_surcharge_ach: boolean | null;
+    /** Whether staff members choose a discount code from a list of the discount codes of the business at... */
+    is_discount_code_mode_select: boolean | null;
+    /** Whether clients may buy in the online store as a guest, without signing in or creating an account. */
+    is_guest_purchase: boolean | null;
+    /** Whether clients must select a location at checkout in the online store. */
+    is_location_client_select: boolean | null;
+    /** Whether the online store shows the purchase options of all the locations, not only of the locatio... */
+    is_location_regardless: boolean | null;
+    /** Whether staff members must select a location at checkout. */
+    is_location_select: boolean | null;
     /** Whether the sales taxes apply to products by default. */
     is_tax_product: boolean | null;
     /** Whether the sales taxes apply to purchase options by default. */
@@ -36928,6 +36975,10 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
     m_surcharge_ach: string | null;
     /** The name of the currency of the business, for example `Canadian dollars`. */
     text_currency: string;
+    /** The URL of the page of the discount codes of the business, where the codes listed at staff checko... */
+    url_discount_code: string;
+    /** The URL of the page of the fields of the client profile, where the fields that a guest fills in a... */
+    url_field: string;
 }
 export interface WlScheduleScheduleListStaffAppFilterScheduleListFilterParams {
     /** Business key. */

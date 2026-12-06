@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261204162351
+// OpenAPI spec version: 1.1.20261206232551
 // Build date: 2026-12-06
 // Endpoints: 796
-// Enums: 257
+// Enums: 258
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (257 total) ---
+// --- Enum types (258 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -3641,6 +3641,8 @@ export var CoreDriveDriveTypeSid;
     CoreDriveDriveTypeSid[CoreDriveDriveTypeSid["JPEG"] = 2] = "JPEG";
     /** Png image */
     CoreDriveDriveTypeSid[CoreDriveDriveTypeSid["PNG"] = 3] = "PNG";
+    /** Svg image */
+    CoreDriveDriveTypeSid[CoreDriveDriveTypeSid["SVG"] = 5] = "SVG";
 })(CoreDriveDriveTypeSid || (CoreDriveDriveTypeSid = {}));
 /** List of responses for Google Captcha token. */
 export var CoreGoogleCaptchaCaptchaResponseSid;
@@ -6806,6 +6808,16 @@ export var WlLoginPromotionGuestPassInviteInviteStatusEnum;
     /** Guest is on the waitlist for the class session booked with the guest pass */
     WlLoginPromotionGuestPassInviteInviteStatusEnum[WlLoginPromotionGuestPassInviteInviteStatusEnum["WAITLISTED"] = 11] = "WAITLISTED";
 })(WlLoginPromotionGuestPassInviteInviteStatusEnum || (WlLoginPromotionGuestPassInviteInviteStatusEnum = {}));
+/** Actual only for staff's account view when staff members must select a location at checkout */
+export var WlBusinessConfigLocationDefaultSid;
+(function (WlBusinessConfigLocationDefaultSid) {
+    /** No location is selected by default */
+    WlBusinessConfigLocationDefaultSid[WlBusinessConfigLocationDefaultSid["BLANK"] = 1] = "BLANK";
+    /** The client's home location is selected by default */
+    WlBusinessConfigLocationDefaultSid[WlBusinessConfigLocationDefaultSid["CLIENT"] = 3] = "CLIENT";
+    /** The staff's home location is selected by default */
+    WlBusinessConfigLocationDefaultSid[WlBusinessConfigLocationDefaultSid["STAFF"] = 2] = "STAFF";
+})(WlBusinessConfigLocationDefaultSid || (WlBusinessConfigLocationDefaultSid = {}));
 // --- Namespace classes ---
 export class CoreRequestApiApplicationCredentialNamespace {
     constructor(_client) {
