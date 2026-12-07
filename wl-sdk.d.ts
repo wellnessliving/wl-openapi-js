@@ -25912,6 +25912,13 @@ export interface WlReviewReviewListReviewListParams {
 export interface WlReviewReviewListReviewListResponse {
     /** List of reviews. If passed {@link WlReviewReviewListNamespace#reviewList} then the result will be... */
     a_review: Array<{
+        /** The staff members of the visit whom the review is about, sorted by name. Empty for a review of a ... */
+        a_review_staff: {
+            /** The name of the staff member. Empty if the staff member no longer exists. */
+            text_staff: string;
+            /** Key of the user of the staff member. */
+            uid_staff: string;
+        };
         /** `true` if can reply to review, `false` otherwise. */
         can_reply: boolean;
         /** Date when staff reply to review. Can be empty string if no one replied. */
@@ -25924,10 +25931,14 @@ export interface WlReviewReviewListReviewListResponse {
         is_featured: boolean;
         /** `true` if review is verify, `false` otherwise. */
         is_verify: boolean;
+        /** The class or the event of the visit of the review.  `null` if */
+        k_class: string | null;
         /** The location key for where the review was left/assigned. */
         k_location: string;
         /** Review key. */
         k_review: string;
+        /** The appointment service of the visit of the review.  `null` */
+        k_service: string | null;
         /** First name of user who wrote review. */
         s_firstname: string;
         /** Last name of user who wrote review. */
@@ -25944,6 +25955,8 @@ export interface WlReviewReviewListReviewListResponse {
         text_reply_last: string;
         /** Staff role who replied of review. Can be empty string if no one replied. */
         text_role: string;
+        /** The title of the class, the event or the appointment service of the review. Empty if the review h... */
+        text_service: string;
         /** User key who wrote review. */
         uid: string;
         /** Link to the image of the user who wrote review. */
@@ -25968,6 +25981,13 @@ export interface WlReviewReviewListReviewElementGetParams {
 export interface WlReviewReviewListReviewElementGetResponse {
     /** Review data: */
     a_review: {
+        /** The staff members of the visit whom the review is about, sorted by name. Empty for a review of a ... */
+        a_review_staff: {
+            /** The name of the staff member. Empty if the staff member no longer exists. */
+            text_staff: string;
+            /** Key of the user of the staff member. */
+            uid_staff: string;
+        };
         /** Date when review was added by user. */
         dt_add: string;
         /** Review rate. */
@@ -25978,6 +25998,10 @@ export interface WlReviewReviewListReviewElementGetResponse {
         is_featured: boolean;
         /** `true` if review is verified, `false` otherwise. */
         is_verify: boolean;
+        /** The class or the event of the visit of the review.  `null` if */
+        k_class: string | null;
+        /** The appointment service of the visit of the review.  `null` */
+        k_service: string | null;
         /** Client's first name who added review. */
         text_firstname: string;
         /** Client's last name who added review. */
@@ -25990,6 +26014,8 @@ export interface WlReviewReviewListReviewElementGetResponse {
         text_business_name: string;
         /** Word "response". */
         text_response: string;
+        /** The title of the class, the event or the appointment service of the review. Empty if the review h... */
+        text_service: string;
         /** User key. */
         uid: string;
         /** User logo. */
