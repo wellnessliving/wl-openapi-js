@@ -6089,6 +6089,69 @@ export declare enum WlSkinApplicationUpgradeAppUpdateTypeEnum {
     /** Major update (3) - for incompatible API changes or major new features */
     MAJOR = 3
 }
+/** The reason a health-offer eligibility check returned not eligible (WL-95593). */
+export declare enum WlAchieveEligibilityEligibilityReasonEnum {
+    /** The account holder is below the offer policy's minimum age for their state */
+    AGE_UNDER = 1,
+    /** The account holder has no usable date of birth, so their age cannot be evaluated */
+    AGE_UNKNOWN = 2,
+    /** An in-app request named no business the client is currently viewing */
+    BUSINESS_NOT_PROVIDED = 3,
+    /** The viewed business has not been a paying customer long enough for the offer policy */
+    BUSINESS_TOO_NEW = 4,
+    /** The viewed business has no classified category, so it cannot be on the allowlist */
+    CATEGORY_UNCLASSIFIED = 5,
+    /** No client record could be found for the request */
+    CLIENT_NOT_FOUND = 6,
+    /** The client has already converted on the offer and is in the program */
+    CONVERTED = 7,
+    /** A dependency the check needs was unavailable, so the answer is fail-closed */
+    DEPENDENCY_UNAVAILABLE = 8,
+    /** The offer policy excludes enterprise businesses and the viewed business is one */
+    ENTERPRISE_BUSINESS = 9,
+    /** The client has been shown the offer as many times as the offer policy allows */
+    EXPOSURE_LIMIT = 10,
+    /** The request acts on behalf of a profile linked beneath the account holder, never eligible */
+    LINKED_PROFILE = 11,
+    /** The offer policy requires named-business scope and the viewed business is not in scope */
+    NOT_IN_NAMED_SCOPE = 12,
+    /** The offer policy has a category allowlist and the viewed business is not on it */
+    NOT_ON_ALLOWLIST = 13,
+    /** A promotional send requires promotional-push consent and the client has not given it */
+    NO_CONSENT = 14,
+    /** The client is a member of no business */
+    NO_MEMBERSHIP = 15,
+    /** The account holder has not accepted the current Achieve terms of use */
+    NO_TERMS = 16,
+    /** The offer is switched off: its policy's kill switch is off, so no client is eligible (AH-9). Its value is 22, */
+    OFFER_DISABLED = 22,
+    /** The client's state is recorded but is outside the United States */
+    OUTSIDE_US = 17,
+    /** The client closed the slide-out for this offer within the offer policy's hidden period */
+    SLIDEOUT_CLOSED = 18,
+    /** The client's state is not on the offer policy's list of operating states */
+    STATE_NOT_OPERATING = 19,
+    /** The client's state could not be determined from their record */
+    STATE_UNKNOWN = 20,
+    /** The viewed business is of a type on the offer policy's exclusion list */
+    TYPE_EXCLUDED = 21
+}
+/** Where a health-offer eligibility answer will be used (WL-95593). */
+export declare enum WlAchieveEligibilityEligibilityPlacementEnum {
+    /** The persistent card under the client's bookings on the Achieve home page */
+    HOME_CARD = 1,
+    /** A promotional send (a push notification), with no business the client is currently viewing */
+    PROMOTIONAL_SEND = 2,
+    /** The slide-out shown over the booking confirmation after a booking */
+    SLIDE_OUT = 3
+}
+/** What the Achieve widget reports about a health offer, for the exposure-recording API (WL-95593, D9). */
+export declare enum WlAchieveEligibilityExposureExposureActionEnum {
+    /** The offer was shown to the client. Raises the exposure count */
+    SHOWN = 1,
+    /** The client closed the slide-out. Starts the slide-out hide window */
+    SLIDEOUT_CLOSE = 2
+}
 /** A list of card types. */
 export declare enum WlCardCardSystemSid {
     /** American Express */
@@ -33224,6 +33287,28 @@ export interface WlInsuranceEnrollmentFieldEnrollmentFieldListPostParams {
     k_wellness_program: string;
 }
 export type WlInsuranceEnrollmentFieldEnrollmentFieldListPostResponse = Record<string, unknown>;
+export interface WlAchieveEligibilityApiEligibilityParams {
+    /** The placement the offer would be shown in. The identifier of one {@link WlAchieveEligibilityEligi... @see WlAchieveEligibilityEligibilityPlacementEnum */
+    id_placement: WlAchieveEligibilityEligibilityPlacementEnum;
+    /** Business the client is viewing, which the offer would be shown on. */
+    k_business: string;
+    /** The offer to weigh. */
+    s_offer: string;
+    /** The client the offer would be shown to. */
+    uid: string;
+}
+export interface WlAchieveEligibilityApiEligibilityResponse {
+    /** The minimum age in years applied to the answer, or `null` if the age rule did not run. */
+    i_age_min: number | null;
+    /** The reason a health-offer eligibility check returned not eligible (WL-95593). @see WlAchieveEligibilityEligibilityReasonEnum */
+    id_reason: WlAchieveEligibilityEligibilityReasonEnum | null;
+    /** `true` if the offer may be shown to the client, `false` otherwise. */
+    is_eligible: boolean;
+    /** The version of the offer policy's rule set used for the answer, or `null` if no policy could be l... */
+    s_policy_version: string | null;
+}
+export type WlAchieveEligibilityApiExposureParams = Record<string, unknown>;
+export type WlAchieveEligibilityApiExposureResponse = Record<string, unknown>;
 export interface ThothReportSalesReportClientAccountReportAccountHistoryReportInfoParams {
     /** Business key. */
     k_business?: string | null;
@@ -38009,6 +38094,24 @@ export declare class WlPageNamespace {
     readonly backend: WlPageBackendNamespace;
     constructor(_client: WlClient);
 }
+export declare class WlAchieveEligibilityApiNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Answers whether the offer may be shown. */
+    eligibility(params?: WlAchieveEligibilityApiEligibilityParams): Promise<WlAchieveEligibilityApiEligibilityResponse>;
+    /** Records the action. */
+    exposure(params?: WlAchieveEligibilityApiExposureParams): Promise<WlAchieveEligibilityApiExposureResponse>;
+}
+export declare class WlAchieveEligibilityNamespace {
+    private readonly _client;
+    readonly api: WlAchieveEligibilityApiNamespace;
+    constructor(_client: WlClient);
+}
+export declare class WlAchieveNamespace {
+    private readonly _client;
+    readonly eligibility: WlAchieveEligibilityNamespace;
+    constructor(_client: WlClient);
+}
 export declare class WlNamespace {
     private readonly _client;
     readonly business: WlBusinessNamespace;
@@ -38078,6 +38181,7 @@ export declare class WlNamespace {
     readonly social: WlSocialNamespace;
     readonly doorAccess: WlDoorAccessNamespace;
     readonly page: WlPageNamespace;
+    readonly achieve: WlAchieveNamespace;
     constructor(_client: WlClient);
 }
 export declare class ThothExplorerSearchClassSessionNamespace {

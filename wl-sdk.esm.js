@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — stable channel
-// OpenAPI spec version: 1.1.20261207055157
+// OpenAPI spec version: 1.1.20261207070408
 // Build date: 2026-12-07
-// Endpoints: 716
-// Enums: 228
+// Endpoints: 718
+// Enums: 231
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (228 total) ---
+// --- Enum types (231 total) ---
 /** Possible states of the visit: book, attended, cancelled, etc. */
 export var WlVisitVisitSid;
 (function (WlVisitVisitSid) {
@@ -6306,6 +6306,72 @@ export var WlSkinApplicationUpgradeAppUpdateTypeEnum;
     /** Major update (3) - for incompatible API changes or major new features */
     WlSkinApplicationUpgradeAppUpdateTypeEnum[WlSkinApplicationUpgradeAppUpdateTypeEnum["MAJOR"] = 3] = "MAJOR";
 })(WlSkinApplicationUpgradeAppUpdateTypeEnum || (WlSkinApplicationUpgradeAppUpdateTypeEnum = {}));
+/** The reason a health-offer eligibility check returned not eligible (WL-95593). */
+export var WlAchieveEligibilityEligibilityReasonEnum;
+(function (WlAchieveEligibilityEligibilityReasonEnum) {
+    /** The account holder is below the offer policy's minimum age for their state */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["AGE_UNDER"] = 1] = "AGE_UNDER";
+    /** The account holder has no usable date of birth, so their age cannot be evaluated */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["AGE_UNKNOWN"] = 2] = "AGE_UNKNOWN";
+    /** An in-app request named no business the client is currently viewing */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["BUSINESS_NOT_PROVIDED"] = 3] = "BUSINESS_NOT_PROVIDED";
+    /** The viewed business has not been a paying customer long enough for the offer policy */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["BUSINESS_TOO_NEW"] = 4] = "BUSINESS_TOO_NEW";
+    /** The viewed business has no classified category, so it cannot be on the allowlist */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["CATEGORY_UNCLASSIFIED"] = 5] = "CATEGORY_UNCLASSIFIED";
+    /** No client record could be found for the request */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["CLIENT_NOT_FOUND"] = 6] = "CLIENT_NOT_FOUND";
+    /** The client has already converted on the offer and is in the program */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["CONVERTED"] = 7] = "CONVERTED";
+    /** A dependency the check needs was unavailable, so the answer is fail-closed */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["DEPENDENCY_UNAVAILABLE"] = 8] = "DEPENDENCY_UNAVAILABLE";
+    /** The offer policy excludes enterprise businesses and the viewed business is one */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["ENTERPRISE_BUSINESS"] = 9] = "ENTERPRISE_BUSINESS";
+    /** The client has been shown the offer as many times as the offer policy allows */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["EXPOSURE_LIMIT"] = 10] = "EXPOSURE_LIMIT";
+    /** The request acts on behalf of a profile linked beneath the account holder, never eligible */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["LINKED_PROFILE"] = 11] = "LINKED_PROFILE";
+    /** The offer policy requires named-business scope and the viewed business is not in scope */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["NOT_IN_NAMED_SCOPE"] = 12] = "NOT_IN_NAMED_SCOPE";
+    /** The offer policy has a category allowlist and the viewed business is not on it */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["NOT_ON_ALLOWLIST"] = 13] = "NOT_ON_ALLOWLIST";
+    /** A promotional send requires promotional-push consent and the client has not given it */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["NO_CONSENT"] = 14] = "NO_CONSENT";
+    /** The client is a member of no business */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["NO_MEMBERSHIP"] = 15] = "NO_MEMBERSHIP";
+    /** The account holder has not accepted the current Achieve terms of use */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["NO_TERMS"] = 16] = "NO_TERMS";
+    /** The offer is switched off: its policy's kill switch is off, so no client is eligible (AH-9). Its value is 22, */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["OFFER_DISABLED"] = 22] = "OFFER_DISABLED";
+    /** The client's state is recorded but is outside the United States */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["OUTSIDE_US"] = 17] = "OUTSIDE_US";
+    /** The client closed the slide-out for this offer within the offer policy's hidden period */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["SLIDEOUT_CLOSED"] = 18] = "SLIDEOUT_CLOSED";
+    /** The client's state is not on the offer policy's list of operating states */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["STATE_NOT_OPERATING"] = 19] = "STATE_NOT_OPERATING";
+    /** The client's state could not be determined from their record */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["STATE_UNKNOWN"] = 20] = "STATE_UNKNOWN";
+    /** The viewed business is of a type on the offer policy's exclusion list */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["TYPE_EXCLUDED"] = 21] = "TYPE_EXCLUDED";
+})(WlAchieveEligibilityEligibilityReasonEnum || (WlAchieveEligibilityEligibilityReasonEnum = {}));
+/** Where a health-offer eligibility answer will be used (WL-95593). */
+export var WlAchieveEligibilityEligibilityPlacementEnum;
+(function (WlAchieveEligibilityEligibilityPlacementEnum) {
+    /** The persistent card under the client's bookings on the Achieve home page */
+    WlAchieveEligibilityEligibilityPlacementEnum[WlAchieveEligibilityEligibilityPlacementEnum["HOME_CARD"] = 1] = "HOME_CARD";
+    /** A promotional send (a push notification), with no business the client is currently viewing */
+    WlAchieveEligibilityEligibilityPlacementEnum[WlAchieveEligibilityEligibilityPlacementEnum["PROMOTIONAL_SEND"] = 2] = "PROMOTIONAL_SEND";
+    /** The slide-out shown over the booking confirmation after a booking */
+    WlAchieveEligibilityEligibilityPlacementEnum[WlAchieveEligibilityEligibilityPlacementEnum["SLIDE_OUT"] = 3] = "SLIDE_OUT";
+})(WlAchieveEligibilityEligibilityPlacementEnum || (WlAchieveEligibilityEligibilityPlacementEnum = {}));
+/** What the Achieve widget reports about a health offer, for the exposure-recording API (WL-95593, D9). */
+export var WlAchieveEligibilityExposureExposureActionEnum;
+(function (WlAchieveEligibilityExposureExposureActionEnum) {
+    /** The offer was shown to the client. Raises the exposure count */
+    WlAchieveEligibilityExposureExposureActionEnum[WlAchieveEligibilityExposureExposureActionEnum["SHOWN"] = 1] = "SHOWN";
+    /** The client closed the slide-out. Starts the slide-out hide window */
+    WlAchieveEligibilityExposureExposureActionEnum[WlAchieveEligibilityExposureExposureActionEnum["SLIDEOUT_CLOSE"] = 2] = "SLIDEOUT_CLOSE";
+})(WlAchieveEligibilityExposureExposureActionEnum || (WlAchieveEligibilityExposureExposureActionEnum = {}));
 /** A list of card types. */
 export var WlCardCardSystemSid;
 (function (WlCardCardSystemSid) {
@@ -11766,6 +11832,31 @@ export class WlPageNamespace {
         this.backend = new WlPageBackendNamespace(this._client);
     }
 }
+export class WlAchieveEligibilityApiNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Answers whether the offer may be shown. */
+    eligibility(params) {
+        return this._client._request('/Wl/Achieve/Eligibility/Api/Eligibility.json', params, 'GET');
+    }
+    /** Records the action. */
+    exposure(params) {
+        return this._client._request('/Wl/Achieve/Eligibility/Api/Exposure.json', params, 'POST');
+    }
+}
+export class WlAchieveEligibilityNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.api = new WlAchieveEligibilityApiNamespace(this._client);
+    }
+}
+export class WlAchieveNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.eligibility = new WlAchieveEligibilityNamespace(this._client);
+    }
+}
 export class WlNamespace {
     constructor(_client) {
         this._client = _client;
@@ -11836,6 +11927,7 @@ export class WlNamespace {
         this.social = new WlSocialNamespace(this._client);
         this.doorAccess = new WlDoorAccessNamespace(this._client);
         this.page = new WlPageNamespace(this._client);
+        this.achieve = new WlAchieveNamespace(this._client);
     }
 }
 export class ThothExplorerSearchClassSessionNamespace {
