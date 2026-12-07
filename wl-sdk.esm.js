@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261207084842
+// OpenAPI spec version: 1.1.20261207132913
 // Build date: 2026-12-07
-// Endpoints: 796
-// Enums: 258
+// Endpoints: 799
+// Enums: 264
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (258 total) ---
+// --- Enum types (264 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -5884,6 +5884,82 @@ export var RsPayAccountChargeSid;
     /** Manual account withdrawal by admin */
     RsPayAccountChargeSid[RsPayAccountChargeSid["DEBIT"] = 2] = "DEBIT";
 })(RsPayAccountChargeSid || (RsPayAccountChargeSid = {}));
+/** Transaction statuses. */
+export var RsPayTransactionStatusSid;
+(function (RsPayTransactionStatusSid) {
+    /** The authorization or store transaction is being performed now */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["AUTHORIZE_ACTIVE"] = 8] = "AUTHORIZE_ACTIVE";
+    /** Authorization or store transaction is completed with errors */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["AUTHORIZE_ERROR"] = 10] = "AUTHORIZE_ERROR";
+    /** Authorization or store transaction is completed successfully */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["AUTHORIZE_OK"] = 9] = "AUTHORIZE_OK";
+    /** The transaction is being performed now */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["PURCHASE_ACTIVE"] = 1] = "PURCHASE_ACTIVE";
+    /** Transaction is completed with errors */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["PURCHASE_ERROR"] = 3] = "PURCHASE_ERROR";
+    /** Transaction is completed successfully, but the purchase wasn't finished (failed by a temporary error) */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["PURCHASE_FAILED"] = 15] = "PURCHASE_FAILED";
+    /** Transaction is completed successfully */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["PURCHASE_OK"] = 2] = "PURCHASE_OK";
+    /** Transaction is completed successfully, but should be hidden from reports */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["PURCHASE_OK_HIDDEN"] = 14] = "PURCHASE_OK_HIDDEN";
+    /** We are waiting when financial institution (e.g. bank) will process our transaction. For example, cheques or bank */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["PURCHASE_WAIT"] = 11] = "PURCHASE_WAIT";
+    /** Transaction is being refunded now, and previous status was successful payment */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["REFUND_ACTIVE"] = 5] = "REFUND_ACTIVE";
+    /** Transaction is being refunded now */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["REFUND_ACTIVE_WAIT"] = 13] = "REFUND_ACTIVE_WAIT";
+    /** Refund operation has failed */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["REFUND_ERROR"] = 6] = "REFUND_ERROR";
+    /** Transaction was refunded fully */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["REFUND_FULL"] = 4] = "REFUND_FULL";
+    /** Transaction was refunded partially */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["REFUND_PARTIAL"] = 7] = "REFUND_PARTIAL";
+    /** Transaction was refunded fully and purchase has been cancelled */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["VOID"] = 12] = "VOID";
+})(RsPayTransactionStatusSid || (RsPayTransactionStatusSid = {}));
+/** A list of refund destinations. */
+export var RsPayRefundMethodSid;
+(function (RsPayRefundMethodSid) {
+    /** Money should be returned to user's account */
+    RsPayRefundMethodSid[RsPayRefundMethodSid["ACCOUNT"] = 2] = "ACCOUNT";
+    /** Money should be returned as cash */
+    RsPayRefundMethodSid[RsPayRefundMethodSid["CASH"] = 3] = "CASH";
+    /** Payment source should be used as refund destination */
+    RsPayRefundMethodSid[RsPayRefundMethodSid["SELF"] = 1] = "SELF";
+    /** Same as {@link RsPayRefundMethodSid}, but for payment methods that does not support automatic refund */
+    RsPayRefundMethodSid[RsPayRefundMethodSid["VOID"] = 4] = "VOID";
+})(RsPayRefundMethodSid || (RsPayRefundMethodSid = {}));
+/** Transactions types that payment gateways can perform. */
+export var RsPayTransactionProcessSid;
+(function (RsPayTransactionProcessSid) {
+    /** Payer authentication - checking of authentication enrollment */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["AUTH_ENROLLMENT"] = 11] = "AUTH_ENROLLMENT";
+    /** Payer authentication - setup of authentication process */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["AUTH_SETUP"] = 10] = "AUTH_SETUP";
+    /** Payer authentication - validate of authentication results */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["AUTH_VALIDATE"] = 12] = "AUTH_VALIDATE";
+    /** Money authorization */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["AUTHORIZE"] = 6] = "AUTHORIZE";
+    /** This transaction process is used whenever we need add any transaction information, but this should not affect transaction state/status */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["INFO"] = 13] = "INFO";
+    /** Purchase using full Credit Card data */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["PURCHASE"] = 2] = "PURCHASE";
+    /** Purchase using magnet stripe data */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["PURCHASE_POS"] = 5] = "PURCHASE_POS";
+    /** Purchase repeating using reference to previous transaction or card */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["PURCHASE_REPEAT"] = 4] = "PURCHASE_REPEAT";
+    /** Money refund */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["REFUND"] = 3] = "REFUND";
+    /** Transaction became settled */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["SETTLE"] = 7] = "SETTLE";
+    /** Credit card or bank account data is stored to merchant vault */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["STORE"] = 8] = "STORE";
+    /** Card data (including address) verification */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["VERIFY"] = 1] = "VERIFY";
+    /** VOID operation was applied */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["VOID"] = 9] = "VOID";
+})(RsPayTransactionProcessSid || (RsPayTransactionProcessSid = {}));
 /** List of options to convert promotion. */
 export var WlPromotionConvertPromotionConvertSid;
 (function (WlPromotionConvertPromotionConvertSid) {
@@ -6716,6 +6792,72 @@ export var WlSkinApplicationUpgradeAppUpdateTypeEnum;
     /** Major update (3) - for incompatible API changes or major new features */
     WlSkinApplicationUpgradeAppUpdateTypeEnum[WlSkinApplicationUpgradeAppUpdateTypeEnum["MAJOR"] = 3] = "MAJOR";
 })(WlSkinApplicationUpgradeAppUpdateTypeEnum || (WlSkinApplicationUpgradeAppUpdateTypeEnum = {}));
+/** The reason a health-offer eligibility check returned not eligible (WL-95593). */
+export var WlAchieveEligibilityEligibilityReasonEnum;
+(function (WlAchieveEligibilityEligibilityReasonEnum) {
+    /** The account holder is below the offer policy's minimum age for their state */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["AGE_UNDER"] = 1] = "AGE_UNDER";
+    /** The account holder has no usable date of birth, so their age cannot be evaluated */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["AGE_UNKNOWN"] = 2] = "AGE_UNKNOWN";
+    /** An in-app request named no business the client is currently viewing */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["BUSINESS_NOT_PROVIDED"] = 3] = "BUSINESS_NOT_PROVIDED";
+    /** The viewed business has not been a paying customer long enough for the offer policy */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["BUSINESS_TOO_NEW"] = 4] = "BUSINESS_TOO_NEW";
+    /** The viewed business has no classified category, so it cannot be on the allowlist */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["CATEGORY_UNCLASSIFIED"] = 5] = "CATEGORY_UNCLASSIFIED";
+    /** No client record could be found for the request */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["CLIENT_NOT_FOUND"] = 6] = "CLIENT_NOT_FOUND";
+    /** The client has already converted on the offer and is in the program */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["CONVERTED"] = 7] = "CONVERTED";
+    /** A dependency the check needs was unavailable, so the answer is fail-closed */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["DEPENDENCY_UNAVAILABLE"] = 8] = "DEPENDENCY_UNAVAILABLE";
+    /** The offer policy excludes enterprise businesses and the viewed business is one */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["ENTERPRISE_BUSINESS"] = 9] = "ENTERPRISE_BUSINESS";
+    /** The client has been shown the offer as many times as the offer policy allows */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["EXPOSURE_LIMIT"] = 10] = "EXPOSURE_LIMIT";
+    /** The request acts on behalf of a profile linked beneath the account holder, never eligible */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["LINKED_PROFILE"] = 11] = "LINKED_PROFILE";
+    /** The offer policy requires named-business scope and the viewed business is not in scope */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["NOT_IN_NAMED_SCOPE"] = 12] = "NOT_IN_NAMED_SCOPE";
+    /** The offer policy has a category allowlist and the viewed business is not on it */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["NOT_ON_ALLOWLIST"] = 13] = "NOT_ON_ALLOWLIST";
+    /** A promotional send requires promotional-push consent and the client has not given it */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["NO_CONSENT"] = 14] = "NO_CONSENT";
+    /** The client is a member of no business */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["NO_MEMBERSHIP"] = 15] = "NO_MEMBERSHIP";
+    /** The account holder has not accepted the current Achieve terms of use */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["NO_TERMS"] = 16] = "NO_TERMS";
+    /** The offer is switched off: its policy's kill switch is off, so no client is eligible (AH-9). Its value is 22, */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["OFFER_DISABLED"] = 22] = "OFFER_DISABLED";
+    /** The client's state is recorded but is outside the United States */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["OUTSIDE_US"] = 17] = "OUTSIDE_US";
+    /** The client closed the slide-out for this offer within the offer policy's hidden period */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["SLIDEOUT_CLOSED"] = 18] = "SLIDEOUT_CLOSED";
+    /** The client's state is not on the offer policy's list of operating states */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["STATE_NOT_OPERATING"] = 19] = "STATE_NOT_OPERATING";
+    /** The client's state could not be determined from their record */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["STATE_UNKNOWN"] = 20] = "STATE_UNKNOWN";
+    /** The viewed business is of a type on the offer policy's exclusion list */
+    WlAchieveEligibilityEligibilityReasonEnum[WlAchieveEligibilityEligibilityReasonEnum["TYPE_EXCLUDED"] = 21] = "TYPE_EXCLUDED";
+})(WlAchieveEligibilityEligibilityReasonEnum || (WlAchieveEligibilityEligibilityReasonEnum = {}));
+/** Where a health-offer eligibility answer will be used (WL-95593). */
+export var WlAchieveEligibilityEligibilityPlacementEnum;
+(function (WlAchieveEligibilityEligibilityPlacementEnum) {
+    /** The persistent card under the client's bookings on the Achieve home page */
+    WlAchieveEligibilityEligibilityPlacementEnum[WlAchieveEligibilityEligibilityPlacementEnum["HOME_CARD"] = 1] = "HOME_CARD";
+    /** A promotional send (a push notification), with no business the client is currently viewing */
+    WlAchieveEligibilityEligibilityPlacementEnum[WlAchieveEligibilityEligibilityPlacementEnum["PROMOTIONAL_SEND"] = 2] = "PROMOTIONAL_SEND";
+    /** The slide-out shown over the booking confirmation after a booking */
+    WlAchieveEligibilityEligibilityPlacementEnum[WlAchieveEligibilityEligibilityPlacementEnum["SLIDE_OUT"] = 3] = "SLIDE_OUT";
+})(WlAchieveEligibilityEligibilityPlacementEnum || (WlAchieveEligibilityEligibilityPlacementEnum = {}));
+/** What the Achieve widget reports about a health offer, for the exposure-recording API (WL-95593, D9). */
+export var WlAchieveEligibilityExposureExposureActionEnum;
+(function (WlAchieveEligibilityExposureExposureActionEnum) {
+    /** The offer was shown to the client. Raises the exposure count */
+    WlAchieveEligibilityExposureExposureActionEnum[WlAchieveEligibilityExposureExposureActionEnum["SHOWN"] = 1] = "SHOWN";
+    /** The client closed the slide-out. Starts the slide-out hide window */
+    WlAchieveEligibilityExposureExposureActionEnum[WlAchieveEligibilityExposureExposureActionEnum["SLIDEOUT_CLOSE"] = 2] = "SLIDEOUT_CLOSE";
+})(WlAchieveEligibilityExposureExposureActionEnum || (WlAchieveEligibilityExposureExposureActionEnum = {}));
 /** A list of card types. */
 export var WlCardCardSystemSid;
 (function (WlCardCardSystemSid) {
@@ -10349,6 +10491,10 @@ export class WlPayTransactionNamespace {
         this._client = _client;
         this.report = new WlPayTransactionReportNamespace(this._client);
     }
+    /** Returns the details of a payment transaction. */
+    detail(params) {
+        return this._client._request('/Wl/Pay/Transaction/Detail.json', params, 'GET');
+    }
 }
 export class WlPayNamespace {
     constructor(_client) {
@@ -12674,6 +12820,31 @@ export class WlDoorAccessNamespace {
         this.brivo = new WlDoorAccessBrivoNamespace(this._client);
     }
 }
+export class WlAchieveEligibilityApiNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Answers whether the offer may be shown. */
+    eligibility(params) {
+        return this._client._request('/Wl/Achieve/Eligibility/Api/Eligibility.json', params, 'GET');
+    }
+    /** Records the action. */
+    exposure(params) {
+        return this._client._request('/Wl/Achieve/Eligibility/Api/Exposure.json', params, 'POST');
+    }
+}
+export class WlAchieveEligibilityNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.api = new WlAchieveEligibilityApiNamespace(this._client);
+    }
+}
+export class WlAchieveNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.eligibility = new WlAchieveEligibilityNamespace(this._client);
+    }
+}
 export class WlNamespace {
     constructor(_client) {
         this._client = _client;
@@ -12746,6 +12917,7 @@ export class WlNamespace {
         this.explorer = new WlExplorerNamespace(this._client);
         this.page = new WlPageNamespace(this._client);
         this.doorAccess = new WlDoorAccessNamespace(this._client);
+        this.achieve = new WlAchieveNamespace(this._client);
     }
 }
 export class ThothExplorerSearchClassSessionNamespace {

@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261207084842
+ * Spec version: 1.1.20261207132913
  * Build date:   2026-12-07
- * Endpoints:    796
+ * Endpoints:    799
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261207084842';
+  WlClient.SPEC_VERSION = '1.1.20261207132913';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (796 total)
+  // Generated API methods (799 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -4040,11 +4040,11 @@
    *  `i_duration` {number} Duration of the session in minutes.
    *  `id_note` {number} A list of types of visit note. See {@link WlClient.WlVisitNoteSidNoteSid}.
    *  `id_service` {number} Identifiers for services types. See {@link WlClient.RsServiceSid}.
+   *  `is_class_pass` {?boolean} Whether the schedule of this class or event session is offered on `ClassPass`.
+   *  `is_class_pass_available` {?boolean} Whether the `ClassPass` integration of the business is active now.
    *  `is_phone_call` {boolean} Whether the booking was made as a Phone Call.
    *  `is_start_virtual_service` {boolean} Whether this service be carried out in Zoom.
    *  `is_ticket` {boolean} Whether the session belongs to a ticketed event.
-   *  `k_class` {string} Class identifier. Not empty if service is class or event reservation.
-   *  `k_location` {string} Location identifier.
    *  `...` {*}
    */
   WlClient.prototype.wlLoginAttendanceAttendanceInfo = function(params)
@@ -4081,11 +4081,11 @@
    *  `i_duration` {number} Duration of the session in minutes.
    *  `id_note` {number} A list of types of visit note. See {@link WlClient.WlVisitNoteSidNoteSid}.
    *  `id_service` {number} Identifiers for services types. See {@link WlClient.RsServiceSid}.
+   *  `is_class_pass` {?boolean} Whether the schedule of this class or event session is offered on `ClassPass`.
+   *  `is_class_pass_available` {?boolean} Whether the `ClassPass` integration of the business is active now.
    *  `is_phone_call` {boolean} Whether the booking was made as a Phone Call.
    *  `is_start_virtual_service` {boolean} Whether this service be carried out in Zoom.
    *  `is_ticket` {boolean} Whether the session belongs to a ticketed event.
-   *  `k_class` {string} Class identifier. Not empty if service is class or event reservation.
-   *  `k_location` {string} Location identifier.
    *  `...` {*}
    */
   WlClient.prototype.wlLoginAttendanceAttendanceInfoByToken = function(params)
@@ -7715,6 +7715,7 @@
    * @param {Object} [params] Request parameters.
    * @param {?string} [params.dtu_end] If the date is set, a list of services before this date will be returned.
    * @param {?string} [params.dtu_start] If the date is set, a list of services after this date will be returned.
+   * @param {boolean} params.is_cancel_makeup `true` to add the visits in Early Cancel (Make-up) to the list: to the upcoming visits while the ...
    * @param {boolean} params.is_past If `true`, then all the client previous visits will be retrieved.
    * @param {string} params.k_business The business key.
    * @param {?string} [params.uid] The user key.
@@ -11341,6 +11342,44 @@
   WlClient.prototype.wlPayTransactionReportTransactionAllPayment = function(params)
   {
     return this.request('/Wl/Pay/Transaction/Report/TransactionAllPayment.json', params || {}, 'GET');
+  };
+
+  /**
+   * Returns the details of a payment transaction.
+   *
+   * The current user must be a staff member of the business of the transaction with the privilege to view the
+   * details of transactions. Gives the transaction, its references at the payment processor, its events, the other
+   * transactions of the same purchase, and the disputes at `stripe.com`.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business of the transaction.
+   * @param {string} params.k_pay_transaction Key of the transaction.
+   * @returns {Promise<Object>} Response data.
+   *  `a_dispute` {Object[]} The disputes of the transaction at `stripe.com` (chargebacks and inquiries), ...
+   *  `a_linked` {Object[]} The other transactions of the same purchase, the oldest first. Empty if the t...
+   *  `a_process` {Object[]} The events of the transaction (the payment, the refunds, the voids), the olde...
+   *  `a_reference` {Object} The references of the transaction at the payment processor, to look it up in ...
+   *  `dtl_date` {string} Date and time of the transaction in the time zone of the business.
+   *  `dtu_date` {string} Date and time of the transaction in UTC.
+   *  `id_pay_method` {?number} A list of payment methods. See {@link WlClient.RsPayMethodSid}.
+   *  `id_pay_processor` {number} A list of payment gateways or processors. See {@link WlClient.ThothPayProcessorPayProcessorSid}.
+   *  `id_pay_transaction_status` {number} Transaction statuses. See {@link WlClient.RsPayTransactionStatusSid}.
+   *  `k_currency` {string} Key of the currency of the transaction.
+   *  `k_pay_transaction` {string} Key of the transaction.
+   *  `k_purchase` {?string} Key of the purchase of the transaction. `null` if the transaction belongs to ...
+   *  `m_amount` {string} Amount of the transaction, the surcharge included.
+   *  `m_surcharge` {string} The surcharge included in DetailApi::$m_amount. `0.00` if the transaction has...
+   *  `text_card` {string} The partial number of the card, as it is shown to the staff. Empty if the tra...
+   *  `text_decline_reason` {string} Why the transaction was declined, or another hint about its status. Empty if ...
+   *  `text_info` {string} The note of the transaction. Empty if the transaction has no note.
+   *  `text_owner_name` {string} Name of the owner of the money: the title of the business, or the full name o...
+   *  `text_pay_method` {string} Title of the payment method of the transaction.
+   *  `text_pay_method_custom` {string} The name of the payment method that the business gave it. Empty if the method...
+   *  `...` {*}
+   */
+  WlClient.prototype.wlPayTransactionDetail = function(params)
+  {
+    return this.request('/Wl/Pay/Transaction/Detail.json', params || {}, 'GET');
   };
 
   /**
@@ -16545,6 +16584,44 @@
   };
 
   /**
+   * Answers whether the offer may be shown.
+   *
+   * Runs the whole rule set for the client in the business they are viewing and returns whether the offer is
+   * eligible, the reason it is not, the minimum age applied and the policy version. An offer with no readable
+   * policy, or a client who fails any rule, is not eligible.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {number} params.id_placement The placement the offer would be shown in. The identifier of one {@link WlClient.WlAchieveEligibi... See {@link WlClient.WlAchieveEligibilityEligibilityPlacementEnum}.
+   * @param {string} params.k_business Business the client is viewing, which the offer would be shown on.
+   * @param {string} params.s_offer The offer to weigh.
+   * @param {string} params.uid The client the offer would be shown to.
+   * @returns {Promise<Object>} Response data.
+   *  `i_age_min` {?number} The minimum age in years applied to the answer, or `null` if the age rule did...
+   *  `id_reason` {?number} The reason a health-offer eligibility check returned not eligible (WL-95593). See {@link WlClient.WlAchieveEligibilityEligibilityReasonEnum}.
+   *  `is_eligible` {boolean} `true` if the offer may be shown to the client, `false` otherwise.
+   *  `s_policy_version` {?string} The version of the offer policy's rule set used for the answer, or `null` if ...
+   */
+  WlClient.prototype.wlAchieveEligibilityApiEligibility = function(params)
+  {
+    return this.request('/Wl/Achieve/Eligibility/Api/Eligibility.json', params || {}, 'GET');
+  };
+
+  /**
+   * Records the action.
+   *
+   * Writes one exposure action for the client - the offer was shown, or the client closed the slide-out - so the
+   * suppression rules can hold the offer back later. The action is accepted only for an offer that has a reviewed
+   * configuration.
+   *
+   * @param {Object} [params] Request body fields.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlAchieveEligibilityApiExposure = function(params)
+  {
+    return this.request('/Wl/Achieve/Eligibility/Api/Exposure.json', params || {}, 'POST');
+  };
+
+  /**
    * Returns the payer information of the client.
    *
    * Tells whether the client pays for relationship members and who pays for the client.
@@ -17698,7 +17775,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (277 total)
+  // Enum constants (284 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -24352,6 +24429,94 @@
   });
 
   /**
+   * Transaction statuses.
+   *
+   * @enum {number}
+   */
+  WlClient.RsPayTransactionStatusSid = Object.freeze({
+    /** The authorization or store transaction is being performed now */
+    AUTHORIZE_ACTIVE: 8,
+    /** Authorization or store transaction is completed with errors */
+    AUTHORIZE_ERROR: 10,
+    /** Authorization or store transaction is completed successfully */
+    AUTHORIZE_OK: 9,
+    /** The transaction is being performed now */
+    PURCHASE_ACTIVE: 1,
+    /** Transaction is completed with errors */
+    PURCHASE_ERROR: 3,
+    /** Transaction is completed successfully, but the purchase wasn't finished (failed by a temporary error) */
+    PURCHASE_FAILED: 15,
+    /** Transaction is completed successfully */
+    PURCHASE_OK: 2,
+    /** Transaction is completed successfully, but should be hidden from reports */
+    PURCHASE_OK_HIDDEN: 14,
+    /** We are waiting when financial institution (e.g. bank) will process our transaction. For example, cheques or bank */
+    PURCHASE_WAIT: 11,
+    /** Transaction is being refunded now, and previous status was successful payment */
+    REFUND_ACTIVE: 5,
+    /** Transaction is being refunded now */
+    REFUND_ACTIVE_WAIT: 13,
+    /** Refund operation has failed */
+    REFUND_ERROR: 6,
+    /** Transaction was refunded fully */
+    REFUND_FULL: 4,
+    /** Transaction was refunded partially */
+    REFUND_PARTIAL: 7,
+    /** Transaction was refunded fully and purchase has been cancelled */
+    VOID: 12,
+  });
+
+  /**
+   * A list of refund destinations.
+   *
+   * @enum {number}
+   */
+  WlClient.RsPayRefundMethodSid = Object.freeze({
+    /** Money should be returned to user's account */
+    ACCOUNT: 2,
+    /** Money should be returned as cash */
+    CASH: 3,
+    /** Payment source should be used as refund destination */
+    SELF: 1,
+    /** Same as {@link WlClient.RsPayRefundMethodSid}, but for payment methods that does not support automatic refund */
+    VOID: 4,
+  });
+
+  /**
+   * Transactions types that payment gateways can perform.
+   *
+   * @enum {number}
+   */
+  WlClient.RsPayTransactionProcessSid = Object.freeze({
+    /** Payer authentication - checking of authentication enrollment */
+    AUTH_ENROLLMENT: 11,
+    /** Payer authentication - setup of authentication process */
+    AUTH_SETUP: 10,
+    /** Payer authentication - validate of authentication results */
+    AUTH_VALIDATE: 12,
+    /** Money authorization */
+    AUTHORIZE: 6,
+    /** This transaction process is used whenever we need add any transaction information, but this should not affect transaction state/status */
+    INFO: 13,
+    /** Purchase using full Credit Card data */
+    PURCHASE: 2,
+    /** Purchase using magnet stripe data */
+    PURCHASE_POS: 5,
+    /** Purchase repeating using reference to previous transaction or card */
+    PURCHASE_REPEAT: 4,
+    /** Money refund */
+    REFUND: 3,
+    /** Transaction became settled */
+    SETTLE: 7,
+    /** Credit card or bank account data is stored to merchant vault */
+    STORE: 8,
+    /** Card data (including address) verification */
+    VERIFY: 1,
+    /** VOID operation was applied */
+    VOID: 9,
+  });
+
+  /**
    * List of options to convert promotion.
    *
    * @enum {number}
@@ -25405,6 +25570,84 @@
     MINOR: 2,
     /** Major update (3) - for incompatible API changes or major new features */
     MAJOR: 3,
+  });
+
+  /**
+   * The reason a health-offer eligibility check returned not eligible (WL-95593).
+   *
+   * @enum {number}
+   */
+  WlClient.WlAchieveEligibilityEligibilityReasonEnum = Object.freeze({
+    /** The account holder is below the offer policy's minimum age for their state */
+    AGE_UNDER: 1,
+    /** The account holder has no usable date of birth, so their age cannot be evaluated */
+    AGE_UNKNOWN: 2,
+    /** An in-app request named no business the client is currently viewing */
+    BUSINESS_NOT_PROVIDED: 3,
+    /** The viewed business has not been a paying customer long enough for the offer policy */
+    BUSINESS_TOO_NEW: 4,
+    /** The viewed business has no classified category, so it cannot be on the allowlist */
+    CATEGORY_UNCLASSIFIED: 5,
+    /** No client record could be found for the request */
+    CLIENT_NOT_FOUND: 6,
+    /** The client has already converted on the offer and is in the program */
+    CONVERTED: 7,
+    /** A dependency the check needs was unavailable, so the answer is fail-closed */
+    DEPENDENCY_UNAVAILABLE: 8,
+    /** The offer policy excludes enterprise businesses and the viewed business is one */
+    ENTERPRISE_BUSINESS: 9,
+    /** The client has been shown the offer as many times as the offer policy allows */
+    EXPOSURE_LIMIT: 10,
+    /** The request acts on behalf of a profile linked beneath the account holder, never eligible */
+    LINKED_PROFILE: 11,
+    /** The offer policy requires named-business scope and the viewed business is not in scope */
+    NOT_IN_NAMED_SCOPE: 12,
+    /** The offer policy has a category allowlist and the viewed business is not on it */
+    NOT_ON_ALLOWLIST: 13,
+    /** A promotional send requires promotional-push consent and the client has not given it */
+    NO_CONSENT: 14,
+    /** The client is a member of no business */
+    NO_MEMBERSHIP: 15,
+    /** The account holder has not accepted the current Achieve terms of use */
+    NO_TERMS: 16,
+    /** The offer is switched off: its policy's kill switch is off, so no client is eligible (AH-9). Its value is 22, */
+    OFFER_DISABLED: 22,
+    /** The client's state is recorded but is outside the United States */
+    OUTSIDE_US: 17,
+    /** The client closed the slide-out for this offer within the offer policy's hidden period */
+    SLIDEOUT_CLOSED: 18,
+    /** The client's state is not on the offer policy's list of operating states */
+    STATE_NOT_OPERATING: 19,
+    /** The client's state could not be determined from their record */
+    STATE_UNKNOWN: 20,
+    /** The viewed business is of a type on the offer policy's exclusion list */
+    TYPE_EXCLUDED: 21,
+  });
+
+  /**
+   * Where a health-offer eligibility answer will be used (WL-95593).
+   *
+   * @enum {number}
+   */
+  WlClient.WlAchieveEligibilityEligibilityPlacementEnum = Object.freeze({
+    /** The persistent card under the client's bookings on the Achieve home page */
+    HOME_CARD: 1,
+    /** A promotional send (a push notification), with no business the client is currently viewing */
+    PROMOTIONAL_SEND: 2,
+    /** The slide-out shown over the booking confirmation after a booking */
+    SLIDE_OUT: 3,
+  });
+
+  /**
+   * What the Achieve widget reports about a health offer, for the exposure-recording API (WL-95593, D9).
+   *
+   * @enum {number}
+   */
+  WlClient.WlAchieveEligibilityExposureExposureActionEnum = Object.freeze({
+    /** The offer was shown to the client. Raises the exposure count */
+    SHOWN: 1,
+    /** The client closed the slide-out. Starts the slide-out hide window */
+    SLIDEOUT_CLOSE: 2,
   });
 
   /**
