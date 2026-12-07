@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261206075837
+ * Spec version: 1.1.20261207035339
  * Build date:   2026-12-07
  * Endpoints:    716
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261206075837';
+  WlClient.SPEC_VERSION = '1.1.20261207035339';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (716 total)
@@ -4358,13 +4358,13 @@
    *  `i_index` {?number} Index of booked asset.
    *  `id_appointment_pay` {number} The possible payment types an appointment can have. See {@link WlClient.RsAppointmentPaySid}.
    *  `id_virtual_provider` {?number} List of possible value of virtual integrations. See {@link WlClient.WlVirtualVirtualProviderSid}.
+   *  `is_cancel_staff` {boolean} Whether a user marked the appointment as cancelled or as a no-show.
    *  `is_phone_call` {boolean} Whether the booking was made as a Phone Call.
    *  `is_virtual` {boolean} Whether the service is virtual.
    *  `k_location` {string} Location key.
    *  `k_login_promotion` {?string} Purchased promotion which provides this appointment.
    *  `k_resource` {?string} Asset key.
    *  `k_resource_type` {?string} Asset category key.
-   *  `k_service` {?string} Service key.
    *  `...` {*}
    */
   WlClient.prototype.wlAppointmentInfoInfo = function(params)

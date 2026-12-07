@@ -12565,6 +12565,8 @@ export interface WlAppointmentInfoInfoResponse {
     id_appointment_pay: RsAppointmentPaySid;
     /** List of possible value of virtual integrations. @see WlVirtualVirtualProviderSid */
     id_virtual_provider: WlVirtualVirtualProviderSid | null;
+    /** Whether a user marked the appointment as cancelled or as a no-show. */
+    is_cancel_staff: boolean;
     /** Whether the booking was made as a Phone Call. */
     is_phone_call: boolean;
     /** Whether the service is virtual. */
@@ -12585,6 +12587,10 @@ export interface WlAppointmentInfoInfoResponse {
     k_session_pass: string | null;
     /** Staff member who conducts this appointment. */
     k_staff: string | null;
+    /** Who marked the appointment as cancelled or as a no-show, translated to the language of the curren... */
+    text_cancel_name: string;
+    /** The reason of the cancel, as it was entered when the appointment was cancelled. */
+    text_cancel_reason: string;
     /** Phone number the staff calls for this Phone Call booking. */
     text_phone: string | null;
     /** Title of the appointment. */
@@ -12593,6 +12599,8 @@ export interface WlAppointmentInfoInfoResponse {
     uid_appointment: string;
     /** Staff member who conducts this appointment. */
     uid_staff: string | null;
+    /** The absolute URL of the profile of the staff member named in `text_cancel_name`, for example */
+    url_cancel_staff: string;
 }
 export interface WlAppointmentWaitListAppointmentWaitListParams {
     /** Appointment key. */
