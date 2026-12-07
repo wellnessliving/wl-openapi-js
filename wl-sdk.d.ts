@@ -10098,6 +10098,8 @@ export interface WlSessionEnvironmentGetResponse {
     is_franchisor: boolean;
     /** `true` to use page of geographical search of locations (possible for franchise case only); `false... */
     is_location_geo: boolean;
+    /** `true` if a guest of a custom application has selected a location and `k_location` is that select... */
+    is_location_guest: boolean;
     /** `true` - in backend application user must be redirected to location selection; `false` - otherwise. */
     is_location_redirect: boolean;
     /** `true` if user must be redirected to profile page to enter mandatory fields; `false` otherwise. */
@@ -19896,6 +19898,8 @@ export interface WlPromotionIndexPromotionIndexResponse {
         id_program_category: RsProgramCategorySid;
         /** Program types. @see RsProgramTypeSid */
         id_program_type: RsProgramTypeSid;
+        /** If `true`, clients can buy the pricing option only while booking a service that it pays for. This... */
+        is_booking_only: boolean;
         /** If `true`, the pricing option can be sold only by direct link. This means it shouldn't be shown i... */
         is_direct_buy_only: boolean;
         /** If `true`, this promotion is for introductory clients. Otherwise, this will be `false`. */
@@ -27586,6 +27590,8 @@ export interface WlProfileSettingDeleteDeletePostResponse {
     a_error_info: Record<string, unknown>;
     /** The keys of the users from {@link WlProfileSettingDeleteNamespace#deleteGet} that can be deleted. */
     a_uid_valid: Array<string>;
+    /** The address to which the whole window must be redirected to sign the deleted user out of `FusionA... */
+    url_sign_out: string;
 }
 export interface WlBusinessCustomTermsCustomTermsGetParams {
     /** Business key. */
@@ -37165,6 +37171,15 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
     a_card_system: Array<ACardSystemSid | null> | null;
     /** The standard payment methods that the business accepts. Each is one of {@link RsPayMethodSid} con... */
     a_pay_method: Array<RsPayMethodSid | null> | null;
+    /** The standard payment methods that the business may accept, in the order of the Store Settings pag... */
+    a_pay_method_standard: Array<{
+        /** A list of payment methods. @see RsPayMethodSid */
+        id_pay_method: RsPayMethodSid | null;
+        /** `true` if the payment method has settings of its own, such as the payment from the account balance; */
+        is_editable: boolean;
+        /** The name of the payment method, in the language of the user. */
+        text_title: string;
+    }>;
     /** The sales taxes of the business, each with the locations where it applies. */
     a_tax: Array<{
         /** The keys of the locations where the tax applies. Empty, or not sent, when the tax applies to all the */
@@ -37192,6 +37207,10 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
     is_apply_surcharge: boolean | null;
     /** Whether a surcharge is added to ACH payments. */
     is_apply_surcharge_ach: boolean | null;
+    /** Whether the commissions of the staff members chosen in the settings of a product or a purchase op... */
+    is_auto_product_commission: boolean | null;
+    /** Whether staff members may apply commissions manually at checkout. */
+    is_commission: boolean | null;
     /** Whether staff members choose a discount code from a list of the discount codes of the business at... */
     is_discount_code_mode_select: boolean | null;
     /** Whether clients may buy in the online store as a guest, without signing in or creating an account. */
@@ -37226,6 +37245,8 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
     url_discount_code: string;
     /** The URL of the page of the fields of the client profile, where the fields that a guest fills in a... */
     url_field: string;
+    /** The URL of the list of the staff members of the business, where the commission rates of a staff m... */
+    url_staff: string;
 }
 export interface WlBusinessConfigEditStoreSettingStoreSettingPostParams {
     /** Key of the business. */
@@ -37236,6 +37257,15 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
     a_card_system: Array<ACardSystemSid | null> | null;
     /** The standard payment methods that the business accepts. Each is one of {@link RsPayMethodSid} con... */
     a_pay_method: Array<RsPayMethodSid | null> | null;
+    /** The standard payment methods that the business may accept, in the order of the Store Settings pag... */
+    a_pay_method_standard: Array<{
+        /** A list of payment methods. @see RsPayMethodSid */
+        id_pay_method: RsPayMethodSid | null;
+        /** `true` if the payment method has settings of its own, such as the payment from the account balance; */
+        is_editable: boolean;
+        /** The name of the payment method, in the language of the user. */
+        text_title: string;
+    }>;
     /** The sales taxes of the business, each with the locations where it applies. */
     a_tax: Array<{
         /** The keys of the locations where the tax applies. Empty, or not sent, when the tax applies to all the */
@@ -37263,6 +37293,10 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
     is_apply_surcharge: boolean | null;
     /** Whether a surcharge is added to ACH payments. */
     is_apply_surcharge_ach: boolean | null;
+    /** Whether the commissions of the staff members chosen in the settings of a product or a purchase op... */
+    is_auto_product_commission: boolean | null;
+    /** Whether staff members may apply commissions manually at checkout. */
+    is_commission: boolean | null;
     /** Whether staff members choose a discount code from a list of the discount codes of the business at... */
     is_discount_code_mode_select: boolean | null;
     /** Whether clients may buy in the online store as a guest, without signing in or creating an account. */
@@ -37297,6 +37331,8 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
     url_discount_code: string;
     /** The URL of the page of the fields of the client profile, where the fields that a guest fills in a... */
     url_field: string;
+    /** The URL of the list of the staff members of the business, where the commission rates of a staff m... */
+    url_staff: string;
 }
 export interface WlScheduleScheduleListStaffAppFilterScheduleListFilterParams {
     /** Business key. */
