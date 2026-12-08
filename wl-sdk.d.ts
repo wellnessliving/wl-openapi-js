@@ -7646,6 +7646,38 @@ export interface WlStaffStaffElementResponse {
     /** User key of a staff member. */
     uid_staff: string | null;
 }
+export interface WlClassesClassDeleteParams {
+    /** The key of the business of the class or the event. */
+    k_business: string;
+    /** The key of the class or the event to delete. */
+    k_class: string;
+}
+export interface WlClassesClassDeleteResponse {
+    /** The keys of the schedules of the class or the event that this call removed, an empty list if it h... */
+    a_class_period: Array<string>;
+    /** The claimed prizes of the clients whose points are returned, because the reward prize that they c... */
+    a_point_refund: Array<{
+        /** The points returned to the client. */
+        i_score: number;
+        /** The key of the claimed prize. */
+        k_login_prize: string;
+        /** The key of the removed reward prize that the client claimed. One of the prizes of */
+        k_reward_prize: string;
+        /** The key of the client. */
+        uid: string;
+    }>;
+    /** The reward prizes that give the class or the event for free and are removed with it, an empty lis... */
+    a_reward_prize: Array<{
+        /** The key of the removed reward prize. */
+        k_reward_prize: string;
+        /** The description of the removed reward prize. */
+        text_description: string;
+    }>;
+    /** The number of the deleted staff notes: the default note of the class, the notes of its schedules ... */
+    i_staff_note: number;
+    /** `true` if the deleted item is an event, `false` if it is a class. */
+    is_event: boolean;
+}
 export interface WlPromotionPromotionListParams {
     /** Determines whether to return promotions created by Enterprise Locations (for Enterprise Cloud bus... */
     is_franchise: boolean;
@@ -18024,6 +18056,8 @@ export interface WlCatalogCatalogListListParams {
     i_limit: number;
     /** `true` to consider the requirement to have a credit card for booking */
     is_credit_card_check: boolean;
+    /** Whether to return the events as the store shows them to a visitor who is not signed in. */
+    is_visitor: boolean;
     /** The business key. */
     k_business: string;
     /** The key of a location. If `0`, all products in the business are retrieved. */
@@ -24022,6 +24056,118 @@ export interface WlRewardScoreScorePostParams {
 export type WlRewardScoreScorePostResponse = Record<string, unknown>;
 export type WlRewardScoreScorePutParams = Record<string, unknown>;
 export type WlRewardScoreScorePutResponse = Record<string, unknown>;
+export interface WlHolidayEditHolidayAffectParams {
+    /** The key of the business of the closed day. */
+    k_business: string;
+    /** The classes that the closed day cancels, a list of keys. Taken into account only when */
+    a_class?: Array<string> | null;
+    /** The events that the closed day cancels, a list of keys. Taken into account only when */
+    a_event?: Array<string> | null;
+    /** The services that the closed day cancels, a list of keys. Taken into account only when */
+    a_service?: Array<string> | null;
+    /** The last date of the closed day, in the time zone of its location or, for the whole business, of ... */
+    dl_end?: string | null;
+    /** The first date of the closed day, in the time zone of its location or, for the whole business, of... */
+    dl_start?: string | null;
+    /** Whether the closed day cancels all the classes. */
+    is_all_class?: boolean | null;
+    /** Whether the closed day cancels all the events. */
+    is_all_event?: boolean | null;
+    /** Whether the closed day cancels all the services. */
+    is_all_service?: boolean | null;
+    /** The key of the location that the closed day closes. `null` or an empty string for a closed day of... */
+    k_location?: string | null;
+}
+export interface WlHolidayEditHolidayAffectResponse {
+    /** The clients whose visits the closed day would cancel, a list. Each element is an array: */
+    a_client: Array<{
+        /** The number of the visits of the client that the closed day would cancel. */
+        i_affect: number;
+        /** The email address that the client is reached by. `null` if the client has no email address. */
+        text_mail: string | null;
+        /** The name of the client. */
+        text_name: string;
+        /** The phone number that the client is reached by. An empty string if the client has no phone number. */
+        text_phone: string;
+        /** The key of the client. */
+        uid: string;
+    }>;
+}
+export interface WlHolidayEditHolidayEditDeleteParams {
+    /** The key of the business of the closed day. */
+    k_business: string;
+    /** The key of the closed day to show, to edit or to remove. */
+    k_holiday?: string | null;
+}
+export type WlHolidayEditHolidayEditDeleteResponse = Record<string, unknown>;
+export interface WlHolidayEditHolidayEditGetParams {
+    /** The key of the business of the closed day. */
+    k_business: string;
+    /** The key of the closed day to show, to edit or to remove. */
+    k_holiday?: string | null;
+}
+export interface WlHolidayEditHolidayEditGetResponse {
+    /** The classes that the closed day cancels, a list of keys. Taken into account only when */
+    a_class: Array<string> | null;
+    /** The events that the closed day cancels, a list of keys. Taken into account only when */
+    a_event: Array<string> | null;
+    /** The clients to inform about the cancellation of their visits, a list of keys of users. */
+    a_inform_client: Array<string> | null;
+    /** The services that the closed day cancels, a list of keys. Taken into account only when */
+    a_service: Array<string> | null;
+    /** The last date of the closed day, in the time zone of its location or, for the whole business, of ... */
+    dl_end: string | null;
+    /** The first date of the closed day, in the time zone of its location or, for the whole business, of... */
+    dl_start: string | null;
+    /** The HTML of the email that informs the clients, at most 1048576 bytes. */
+    html_mail: string | null;
+    /** A list of types of mail copies. @see RsMailCopySid */
+    id_mail_copy_business: RsMailCopySid;
+    /** Whether the closed day cancels all the classes. */
+    is_all_class: boolean | null;
+    /** Whether the closed day cancels all the events. */
+    is_all_event: boolean | null;
+    /** Whether the closed day cancels all the services. */
+    is_all_service: boolean | null;
+    /** Whether the closed day closes the whole business, all of its locations. */
+    is_business_scale: boolean | null;
+    /** Whether the clients of {@link WlHolidayEditHolidayEditGetResponse.a_inform_client} are informed b... */
+    is_inform_mail: boolean | null;
+    /** Whether the clients of {@link WlHolidayEditHolidayEditGetResponse.a_inform_client} are informed b... */
+    is_inform_push: boolean | null;
+    /** Whether the clients of {@link WlHolidayEditHolidayEditGetResponse.a_inform_client} are informed b... */
+    is_inform_sms: boolean | null;
+    /** The key of the location that the closed day closes. */
+    k_location: string | null;
+    /** The addresses that receive the copy of the email that informs the clients, separated by commas, a... */
+    text_business_mail: string | null;
+    /** The name of the sender of the email that informs the clients, at most 65535 bytes. */
+    text_business_name: string | null;
+    /** The address for the replies to the email that informs the clients, at most 65535 bytes. */
+    text_business_reply: string | null;
+    /** The name of the campaign that tracks the email that informs the clients, at most 1024 bytes. */
+    text_campaign: string | null;
+    /** The plain text of the email that informs the clients, at most 1048576 bytes. */
+    text_mail: string | null;
+    /** The subject of the email that informs the clients, at most 65535 bytes. */
+    text_mail_subject: string | null;
+    /** The text of the push notification that informs the clients, at most 65535 bytes. */
+    text_push: string | null;
+    /** The text of the SMS that informs the clients, at most 65535 bytes. */
+    text_sms: string | null;
+    /** The title of the closed day, at most 1024 characters. The spaces at its start and at its end are ... */
+    text_title: string | null;
+}
+export interface WlHolidayEditHolidayEditPostParams {
+    /** The key of the business of the closed day. */
+    k_business: string;
+    /** The key of the closed day to show, to edit or to remove. */
+    k_holiday?: string | null;
+}
+export interface WlHolidayEditHolidayEditPostResponse {
+    /** The key of the saved closed day: the key of the new closed day when a closed day is created. */
+    k_holiday_save: string | null;
+}
 export interface WlMemberPurchaseMemberByPromotionParams {
     /** The key of the business for which to get a list of clients. */
     k_business: string;
@@ -36368,7 +36514,7 @@ export interface WlAchieveEligibilityApiEligibilityParams {
     k_business: string;
     /** The offer to weigh. */
     s_offer: string;
-    /** The client the offer would be shown to. */
+    /** The client the offer would be shown to. It must be the signed-in user. */
     uid: string;
 }
 export interface WlAchieveEligibilityApiEligibilityResponse {
@@ -39226,6 +39372,108 @@ export declare class WlStaffNamespace {
     /** Update or create staff. */
     staffElement(params?: WlStaffStaffElementParams): Promise<WlStaffStaffElementResponse>;
 }
+export declare class WlClassesClassListNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Returns list of classes and events in the business. */
+    list(params?: WlClassesClassListListParams): Promise<WlClassesClassListListResponse>;
+    /** Gets a list of classes which take place in the specified location. */
+    bookList(params?: WlClassesClassListBookListParams): Promise<WlClassesClassListBookListResponse>;
+}
+export declare class WlClassesInfoNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Gets information about class. */
+    info(params?: WlClassesInfoInfoParams): Promise<WlClassesInfoInfoResponse>;
+}
+export declare class WlClassesClassViewNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Returns class information including schedules, images, and booking settings for the specified business. */
+    element(params?: WlClassesClassViewElementParams): Promise<WlClassesClassViewElementResponse>;
+}
+export declare class WlClassesTabNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Hides the tab. */
+    classTabDelete(params?: WlClassesTabClassTabDeleteParams): Promise<WlClassesTabClassTabDeleteResponse>;
+    /** Edits or creates new tab. */
+    classTabPost(params?: WlClassesTabClassTabPostParams): Promise<WlClassesTabClassTabPostResponse>;
+    /** Sets the order of the Book Now tabs of a business. */
+    tabOrder(params?: WlClassesTabTabOrderParams): Promise<WlClassesTabTabOrderResponse>;
+}
+export declare class WlClassesPromotionNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Returns list of promotions that can be used to pay for the class / event. */
+    classPromotion(params?: WlClassesPromotionClassPromotionParams): Promise<WlClassesPromotionClassPromotionResponse>;
+}
+export declare class WlClassesStaffNoteNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Drops the note of a session. */
+    staffNoteDelete(params?: WlClassesStaffNoteStaffNoteDeleteParams): Promise<WlClassesStaffNoteStaffNoteDeleteResponse>;
+    /** Returns the note a session shows. */
+    staffNoteGet(params?: WlClassesStaffNoteStaffNoteGetParams): Promise<WlClassesStaffNoteStaffNoteGetResponse>;
+    /** Saves the note of a session. */
+    staffNotePost(params?: WlClassesStaffNoteStaffNotePostParams): Promise<WlClassesStaffNoteStaffNotePostResponse>;
+}
+export declare class WlClassesCategoryNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Returns the categories of classes and of events of a business. */
+    categoryList(params?: WlClassesCategoryCategoryListParams): Promise<WlClassesCategoryCategoryListResponse>;
+}
+export declare class WlClassesPeriodModifyNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Gets data for step in wizard. */
+    modifyGet(params?: WlClassesPeriodModifyModifyGetParams): Promise<WlClassesPeriodModifyModifyGetResponse>;
+    /** Makes step in wizard. */
+    modifyPost(params?: WlClassesPeriodModifyModifyPostParams): Promise<WlClassesPeriodModifyModifyPostResponse>;
+}
+export declare class WlClassesPeriodStaffNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Replaces the instructors of one session of a class or an event. */
+    substitute(params?: WlClassesPeriodStaffSubstituteParams): Promise<WlClassesPeriodStaffSubstituteResponse>;
+}
+export declare class WlClassesPeriodEditNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Removes an instance of an event with all its sessions. */
+    periodEditDelete(params?: WlClassesPeriodEditPeriodEditDeleteParams): Promise<WlClassesPeriodEditPeriodEditDeleteResponse>;
+    /** Adds schedules of a class or of an event, with their sessions. */
+    periodEditPost(params?: WlClassesPeriodEditPeriodEditPostParams): Promise<WlClassesPeriodEditPeriodEditPostResponse>;
+}
+export declare class WlClassesPeriodAddNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Returns list of events in which the current user can schedule a new instance. */
+    eventList(params?: WlClassesPeriodAddEventListParams): Promise<WlClassesPeriodAddEventListResponse>;
+}
+export declare class WlClassesPeriodNamespace {
+    private readonly _client;
+    readonly modify: WlClassesPeriodModifyNamespace;
+    readonly staff: WlClassesPeriodStaffNamespace;
+    readonly edit: WlClassesPeriodEditNamespace;
+    readonly add: WlClassesPeriodAddNamespace;
+    constructor(_client: WlClient);
+}
+export declare class WlClassesNamespace {
+    private readonly _client;
+    readonly classList: WlClassesClassListNamespace;
+    readonly info: WlClassesInfoNamespace;
+    readonly classView: WlClassesClassViewNamespace;
+    readonly tab: WlClassesTabNamespace;
+    readonly promotion: WlClassesPromotionNamespace;
+    readonly staffNote: WlClassesStaffNoteNamespace;
+    readonly category: WlClassesCategoryNamespace;
+    readonly period: WlClassesPeriodNamespace;
+    constructor(_client: WlClient);
+    /** Deletes a class or an event. */
+    classDelete(params?: WlClassesClassDeleteParams): Promise<WlClassesClassDeleteResponse>;
+}
 export declare class WlPromotionIndexNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -39559,8 +39807,21 @@ export declare class WlVisitNamespace {
     /** Returns recent visit statistics for the user at the business. */
     visitRecent(params?: WlVisitVisitRecentParams): Promise<WlVisitVisitRecentResponse>;
 }
+export declare class WlHolidayEditNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Returns the clients whose visits a closed day would cancel. */
+    holidayAffect(params?: WlHolidayEditHolidayAffectParams): Promise<WlHolidayEditHolidayAffectResponse>;
+    /** Removes a closed day. */
+    holidayEditDelete(params?: WlHolidayEditHolidayEditDeleteParams): Promise<WlHolidayEditHolidayEditDeleteResponse>;
+    /** Returns a closed day. */
+    holidayEditGet(params?: WlHolidayEditHolidayEditGetParams): Promise<WlHolidayEditHolidayEditGetResponse>;
+    /** Creates or edits a closed day. */
+    holidayEditPost(params?: WlHolidayEditHolidayEditPostParams): Promise<WlHolidayEditHolidayEditPostResponse>;
+}
 export declare class WlHolidayNamespace {
     private readonly _client;
+    readonly edit: WlHolidayEditNamespace;
     constructor(_client: WlClient);
     /** Returns all holiday records for all locations of the specified business. */
     bulkBusinessHoliday(params?: WlHolidayBulkBusinessHolidayParams): Promise<WlHolidayBulkBusinessHolidayResponse>;
@@ -40424,106 +40685,6 @@ export declare class WlPurchaseNamespace {
     readonly receipt: WlPurchaseReceiptNamespace;
     readonly mail: WlPurchaseMailNamespace;
     readonly share: WlPurchaseShareNamespace;
-    constructor(_client: WlClient);
-}
-export declare class WlClassesClassListNamespace {
-    private readonly _client;
-    constructor(_client: WlClient);
-    /** Returns list of classes and events in the business. */
-    list(params?: WlClassesClassListListParams): Promise<WlClassesClassListListResponse>;
-    /** Gets a list of classes which take place in the specified location. */
-    bookList(params?: WlClassesClassListBookListParams): Promise<WlClassesClassListBookListResponse>;
-}
-export declare class WlClassesInfoNamespace {
-    private readonly _client;
-    constructor(_client: WlClient);
-    /** Gets information about class. */
-    info(params?: WlClassesInfoInfoParams): Promise<WlClassesInfoInfoResponse>;
-}
-export declare class WlClassesClassViewNamespace {
-    private readonly _client;
-    constructor(_client: WlClient);
-    /** Returns class information including schedules, images, and booking settings for the specified business. */
-    element(params?: WlClassesClassViewElementParams): Promise<WlClassesClassViewElementResponse>;
-}
-export declare class WlClassesTabNamespace {
-    private readonly _client;
-    constructor(_client: WlClient);
-    /** Hides the tab. */
-    classTabDelete(params?: WlClassesTabClassTabDeleteParams): Promise<WlClassesTabClassTabDeleteResponse>;
-    /** Edits or creates new tab. */
-    classTabPost(params?: WlClassesTabClassTabPostParams): Promise<WlClassesTabClassTabPostResponse>;
-    /** Sets the order of the Book Now tabs of a business. */
-    tabOrder(params?: WlClassesTabTabOrderParams): Promise<WlClassesTabTabOrderResponse>;
-}
-export declare class WlClassesPromotionNamespace {
-    private readonly _client;
-    constructor(_client: WlClient);
-    /** Returns list of promotions that can be used to pay for the class / event. */
-    classPromotion(params?: WlClassesPromotionClassPromotionParams): Promise<WlClassesPromotionClassPromotionResponse>;
-}
-export declare class WlClassesStaffNoteNamespace {
-    private readonly _client;
-    constructor(_client: WlClient);
-    /** Drops the note of a session. */
-    staffNoteDelete(params?: WlClassesStaffNoteStaffNoteDeleteParams): Promise<WlClassesStaffNoteStaffNoteDeleteResponse>;
-    /** Returns the note a session shows. */
-    staffNoteGet(params?: WlClassesStaffNoteStaffNoteGetParams): Promise<WlClassesStaffNoteStaffNoteGetResponse>;
-    /** Saves the note of a session. */
-    staffNotePost(params?: WlClassesStaffNoteStaffNotePostParams): Promise<WlClassesStaffNoteStaffNotePostResponse>;
-}
-export declare class WlClassesCategoryNamespace {
-    private readonly _client;
-    constructor(_client: WlClient);
-    /** Returns the categories of classes and of events of a business. */
-    categoryList(params?: WlClassesCategoryCategoryListParams): Promise<WlClassesCategoryCategoryListResponse>;
-}
-export declare class WlClassesPeriodModifyNamespace {
-    private readonly _client;
-    constructor(_client: WlClient);
-    /** Gets data for step in wizard. */
-    modifyGet(params?: WlClassesPeriodModifyModifyGetParams): Promise<WlClassesPeriodModifyModifyGetResponse>;
-    /** Makes step in wizard. */
-    modifyPost(params?: WlClassesPeriodModifyModifyPostParams): Promise<WlClassesPeriodModifyModifyPostResponse>;
-}
-export declare class WlClassesPeriodStaffNamespace {
-    private readonly _client;
-    constructor(_client: WlClient);
-    /** Replaces the instructors of one session of a class or an event. */
-    substitute(params?: WlClassesPeriodStaffSubstituteParams): Promise<WlClassesPeriodStaffSubstituteResponse>;
-}
-export declare class WlClassesPeriodEditNamespace {
-    private readonly _client;
-    constructor(_client: WlClient);
-    /** Removes an instance of an event with all its sessions. */
-    periodEditDelete(params?: WlClassesPeriodEditPeriodEditDeleteParams): Promise<WlClassesPeriodEditPeriodEditDeleteResponse>;
-    /** Adds schedules of a class or of an event, with their sessions. */
-    periodEditPost(params?: WlClassesPeriodEditPeriodEditPostParams): Promise<WlClassesPeriodEditPeriodEditPostResponse>;
-}
-export declare class WlClassesPeriodAddNamespace {
-    private readonly _client;
-    constructor(_client: WlClient);
-    /** Returns list of events in which the current user can schedule a new instance. */
-    eventList(params?: WlClassesPeriodAddEventListParams): Promise<WlClassesPeriodAddEventListResponse>;
-}
-export declare class WlClassesPeriodNamespace {
-    private readonly _client;
-    readonly modify: WlClassesPeriodModifyNamespace;
-    readonly staff: WlClassesPeriodStaffNamespace;
-    readonly edit: WlClassesPeriodEditNamespace;
-    readonly add: WlClassesPeriodAddNamespace;
-    constructor(_client: WlClient);
-}
-export declare class WlClassesNamespace {
-    private readonly _client;
-    readonly classList: WlClassesClassListNamespace;
-    readonly info: WlClassesInfoNamespace;
-    readonly classView: WlClassesClassViewNamespace;
-    readonly tab: WlClassesTabNamespace;
-    readonly promotion: WlClassesPromotionNamespace;
-    readonly staffNote: WlClassesStaffNoteNamespace;
-    readonly category: WlClassesCategoryNamespace;
-    readonly period: WlClassesPeriodNamespace;
     constructor(_client: WlClient);
 }
 export declare class WlCouponCouponListNamespace {
@@ -41689,6 +41850,7 @@ export declare class WlNamespace {
     readonly location: WlLocationNamespace;
     readonly collector: WlCollectorNamespace;
     readonly staff: WlStaffNamespace;
+    readonly classes: WlClassesNamespace;
     readonly promotion: WlPromotionNamespace;
     readonly schedule: WlScheduleNamespace;
     readonly alert: WlAlertNamespace;
@@ -41719,7 +41881,6 @@ export declare class WlNamespace {
     readonly notification: WlNotificationNamespace;
     readonly catalog: WlCatalogNamespace;
     readonly purchase: WlPurchaseNamespace;
-    readonly classes: WlClassesNamespace;
     readonly coupon: WlCouponNamespace;
     readonly shop: WlShopNamespace;
     readonly billing: WlBillingNamespace;

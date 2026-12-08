@@ -1,8 +1,8 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261207175441
+// OpenAPI spec version: 1.1.20261208092450
 // Build date: 2026-12-08
-// Endpoints: 799
+// Endpoints: 804
 // Enums: 264
 export class WlApiError extends Error {
     constructor(status, body) {
@@ -9087,6 +9087,159 @@ export class WlStaffNamespace {
         return this._client._request('/Wl/Staff/StaffElement.json', params, 'POST');
     }
 }
+export class WlClassesClassListNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Returns list of classes and events in the business. */
+    list(params) {
+        return this._client._request('/Wl/Classes/ClassList/List.json', params, 'GET');
+    }
+    /** Gets a list of classes which take place in the specified location. */
+    bookList(params) {
+        return this._client._request('/Wl/Classes/ClassList/BookList.json', params, 'GET');
+    }
+}
+export class WlClassesInfoNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Gets information about class. */
+    info(params) {
+        return this._client._request('/Wl/Classes/Info/Info.json', params, 'GET');
+    }
+}
+export class WlClassesClassViewNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Returns class information including schedules, images, and booking settings for the specified business. */
+    element(params) {
+        return this._client._request('/Wl/Classes/ClassView/Element.json', params, 'GET');
+    }
+}
+export class WlClassesTabNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Hides the tab. */
+    classTabDelete(params) {
+        return this._client._request('/Wl/Classes/Tab/ClassTab.json', params, 'DELETE');
+    }
+    /** Edits or creates new tab. */
+    classTabPost(params) {
+        return this._client._request('/Wl/Classes/Tab/ClassTab.json', params, 'POST');
+    }
+    /** Sets the order of the Book Now tabs of a business. */
+    tabOrder(params) {
+        return this._client._request('/Wl/Classes/Tab/TabOrder.json', params, 'POST');
+    }
+}
+export class WlClassesPromotionNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Returns list of promotions that can be used to pay for the class / event. */
+    classPromotion(params) {
+        return this._client._request('/Wl/Classes/Promotion/ClassPromotion.json', params, 'GET');
+    }
+}
+export class WlClassesStaffNoteNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Drops the note of a session. */
+    staffNoteDelete(params) {
+        return this._client._request('/Wl/Classes/StaffNote/StaffNote.json', params, 'DELETE');
+    }
+    /** Returns the note a session shows. */
+    staffNoteGet(params) {
+        return this._client._request('/Wl/Classes/StaffNote/StaffNote.json', params, 'GET');
+    }
+    /** Saves the note of a session. */
+    staffNotePost(params) {
+        return this._client._request('/Wl/Classes/StaffNote/StaffNote.json', params, 'POST');
+    }
+}
+export class WlClassesCategoryNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Returns the categories of classes and of events of a business. */
+    categoryList(params) {
+        return this._client._request('/Wl/Classes/Category/CategoryList.json', params, 'GET');
+    }
+}
+export class WlClassesPeriodModifyNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Gets data for step in wizard. */
+    modifyGet(params) {
+        return this._client._request('/Wl/Classes/Period/Modify/Modify.json', params, 'GET');
+    }
+    /** Makes step in wizard. */
+    modifyPost(params) {
+        return this._client._request('/Wl/Classes/Period/Modify/Modify.json', params, 'POST');
+    }
+}
+export class WlClassesPeriodStaffNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Replaces the instructors of one session of a class or an event. */
+    substitute(params) {
+        return this._client._request('/Wl/Classes/Period/Staff/Substitute.json', params, 'POST');
+    }
+}
+export class WlClassesPeriodEditNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Removes an instance of an event with all its sessions. */
+    periodEditDelete(params) {
+        return this._client._request('/Wl/Classes/Period/Edit/PeriodEdit.json', params, 'DELETE');
+    }
+    /** Adds schedules of a class or of an event, with their sessions. */
+    periodEditPost(params) {
+        return this._client._request('/Wl/Classes/Period/Edit/PeriodEdit.json', params, 'POST');
+    }
+}
+export class WlClassesPeriodAddNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Returns list of events in which the current user can schedule a new instance. */
+    eventList(params) {
+        return this._client._request('/Wl/Classes/Period/Add/EventList.json', params, 'GET');
+    }
+}
+export class WlClassesPeriodNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.modify = new WlClassesPeriodModifyNamespace(this._client);
+        this.staff = new WlClassesPeriodStaffNamespace(this._client);
+        this.edit = new WlClassesPeriodEditNamespace(this._client);
+        this.add = new WlClassesPeriodAddNamespace(this._client);
+    }
+}
+export class WlClassesNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.classList = new WlClassesClassListNamespace(this._client);
+        this.info = new WlClassesInfoNamespace(this._client);
+        this.classView = new WlClassesClassViewNamespace(this._client);
+        this.tab = new WlClassesTabNamespace(this._client);
+        this.promotion = new WlClassesPromotionNamespace(this._client);
+        this.staffNote = new WlClassesStaffNoteNamespace(this._client);
+        this.category = new WlClassesCategoryNamespace(this._client);
+        this.period = new WlClassesPeriodNamespace(this._client);
+    }
+    /** Deletes a class or an event. */
+    classDelete(params) {
+        return this._client._request('/Wl/Classes/ClassDelete.json', params, 'DELETE');
+    }
+}
 export class WlPromotionIndexNamespace {
     constructor(_client) {
         this._client = _client;
@@ -9606,9 +9759,31 @@ export class WlVisitNamespace {
         return this._client._request('/Wl/Visit/VisitRecent.json', params, 'GET');
     }
 }
+export class WlHolidayEditNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Returns the clients whose visits a closed day would cancel. */
+    holidayAffect(params) {
+        return this._client._request('/Wl/Holiday/Edit/HolidayAffect.json', params, 'GET');
+    }
+    /** Removes a closed day. */
+    holidayEditDelete(params) {
+        return this._client._request('/Wl/Holiday/Edit/HolidayEdit.json', params, 'DELETE');
+    }
+    /** Returns a closed day. */
+    holidayEditGet(params) {
+        return this._client._request('/Wl/Holiday/Edit/HolidayEdit.json', params, 'GET');
+    }
+    /** Creates or edits a closed day. */
+    holidayEditPost(params) {
+        return this._client._request('/Wl/Holiday/Edit/HolidayEdit.json', params, 'POST');
+    }
+}
 export class WlHolidayNamespace {
     constructor(_client) {
         this._client = _client;
+        this.edit = new WlHolidayEditNamespace(this._client);
     }
     /** Returns all holiday records for all locations of the specified business. */
     bulkBusinessHoliday(params) {
@@ -10951,155 +11126,6 @@ export class WlPurchaseNamespace {
         this.receipt = new WlPurchaseReceiptNamespace(this._client);
         this.mail = new WlPurchaseMailNamespace(this._client);
         this.share = new WlPurchaseShareNamespace(this._client);
-    }
-}
-export class WlClassesClassListNamespace {
-    constructor(_client) {
-        this._client = _client;
-    }
-    /** Returns list of classes and events in the business. */
-    list(params) {
-        return this._client._request('/Wl/Classes/ClassList/List.json', params, 'GET');
-    }
-    /** Gets a list of classes which take place in the specified location. */
-    bookList(params) {
-        return this._client._request('/Wl/Classes/ClassList/BookList.json', params, 'GET');
-    }
-}
-export class WlClassesInfoNamespace {
-    constructor(_client) {
-        this._client = _client;
-    }
-    /** Gets information about class. */
-    info(params) {
-        return this._client._request('/Wl/Classes/Info/Info.json', params, 'GET');
-    }
-}
-export class WlClassesClassViewNamespace {
-    constructor(_client) {
-        this._client = _client;
-    }
-    /** Returns class information including schedules, images, and booking settings for the specified business. */
-    element(params) {
-        return this._client._request('/Wl/Classes/ClassView/Element.json', params, 'GET');
-    }
-}
-export class WlClassesTabNamespace {
-    constructor(_client) {
-        this._client = _client;
-    }
-    /** Hides the tab. */
-    classTabDelete(params) {
-        return this._client._request('/Wl/Classes/Tab/ClassTab.json', params, 'DELETE');
-    }
-    /** Edits or creates new tab. */
-    classTabPost(params) {
-        return this._client._request('/Wl/Classes/Tab/ClassTab.json', params, 'POST');
-    }
-    /** Sets the order of the Book Now tabs of a business. */
-    tabOrder(params) {
-        return this._client._request('/Wl/Classes/Tab/TabOrder.json', params, 'POST');
-    }
-}
-export class WlClassesPromotionNamespace {
-    constructor(_client) {
-        this._client = _client;
-    }
-    /** Returns list of promotions that can be used to pay for the class / event. */
-    classPromotion(params) {
-        return this._client._request('/Wl/Classes/Promotion/ClassPromotion.json', params, 'GET');
-    }
-}
-export class WlClassesStaffNoteNamespace {
-    constructor(_client) {
-        this._client = _client;
-    }
-    /** Drops the note of a session. */
-    staffNoteDelete(params) {
-        return this._client._request('/Wl/Classes/StaffNote/StaffNote.json', params, 'DELETE');
-    }
-    /** Returns the note a session shows. */
-    staffNoteGet(params) {
-        return this._client._request('/Wl/Classes/StaffNote/StaffNote.json', params, 'GET');
-    }
-    /** Saves the note of a session. */
-    staffNotePost(params) {
-        return this._client._request('/Wl/Classes/StaffNote/StaffNote.json', params, 'POST');
-    }
-}
-export class WlClassesCategoryNamespace {
-    constructor(_client) {
-        this._client = _client;
-    }
-    /** Returns the categories of classes and of events of a business. */
-    categoryList(params) {
-        return this._client._request('/Wl/Classes/Category/CategoryList.json', params, 'GET');
-    }
-}
-export class WlClassesPeriodModifyNamespace {
-    constructor(_client) {
-        this._client = _client;
-    }
-    /** Gets data for step in wizard. */
-    modifyGet(params) {
-        return this._client._request('/Wl/Classes/Period/Modify/Modify.json', params, 'GET');
-    }
-    /** Makes step in wizard. */
-    modifyPost(params) {
-        return this._client._request('/Wl/Classes/Period/Modify/Modify.json', params, 'POST');
-    }
-}
-export class WlClassesPeriodStaffNamespace {
-    constructor(_client) {
-        this._client = _client;
-    }
-    /** Replaces the instructors of one session of a class or an event. */
-    substitute(params) {
-        return this._client._request('/Wl/Classes/Period/Staff/Substitute.json', params, 'POST');
-    }
-}
-export class WlClassesPeriodEditNamespace {
-    constructor(_client) {
-        this._client = _client;
-    }
-    /** Removes an instance of an event with all its sessions. */
-    periodEditDelete(params) {
-        return this._client._request('/Wl/Classes/Period/Edit/PeriodEdit.json', params, 'DELETE');
-    }
-    /** Adds schedules of a class or of an event, with their sessions. */
-    periodEditPost(params) {
-        return this._client._request('/Wl/Classes/Period/Edit/PeriodEdit.json', params, 'POST');
-    }
-}
-export class WlClassesPeriodAddNamespace {
-    constructor(_client) {
-        this._client = _client;
-    }
-    /** Returns list of events in which the current user can schedule a new instance. */
-    eventList(params) {
-        return this._client._request('/Wl/Classes/Period/Add/EventList.json', params, 'GET');
-    }
-}
-export class WlClassesPeriodNamespace {
-    constructor(_client) {
-        this._client = _client;
-        this.modify = new WlClassesPeriodModifyNamespace(this._client);
-        this.staff = new WlClassesPeriodStaffNamespace(this._client);
-        this.edit = new WlClassesPeriodEditNamespace(this._client);
-        this.add = new WlClassesPeriodAddNamespace(this._client);
-    }
-}
-export class WlClassesNamespace {
-    constructor(_client) {
-        this._client = _client;
-        this.classList = new WlClassesClassListNamespace(this._client);
-        this.info = new WlClassesInfoNamespace(this._client);
-        this.classView = new WlClassesClassViewNamespace(this._client);
-        this.tab = new WlClassesTabNamespace(this._client);
-        this.promotion = new WlClassesPromotionNamespace(this._client);
-        this.staffNote = new WlClassesStaffNoteNamespace(this._client);
-        this.category = new WlClassesCategoryNamespace(this._client);
-        this.period = new WlClassesPeriodNamespace(this._client);
     }
 }
 export class WlCouponCouponListNamespace {
@@ -12856,6 +12882,7 @@ export class WlNamespace {
         this.location = new WlLocationNamespace(this._client);
         this.collector = new WlCollectorNamespace(this._client);
         this.staff = new WlStaffNamespace(this._client);
+        this.classes = new WlClassesNamespace(this._client);
         this.promotion = new WlPromotionNamespace(this._client);
         this.schedule = new WlScheduleNamespace(this._client);
         this.alert = new WlAlertNamespace(this._client);
@@ -12886,7 +12913,6 @@ export class WlNamespace {
         this.notification = new WlNotificationNamespace(this._client);
         this.catalog = new WlCatalogNamespace(this._client);
         this.purchase = new WlPurchaseNamespace(this._client);
-        this.classes = new WlClassesNamespace(this._client);
         this.coupon = new WlCouponNamespace(this._client);
         this.shop = new WlShopNamespace(this._client);
         this.billing = new WlBillingNamespace(this._client);

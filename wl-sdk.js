@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261207175441
+ * Spec version: 1.1.20261208092450
  * Build date:   2026-12-08
- * Endpoints:    799
+ * Endpoints:    804
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261207175441';
+  WlClient.SPEC_VERSION = '1.1.20261208092450';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (799 total)
+  // Generated API methods (804 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -879,6 +879,31 @@
   WlClient.prototype.wlStaffStaffElement = function(params)
   {
     return this.request('/Wl/Staff/StaffElement.json', params || {}, 'POST');
+  };
+
+  /**
+   * Deletes a class or an event.
+   *
+   * The class or the event and all its schedules are marked as removed, the reward prizes that give it for free are
+   * removed, the points of the clients who claimed such a prize are returned, and the staff notes of the class, its
+   * schedules and its sessions are deleted. No client is emailed. The delete is refused while any visit of the class
+   * or the event (a booking or a place on the wait list) is not cancelled. A class or an event that is already
+   * deleted is refused as one that does not exist, so a repeated call deletes nothing. Returns what the delete
+   * removed or changed.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business of the class or the event.
+   * @param {string} params.k_class The key of the class or the event to delete.
+   * @returns {Promise<Object>} Response data.
+   *  `a_class_period` {string[]} The keys of the schedules of the class or the event that this call removed, a...
+   *  `a_point_refund` {Object[]} The claimed prizes of the clients whose points are returned, because the rewa...
+   *  `a_reward_prize` {Object[]} The reward prizes that give the class or the event for free and are removed w...
+   *  `i_staff_note` {number} The number of the deleted staff notes: the default note of the class, the not...
+   *  `is_event` {boolean} `true` if the deleted item is an event, `false` if it is a class.
+   */
+  WlClient.prototype.wlClassesClassDelete = function(params)
+  {
+    return this.request('/Wl/Classes/ClassDelete.json', params || {}, 'DELETE');
   };
 
   /**
@@ -6538,8 +6563,8 @@
    * promotions, products, events, and coupons - merged across the business's categories. The separate
    * de-duplicated list and category list support both the flat and category-tabbed views.
    * 
-   * In the paged mode, when `i_last` is set or `a_item` is not empty, the items are read from a list cached for
-   * 10 minutes, filtered and sorted by `a_filter`, and one page of them is returned with the categories of the
+   * With `is_visitor` and without `uid`, the events are the ones a visitor who is not signed in gets.
+   * 
    * ...
    *
    * @param {Object} [params] Request parameters.
@@ -6549,6 +6574,7 @@
    * @param {?number} [params.i_last] Offset of the page: the number of the items shown before it. `0` for the first page.
    * @param {number} params.i_limit Number of the items in a page of the paged mode. See {@link WlClient#wlCatalogCatalogListList}.
    * @param {boolean} params.is_credit_card_check `true` to consider the requirement to have a credit card for booking
+   * @param {boolean} params.is_visitor Whether to return the events as the store shows them to a visitor who is not signed in.
    * @param {string} params.k_business The business key.
    * @param {string} params.k_location The key of a location. If `0`, all products in the business are retrieved.
    * @param {string} params.uid The key of user.
@@ -9436,6 +9462,106 @@
   WlClient.prototype.wlRewardScoreScorePut = function(params)
   {
     return this.request('/Wl/Reward/Score/Score.json', params || {}, 'PUT');
+  };
+
+  /**
+   * Returns the clients whose visits a closed day would cancel.
+   *
+   * Lists the clients who have booked or wait-listed visits on the dates of the closed day, to the classes, the
+   * events and the services that it cancels, in its location or, for the whole business, in all the locations of
+   * the business. Nothing is saved.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {?string[]} [params.a_class] The classes that the closed day cancels, a list of keys. Taken into account only when
+   * @param {?string[]} [params.a_event] The events that the closed day cancels, a list of keys. Taken into account only when
+   * @param {?string[]} [params.a_service] The services that the closed day cancels, a list of keys. Taken into account only when
+   * @param {?string} [params.dl_end] The last date of the closed day, in the time zone of its location or, for the whole business, of ...
+   * @param {?string} [params.dl_start] The first date of the closed day, in the time zone of its location or, for the whole business, of...
+   * @param {?boolean} [params.is_all_class] Whether the closed day cancels all the classes.
+   * @param {?boolean} [params.is_all_event] Whether the closed day cancels all the events.
+   * @param {?boolean} [params.is_all_service] Whether the closed day cancels all the services.
+   * @param {string} params.k_business The key of the business of the closed day.
+   * @param {?string} [params.k_location] The key of the location that the closed day closes. `null` or an empty string for a closed day of...
+   * @returns {Promise<Object>} Response data.
+   *  `a_client` {Object[]} The clients whose visits the closed day would cancel, a list. Each element is...
+   */
+  WlClient.prototype.wlHolidayEditHolidayAffect = function(params)
+  {
+    return this.request('/Wl/Holiday/Edit/HolidayAffect.json', params || {}, 'GET');
+  };
+
+  /**
+   * Removes a closed day.
+   *
+   * Removes the closed day of the business. The visits that the closed day canceled stay canceled.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business of the closed day.
+   * @param {?string} [params.k_holiday] The key of the closed day to show, to edit or to remove.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlHolidayEditHolidayEditDelete = function(params)
+  {
+    return this.request('/Wl/Holiday/Edit/HolidayEdit.json', params || {}, 'DELETE');
+  };
+
+  /**
+   * Returns a closed day.
+   *
+   * Returns the dates, the title, the scale and the classes, the events and the services of the closed day, and
+   * the default texts that inform the clients about the cancellation of their visits. Without the key of a closed
+   * day returns the values of a new closed day: today, for the whole business, cancelling all the classes, the
+   * events and the services.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business of the closed day.
+   * @param {?string} [params.k_holiday] The key of the closed day to show, to edit or to remove.
+   * @returns {Promise<Object>} Response data.
+   *  `a_class` {?string[]} The classes that the closed day cancels, a list of keys. Taken into account o...
+   *  `a_event` {?string[]} The events that the closed day cancels, a list of keys. Taken into account on...
+   *  `a_inform_client` {?string[]} The clients to inform about the cancellation of their visits, a list of keys ...
+   *  `a_service` {?string[]} The services that the closed day cancels, a list of keys. Taken into account ...
+   *  `dl_end` {?string} The last date of the closed day, in the time zone of its location or, for the...
+   *  `dl_start` {?string} The first date of the closed day, in the time zone of its location or, for th...
+   *  `html_mail` {?string} The HTML of the email that informs the clients, at most 1048576 bytes.
+   *  `id_mail_copy_business` {number} A list of types of mail copies. See {@link WlClient.RsMailCopySid}.
+   *  `is_all_class` {?boolean} Whether the closed day cancels all the classes.
+   *  `is_all_event` {?boolean} Whether the closed day cancels all the events.
+   *  `is_all_service` {?boolean} Whether the closed day cancels all the services.
+   *  `is_business_scale` {?boolean} Whether the closed day closes the whole business, all of its locations.
+   *  `is_inform_mail` {?boolean} Whether the clients of {@link WlClient#wlHolidayEditHolidayEditGet} are infor...
+   *  `is_inform_push` {?boolean} Whether the clients of {@link WlClient#wlHolidayEditHolidayEditGet} are infor...
+   *  `is_inform_sms` {?boolean} Whether the clients of {@link WlClient#wlHolidayEditHolidayEditGet} are infor...
+   *  `k_location` {?string} The key of the location that the closed day closes.
+   *  `text_business_mail` {?string} The addresses that receive the copy of the email that informs the clients, se...
+   *  `text_business_name` {?string} The name of the sender of the email that informs the clients, at most 65535 b...
+   *  `text_business_reply` {?string} The address for the replies to the email that informs the clients, at most 65...
+   *  `text_campaign` {?string} The name of the campaign that tracks the email that informs the clients, at m...
+   *  `...` {*}
+   */
+  WlClient.prototype.wlHolidayEditHolidayEditGet = function(params)
+  {
+    return this.request('/Wl/Holiday/Edit/HolidayEdit.json', params || {}, 'GET');
+  };
+
+  /**
+   * Creates or edits a closed day.
+   *
+   * Creates a new closed day of the business when no key of a closed day is sent, and edits the closed day
+   * otherwise. An edit changes only the fields that are sent and keeps the stored values of the others. The saving
+   * cancels the visits of the dates of the closed day and informs the clients of
+   * {@link WlClient#wlHolidayEditHolidayEditGet} in the ways that are switched on. Returns the key of the saved closed
+   * day in the field {@link WlClient#wlHolidayEditHolidayEditGet}.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business of the closed day.
+   * @param {?string} [params.k_holiday] The key of the closed day to show, to edit or to remove.
+   * @returns {Promise<Object>} Response data.
+   *  `k_holiday_save` {?string} The key of the saved closed day: the key of the new closed day when a closed ...
+   */
+  WlClient.prototype.wlHolidayEditHolidayEditPost = function(params)
+  {
+    return this.request('/Wl/Holiday/Edit/HolidayEdit.json', params || {}, 'POST');
   };
 
   /**
@@ -16595,7 +16721,7 @@
    * @param {number} params.id_placement The placement the offer would be shown in. The identifier of one {@link WlClient.WlAchieveEligibi... See {@link WlClient.WlAchieveEligibilityEligibilityPlacementEnum}.
    * @param {string} params.k_business Business the client is viewing, which the offer would be shown on.
    * @param {string} params.s_offer The offer to weigh.
-   * @param {string} params.uid The client the offer would be shown to.
+   * @param {string} params.uid The client the offer would be shown to. It must be the signed-in user.
    * @returns {Promise<Object>} Response data.
    *  `i_age_min` {?number} The minimum age in years applied to the answer, or `null` if the age rule did...
    *  `id_reason` {?number} The reason a health-offer eligibility check returned not eligible (WL-95593). See {@link WlClient.WlAchieveEligibilityEligibilityReasonEnum}.
