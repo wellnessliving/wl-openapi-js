@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261208125425
+// OpenAPI spec version: 1.1.20261208134242
 // Build date: 2026-12-08
-// Endpoints: 825
-// Enums: 282
+// Endpoints: 829
+// Enums: 283
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (282 total) ---
+// --- Enum types (283 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -5089,6 +5089,10 @@ export var WlPrivilegePrivilegeSid;
     WlPrivilegePrivilegeSid[WlPrivilegePrivilegeSid["NOTIFICATION_QUIZ"] = 162] = "NOTIFICATION_QUIZ";
     /** Staff with this role will receive belt promotion notifications */
     WlPrivilegePrivilegeSid[WlPrivilegePrivilegeSid["NOTIFICATION_RANK_READY"] = 260] = "NOTIFICATION_RANK_READY";
+    /** Receive recurring appointment ending notification */
+    WlPrivilegePrivilegeSid[WlPrivilegePrivilegeSid["NOTIFICATION_RECURRING_ENDING"] = 262] = "NOTIFICATION_RECURRING_ENDING";
+    /** Receive recurring appointment not booked notification */
+    WlPrivilegePrivilegeSid[WlPrivilegePrivilegeSid["NOTIFICATION_RECURRING_NOT_BOOKED"] = 261] = "NOTIFICATION_RECURRING_NOT_BOOKED";
     /** Staff with this role will receive customer review notifications */
     WlPrivilegePrivilegeSid[WlPrivilegePrivilegeSid["NOTIFICATION_REVIEW"] = 66] = "NOTIFICATION_REVIEW";
     /** Staff with this role will receive the sale receipts mails */
@@ -5814,6 +5818,18 @@ export var RsRewardActionCategorySid;
     /** Rewards for significant user events */
     RsRewardActionCategorySid[RsRewardActionCategorySid["USER"] = 5] = "USER";
 })(RsRewardActionCategorySid || (RsRewardActionCategorySid = {}));
+/** List of rewards prize types. */
+export var RsRewardPrizeSid;
+(function (RsRewardPrizeSid) {
+    /** Award Custom Prize */
+    RsRewardPrizeSid[RsRewardPrizeSid["CUSTOM"] = 6] = "CUSTOM";
+    /** Award Percentage or Flat Discounts on Items for Sale */
+    RsRewardPrizeSid[RsRewardPrizeSid["DISCOUNT"] = 2] = "DISCOUNT";
+    /** Award Free Classes/Appointments/Workshops/Enrollments/Events */
+    RsRewardPrizeSid[RsRewardPrizeSid["FREE_ITEM"] = 1] = "FREE_ITEM";
+    /** Award Membership */
+    RsRewardPrizeSid[RsRewardPrizeSid["MEMBERSHIP"] = 7] = "MEMBERSHIP";
+})(RsRewardPrizeSid || (RsRewardPrizeSid = {}));
 /** Number of the weekday in a month for a repeat by months on a weekday, such as the second Tuesday. */
 export var WlTaskRepeatTaskRepeatOrderEnum;
 (function (WlTaskRepeatTaskRepeatOrderEnum) {
@@ -9442,6 +9458,10 @@ export class WlStaffNamespace {
     staffElement(params) {
         return this._client._request('/Wl/Staff/StaffElement.json', params, 'POST');
     }
+    /** Gets the information of a staff member in a business. */
+    staffElementInfo(params) {
+        return this._client._request('/Wl/Staff/StaffElementInfo.json', params, 'GET');
+    }
 }
 export class WlClassesClassListNamespace {
     constructor(_client) {
@@ -12451,6 +12471,18 @@ export class WlRewardPrizeNamespace {
     /** Retrieves a list of redeemable prizes. */
     prize(params) {
         return this._client._request('/Wl/Reward/Prize/Prize.json', params, 'GET');
+    }
+    /** Deletes one prize, or turns off a type of the prizes. */
+    prizeWriteDelete(params) {
+        return this._client._request('/Wl/Reward/Prize/PrizeWrite.json', params, 'DELETE');
+    }
+    /** Lists the redeemable prizes of the business. */
+    prizeWriteGet(params) {
+        return this._client._request('/Wl/Reward/Prize/PrizeWrite.json', params, 'GET');
+    }
+    /** Adds a redeemable prize, or changes one. */
+    prizeWritePost(params) {
+        return this._client._request('/Wl/Reward/Prize/PrizeWrite.json', params, 'POST');
     }
 }
 export class WlRewardBoardBoardListNamespace {

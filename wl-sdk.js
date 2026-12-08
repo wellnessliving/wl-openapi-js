@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261208125425
+ * Spec version: 1.1.20261208134242
  * Build date:   2026-12-08
- * Endpoints:    825
+ * Endpoints:    829
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261208125425';
+  WlClient.SPEC_VERSION = '1.1.20261208134242';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (825 total)
+  // Generated API methods (829 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -879,6 +879,43 @@
   WlClient.prototype.wlStaffStaffElement = function(params)
   {
     return this.request('/Wl/Staff/StaffElement.json', params || {}, 'POST');
+  };
+
+  /**
+   * Gets the information of a staff member in a business.
+   *
+   * The caller must be allowed to edit the staff member in the business. The business must be active and not
+   * removed, and the user must be a staff member of the business.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business.
+   * @param {string} params.uid_staff The user key of the staff member.
+   * @returns {Promise<Object>} Response data.
+   *  `a_attendance_location` {string[]} The keys of the locations whose classes are in the class attendance report em...
+   *  `a_location` {string[]} The sorted keys of the locations of the business where the staff member works...
+   *  `dl_end` {?string} The employment end date, local in the business, for example `2026-12-31`.
+   *  `dl_start` {?string} The employment start date, local in the business, for example `2026-01-01`.
+   *  `id_gender` {number} String identifiers for gender. See {@link WlClient.AGenderSid}.
+   *  `id_role` {?number} String identifiers for rs.privilege.role. See {@link WlClient.RsPrivilegeRoleSid}.
+   *  `is_appointment` {boolean} Whether the staff member conducts appointments in the business.
+   *  `is_attendance_location_all` {boolean} Whether the class attendance report email covers the classes of all locations...
+   *  `is_attendance_mail` {boolean} Whether the class attendance report email is sent to the staff member in the ...
+   *  `is_attendance_next` {boolean} Whether the class attendance report email is about the classes of the next da...
+   *  `is_attendance_own` {boolean} Whether the class attendance report email covers only the classes that the st...
+   *  `is_book_mail` {boolean} Whether the staff member gets an email when a client books a session.
+   *  `is_book_own` {boolean} Whether the booking email is sent only for the sessions that the staff member...
+   *  `is_cancel_mail` {boolean} Whether the staff member gets an email when a client cancels a session.
+   *  `is_cancel_own` {boolean} Whether the cancellation email is sent only for the sessions that the staff m...
+   *  `is_class` {boolean} Whether the staff member conducts classes in the business.
+   *  `is_employ` {boolean} Whether the staff member is currently employed: the employment end date is no...
+   *  `is_event` {boolean} Whether the staff member conducts events in the business.
+   *  `is_microsite` {boolean} Whether the staff member is shown on the directory site of the business.
+   *  `is_notification_custom` {boolean} Whether the staff member has own settings of the notification emails.
+   *  `...` {*}
+   */
+  WlClient.prototype.wlStaffStaffElementInfo = function(params)
+  {
+    return this.request('/Wl/Staff/StaffElementInfo.json', params || {}, 'GET');
   };
 
   /**
@@ -9551,6 +9588,65 @@
   };
 
   /**
+   * Deletes one prize, or turns off a type of the prizes.
+   *
+   * With `k_reward_prize`, deletes that prize for good, which can not be undone. With `id_reward_prize`, turns off
+   * all the prizes of that type and keeps their settings; POST of the same type turns them on again. Exactly one of
+   * the two is sent. Both give back to the clients the points of the deleted or turned off prizes that the clients
+   * redeemed and did not use.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {?number} [params.id_reward_prize] The type of the prizes. See {@link WlClient.RsRewardPrizeSid}.
+   * @param {string} params.k_business The key of the business.
+   * @param {?string} [params.k_reward_prize] The key of the prize.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlRewardPrizePrizeWriteDelete = function(params)
+  {
+    return this.request('/Wl/Reward/Prize/PrizeWrite.json', params || {}, 'DELETE');
+  };
+
+  /**
+   * Lists the redeemable prizes of the business.
+   *
+   * Returns the active prizes of the business with their settings and their descriptions, sorted by the type and then
+   * by the key. A prize of a type that is turned off, and a deleted prize, are left out.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `a_prize` {Object[]} The prizes.
+   */
+  WlClient.prototype.wlRewardPrizePrizeWriteGet = function(params)
+  {
+    return this.request('/Wl/Reward/Prize/PrizeWrite.json', params || {}, 'GET');
+  };
+
+  /**
+   * Adds a redeemable prize, or changes one.
+   *
+   * Without `k_reward_prize`, adds a prize of the type `id_reward_prize` with the sent fields; a field that is not
+   * sent gets its default. A type that was turned off before is turned on again with all its old prizes and their
+   * settings instead: the sent fields are checked, but not applied, `is_restore` is `true`, and all the old prizes
+   * are returned.
+   * 
+   * With `k_reward_prize`, changes only the sent fields of that prize; the others keep their saved values. A sent
+   * ...
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {?number} [params.id_reward_prize] The type of the prizes. See {@link WlClient.RsRewardPrizeSid}.
+   * @param {string} params.k_business The key of the business.
+   * @param {?string} [params.k_reward_prize] The key of the prize.
+   * @returns {Promise<Object>} Response data.
+   *  `a_prize` {Object[]} The prizes.
+   *  `is_restore` {boolean} `true` if POST turned on again the old prizes of a type that was turned off, ...
+   */
+  WlClient.prototype.wlRewardPrizePrizeWritePost = function(params)
+  {
+    return this.request('/Wl/Reward/Prize/PrizeWrite.json', params || {}, 'POST');
+  };
+
+  /**
    * Retrieves information about reward board item.
    *
    * In single-user mode returns the user's score, name, and avatar on the specified board; in multi-user mode
@@ -16032,25 +16128,25 @@
    * @param {string} params.k_discount_code Key of the discount code. Empty, if this is creation of a new code.
    * @returns {Promise<Object>} Response data.
    *  `a_component` {Object[]} List of components that are affected by this discount code.
-   *  `a_login_type` {string[]} List of client types.
-   *  `a_member_group` {string[]} List of client groups.
+   *  `a_login_type` {?string[]} List of client types.
+   *  `a_member_group` {?string[]} List of client groups.
    *  `dl_end` {?string} Expiration date. `null` if discount code is never expires.
-   *  `dl_start` {string} Activation date.
-   *  `f_value` {string} Value of the percentage or fixed discount.
-   *  `i_duration` {number} Count of calendar periods from `id_duration` before expiration.
-   *  `i_limit` {number} Maximum count of usage. Zero means unlimited usage.
+   *  `dl_start` {?string} Activation date.
+   *  `f_value` {?string} Value of the percentage or fixed discount.
+   *  `i_duration` {number} Class to process string identifiers for duration types See {@link WlClient.RsDurationTypeSid}.
+   *  `i_limit` {?number} Maximum count of usage. Zero means unlimited usage.
    *  `id_duration` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
    *  `id_duration_type` {number} Class to process string identifiers for duration types See {@link WlClient.RsDurationTypeSid}.
-   *  `is_active` {boolean} `true` means discount code is active.
-   *  `is_auto_renew` {boolean} `true` means membership will auto-renew at discounted rate.
-   *  `is_coupon` {boolean} `true` means discount code can reduce price of the gift cards.
-   *  `is_first_payment` {boolean} `true` means discount code can be applied to first membership payment only.
-   *  `is_login_type` {boolean} `true` means that only selected client types or groups can use this discount ...
-   *  `is_online` {boolean} `true` if clients can use this discount code in online store,
-   *  `is_percent` {boolean} `true` means discount value is percent from the purchase amount.
-   *  `is_purchase_all` {boolean} `true` means discount can be applied to all products and purchase options.
-   *  `s_component` {string} List of product and purchase options that are effected with this discount code.
-   *  `text_code` {string} Discount code that can be used during purchase.
+   *  `is_active` {?boolean} `true` means discount code is active.
+   *  `is_auto_renew` {?boolean} `true` means membership will auto-renew at discounted rate.
+   *  `is_coupon` {?boolean} `true` means discount code can reduce price of the gift cards.
+   *  `is_first_payment` {?boolean} `true` means discount code can be applied to first membership payment only.
+   *  `is_login_type` {?boolean} `true` means that only selected client types or groups can use this discount ...
+   *  `is_online` {?boolean} `true` if clients can use this discount code in online store,
+   *  `is_percent` {?boolean} `true` means discount value is percent from the purchase amount.
+   *  `is_purchase_all` {?boolean} `true` means discount can be applied to all products and purchase options.
+   *  `s_component` {?string} List of product and purchase options that are effected with this discount code.
+   *  `text_code` {?string} Discount code that can be used during purchase.
    *  `...` {*}
    */
   WlClient.prototype.wlDiscountCodeEditDiscountCodeEditGet = function(params)
@@ -16063,6 +16159,11 @@
    *
    * Used to create a new discount code or update an existing one from the backend editor. Pass no
    * discount code key to create; pass an existing key to update. Returns the key of the saved code.
+   * 
+   * An update keeps the stored value of each field that is not sent, and a create gives such a field the default of
+   * a new discount code. Two groups of fields go together on an update. When
+   * {@link WlClient#wlDiscountCodeEditDiscountCodeEditGet} is not sent, the stored type is kept together with the stored
+   * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.
@@ -18341,7 +18442,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (306 total)
+  // Enum constants (307 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -24022,6 +24123,10 @@
     NOTIFICATION_QUIZ: 162,
     /** Staff with this role will receive belt promotion notifications */
     NOTIFICATION_RANK_READY: 260,
+    /** Receive recurring appointment ending notification */
+    NOTIFICATION_RECURRING_ENDING: 262,
+    /** Receive recurring appointment not booked notification */
+    NOTIFICATION_RECURRING_NOT_BOOKED: 261,
     /** Staff with this role will receive customer review notifications */
     NOTIFICATION_REVIEW: 66,
     /** Staff with this role will receive the sale receipts mails */
@@ -24882,6 +24987,22 @@
     SOCIAL: 4,
     /** Rewards for significant user events */
     USER: 5,
+  });
+
+  /**
+   * List of rewards prize types.
+   *
+   * @enum {number}
+   */
+  WlClient.RsRewardPrizeSid = Object.freeze({
+    /** Award Custom Prize */
+    CUSTOM: 6,
+    /** Award Percentage or Flat Discounts on Items for Sale */
+    DISCOUNT: 2,
+    /** Award Free Classes/Appointments/Workshops/Enrollments/Events */
+    FREE_ITEM: 1,
+    /** Award Membership */
+    MEMBERSHIP: 7,
   });
 
   /**

@@ -4943,6 +4943,10 @@ export declare enum WlPrivilegePrivilegeSid {
     NOTIFICATION_QUIZ = 162,
     /** Staff with this role will receive belt promotion notifications */
     NOTIFICATION_RANK_READY = 260,
+    /** Receive recurring appointment ending notification */
+    NOTIFICATION_RECURRING_ENDING = 262,
+    /** Receive recurring appointment not booked notification */
+    NOTIFICATION_RECURRING_NOT_BOOKED = 261,
     /** Staff with this role will receive customer review notifications */
     NOTIFICATION_REVIEW = 66,
     /** Staff with this role will receive the sale receipts mails */
@@ -5633,6 +5637,17 @@ export declare enum RsRewardActionCategorySid {
     SOCIAL = 4,
     /** Rewards for significant user events */
     USER = 5
+}
+/** List of rewards prize types. */
+export declare enum RsRewardPrizeSid {
+    /** Award Custom Prize */
+    CUSTOM = 6,
+    /** Award Percentage or Flat Discounts on Items for Sale */
+    DISCOUNT = 2,
+    /** Award Free Classes/Appointments/Workshops/Enrollments/Events */
+    FREE_ITEM = 1,
+    /** Award Membership */
+    MEMBERSHIP = 7
 }
 /** Number of the weekday in a month for a repeat by months on a weekday, such as the second Tuesday. */
 export declare enum WlTaskRepeatTaskRepeatOrderEnum {
@@ -7959,6 +7974,88 @@ export interface WlStaffStaffElementResponse {
     k_staff: string | null;
     /** User key of a staff member. */
     uid_staff: string | null;
+}
+export interface WlStaffStaffElementInfoParams {
+    /** The key of the business. */
+    k_business: string;
+    /** The user key of the staff member. */
+    uid_staff: string;
+}
+export interface WlStaffStaffElementInfoResponse {
+    /** The keys of the locations whose classes are in the class attendance report email. */
+    a_attendance_location: Array<string>;
+    /** The sorted keys of the locations of the business where the staff member works. Removed locations ... */
+    a_location: Array<string>;
+    /** The employment end date, local in the business, for example `2026-12-31`. */
+    dl_end: string | null;
+    /** The employment start date, local in the business, for example `2026-01-01`. */
+    dl_start: string | null;
+    /** String identifiers for gender. @see AGenderSid */
+    id_gender: AGenderSid;
+    /** String identifiers for rs.privilege.role. @see RsPrivilegeRoleSid */
+    id_role: RsPrivilegeRoleSid | null;
+    /** Whether the staff member conducts appointments in the business. */
+    is_appointment: boolean;
+    /** Whether the class attendance report email covers the classes of all locations of the business. */
+    is_attendance_location_all: boolean;
+    /** Whether the class attendance report email is sent to the staff member in the business. */
+    is_attendance_mail: boolean;
+    /** Whether the class attendance report email is about the classes of the next day. `false` if it is ... */
+    is_attendance_next: boolean;
+    /** Whether the class attendance report email covers only the classes that the staff member conducts. */
+    is_attendance_own: boolean;
+    /** Whether the staff member gets an email when a client books a session. */
+    is_book_mail: boolean;
+    /** Whether the booking email is sent only for the sessions that the staff member conducts. */
+    is_book_own: boolean;
+    /** Whether the staff member gets an email when a client cancels a session. */
+    is_cancel_mail: boolean;
+    /** Whether the cancellation email is sent only for the sessions that the staff member conducts. */
+    is_cancel_own: boolean;
+    /** Whether the staff member conducts classes in the business. */
+    is_class: boolean;
+    /** Whether the staff member is currently employed: the employment end date is not set. */
+    is_employ: boolean;
+    /** Whether the staff member conducts events in the business. */
+    is_event: boolean;
+    /** Whether the staff member is shown on the directory site of the business. */
+    is_microsite: boolean;
+    /** Whether the staff member has own settings of the notification emails. */
+    is_notification_custom: boolean;
+    /** Whether the staff member gets an email when a client leaves a review. */
+    is_review_mail: boolean;
+    /** Whether the staff member gets an email about a sale. */
+    is_sale_mail: boolean;
+    /** Whether the staff member can sign in. */
+    is_uid: boolean;
+    /** The key of the role of the business that the staff member has. */
+    k_business_role: string | null;
+    /** The key of the city. */
+    k_city: string | null;
+    /** The key of the home location. */
+    k_location: string | null;
+    /** The address. */
+    text_address: string;
+    /** The biography. */
+    text_biography: string;
+    /** The title of a city that is not in the list of the cities. */
+    text_city: string | null;
+    /** The email of the staff member. */
+    text_email: string | null;
+    /** The first name. */
+    text_first_name: string;
+    /** The last name. */
+    text_last_name: string;
+    /** The home phone. */
+    text_phone_home: string;
+    /** The cell phone. */
+    text_phone_mobile: string;
+    /** The job title. */
+    text_position: string;
+    /** The postal code. */
+    text_postal: string;
+    /** The time of the day when the class attendance report email is sent, local in the business, in the... */
+    tl_attendance: string | null;
 }
 export interface WlClassesClassDeleteParams {
     /** The key of the business of the class or the event. */
@@ -24657,6 +24754,99 @@ export interface WlRewardPrizePrizeResponse {
     /** Array of prize scores. */
     a_score: Array<number>;
 }
+export interface WlRewardPrizePrizeWriteDeleteParams {
+    /** The key of the business. */
+    k_business: string;
+    /** The type of the prizes. @see RsRewardPrizeSid */
+    id_reward_prize?: RsRewardPrizeSid | null;
+    /** The key of the prize. */
+    k_reward_prize?: string | null;
+}
+export type WlRewardPrizePrizeWriteDeleteResponse = Record<string, unknown>;
+export interface WlRewardPrizePrizeWriteGetParams {
+    /** The key of the business. */
+    k_business: string;
+}
+export interface WlRewardPrizePrizeWriteGetResponse {
+    /** The prizes. */
+    a_prize: Array<{
+        /** The count of the prize: the number of the visits of a free item, of the weeks or the months of a ... */
+        f_count: string;
+        /** The points that a client spends to redeem the prize. */
+        i_score: number;
+        /** String identifiers for tax type. @see RsCommissionTypeSid */
+        id_commission_type: RsCommissionTypeSid;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_duration: ADurationSid;
+        /** List of rewards prize types. @see RsRewardPrizeSid */
+        id_reward_prize: RsRewardPrizeSid | null;
+        /** List of sale categories on the store page. @see RsSaleSid */
+        id_sale: RsSaleSid | null;
+        /** Identifiers for services types. @see RsServiceSid */
+        id_service: RsServiceSid;
+        /** The class of a free visit of a class. `null` for any class. */
+        k_class: string | null;
+        /** The event of a free visit of an event. `null` for any event. */
+        k_enrollment: string | null;
+        /** The purchase option that a discount or a membership applies to. `null` for any purchase option of... */
+        k_promotion: string | null;
+        /** The key of the prize. */
+        k_reward_prize: string;
+        /** The appointment type of a free appointment. `null` for any appointment type. */
+        k_service: string | null;
+        /** The product of the store that a discount applies to. `null` for any product. */
+        k_shop_product: string | null;
+        /** The text of a custom prize. An empty string if it is not set. */
+        s_prize: string;
+        /** The description of the prize as plain text, the one that the clients see. An empty string for a m... */
+        text_description: string;
+    }>;
+}
+export interface WlRewardPrizePrizeWritePostParams {
+    /** The key of the business. */
+    k_business: string;
+    /** The type of the prizes. @see RsRewardPrizeSid */
+    id_reward_prize?: RsRewardPrizeSid | null;
+    /** The key of the prize. */
+    k_reward_prize?: string | null;
+}
+export interface WlRewardPrizePrizeWritePostResponse {
+    /** The prizes. */
+    a_prize: Array<{
+        /** The count of the prize: the number of the visits of a free item, of the weeks or the months of a ... */
+        f_count: string;
+        /** The points that a client spends to redeem the prize. */
+        i_score: number;
+        /** String identifiers for tax type. @see RsCommissionTypeSid */
+        id_commission_type: RsCommissionTypeSid;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_duration: ADurationSid;
+        /** List of rewards prize types. @see RsRewardPrizeSid */
+        id_reward_prize: RsRewardPrizeSid | null;
+        /** List of sale categories on the store page. @see RsSaleSid */
+        id_sale: RsSaleSid | null;
+        /** Identifiers for services types. @see RsServiceSid */
+        id_service: RsServiceSid;
+        /** The class of a free visit of a class. `null` for any class. */
+        k_class: string | null;
+        /** The event of a free visit of an event. `null` for any event. */
+        k_enrollment: string | null;
+        /** The purchase option that a discount or a membership applies to. `null` for any purchase option of... */
+        k_promotion: string | null;
+        /** The key of the prize. */
+        k_reward_prize: string;
+        /** The appointment type of a free appointment. `null` for any appointment type. */
+        k_service: string | null;
+        /** The product of the store that a discount applies to. `null` for any product. */
+        k_shop_product: string | null;
+        /** The text of a custom prize. An empty string if it is not set. */
+        s_prize: string;
+        /** The description of the prize as plain text, the one that the clients see. An empty string for a m... */
+        text_description: string;
+    }>;
+    /** `true` if POST turned on again the old prizes of a type that was turned off, `false` if it added ... */
+    is_restore: boolean;
+}
 export interface WlRewardBoardElementParams {
     /** Business to show information for. */
     k_business: string;
@@ -35934,47 +36124,47 @@ export interface WlDiscountCodeEditDiscountCodeEditGetResponse {
         text_title: string;
     }>;
     /** List of client types. */
-    a_login_type: Array<string>;
+    a_login_type: Array<string> | null;
     /** List of client groups. */
-    a_member_group: Array<string>;
+    a_member_group: Array<string> | null;
     /** Expiration date. `null` if discount code is never expires. */
     dl_end: string | null;
     /** Activation date. */
-    dl_start: string;
+    dl_start: string | null;
     /** Value of the percentage or fixed discount. */
-    f_value: string;
-    /** Count of calendar periods from `id_duration` before expiration. */
-    i_duration: number;
+    f_value: string | null;
+    /** Class to process string identifiers for duration types @see RsDurationTypeSid */
+    i_duration: RsDurationTypeSid;
     /** Maximum count of usage. Zero means unlimited usage. */
-    i_limit: number;
+    i_limit: number | null;
     /** A class for managing time intervals. @see ADurationSid */
     id_duration: ADurationSid;
     /** Class to process string identifiers for duration types @see RsDurationTypeSid */
     id_duration_type: RsDurationTypeSid;
     /** `true` means discount code is active. */
-    is_active: boolean;
+    is_active: boolean | null;
     /** `true` means membership will auto-renew at discounted rate. */
-    is_auto_renew: boolean;
+    is_auto_renew: boolean | null;
     /** `true` means discount code can reduce price of the gift cards. */
-    is_coupon: boolean;
+    is_coupon: boolean | null;
     /** `true` means discount code can be applied to first membership payment only. */
-    is_first_payment: boolean;
+    is_first_payment: boolean | null;
     /** `true` means that only selected client types or groups can use this discount code. */
-    is_login_type: boolean;
+    is_login_type: boolean | null;
     /** `true` if clients can use this discount code in online store, */
-    is_online: boolean;
+    is_online: boolean | null;
     /** `true` means discount value is percent from the purchase amount. */
-    is_percent: boolean;
+    is_percent: boolean | null;
     /** `true` means discount can be applied to all products and purchase options. */
-    is_purchase_all: boolean;
+    is_purchase_all: boolean | null;
     /** List of product and purchase options that are effected with this discount code. */
-    s_component: string;
+    s_component: string | null;
     /** Discount code that can be used during purchase. */
-    text_code: string;
+    text_code: string | null;
     /** Description of the discount code. */
-    text_description: string;
+    text_description: string | null;
     /** Name of the discount code. */
-    text_title: string;
+    text_title: string | null;
 }
 export interface WlDiscountCodeEditDiscountCodeEditPostParams {
     /** Business key. */
@@ -40528,6 +40718,8 @@ export declare class WlStaffNamespace {
     constructor(_client: WlClient);
     /** Update or create staff. */
     staffElement(params?: WlStaffStaffElementParams): Promise<WlStaffStaffElementResponse>;
+    /** Gets the information of a staff member in a business. */
+    staffElementInfo(params?: WlStaffStaffElementInfoParams): Promise<WlStaffStaffElementInfoResponse>;
 }
 export declare class WlClassesClassListNamespace {
     private readonly _client;
@@ -42465,6 +42657,12 @@ export declare class WlRewardPrizeNamespace {
     elementPost(params?: WlRewardPrizeElementPostParams): Promise<WlRewardPrizeElementPostResponse>;
     /** Retrieves a list of redeemable prizes. */
     prize(params?: WlRewardPrizePrizeParams): Promise<WlRewardPrizePrizeResponse>;
+    /** Deletes one prize, or turns off a type of the prizes. */
+    prizeWriteDelete(params?: WlRewardPrizePrizeWriteDeleteParams): Promise<WlRewardPrizePrizeWriteDeleteResponse>;
+    /** Lists the redeemable prizes of the business. */
+    prizeWriteGet(params?: WlRewardPrizePrizeWriteGetParams): Promise<WlRewardPrizePrizeWriteGetResponse>;
+    /** Adds a redeemable prize, or changes one. */
+    prizeWritePost(params?: WlRewardPrizePrizeWritePostParams): Promise<WlRewardPrizePrizeWritePostResponse>;
 }
 export declare class WlRewardBoardBoardListNamespace {
     private readonly _client;
