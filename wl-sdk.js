@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261208134242
+ * Spec version: 1.1.20261208152937
  * Build date:   2026-12-08
- * Endpoints:    829
+ * Endpoints:    836
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261208134242';
+  WlClient.SPEC_VERSION = '1.1.20261208152937';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (829 total)
+  // Generated API methods (836 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -999,7 +999,9 @@
    * Saves promotion data.
    *
    * Accepts the full promotion configuration including title, description, access rules, duration, tags, and guest
-   * pass settings, then validates and persists the changes.
+   * pass settings, then validates and persists the changes. When an existing promotion is edited (`k_promotion` is
+   * set), a key of `a_promotion` that is not sent keeps the stored value, and the type of the promotion is the stored
+   * one.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business The key of the business.
@@ -2213,6 +2215,43 @@
   };
 
   /**
+   * Creates or edits a belt.
+   *
+   * Creates a belt in the category `k_rank_category` when `k_rank` is empty, and edits the belt `k_rank`
+   * otherwise. An edit changes only the fields that the request sends. The name and the description are saved in
+   * the language of the user. Returns the key of the saved belt.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Business key.
+   * @param {string} params.k_rank The belt key.
+   * @param {string} params.k_rank_category The key of the category of the belt.
+   * @returns {Promise<Object>} Response data.
+   *  `k_rank` {string} The belt key.
+   */
+  WlClient.prototype.wlRankRankElement = function(params)
+  {
+    return this.request('/Wl/Rank/RankElement.json', params || {}, 'POST');
+  };
+
+  /**
+   * Saves the new order of the active belts of a category.
+   *
+   * `a_rank` must hold every active belt of the category, and nothing else. The error `data-wrong` means an empty
+   * list or category, `category-wrong` means a category that is not of the business, and `data-outdated` means a
+   * list that is not the list of the active belts of the category: the client shows an old list and must load it
+   * again.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Business key.
+   * @param {string} params.k_rank_category The key of the category of the belts.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlRankRankOrder = function(params)
+  {
+    return this.request('/Wl/Rank/RankOrder.json', params || {}, 'POST');
+  };
+
+  /**
    * Deletes the specified video.
    *
    * Permanently removes the video, its localized CMS records, and all category associations
@@ -2402,8 +2441,8 @@
    *
    * If featuring the review, unfeatures the currently featured review of the business and marks the specified
    * review as featured; if unfeaturing, clears the featured flag of the given review alone. Only a published review
-   * can be featured. The current user must have the privilege to manage client reviews and access to the location of the
-   * review.
+   * can be featured, besides the one that is featured already. The current user must have the privilege to manage
+   * client reviews and access to the location of the review.
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
@@ -5716,6 +5755,81 @@
   WlClient.prototype.wlBusinessConfigBusinessConfig = function(params)
   {
     return this.request('/Wl/Business/Config/BusinessConfig.json', params || {}, 'GET');
+  };
+
+  /**
+   * Gets the booking, cancellation and wait list policies of a business, and its penalties.
+   *
+   * The result holds the values of the page "Business Policies" of the setup of the business, the same values that
+   * the method POST takes. The current user needs the privilege to edit the business policies in the business.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `a_member_group_book_window` {?Object} Custom booking windows of the client groups: how long before a session the cl...
+   *  `a_penalty` {?Object[]} The penalties for a late cancellation and a no-show. Each element:
+   *  `a_wait_service` {?Object} The services that have a wait list.
+   *  `i_book_before` {?number} How long before the start of a session the clients may book it at the latest,...
+   *  `i_book_future` {?number} How long before the start of a session the clients may book it at the earlies...
+   *  `i_book_in_progress` {?number} For how many minutes after its start a session may be booked, while `is_book_...
+   *  `i_cancel` {?number} The late cancellation period: a cancellation later than this time before the ...
+   *  `i_cancel_attendance` {?number} The low attendance cancellation: a class session is cancelled if fewer client...
+   *  `i_cancel_attendance_check` {?number} The low attendance cancellation: how long before the start of a session the b...
+   *  `i_grace_period` {?number} The grace period, in the unit of `id_grace_period`.
+   *  `i_promote` {?number} The automatic promotion from the wait list: how long before the start of a se...
+   *  `i_promote_fastest_response` {?number} The promotion to the fastest response: how long before the start of a session...
+   *  `i_promote_require_confirm` {?number} The promotion in the order of priority with a confirmation: how long a client...
+   *  `i_wait_list_limit` {?number} The capacity of the wait list of a session, while `is_wait_list_limit` is `tr...
+   *  `id_book_before` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
+   *  `id_book_future` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
+   *  `id_cancel` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
+   *  `id_cancel_attendance_check` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
+   *  `id_grace_period` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
+   *  `id_promote` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
+   *  `...` {*}
+   */
+  WlClient.prototype.wlBusinessConfigBusinessPolicyGet = function(params)
+  {
+    return this.request('/Wl/Business/Config/BusinessPolicy.json', params || {}, 'GET');
+  };
+
+  /**
+   * Saves the booking, cancellation and wait list policies of a business, and its penalties.
+   *
+   * Only the fields that are sent are changed: a field that is not sent, or is `null`, keeps the value that the
+   * business has. The other settings of the business stay as they are. The checks and the values kept while a
+   * switch is off are the ones of the page "Business Policies" of the setup of the business. The result holds all
+   * the policies and the penalties after the change. The current user needs the privilege to edit the business
+   * policies in the business.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `a_member_group_book_window` {?Object} Custom booking windows of the client groups: how long before a session the cl...
+   *  `a_penalty` {?Object[]} The penalties for a late cancellation and a no-show. Each element:
+   *  `a_wait_service` {?Object} The services that have a wait list.
+   *  `i_book_before` {?number} How long before the start of a session the clients may book it at the latest,...
+   *  `i_book_future` {?number} How long before the start of a session the clients may book it at the earlies...
+   *  `i_book_in_progress` {?number} For how many minutes after its start a session may be booked, while `is_book_...
+   *  `i_cancel` {?number} The late cancellation period: a cancellation later than this time before the ...
+   *  `i_cancel_attendance` {?number} The low attendance cancellation: a class session is cancelled if fewer client...
+   *  `i_cancel_attendance_check` {?number} The low attendance cancellation: how long before the start of a session the b...
+   *  `i_grace_period` {?number} The grace period, in the unit of `id_grace_period`.
+   *  `i_promote` {?number} The automatic promotion from the wait list: how long before the start of a se...
+   *  `i_promote_fastest_response` {?number} The promotion to the fastest response: how long before the start of a session...
+   *  `i_promote_require_confirm` {?number} The promotion in the order of priority with a confirmation: how long a client...
+   *  `i_wait_list_limit` {?number} The capacity of the wait list of a session, while `is_wait_list_limit` is `tr...
+   *  `id_book_before` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
+   *  `id_book_future` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
+   *  `id_cancel` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
+   *  `id_cancel_attendance_check` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
+   *  `id_grace_period` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
+   *  `id_promote` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
+   *  `...` {*}
+   */
+  WlClient.prototype.wlBusinessConfigBusinessPolicyPost = function(params)
+  {
+    return this.request('/Wl/Business/Config/BusinessPolicy.json', params || {}, 'POST');
   };
 
   /**
@@ -11124,6 +11238,56 @@
   WlClient.prototype.wlSkinWidgetSkinWidgetList = function(params)
   {
     return this.request('/Wl/Skin/Widget/SkinWidgetList.json', params || {}, 'GET');
+  };
+
+  /**
+   * Deletes a belt category.
+   *
+   * Deletes the category together with all its belts and with the belts of the clients in it. The delete cannot be
+   * undone. Returns the deleted belts and the number of the clients who had a belt of the category.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Business key.
+   * @param {string} params.k_rank_category The belt category key.
+   * @returns {Promise<Object>} Response data.
+   *  `a_rank_delete` {Object[]} The belts that the delete removed with the category. Each element is an array...
+   *  `i_client_delete` {number} The number of the clients who had a belt of the deleted category. The delete ...
+   */
+  WlClient.prototype.wlRankCategoryRankCategoryDelete = function(params)
+  {
+    return this.request('/Wl/Rank/Category/RankCategory.json', params || {}, 'DELETE');
+  };
+
+  /**
+   * Gets belts categories list of a business.
+   *
+   * Returns the key and the title of every belt category of the business, in no particular order.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Business key.
+   * @returns {Promise<Object>} Response data.
+   *  `a_rank_category_list` {Object[]} A list of belts categories, keys, and information. Each element is an array w...
+   */
+  WlClient.prototype.wlRankCategoryRankCategoryGet = function(params)
+  {
+    return this.request('/Wl/Rank/Category/RankCategory.json', params || {}, 'GET');
+  };
+
+  /**
+   * Creates or renames a belt category.
+   *
+   * Creates a category when `k_rank_category` is empty, and renames the given category otherwise. The name is saved
+   * in the language of the user. Returns the key of the saved category.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Business key.
+   * @param {string} params.k_rank_category The belt category key.
+   * @returns {Promise<Object>} Response data.
+   *  `k_rank_category` {string} The belt category key.
+   */
+  WlClient.prototype.wlRankCategoryRankCategoryPost = function(params)
+  {
+    return this.request('/Wl/Rank/Category/RankCategory.json', params || {}, 'POST');
   };
 
   /**
@@ -23208,6 +23372,20 @@
   });
 
   /**
+   * Wait List promotion setting.
+   *
+   * @enum {number}
+   */
+  WlClient.WlBusinessPolicyBusinessPolicyWaitListPromotionEnum = Object.freeze({
+    /** Clients are promoted automatically in the order they joined the wait list */
+    AUTOMATIC_PROMOTION: 1,
+    /** All clients are notified at once. The first to confirm is promoted */
+    FASTEST_RESPONSE: 2,
+    /** Clients are notified in the order they joined the wait list and must confirm */
+    PRIORITY_CONFIRMATION: 3,
+  });
+
+  /**
    * List of layouts for client's header.
    *
    * @enum {number}
@@ -24123,9 +24301,9 @@
     NOTIFICATION_QUIZ: 162,
     /** Staff with this role will receive belt promotion notifications */
     NOTIFICATION_RANK_READY: 260,
-    /** Receive recurring appointment ending notification */
+    /** Staff with this role will receive notifications that a recurring appointment series is about to end */
     NOTIFICATION_RECURRING_ENDING: 262,
-    /** Receive recurring appointment not booked notification */
+    /** Staff with this role will receive notifications that some visits of a recurring appointment could not be booked */
     NOTIFICATION_RECURRING_NOT_BOOKED: 261,
     /** Staff with this role will receive customer review notifications */
     NOTIFICATION_REVIEW: 66,
@@ -24823,20 +25001,6 @@
     TRUANCY: 2,
     /** User made visit */
     VISIT: 1,
-  });
-
-  /**
-   * Wait List promotion setting.
-   *
-   * @enum {number}
-   */
-  WlClient.WlBusinessPolicyBusinessPolicyWaitListPromotionEnum = Object.freeze({
-    /** Clients are promoted automatically in the order they joined the wait list */
-    AUTOMATIC_PROMOTION: 1,
-    /** All clients are notified at once. The first to confirm is promoted */
-    FASTEST_RESPONSE: 2,
-    /** Clients are notified in the order they joined the wait list and must confirm */
-    PRIORITY_CONFIRMATION: 3,
   });
 
   /**

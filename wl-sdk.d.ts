@@ -4166,6 +4166,15 @@ export declare enum WlBusinessPolicyChargeSid {
     /** Mark account as has "Late cancel" and "No shows" sessions */
     FLAG_ACCOUNT = 2
 }
+/** Wait List promotion setting. */
+export declare enum WlBusinessPolicyBusinessPolicyWaitListPromotionEnum {
+    /** Clients are promoted automatically in the order they joined the wait list */
+    AUTOMATIC_PROMOTION = 1,
+    /** All clients are notified at once. The first to confirm is promoted */
+    FASTEST_RESPONSE = 2,
+    /** Clients are notified in the order they joined the wait list and must confirm */
+    PRIORITY_CONFIRMATION = 3
+}
 /** List of layouts for client's header. */
 export declare enum RsPageFrontendHeaderLayoutSid {
     /** Logo is under the main menu */
@@ -4943,9 +4952,9 @@ export declare enum WlPrivilegePrivilegeSid {
     NOTIFICATION_QUIZ = 162,
     /** Staff with this role will receive belt promotion notifications */
     NOTIFICATION_RANK_READY = 260,
-    /** Receive recurring appointment ending notification */
+    /** Staff with this role will receive notifications that a recurring appointment series is about to end */
     NOTIFICATION_RECURRING_ENDING = 262,
-    /** Receive recurring appointment not booked notification */
+    /** Staff with this role will receive notifications that some visits of a recurring appointment could not be booked */
     NOTIFICATION_RECURRING_NOT_BOOKED = 261,
     /** Staff with this role will receive customer review notifications */
     NOTIFICATION_REVIEW = 66,
@@ -5518,15 +5527,6 @@ export declare enum RsVisitActionSid {
     TRUANCY = 2,
     /** User made visit */
     VISIT = 1
-}
-/** Wait List promotion setting. */
-export declare enum WlBusinessPolicyBusinessPolicyWaitListPromotionEnum {
-    /** Clients are promoted automatically in the order they joined the wait list */
-    AUTOMATIC_PROMOTION = 1,
-    /** All clients are notified at once. The first to confirm is promoted */
-    FASTEST_RESPONSE = 2,
-    /** Clients are notified in the order they joined the wait list and must confirm */
-    PRIORITY_CONFIRMATION = 3
 }
 /** Types of the shapes. */
 export declare enum WlResourceLayoutShapeLayoutShapeSid {
@@ -10702,6 +10702,25 @@ export interface WlRankRankResponse {
         text_rank_category: string;
     }>;
 }
+export interface WlRankRankElementParams {
+    /** Business key. */
+    k_business: string;
+    /** The belt key. */
+    k_rank: string;
+    /** The key of the category of the belt. */
+    k_rank_category: string;
+}
+export interface WlRankRankElementResponse {
+    /** The belt key. */
+    k_rank: string;
+}
+export interface WlRankRankOrderParams {
+    /** Business key. */
+    k_business: string;
+    /** The key of the category of the belts. */
+    k_rank_category: string;
+}
+export type WlRankRankOrderResponse = Record<string, unknown>;
 export interface WlVideoVideoElementDeleteParams {
     /** If `true`, the API is being used from backend. Otherwise, this will be `false`. */
     is_backend: boolean;
@@ -16820,6 +16839,232 @@ export interface WlBusinessConfigBusinessConfigResponse {
     /** Determines whether the business has white label setting enabled in the admin settings. */
     is_white_label: boolean;
 }
+export interface WlBusinessConfigBusinessPolicyGetParams {
+    /** Key of the business. */
+    k_business: string;
+}
+export interface WlBusinessConfigBusinessPolicyGetResponse {
+    /** Custom booking windows of the client groups: how long before a session the clients of a group may... */
+    a_member_group_book_window: Record<string, unknown> | null;
+    /** The penalties for a late cancellation and a no-show. Each element: */
+    a_penalty: Array<{
+        /** The appointment types the penalty applies to, while `is_appointment_all` is `false`. */
+        a_appointment: Array<string>;
+        /** The classes the penalty applies to, while `is_class_all` is `false`. */
+        a_class: Array<string>;
+        /** The events the penalty applies to, while `is_event_all` is `false`. */
+        a_event: Array<string>;
+        /** The client types the penalty applies to. Must not be empty. */
+        a_login_type: Array<string>;
+        /** The assets the penalty applies to, while `is_resource_all` is `false`. */
+        a_resource: Array<string>;
+        /** The number of late cancellations or no-shows after which the penalty is applied. */
+        i_blame: number;
+        /** The period in which the late cancellations and no-shows are counted, in the unit of `id_cancel_pe... */
+        i_cancel_period: number;
+        /** The size of the charge: an amount of money or a percentage, see `is_charge_measure_money`. */
+        i_charge_measure: number;
+        /** Defines if client has "Late cancel" or "No shows" sessions. @see WlBusinessPolicyBlameSid */
+        id_blame: WlBusinessPolicyBlameSid;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_cancel_period: ADurationSid;
+        /** Client's charge if he has "Late cancel" or "No shows" sessions. @see WlBusinessPolicyChargeSid */
+        id_charge: WlBusinessPolicyChargeSid;
+        /** `true` if the penalty applies to all the appointment types, `false` to the ones of `a_appointment`. */
+        is_appointment_all: boolean;
+        /** `true` if `i_charge_measure` is an amount of money, `false` if it is a percentage. */
+        is_charge_measure_money: boolean;
+        /** `true` if the penalty applies to all the classes, `false` to the ones of `a_class`. */
+        is_class_all: boolean;
+        /** `true` if the penalty is on, `false` otherwise. */
+        is_enable_cancel_charge: boolean;
+        /** `true` if the penalty applies to all the events, `false` to the ones of `a_event`. */
+        is_event_all: boolean;
+        /** `true` if the penalty applies to all the assets, `false` to the ones of `a_resource`. */
+        is_resource_all: boolean;
+        /** `true` if the penalty applies to all the services, `false` to the ones chosen by the other keys. */
+        is_service_all: boolean;
+    }> | null;
+    /** The services that have a wait list. */
+    a_wait_service: Record<string, unknown> | null;
+    /** How long before the start of a session the clients may book it at the latest, in the unit of `id_... */
+    i_book_before: number | null;
+    /** How long before the start of a session the clients may book it at the earliest, in the unit of */
+    i_book_future: number | null;
+    /** For how many minutes after its start a session may be booked, while `is_book_in_progress` is `true`. */
+    i_book_in_progress: number | null;
+    /** The late cancellation period: a cancellation later than this time before the start of a session i... */
+    i_cancel: number | null;
+    /** The low attendance cancellation: a class session is cancelled if fewer clients than this are booked. */
+    i_cancel_attendance: number | null;
+    /** The low attendance cancellation: how long before the start of a session the bookings are counted,... */
+    i_cancel_attendance_check: number | null;
+    /** The grace period, in the unit of `id_grace_period`. */
+    i_grace_period: number | null;
+    /** The automatic promotion from the wait list: how long before the start of a session the clients ar... */
+    i_promote: number | null;
+    /** The promotion to the fastest response: how long before the start of a session the clients of the ... */
+    i_promote_fastest_response: number | null;
+    /** The promotion in the order of priority with a confirmation: how long a client has to confirm the ... */
+    i_promote_require_confirm: number | null;
+    /** The capacity of the wait list of a session, while `is_wait_list_limit` is `true`. */
+    i_wait_list_limit: number | null;
+    /** A class for managing time intervals. @see ADurationSid */
+    id_book_before: ADurationSid;
+    /** A class for managing time intervals. @see ADurationSid */
+    id_book_future: ADurationSid;
+    /** A class for managing time intervals. @see ADurationSid */
+    id_cancel: ADurationSid;
+    /** A class for managing time intervals. @see ADurationSid */
+    id_cancel_attendance_check: ADurationSid;
+    /** A class for managing time intervals. @see ADurationSid */
+    id_grace_period: ADurationSid;
+    /** A class for managing time intervals. @see ADurationSid */
+    id_promote: ADurationSid;
+    /** A class for managing time intervals. @see ADurationSid */
+    id_promote_fastest_response: ADurationSid;
+    /** A class for managing time intervals. @see ADurationSid */
+    id_promote_require_confirm: ADurationSid;
+    /** Wait List promotion setting. @see WlBusinessPolicyBusinessPolicyWaitListPromotionEnum */
+    id_wait_list_promotion: WlBusinessPolicyBusinessPolicyWaitListPromotionEnum | null;
+    /** Whether a client promoted from the wait list is charged automatically. */
+    is_auto_charge_promotion: boolean | null;
+    /** Whether the automatic charge of a promoted client is chosen by default when a client joins the wa... */
+    is_auto_charge_promotion_default: boolean | null;
+    /** Whether a session may be booked after its start, during `i_book_in_progress` minutes. */
+    is_book_in_progress: boolean | null;
+    /** Whether class sessions are cancelled automatically when fewer than `i_cancel_attendance` clients ... */
+    is_cancel_attendance: boolean | null;
+    /** Whether the clients may cancel their bookings themselves. */
+    is_enable_client_cancel: boolean | null;
+    /** Whether the grace period of `i_grace_period` is on. */
+    is_enable_grace_period: boolean | null;
+    /** Whether the custom booking windows of the client groups, `a_member_group_book_window`, are on. */
+    is_member_group_book_window: boolean | null;
+    /** Whether a client promoted from the wait list after the start of the late cancellation period gets... */
+    is_promote_waive_penalty: boolean | null;
+    /** Whether the wait list is on. */
+    is_wait: boolean | null;
+    /** Whether the capacity of the wait list, `i_wait_list_limit`, is on. */
+    is_wait_list_limit: boolean | null;
+    /** Whether a client may join the wait list without paying. */
+    is_wait_list_unpaid: boolean | null;
+    /** Whether a session cancelled for low attendance stays on the schedule of the clients as cancelled.... */
+    show_cancel_attendance: boolean | null;
+}
+export interface WlBusinessConfigBusinessPolicyPostParams {
+    /** Key of the business. */
+    k_business: string;
+}
+export interface WlBusinessConfigBusinessPolicyPostResponse {
+    /** Custom booking windows of the client groups: how long before a session the clients of a group may... */
+    a_member_group_book_window: Record<string, unknown> | null;
+    /** The penalties for a late cancellation and a no-show. Each element: */
+    a_penalty: Array<{
+        /** The appointment types the penalty applies to, while `is_appointment_all` is `false`. */
+        a_appointment: Array<string>;
+        /** The classes the penalty applies to, while `is_class_all` is `false`. */
+        a_class: Array<string>;
+        /** The events the penalty applies to, while `is_event_all` is `false`. */
+        a_event: Array<string>;
+        /** The client types the penalty applies to. Must not be empty. */
+        a_login_type: Array<string>;
+        /** The assets the penalty applies to, while `is_resource_all` is `false`. */
+        a_resource: Array<string>;
+        /** The number of late cancellations or no-shows after which the penalty is applied. */
+        i_blame: number;
+        /** The period in which the late cancellations and no-shows are counted, in the unit of `id_cancel_pe... */
+        i_cancel_period: number;
+        /** The size of the charge: an amount of money or a percentage, see `is_charge_measure_money`. */
+        i_charge_measure: number;
+        /** Defines if client has "Late cancel" or "No shows" sessions. @see WlBusinessPolicyBlameSid */
+        id_blame: WlBusinessPolicyBlameSid;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_cancel_period: ADurationSid;
+        /** Client's charge if he has "Late cancel" or "No shows" sessions. @see WlBusinessPolicyChargeSid */
+        id_charge: WlBusinessPolicyChargeSid;
+        /** `true` if the penalty applies to all the appointment types, `false` to the ones of `a_appointment`. */
+        is_appointment_all: boolean;
+        /** `true` if `i_charge_measure` is an amount of money, `false` if it is a percentage. */
+        is_charge_measure_money: boolean;
+        /** `true` if the penalty applies to all the classes, `false` to the ones of `a_class`. */
+        is_class_all: boolean;
+        /** `true` if the penalty is on, `false` otherwise. */
+        is_enable_cancel_charge: boolean;
+        /** `true` if the penalty applies to all the events, `false` to the ones of `a_event`. */
+        is_event_all: boolean;
+        /** `true` if the penalty applies to all the assets, `false` to the ones of `a_resource`. */
+        is_resource_all: boolean;
+        /** `true` if the penalty applies to all the services, `false` to the ones chosen by the other keys. */
+        is_service_all: boolean;
+    }> | null;
+    /** The services that have a wait list. */
+    a_wait_service: Record<string, unknown> | null;
+    /** How long before the start of a session the clients may book it at the latest, in the unit of `id_... */
+    i_book_before: number | null;
+    /** How long before the start of a session the clients may book it at the earliest, in the unit of */
+    i_book_future: number | null;
+    /** For how many minutes after its start a session may be booked, while `is_book_in_progress` is `true`. */
+    i_book_in_progress: number | null;
+    /** The late cancellation period: a cancellation later than this time before the start of a session i... */
+    i_cancel: number | null;
+    /** The low attendance cancellation: a class session is cancelled if fewer clients than this are booked. */
+    i_cancel_attendance: number | null;
+    /** The low attendance cancellation: how long before the start of a session the bookings are counted,... */
+    i_cancel_attendance_check: number | null;
+    /** The grace period, in the unit of `id_grace_period`. */
+    i_grace_period: number | null;
+    /** The automatic promotion from the wait list: how long before the start of a session the clients ar... */
+    i_promote: number | null;
+    /** The promotion to the fastest response: how long before the start of a session the clients of the ... */
+    i_promote_fastest_response: number | null;
+    /** The promotion in the order of priority with a confirmation: how long a client has to confirm the ... */
+    i_promote_require_confirm: number | null;
+    /** The capacity of the wait list of a session, while `is_wait_list_limit` is `true`. */
+    i_wait_list_limit: number | null;
+    /** A class for managing time intervals. @see ADurationSid */
+    id_book_before: ADurationSid;
+    /** A class for managing time intervals. @see ADurationSid */
+    id_book_future: ADurationSid;
+    /** A class for managing time intervals. @see ADurationSid */
+    id_cancel: ADurationSid;
+    /** A class for managing time intervals. @see ADurationSid */
+    id_cancel_attendance_check: ADurationSid;
+    /** A class for managing time intervals. @see ADurationSid */
+    id_grace_period: ADurationSid;
+    /** A class for managing time intervals. @see ADurationSid */
+    id_promote: ADurationSid;
+    /** A class for managing time intervals. @see ADurationSid */
+    id_promote_fastest_response: ADurationSid;
+    /** A class for managing time intervals. @see ADurationSid */
+    id_promote_require_confirm: ADurationSid;
+    /** Wait List promotion setting. @see WlBusinessPolicyBusinessPolicyWaitListPromotionEnum */
+    id_wait_list_promotion: WlBusinessPolicyBusinessPolicyWaitListPromotionEnum | null;
+    /** Whether a client promoted from the wait list is charged automatically. */
+    is_auto_charge_promotion: boolean | null;
+    /** Whether the automatic charge of a promoted client is chosen by default when a client joins the wa... */
+    is_auto_charge_promotion_default: boolean | null;
+    /** Whether a session may be booked after its start, during `i_book_in_progress` minutes. */
+    is_book_in_progress: boolean | null;
+    /** Whether class sessions are cancelled automatically when fewer than `i_cancel_attendance` clients ... */
+    is_cancel_attendance: boolean | null;
+    /** Whether the clients may cancel their bookings themselves. */
+    is_enable_client_cancel: boolean | null;
+    /** Whether the grace period of `i_grace_period` is on. */
+    is_enable_grace_period: boolean | null;
+    /** Whether the custom booking windows of the client groups, `a_member_group_book_window`, are on. */
+    is_member_group_book_window: boolean | null;
+    /** Whether a client promoted from the wait list after the start of the late cancellation period gets... */
+    is_promote_waive_penalty: boolean | null;
+    /** Whether the wait list is on. */
+    is_wait: boolean | null;
+    /** Whether the capacity of the wait list, `i_wait_list_limit`, is on. */
+    is_wait_list_limit: boolean | null;
+    /** Whether a client may join the wait list without paying. */
+    is_wait_list_unpaid: boolean | null;
+    /** Whether a session cancelled for low attendance stays on the schedule of the clients as cancelled.... */
+    show_cancel_attendance: boolean | null;
+}
 export interface WlBusinessWaiverWaiverParams {
     /** ID of business to get waiver for. */
     k_business: string;
@@ -20061,6 +20306,17 @@ export interface WlClassesClassViewElementResponse {
             /** List of allowed relation types specific to a given business. */
             a_family_relation_login_allow: Array<number>;
         } | null;
+        /** The asset categories that the class needs. An empty array if the class needs none. */
+        a_resource_type?: {
+            /** `true` if the client selects the asset when booking the class. */
+            is_client: boolean;
+            /** `true` if one asset is used for the whole session. */
+            is_share: boolean;
+            /** The asset category key. */
+            k_resource_type: string;
+            /** The title of the asset category. */
+            text_title: string;
+        };
         /** Keys are client type keys. */
         a_login_type_restriction?: Record<string, unknown>;
         /** Keys are client group keys. */
@@ -22420,7 +22676,7 @@ export interface WlAppointmentInfoInfoResponse {
         k_visit: string;
         /** Title of next appointment. */
         text_appointment_title: string;
-        /** Full staff name or empty if no staff assigned. */
+        /** Name of the staff member. For a request from the back office of the business, the full first and ... */
         text_staff_name: string;
     };
     /** Previous appointment data, or empty array if there are no appointments in the past: */
@@ -22439,7 +22695,7 @@ export interface WlAppointmentInfoInfoResponse {
         k_visit: string;
         /** Title of previous appointment. */
         text_appointment_title: string;
-        /** Full staff name or empty if no staff assigned. */
+        /** Name of the staff member. For a request from the back office of the business, the full first and ... */
         text_staff_name: string;
     };
     /** List of questions and answers: */
@@ -23855,7 +24111,7 @@ export interface WlResourceEditResourceEditGetResponse {
         /** Manages types of users action. @see RsVisitActionSid */
         id_visit_action?: RsVisitActionSid;
         /** Wait List promotion setting. @see WlBusinessPolicyBusinessPolicyWaitListPromotionEnum */
-        id_wait_list_promotion?: WlBusinessPolicyBusinessPolicyWaitListPromotionEnum;
+        id_wait_list_promotion?: WlBusinessPolicyBusinessPolicyWaitListPromotionEnum | null;
         /** `true` if the asset is active, `false` otherwise. */
         is_active: boolean;
         /** `true` if the age restriction is shown to the clients, `false` otherwise. */
@@ -23983,6 +24239,8 @@ export interface WlResourceResourceListListResponse {
     a_resource: Array<{
         /** Whether resource will be hidden in the White Label mobile application. */
         hide_application: boolean;
+        /** The number of units of the asset. */
+        i_quantity?: number;
         /** Whether resource is active. */
         is_active: boolean;
         /** Whether resource is bookable. */
@@ -26758,6 +27016,46 @@ export interface WlSkinWidgetSkinWidgetListResponse {
         /** Widget name. */
         text_widget_name: string;
     }>;
+}
+export interface WlRankCategoryRankCategoryDeleteParams {
+    /** Business key. */
+    k_business: string;
+    /** The belt category key. */
+    k_rank_category: string;
+}
+export interface WlRankCategoryRankCategoryDeleteResponse {
+    /** The belts that the delete removed with the category. Each element is an array with the following ... */
+    a_rank_delete: Array<{
+        /** The belt key. */
+        k_rank: string;
+        /** The belt title. */
+        text_rank: string;
+    }>;
+    /** The number of the clients who had a belt of the deleted category. The delete removed these belts ... */
+    i_client_delete: number;
+}
+export interface WlRankCategoryRankCategoryGetParams {
+    /** Business key. */
+    k_business: string;
+}
+export interface WlRankCategoryRankCategoryGetResponse {
+    /** A list of belts categories, keys, and information. Each element is an array with the following in... */
+    a_rank_category_list: Array<{
+        /** A belt category key. */
+        k_rank_category: string;
+        /** Belt category title. */
+        text_rank_category: string;
+    }>;
+}
+export interface WlRankCategoryRankCategoryPostParams {
+    /** Business key. */
+    k_business: string;
+    /** The belt category key. */
+    k_rank_category: string;
+}
+export interface WlRankCategoryRankCategoryPostResponse {
+    /** The belt category key. */
+    k_rank_category: string;
 }
 export interface WlVideoLevelLevelDeleteParams {
     /** If `true`, confirmation is required to delete videos. Otherwise, this will be `false`. */
@@ -35161,7 +35459,7 @@ export interface WlAppointmentBookStaffListResponse {
         k_staff: string;
         /** Position of the staff member in the business. */
         s_position: string;
-        /** Name of the staff member. */
+        /** Name of the staff member, in the form that the business shows to clients (the setting of the busi... */
         s_staff: string;
         /** UID of the staff member. */
         uid: string;
@@ -35222,7 +35520,7 @@ export interface WlAppointmentBookStaffStaffListResponse {
         k_staff: string;
         /** Position of the staff member in the business. */
         s_position: string;
-        /** Name of the staff member. */
+        /** Name of the staff member, in the form that the business shows to clients (the setting of the busi... */
         s_staff: string;
         /** UID of the staff member. */
         uid: string;
@@ -35285,7 +35583,7 @@ export interface WlAppointmentBookStaffStaffList78Response {
         k_staff: string;
         /** Position of the staff member in the business. */
         s_position: string;
-        /** Name of the staff member. */
+        /** Name of the staff member, in the form that the business shows to clients (the setting of the busi... */
         s_staff: string;
         /** UID of the staff member. */
         uid: string;
@@ -40370,6 +40668,10 @@ export declare class WlBusinessConfigNamespace {
     constructor(_client: WlClient);
     /** Gets information about a business config. */
     businessConfig(params?: WlBusinessConfigBusinessConfigParams): Promise<WlBusinessConfigBusinessConfigResponse>;
+    /** Gets the booking, cancellation and wait list policies of a business, and its penalties. */
+    businessPolicyGet(params?: WlBusinessConfigBusinessPolicyGetParams): Promise<WlBusinessConfigBusinessPolicyGetResponse>;
+    /** Saves the booking, cancellation and wait list policies of a business, and its penalties. */
+    businessPolicyPost(params?: WlBusinessConfigBusinessPolicyPostParams): Promise<WlBusinessConfigBusinessPolicyPostResponse>;
 }
 export declare class WlBusinessWaiverNamespace {
     private readonly _client;
@@ -41438,11 +41740,26 @@ export declare class WlTagNamespace {
     /** Saves the list of tags. Can be used to create new tags or update existing ones. */
     tagListPost(params?: WlTagTagListPostParams): Promise<WlTagTagListPostResponse>;
 }
+export declare class WlRankCategoryNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Deletes a belt category. */
+    rankCategoryDelete(params?: WlRankCategoryRankCategoryDeleteParams): Promise<WlRankCategoryRankCategoryDeleteResponse>;
+    /** Gets belts categories list of a business. */
+    rankCategoryGet(params?: WlRankCategoryRankCategoryGetParams): Promise<WlRankCategoryRankCategoryGetResponse>;
+    /** Creates or renames a belt category. */
+    rankCategoryPost(params?: WlRankCategoryRankCategoryPostParams): Promise<WlRankCategoryRankCategoryPostResponse>;
+}
 export declare class WlRankNamespace {
     private readonly _client;
+    readonly category: WlRankCategoryNamespace;
     constructor(_client: WlClient);
     /** Gets belts list of a business. */
     rank(params?: WlRankRankParams): Promise<WlRankRankResponse>;
+    /** Creates or edits a belt. */
+    rankElement(params?: WlRankRankElementParams): Promise<WlRankRankElementResponse>;
+    /** Saves the new order of the active belts of a category. */
+    rankOrder(params?: WlRankRankOrderParams): Promise<WlRankRankOrderResponse>;
 }
 export declare class WlVideoLevelNamespace {
     private readonly _client;

@@ -1,8 +1,8 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261208134242
+// OpenAPI spec version: 1.1.20261208152937
 // Build date: 2026-12-08
-// Endpoints: 829
+// Endpoints: 836
 // Enums: 283
 export class WlApiError extends Error {
     constructor(status, body) {
@@ -4284,6 +4284,16 @@ export var WlBusinessPolicyChargeSid;
     /** Mark account as has "Late cancel" and "No shows" sessions */
     WlBusinessPolicyChargeSid[WlBusinessPolicyChargeSid["FLAG_ACCOUNT"] = 2] = "FLAG_ACCOUNT";
 })(WlBusinessPolicyChargeSid || (WlBusinessPolicyChargeSid = {}));
+/** Wait List promotion setting. */
+export var WlBusinessPolicyBusinessPolicyWaitListPromotionEnum;
+(function (WlBusinessPolicyBusinessPolicyWaitListPromotionEnum) {
+    /** Clients are promoted automatically in the order they joined the wait list */
+    WlBusinessPolicyBusinessPolicyWaitListPromotionEnum[WlBusinessPolicyBusinessPolicyWaitListPromotionEnum["AUTOMATIC_PROMOTION"] = 1] = "AUTOMATIC_PROMOTION";
+    /** All clients are notified at once. The first to confirm is promoted */
+    WlBusinessPolicyBusinessPolicyWaitListPromotionEnum[WlBusinessPolicyBusinessPolicyWaitListPromotionEnum["FASTEST_RESPONSE"] = 2] = "FASTEST_RESPONSE";
+    /** Clients are notified in the order they joined the wait list and must confirm */
+    WlBusinessPolicyBusinessPolicyWaitListPromotionEnum[WlBusinessPolicyBusinessPolicyWaitListPromotionEnum["PRIORITY_CONFIRMATION"] = 3] = "PRIORITY_CONFIRMATION";
+})(WlBusinessPolicyBusinessPolicyWaitListPromotionEnum || (WlBusinessPolicyBusinessPolicyWaitListPromotionEnum = {}));
 /** List of layouts for client's header. */
 export var RsPageFrontendHeaderLayoutSid;
 (function (RsPageFrontendHeaderLayoutSid) {
@@ -5089,9 +5099,9 @@ export var WlPrivilegePrivilegeSid;
     WlPrivilegePrivilegeSid[WlPrivilegePrivilegeSid["NOTIFICATION_QUIZ"] = 162] = "NOTIFICATION_QUIZ";
     /** Staff with this role will receive belt promotion notifications */
     WlPrivilegePrivilegeSid[WlPrivilegePrivilegeSid["NOTIFICATION_RANK_READY"] = 260] = "NOTIFICATION_RANK_READY";
-    /** Receive recurring appointment ending notification */
+    /** Staff with this role will receive notifications that a recurring appointment series is about to end */
     WlPrivilegePrivilegeSid[WlPrivilegePrivilegeSid["NOTIFICATION_RECURRING_ENDING"] = 262] = "NOTIFICATION_RECURRING_ENDING";
-    /** Receive recurring appointment not booked notification */
+    /** Staff with this role will receive notifications that some visits of a recurring appointment could not be booked */
     WlPrivilegePrivilegeSid[WlPrivilegePrivilegeSid["NOTIFICATION_RECURRING_NOT_BOOKED"] = 261] = "NOTIFICATION_RECURRING_NOT_BOOKED";
     /** Staff with this role will receive customer review notifications */
     WlPrivilegePrivilegeSid[WlPrivilegePrivilegeSid["NOTIFICATION_REVIEW"] = 66] = "NOTIFICATION_REVIEW";
@@ -5690,16 +5700,6 @@ export var RsVisitActionSid;
     /** User made visit */
     RsVisitActionSid[RsVisitActionSid["VISIT"] = 1] = "VISIT";
 })(RsVisitActionSid || (RsVisitActionSid = {}));
-/** Wait List promotion setting. */
-export var WlBusinessPolicyBusinessPolicyWaitListPromotionEnum;
-(function (WlBusinessPolicyBusinessPolicyWaitListPromotionEnum) {
-    /** Clients are promoted automatically in the order they joined the wait list */
-    WlBusinessPolicyBusinessPolicyWaitListPromotionEnum[WlBusinessPolicyBusinessPolicyWaitListPromotionEnum["AUTOMATIC_PROMOTION"] = 1] = "AUTOMATIC_PROMOTION";
-    /** All clients are notified at once. The first to confirm is promoted */
-    WlBusinessPolicyBusinessPolicyWaitListPromotionEnum[WlBusinessPolicyBusinessPolicyWaitListPromotionEnum["FASTEST_RESPONSE"] = 2] = "FASTEST_RESPONSE";
-    /** Clients are notified in the order they joined the wait list and must confirm */
-    WlBusinessPolicyBusinessPolicyWaitListPromotionEnum[WlBusinessPolicyBusinessPolicyWaitListPromotionEnum["PRIORITY_CONFIRMATION"] = 3] = "PRIORITY_CONFIRMATION";
-})(WlBusinessPolicyBusinessPolicyWaitListPromotionEnum || (WlBusinessPolicyBusinessPolicyWaitListPromotionEnum = {}));
 /** Types of the shapes. */
 export var WlResourceLayoutShapeLayoutShapeSid;
 (function (WlResourceLayoutShapeLayoutShapeSid) {
@@ -8939,6 +8939,14 @@ export class WlBusinessConfigNamespace {
     businessConfig(params) {
         return this._client._request('/Wl/Business/Config/BusinessConfig.json', params, 'GET');
     }
+    /** Gets the booking, cancellation and wait list policies of a business, and its penalties. */
+    businessPolicyGet(params) {
+        return this._client._request('/Wl/Business/Config/BusinessPolicy.json', params, 'GET');
+    }
+    /** Saves the booking, cancellation and wait list policies of a business, and its penalties. */
+    businessPolicyPost(params) {
+        return this._client._request('/Wl/Business/Config/BusinessPolicy.json', params, 'POST');
+    }
 }
 export class WlBusinessWaiverNamespace {
     constructor(_client) {
@@ -10586,13 +10594,39 @@ export class WlTagNamespace {
         return this._client._request('/Wl/Tag/TagList.json', params, 'POST');
     }
 }
+export class WlRankCategoryNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Deletes a belt category. */
+    rankCategoryDelete(params) {
+        return this._client._request('/Wl/Rank/Category/RankCategory.json', params, 'DELETE');
+    }
+    /** Gets belts categories list of a business. */
+    rankCategoryGet(params) {
+        return this._client._request('/Wl/Rank/Category/RankCategory.json', params, 'GET');
+    }
+    /** Creates or renames a belt category. */
+    rankCategoryPost(params) {
+        return this._client._request('/Wl/Rank/Category/RankCategory.json', params, 'POST');
+    }
+}
 export class WlRankNamespace {
     constructor(_client) {
         this._client = _client;
+        this.category = new WlRankCategoryNamespace(this._client);
     }
     /** Gets belts list of a business. */
     rank(params) {
         return this._client._request('/Wl/Rank/Rank.json', params, 'GET');
+    }
+    /** Creates or edits a belt. */
+    rankElement(params) {
+        return this._client._request('/Wl/Rank/RankElement.json', params, 'POST');
+    }
+    /** Saves the new order of the active belts of a category. */
+    rankOrder(params) {
+        return this._client._request('/Wl/Rank/RankOrder.json', params, 'POST');
     }
 }
 export class WlVideoLevelNamespace {
