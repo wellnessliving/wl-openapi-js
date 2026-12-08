@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261208092450
+ * Spec version: 1.1.20261208100951
  * Build date:   2026-12-08
- * Endpoints:    804
+ * Endpoints:    805
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261208092450';
+  WlClient.SPEC_VERSION = '1.1.20261208100951';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (804 total)
+  // Generated API methods (805 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -2360,11 +2360,14 @@
   /**
    * Updates the featured status of the given review for the business.
    *
-   * If featuring the review, unfeatures the currently featured review for the business location and marks the
-   * specified review as featured; if unfeaturing, clears the featured flag on the given review.
+   * If featuring the review, unfeatures the currently featured review of the business and marks the specified
+   * review as featured; if unfeaturing, clears the featured flag of the business. Only a published review can be
+   * featured. The current user must have the privilege to manage client reviews and access to the location of the
+   * review.
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
+   *  `k_review_replace` {string} Key of the review that was featured before this call and is not featured now.
    */
   WlClient.prototype.wlReviewReviewFeature = function(params)
   {
@@ -2383,6 +2386,19 @@
   WlClient.prototype.wlReviewReviewReply = function(params)
   {
     return this.request('/Wl/Review/ReviewReply.json', params || {}, 'POST');
+  };
+
+  /**
+   * Flags the review or removes its flag.
+   *
+   * The current user must have the privilege to flag reviews and access to the location of the review.
+   *
+   * @param {Object} [params] Request body fields.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlReviewReviewFlag = function(params)
+  {
+    return this.request('/Wl/Review/ReviewFlag.json', params || {}, 'POST');
   };
 
   /**

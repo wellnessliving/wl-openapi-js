@@ -1,8 +1,8 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261208092450
+// OpenAPI spec version: 1.1.20261208100951
 // Build date: 2026-12-08
-// Endpoints: 804
+// Endpoints: 805
 // Enums: 264
 export class WlApiError extends Error {
     constructor(status, body) {
@@ -10345,6 +10345,10 @@ export class WlReviewNamespace {
     /** Saves the reply text and optional status update for the given review. */
     reviewReply(params) {
         return this._client._request('/Wl/Review/ReviewReply.json', params, 'POST');
+    }
+    /** Flags the review or removes its flag. */
+    reviewFlag(params) {
+        return this._client._request('/Wl/Review/ReviewFlag.json', params, 'POST');
     }
 }
 export class WlAnnouncementNamespace {

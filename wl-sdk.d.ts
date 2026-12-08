@@ -10618,9 +10618,14 @@ export interface WlReviewReviewResponse {
     url_share: string;
 }
 export type WlReviewReviewFeatureParams = Record<string, unknown>;
-export type WlReviewReviewFeatureResponse = Record<string, unknown>;
+export interface WlReviewReviewFeatureResponse {
+    /** Key of the review that was featured before this call and is not featured now. */
+    k_review_replace: string;
+}
 export type WlReviewReviewReplyParams = Record<string, unknown>;
 export type WlReviewReviewReplyResponse = Record<string, unknown>;
+export type WlReviewReviewFlagParams = Record<string, unknown>;
+export type WlReviewReviewFlagResponse = Record<string, unknown>;
 export interface WlAnnouncementAnnouncementListParams {
     /** If `true`, the API is being used from backend. Otherwise, this will be `false`. */
     is_backend: boolean;
@@ -40167,6 +40172,8 @@ export declare class WlReviewNamespace {
     reviewFeature(params?: WlReviewReviewFeatureParams): Promise<WlReviewReviewFeatureResponse>;
     /** Saves the reply text and optional status update for the given review. */
     reviewReply(params?: WlReviewReviewReplyParams): Promise<WlReviewReviewReplyResponse>;
+    /** Flags the review or removes its flag. */
+    reviewFlag(params?: WlReviewReviewFlagParams): Promise<WlReviewReviewFlagResponse>;
 }
 export declare class WlAnnouncementNamespace {
     private readonly _client;
