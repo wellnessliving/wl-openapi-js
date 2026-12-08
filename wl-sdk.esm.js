@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261208100951
+// OpenAPI spec version: 1.1.20261208110354
 // Build date: 2026-12-08
-// Endpoints: 805
-// Enums: 264
+// Endpoints: 808
+// Enums: 271
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (264 total) ---
+// --- Enum types (271 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -4200,6 +4200,72 @@ export var WlMailDomainDomainTokenTypeSid;
     /** Verification token */
     WlMailDomainDomainTokenTypeSid[WlMailDomainDomainTokenTypeSid["TXT"] = 2] = "TXT";
 })(WlMailDomainDomainTokenTypeSid || (WlMailDomainDomainTokenTypeSid = {}));
+/** Contains list of ways to contact with clients. */
+export var WlContactContactSid;
+(function (WlContactContactSid) {
+    /** Contact performed via email */
+    WlContactContactSid[WlContactContactSid["EMAIL"] = 1] = "EMAIL";
+    /** Contact performed view mail letter */
+    WlContactContactSid[WlContactContactSid["MAIL"] = 2] = "MAIL";
+    /** Contact directly to person */
+    WlContactContactSid[WlContactContactSid["PERSON"] = 3] = "PERSON";
+    /** Contact via phone call */
+    WlContactContactSid[WlContactContactSid["PHONE"] = 4] = "PHONE";
+    /** Contact via push notification */
+    WlContactContactSid[WlContactContactSid["PUSH"] = 6] = "PUSH";
+    /** Contact via SMS */
+    WlContactContactSid[WlContactContactSid["SMS"] = 5] = "SMS";
+})(WlContactContactSid || (WlContactContactSid = {}));
+/** Class to manage statuses of history sent emails. */
+export var RsMailHistorySid;
+(function (RsMailHistorySid) {
+    /** Set this email history status when it was blacklisted by Amazon or went to spam */
+    RsMailHistorySid[RsMailHistorySid["BOUNCED"] = 3] = "BOUNCED";
+    /** Set this email history status when message was failed to send */
+    RsMailHistorySid[RsMailHistorySid["FAIL"] = 5] = "FAIL";
+    /** Set this email history status when message was scheduled on the future */
+    RsMailHistorySid[RsMailHistorySid["FUTURE"] = 6] = "FUTURE";
+    /** Set this email history status when user opened the letter in his mailbox */
+    RsMailHistorySid[RsMailHistorySid["OPEN"] = 2] = "OPEN";
+    /** Set this email history status when message created and not sent */
+    RsMailHistorySid[RsMailHistorySid["SCHEDULE"] = 4] = "SCHEDULE";
+    /** Set this email history status when message sent to user mailbox */
+    RsMailHistorySid[RsMailHistorySid["SEND"] = 1] = "SEND";
+})(RsMailHistorySid || (RsMailHistorySid = {}));
+/** List of statuses of push notification. */
+export var CorePushStatusSid;
+(function (CorePushStatusSid) {
+    /** Push-notification was not sent because of an error */
+    CorePushStatusSid[CorePushStatusSid["FAIL"] = 3] = "FAIL";
+    /** Push-notification is scheduled on the future */
+    CorePushStatusSid[CorePushStatusSid["FUTURE"] = 4] = "FUTURE";
+    /** Push-notification is pending */
+    CorePushStatusSid[CorePushStatusSid["PENDING"] = 1] = "PENDING";
+    /** Push-notification was sent successfully */
+    CorePushStatusSid[CorePushStatusSid["SUCCESS"] = 2] = "SUCCESS";
+})(CorePushStatusSid || (CorePushStatusSid = {}));
+/** A list of SMS status. */
+export var CoreSmsSmsStatusSid;
+(function (CoreSmsSmsStatusSid) {
+    /** SMS that was previously {@link CoreSmsSmsStatusSid} and then cancelled */
+    CoreSmsSmsStatusSid[CoreSmsSmsStatusSid["CANCELLED"] = 7] = "CANCELLED";
+    /** SMS has been sent, and confirmed as received by the recipient handset */
+    CoreSmsSmsStatusSid[CoreSmsSmsStatusSid["DELIVERED"] = 8] = "DELIVERED";
+    /** SMS was never sent - an error occurred at the time of sending */
+    CoreSmsSmsStatusSid[CoreSmsSmsStatusSid["FAILED"] = 1] = "FAILED";
+    /** SMS is scheduled internally to be sent at a later date */
+    CoreSmsSmsStatusSid[CoreSmsSmsStatusSid["FUTURE"] = 4] = "FUTURE";
+    /** SMS is currently pending being sent */
+    CoreSmsSmsStatusSid[CoreSmsSmsStatusSid["PENDING"] = 2] = "PENDING";
+    /** SMS is scheduled with the external SMS provider to be sent at a later date */
+    CoreSmsSmsStatusSid[CoreSmsSmsStatusSid["SCHEDULED"] = 5] = "SCHEDULED";
+    /** SMS has been sent */
+    CoreSmsSmsStatusSid[CoreSmsSmsStatusSid["SENT"] = 3] = "SENT";
+    /** SMS has been sent, but the carrier has reported that it was not delivered */
+    CoreSmsSmsStatusSid[CoreSmsSmsStatusSid["UNDELIVERED"] = 9] = "UNDELIVERED";
+    /** Unknown status */
+    CoreSmsSmsStatusSid[CoreSmsSmsStatusSid["UNKNOWN"] = 6] = "UNKNOWN";
+})(CoreSmsSmsStatusSid || (CoreSmsSmsStatusSid = {}));
 /** Defines if client has "Late cancel" or "No shows" sessions. */
 export var WlBusinessPolicyBlameSid;
 (function (WlBusinessPolicyBlameSid) {
@@ -5550,6 +5616,68 @@ export var WlResourceImageImageIconSid;
     /** Weight */
     WlResourceImageImageIconSid[WlResourceImageImageIconSid["WEIGHT"] = 29] = "WEIGHT";
 })(WlResourceImageImageIconSid || (WlResourceImageImageIconSid = {}));
+/** Brand Registration status for A2P10DLC registration. */
+export var CoreSmsA2pBrandRegistrationStatusSid;
+(function (CoreSmsA2pBrandRegistrationStatusSid) {
+    /** Brand registration was deleted */
+    CoreSmsA2pBrandRegistrationStatusSid[CoreSmsA2pBrandRegistrationStatusSid["DELETED"] = 8] = "DELETED";
+    /** Brand registration has not yet been submitted */
+    CoreSmsA2pBrandRegistrationStatusSid[CoreSmsA2pBrandRegistrationStatusSid["NOT_SUBMITTED"] = 1] = "NOT_SUBMITTED";
+    /** Brand registration has been submitted and is pending approval */
+    CoreSmsA2pBrandRegistrationStatusSid[CoreSmsA2pBrandRegistrationStatusSid["PENDING"] = 2] = "PENDING";
+    /** Brand registration is approved, but is now pending OTP verification */
+    CoreSmsA2pBrandRegistrationStatusSid[CoreSmsA2pBrandRegistrationStatusSid["PENDING_OTP_VERIFICATION"] = 9] = "PENDING_OTP_VERIFICATION";
+    /** Brand registration has been submitted and approved */
+    CoreSmsA2pBrandRegistrationStatusSid[CoreSmsA2pBrandRegistrationStatusSid["REGISTERED"] = 4] = "REGISTERED";
+    /** Brand registration has been rejected - problem with customer profile */
+    CoreSmsA2pBrandRegistrationStatusSid[CoreSmsA2pBrandRegistrationStatusSid["REJECTED_CUSTOMER_PROFILE"] = 5] = "REJECTED_CUSTOMER_PROFILE";
+    /** Brand registration has been rejected - problem with trust product */
+    CoreSmsA2pBrandRegistrationStatusSid[CoreSmsA2pBrandRegistrationStatusSid["REJECTED_TRUST_PRODUCT"] = 7] = "REJECTED_TRUST_PRODUCT";
+    /** Brand registration is under manual third-party review */
+    CoreSmsA2pBrandRegistrationStatusSid[CoreSmsA2pBrandRegistrationStatusSid["REVIEW"] = 3] = "REVIEW";
+    /** Brand is suspended */
+    CoreSmsA2pBrandRegistrationStatusSid[CoreSmsA2pBrandRegistrationStatusSid["SUSPENDED"] = 10] = "SUSPENDED";
+    /** Status is unknown */
+    CoreSmsA2pBrandRegistrationStatusSid[CoreSmsA2pBrandRegistrationStatusSid["UNKNOWN"] = 6] = "UNKNOWN";
+})(CoreSmsA2pBrandRegistrationStatusSid || (CoreSmsA2pBrandRegistrationStatusSid = {}));
+/** Campaign Registration status for A2P10DLC registration. */
+export var CoreSmsA2pCampaignRegistrationStatusSid;
+(function (CoreSmsA2pCampaignRegistrationStatusSid) {
+    /** Campaign registration was deleted */
+    CoreSmsA2pCampaignRegistrationStatusSid[CoreSmsA2pCampaignRegistrationStatusSid["DELETED"] = 6] = "DELETED";
+    /** Campaign registration has not yet been submitted */
+    CoreSmsA2pCampaignRegistrationStatusSid[CoreSmsA2pCampaignRegistrationStatusSid["NOT_SUBMITTED"] = 1] = "NOT_SUBMITTED";
+    /** Campaign registration has been submitted and is pending approval */
+    CoreSmsA2pCampaignRegistrationStatusSid[CoreSmsA2pCampaignRegistrationStatusSid["PENDING"] = 2] = "PENDING";
+    /** Campaign registration has been submitted and approved */
+    CoreSmsA2pCampaignRegistrationStatusSid[CoreSmsA2pCampaignRegistrationStatusSid["REGISTERED"] = 3] = "REGISTERED";
+    /** Campaign registration has been rejected */
+    CoreSmsA2pCampaignRegistrationStatusSid[CoreSmsA2pCampaignRegistrationStatusSid["REJECTED"] = 4] = "REJECTED";
+    /** Campaign is suspended */
+    CoreSmsA2pCampaignRegistrationStatusSid[CoreSmsA2pCampaignRegistrationStatusSid["SUSPENDED"] = 7] = "SUSPENDED";
+    /** Status is unknown */
+    CoreSmsA2pCampaignRegistrationStatusSid[CoreSmsA2pCampaignRegistrationStatusSid["UNKNOWN"] = 5] = "UNKNOWN";
+})(CoreSmsA2pCampaignRegistrationStatusSid || (CoreSmsA2pCampaignRegistrationStatusSid = {}));
+/** Registration status for Twilio A2P10DLC registration. */
+export var WlSmsA2pRegistrationStatusSid;
+(function (WlSmsA2pRegistrationStatusSid) {
+    /** A2P10DLC registration is required for this business on a certain date */
+    WlSmsA2pRegistrationStatusSid[WlSmsA2pRegistrationStatusSid["DATE_LOOMING"] = 3] = "DATE_LOOMING";
+    /** A2P10DLC registration is required for this business on a certain date, and that date has passed */
+    WlSmsA2pRegistrationStatusSid[WlSmsA2pRegistrationStatusSid["DATE_OVERDUE"] = 4] = "DATE_OVERDUE";
+    /** A2P10DLC registration is not required for this business */
+    WlSmsA2pRegistrationStatusSid[WlSmsA2pRegistrationStatusSid["NOT_REQUIRED"] = 1] = "NOT_REQUIRED";
+    /** A2P10DLC registration has been submitted and is pending approval */
+    WlSmsA2pRegistrationStatusSid[WlSmsA2pRegistrationStatusSid["PENDING"] = 5] = "PENDING";
+    /** A2P10DLC registration has been submitted and approved */
+    WlSmsA2pRegistrationStatusSid[WlSmsA2pRegistrationStatusSid["REGISTERED"] = 6] = "REGISTERED";
+    /** A2P10DLC registration was rejected and needs to be resubmitted */
+    WlSmsA2pRegistrationStatusSid[WlSmsA2pRegistrationStatusSid["REJECTED"] = 7] = "REJECTED";
+    /** A2P10DLC registration is required for this business */
+    WlSmsA2pRegistrationStatusSid[WlSmsA2pRegistrationStatusSid["REQUIRED"] = 2] = "REQUIRED";
+    /** A2P10DLC registration was suspended and needs to be rectified with Twilio support */
+    WlSmsA2pRegistrationStatusSid[WlSmsA2pRegistrationStatusSid["SUSPENDED"] = 8] = "SUSPENDED";
+})(WlSmsA2pRegistrationStatusSid || (WlSmsA2pRegistrationStatusSid = {}));
 /** Types of reward actions. */
 export var RsRewardScoreSid;
 (function (RsRewardScoreSid) {
@@ -8316,6 +8444,15 @@ export class WlMailDomainNamespace {
         return this._client._request('/Wl/Mail/Domain/DomainVerify.json', params, 'POST');
     }
 }
+export class WlMailCampaignNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Lists the messages that the campaign sent and the delivery status of each one. */
+    campaignRecipientList(params) {
+        return this._client._request('/Wl/Mail/Campaign/CampaignRecipientList.json', params, 'GET');
+    }
+}
 export class WlMailPatternAutomatedMarketingCustomTemplateNamespace {
     constructor(_client) {
         this._client = _client;
@@ -8345,6 +8482,7 @@ export class WlMailNamespace {
     constructor(_client) {
         this._client = _client;
         this.domain = new WlMailDomainNamespace(this._client);
+        this.campaign = new WlMailCampaignNamespace(this._client);
         this.pattern = new WlMailPatternNamespace(this._client);
     }
     /** Sends email. */
@@ -9630,10 +9768,20 @@ export class WlSmsPhoneNamespace {
         return this._client._request('/Wl/Sms/Phone/BusinessPhone.json', params, 'GET');
     }
 }
+export class WlSmsA2pNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Returns the status of the A2P 10DLC registration of the business. */
+    a2pRegistrationStatus(params) {
+        return this._client._request('/Wl/Sms/A2p/A2pRegistrationStatus.json', params, 'GET');
+    }
+}
 export class WlSmsNamespace {
     constructor(_client) {
         this._client = _client;
         this.phone = new WlSmsPhoneNamespace(this._client);
+        this.a2p = new WlSmsA2pNamespace(this._client);
     }
     /** Returns information about SMS settings. */
     smsStatus(params) {
@@ -12825,6 +12973,27 @@ export class WlPageNamespace {
         this.backend = new WlPageBackendNamespace(this._client);
     }
 }
+export class WlContactMemberHistoryNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Lists the messages that the business sent to the client in the period. */
+    messageList(params) {
+        return this._client._request('/Wl/Contact/Member/History/MessageList.json', params, 'GET');
+    }
+}
+export class WlContactMemberNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.history = new WlContactMemberHistoryNamespace(this._client);
+    }
+}
+export class WlContactNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.member = new WlContactMemberNamespace(this._client);
+    }
+}
 export class WlDoorAccessBrivoInvitationNamespace {
     constructor(_client) {
         this._client = _client;
@@ -12946,6 +13115,7 @@ export class WlNamespace {
         this.social = new WlSocialNamespace(this._client);
         this.explorer = new WlExplorerNamespace(this._client);
         this.page = new WlPageNamespace(this._client);
+        this.contact = new WlContactNamespace(this._client);
         this.doorAccess = new WlDoorAccessNamespace(this._client);
         this.achieve = new WlAchieveNamespace(this._client);
     }

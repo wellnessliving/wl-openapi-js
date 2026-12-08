@@ -4088,6 +4088,68 @@ export declare enum WlMailDomainDomainTokenTypeSid {
     /** Verification token */
     TXT = 2
 }
+/** Contains list of ways to contact with clients. */
+export declare enum WlContactContactSid {
+    /** Contact performed via email */
+    EMAIL = 1,
+    /** Contact performed view mail letter */
+    MAIL = 2,
+    /** Contact directly to person */
+    PERSON = 3,
+    /** Contact via phone call */
+    PHONE = 4,
+    /** Contact via push notification */
+    PUSH = 6,
+    /** Contact via SMS */
+    SMS = 5
+}
+/** Class to manage statuses of history sent emails. */
+export declare enum RsMailHistorySid {
+    /** Set this email history status when it was blacklisted by Amazon or went to spam */
+    BOUNCED = 3,
+    /** Set this email history status when message was failed to send */
+    FAIL = 5,
+    /** Set this email history status when message was scheduled on the future */
+    FUTURE = 6,
+    /** Set this email history status when user opened the letter in his mailbox */
+    OPEN = 2,
+    /** Set this email history status when message created and not sent */
+    SCHEDULE = 4,
+    /** Set this email history status when message sent to user mailbox */
+    SEND = 1
+}
+/** List of statuses of push notification. */
+export declare enum CorePushStatusSid {
+    /** Push-notification was not sent because of an error */
+    FAIL = 3,
+    /** Push-notification is scheduled on the future */
+    FUTURE = 4,
+    /** Push-notification is pending */
+    PENDING = 1,
+    /** Push-notification was sent successfully */
+    SUCCESS = 2
+}
+/** A list of SMS status. */
+export declare enum CoreSmsSmsStatusSid {
+    /** SMS that was previously {@link CoreSmsSmsStatusSid} and then cancelled */
+    CANCELLED = 7,
+    /** SMS has been sent, and confirmed as received by the recipient handset */
+    DELIVERED = 8,
+    /** SMS was never sent - an error occurred at the time of sending */
+    FAILED = 1,
+    /** SMS is scheduled internally to be sent at a later date */
+    FUTURE = 4,
+    /** SMS is currently pending being sent */
+    PENDING = 2,
+    /** SMS is scheduled with the external SMS provider to be sent at a later date */
+    SCHEDULED = 5,
+    /** SMS has been sent */
+    SENT = 3,
+    /** SMS has been sent, but the carrier has reported that it was not delivered */
+    UNDELIVERED = 9,
+    /** Unknown status */
+    UNKNOWN = 6
+}
 /** Defines if client has "Late cancel" or "No shows" sessions. */
 export declare enum WlBusinessPolicyBlameSid {
     /** If client has "Late cancel" and "No shows" sessions */
@@ -5388,6 +5450,65 @@ export declare enum WlResourceImageImageIconSid {
     TWINE = 28,
     /** Weight */
     WEIGHT = 29
+}
+/** Brand Registration status for A2P10DLC registration. */
+export declare enum CoreSmsA2pBrandRegistrationStatusSid {
+    /** Brand registration was deleted */
+    DELETED = 8,
+    /** Brand registration has not yet been submitted */
+    NOT_SUBMITTED = 1,
+    /** Brand registration has been submitted and is pending approval */
+    PENDING = 2,
+    /** Brand registration is approved, but is now pending OTP verification */
+    PENDING_OTP_VERIFICATION = 9,
+    /** Brand registration has been submitted and approved */
+    REGISTERED = 4,
+    /** Brand registration has been rejected - problem with customer profile */
+    REJECTED_CUSTOMER_PROFILE = 5,
+    /** Brand registration has been rejected - problem with trust product */
+    REJECTED_TRUST_PRODUCT = 7,
+    /** Brand registration is under manual third-party review */
+    REVIEW = 3,
+    /** Brand is suspended */
+    SUSPENDED = 10,
+    /** Status is unknown */
+    UNKNOWN = 6
+}
+/** Campaign Registration status for A2P10DLC registration. */
+export declare enum CoreSmsA2pCampaignRegistrationStatusSid {
+    /** Campaign registration was deleted */
+    DELETED = 6,
+    /** Campaign registration has not yet been submitted */
+    NOT_SUBMITTED = 1,
+    /** Campaign registration has been submitted and is pending approval */
+    PENDING = 2,
+    /** Campaign registration has been submitted and approved */
+    REGISTERED = 3,
+    /** Campaign registration has been rejected */
+    REJECTED = 4,
+    /** Campaign is suspended */
+    SUSPENDED = 7,
+    /** Status is unknown */
+    UNKNOWN = 5
+}
+/** Registration status for Twilio A2P10DLC registration. */
+export declare enum WlSmsA2pRegistrationStatusSid {
+    /** A2P10DLC registration is required for this business on a certain date */
+    DATE_LOOMING = 3,
+    /** A2P10DLC registration is required for this business on a certain date, and that date has passed */
+    DATE_OVERDUE = 4,
+    /** A2P10DLC registration is not required for this business */
+    NOT_REQUIRED = 1,
+    /** A2P10DLC registration has been submitted and is pending approval */
+    PENDING = 5,
+    /** A2P10DLC registration has been submitted and approved */
+    REGISTERED = 6,
+    /** A2P10DLC registration was rejected and needs to be resubmitted */
+    REJECTED = 7,
+    /** A2P10DLC registration is required for this business */
+    REQUIRED = 2,
+    /** A2P10DLC registration was suspended and needs to be rectified with Twilio support */
+    SUSPENDED = 8
 }
 /** Types of reward actions. */
 export declare enum RsRewardScoreSid {
@@ -16195,6 +16316,39 @@ export interface WlMailDomainDomainVerifyResponse {
         text_value: string;
     }>;
 }
+export interface WlMailCampaignCampaignRecipientListParams {
+    /** Number of the page to return, `1` for the first one. */
+    i_page: number;
+    /** Key of the business of the campaign. */
+    k_business: string;
+    /** Key of the campaign whose recipients to list. */
+    k_mail_pattern_live: string;
+}
+export interface WlMailCampaignCampaignRecipientListResponse {
+    /** Messages of the campaign on the requested page, the newest first. */
+    a_recipient: Array<{
+        /** Date and time of the message record, in UTC. */
+        dtu_date: string;
+        /** Contains list of ways to contact with clients. @see WlContactContactSid */
+        id_channel: WlContactContactSid;
+        /** Class to manage statuses of history sent emails. @see RsMailHistorySid */
+        id_mail_history: RsMailHistorySid | null;
+        /** List of statuses of push notification. @see CorePushStatusSid */
+        id_push_status: CorePushStatusSid | null;
+        /** A list of SMS status. @see CoreSmsSmsStatusSid */
+        id_sms_status: CoreSmsSmsStatusSid | null;
+        /** Full name of the recipient. An empty string if the user does not exist any more. */
+        text_name: string;
+        /** Reason why the message was not delivered. An empty string if there is no such reason. */
+        text_reason: string;
+        /** Title of the status of the message. */
+        text_status: string;
+        /** Key of the recipient. */
+        uid: string;
+    }>;
+    /** Number of the messages of the campaign, the page not applied. */
+    i_count: number;
+}
 export type WlBusinessSmsSmsSendParams = Record<string, unknown>;
 export interface WlBusinessSmsSmsSendResponse {
     /** Local date with time when sms sent successfully (or failed) in MySQL format. */
@@ -23395,6 +23549,22 @@ export interface WlSmsPhoneBusinessPhoneParams {
 export interface WlSmsPhoneBusinessPhoneResponse {
     /** Phone number of the business, which is added as sender for 2-Way SMS feature. */
     text_phone_sender: string | null;
+}
+export interface WlSmsA2pA2pRegistrationStatusParams {
+    /** Key of the business whose registration status to return. */
+    k_business: string;
+}
+export interface WlSmsA2pA2pRegistrationStatusResponse {
+    /** Errors of the registration, each one an HTML text. */
+    a_registration_error: Array<string>;
+    /** Date and time in UTC by which the business must complete the registration. */
+    dtu_registration_deadline: string | null;
+    /** Brand Registration status for A2P10DLC registration. @see CoreSmsA2pBrandRegistrationStatusSid */
+    id_brand_status: CoreSmsA2pBrandRegistrationStatusSid;
+    /** Campaign Registration status for A2P10DLC registration. @see CoreSmsA2pCampaignRegistrationStatusSid */
+    id_campaign_status: CoreSmsA2pCampaignRegistrationStatusSid;
+    /** Registration status for Twilio A2P10DLC registration. @see WlSmsA2pRegistrationStatusSid */
+    id_registration_status: WlSmsA2pRegistrationStatusSid;
 }
 export interface WlUserInfoUserListInfoParams {
     /** The key of the business. */
@@ -36425,6 +36595,45 @@ export interface WlSkinApplicationConnectApplicationConnectResponse {
     /** Key of the created or updated application. */
     k_spa_application: string;
 }
+export interface WlContactMemberHistoryMessageListParams {
+    /** Number of the page to return, `1` for the first one. */
+    i_page: number;
+    /** Key of the business whose messages to list. */
+    k_business: string;
+    /** Key of the client whose messages to list. */
+    uid: string;
+    /** Last day of the period of the messages, in the format `YYYY-MM-DD`, the day included. */
+    dl_end?: string | null;
+    /** First day of the period of the messages, in the format `YYYY-MM-DD`, the day included. */
+    dl_start?: string | null;
+}
+export interface WlContactMemberHistoryMessageListResponse {
+    /** Messages of the requested page, the newest first. */
+    a_message: Array<{
+        /** Date and time of the message, in UTC. For a sent e-mail it is the time when the e-mail was sent. */
+        dtu_date: string;
+        /** Contains list of ways to contact with clients. @see WlContactContactSid */
+        id_channel: WlContactContactSid;
+        /** Mail types. @see RsMailSid */
+        id_mail: RsMailSid;
+        /** Class to manage statuses of history sent emails. @see RsMailHistorySid */
+        id_mail_history: RsMailHistorySid | null;
+        /** List of statuses of push notification. @see CorePushStatusSid */
+        id_push_status: CorePushStatusSid | null;
+        /** A list of SMS status. @see CoreSmsSmsStatusSid */
+        id_sms_status: CoreSmsSmsStatusSid | null;
+        /** Key of the campaign that sent the message. `null` if the message was sent without a campaign. */
+        k_mail_pattern_live: string | null;
+        /** Reason why the message was not delivered. An empty string if there is no such reason. */
+        text_reason: string;
+        /** Title of the status of the message. */
+        text_status: string;
+        /** Name of the message: the name of the campaign, of the automation or of the notification. */
+        text_title: string;
+    }>;
+    /** Number of the messages of the period, the page not applied. */
+    i_count: number;
+}
 export interface WlDoorAccessBrivoInvitationBrivoUserInvitationGetParams {
     /** Business key. */
     k_business: string;
@@ -38860,6 +39069,12 @@ export declare class WlMailDomainNamespace {
     /** Saves the email domain of the business and returns the DNS records that verify it. */
     domainVerify(params?: WlMailDomainDomainVerifyParams): Promise<WlMailDomainDomainVerifyResponse>;
 }
+export declare class WlMailCampaignNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Lists the messages that the campaign sent and the delivery status of each one. */
+    campaignRecipientList(params?: WlMailCampaignCampaignRecipientListParams): Promise<WlMailCampaignCampaignRecipientListResponse>;
+}
 export declare class WlMailPatternAutomatedMarketingCustomTemplateNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -38881,6 +39096,7 @@ export declare class WlMailPatternNamespace {
 export declare class WlMailNamespace {
     private readonly _client;
     readonly domain: WlMailDomainNamespace;
+    readonly campaign: WlMailCampaignNamespace;
     readonly pattern: WlMailPatternNamespace;
     constructor(_client: WlClient);
     /** Sends email. */
@@ -39730,9 +39946,16 @@ export declare class WlSmsPhoneNamespace {
     /** Gets the phone number associated with a specific business. */
     businessPhone(params?: WlSmsPhoneBusinessPhoneParams): Promise<WlSmsPhoneBusinessPhoneResponse>;
 }
+export declare class WlSmsA2pNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Returns the status of the A2P 10DLC registration of the business. */
+    a2pRegistrationStatus(params?: WlSmsA2pA2pRegistrationStatusParams): Promise<WlSmsA2pA2pRegistrationStatusResponse>;
+}
 export declare class WlSmsNamespace {
     private readonly _client;
     readonly phone: WlSmsPhoneNamespace;
+    readonly a2p: WlSmsA2pNamespace;
     constructor(_client: WlClient);
     /** Returns information about SMS settings. */
     smsStatus(params?: WlSmsSmsStatusParams): Promise<WlSmsSmsStatusResponse>;
@@ -41811,6 +42034,22 @@ export declare class WlPageNamespace {
     readonly backend: WlPageBackendNamespace;
     constructor(_client: WlClient);
 }
+export declare class WlContactMemberHistoryNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Lists the messages that the business sent to the client in the period. */
+    messageList(params?: WlContactMemberHistoryMessageListParams): Promise<WlContactMemberHistoryMessageListResponse>;
+}
+export declare class WlContactMemberNamespace {
+    private readonly _client;
+    readonly history: WlContactMemberHistoryNamespace;
+    constructor(_client: WlClient);
+}
+export declare class WlContactNamespace {
+    private readonly _client;
+    readonly member: WlContactMemberNamespace;
+    constructor(_client: WlClient);
+}
 export declare class WlDoorAccessBrivoInvitationNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -41917,6 +42156,7 @@ export declare class WlNamespace {
     readonly social: WlSocialNamespace;
     readonly explorer: WlExplorerNamespace;
     readonly page: WlPageNamespace;
+    readonly contact: WlContactNamespace;
     readonly doorAccess: WlDoorAccessNamespace;
     readonly achieve: WlAchieveNamespace;
     constructor(_client: WlClient);

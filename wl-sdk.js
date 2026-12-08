@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261208100951
+ * Spec version: 1.1.20261208110354
  * Build date:   2026-12-08
- * Endpoints:    805
+ * Endpoints:    808
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261208100951';
+  WlClient.SPEC_VERSION = '1.1.20261208110354';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (805 total)
+  // Generated API methods (808 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -5501,6 +5501,28 @@
   };
 
   /**
+   * Lists the messages that the campaign sent and the delivery status of each one.
+   *
+   * The list is paged: a page holds `PAGE_SIZE` messages, and the page with the
+   * number {@link WlClient#wlMailCampaignCampaignRecipientList} is returned, the newest messages first. The messages of the
+   * same moment are ordered by the recipient. An e-mail that was sent to an address without a user is not listed.
+   * The current user must be a staff member of the business, and the plan of the business must give the access to
+   * the campaigns.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {number} params.i_page Number of the page to return, `1` for the first one.
+   * @param {string} params.k_business Key of the business of the campaign.
+   * @param {string} params.k_mail_pattern_live Key of the campaign whose recipients to list.
+   * @returns {Promise<Object>} Response data.
+   *  `a_recipient` {Object[]} Messages of the campaign on the requested page, the newest first.
+   *  `i_count` {number} Number of the messages of the campaign, the page not applied.
+   */
+  WlClient.prototype.wlMailCampaignCampaignRecipientList = function(params)
+  {
+    return this.request('/Wl/Mail/Campaign/CampaignRecipientList.json', params || {}, 'GET');
+  };
+
+  /**
    * Sends an SMS message from the business virtual phone number to a client.
    *
    * Applies smart-encoding replacements to the message body, shortens links so the client
@@ -8856,6 +8878,27 @@
   WlClient.prototype.wlSmsPhoneBusinessPhone = function(params)
   {
     return this.request('/Wl/Sms/Phone/BusinessPhone.json', params || {}, 'GET');
+  };
+
+  /**
+   * Returns the status of the A2P 10DLC registration of the business.
+   *
+   * The status is the one stored by the last check of the registration; a request does not ask the SMS service
+   * provider for a newer one. The current user must be a staff member of the business who may manage the SMS
+   * settings of the business.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business whose registration status to return.
+   * @returns {Promise<Object>} Response data.
+   *  `a_registration_error` {string[]} Errors of the registration, each one an HTML text.
+   *  `dtu_registration_deadline` {?string} Date and time in UTC by which the business must complete the registration.
+   *  `id_brand_status` {number} Brand Registration status for A2P10DLC registration. See {@link WlClient.CoreSmsA2pBrandRegistrationStatusSid}.
+   *  `id_campaign_status` {number} Campaign Registration status for A2P10DLC registration. See {@link WlClient.CoreSmsA2pCampaignRegistrationStatusSid}.
+   *  `id_registration_status` {number} Registration status for Twilio A2P10DLC registration. See {@link WlClient.WlSmsA2pRegistrationStatusSid}.
+   */
+  WlClient.prototype.wlSmsA2pA2pRegistrationStatus = function(params)
+  {
+    return this.request('/Wl/Sms/A2p/A2pRegistrationStatus.json', params || {}, 'GET');
   };
 
   /**
@@ -16656,6 +16699,29 @@
   };
 
   /**
+   * Lists the messages that the business sent to the client in the period.
+   *
+   * The list is paged: a page holds `PAGE_SIZE` messages, and the page with the number
+   * {@link WlClient#wlContactMemberHistoryMessageList} is returned, the newest messages first. The messages of the same moment are
+   * ordered by the channel. The current user must be a staff member of the business who may see the client
+   * report or the profile of the client.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {?string} [params.dl_end] Last day of the period of the messages, in the format `YYYY-MM-DD`, the day included.
+   * @param {?string} [params.dl_start] First day of the period of the messages, in the format `YYYY-MM-DD`, the day included.
+   * @param {number} params.i_page Number of the page to return, `1` for the first one.
+   * @param {string} params.k_business Key of the business whose messages to list.
+   * @param {string} params.uid Key of the client whose messages to list.
+   * @returns {Promise<Object>} Response data.
+   *  `a_message` {Object[]} Messages of the requested page, the newest first.
+   *  `i_count` {number} Number of the messages of the period, the page not applied.
+   */
+  WlClient.prototype.wlContactMemberHistoryMessageList = function(params)
+  {
+    return this.request('/Wl/Contact/Member/History/MessageList.json', params || {}, 'GET');
+  };
+
+  /**
    * Returns the redemption status of the Brivo mobile pass invitation.
    *
    * Sets {@link WlClient#wlDoorAccessBrivoInvitationBrivoUserInvitationGet} to `true` if an invitation is redeemed,
@@ -17919,7 +17985,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (284 total)
+  // Enum constants (292 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -22577,6 +22643,88 @@
   });
 
   /**
+   * Contains list of ways to contact with clients.
+   *
+   * @enum {number}
+   */
+  WlClient.WlContactContactSid = Object.freeze({
+    /** Contact performed via email */
+    EMAIL: 1,
+    /** Contact performed view mail letter */
+    MAIL: 2,
+    /** Contact directly to person */
+    PERSON: 3,
+    /** Contact via phone call */
+    PHONE: 4,
+    /** Contact via push notification */
+    PUSH: 6,
+    /** Contact via SMS */
+    SMS: 5,
+  });
+
+  /**
+   * Class to manage statuses of history sent emails.
+   *
+   * @enum {number}
+   */
+  WlClient.RsMailHistorySid = Object.freeze({
+    /** Set this email history status when it was blacklisted by Amazon or went to spam */
+    BOUNCED: 3,
+    /** Set this email history status when message was failed to send */
+    FAIL: 5,
+    /** Set this email history status when message was scheduled on the future */
+    FUTURE: 6,
+    /** Set this email history status when user opened the letter in his mailbox */
+    OPEN: 2,
+    /** Set this email history status when message created and not sent */
+    SCHEDULE: 4,
+    /** Set this email history status when message sent to user mailbox */
+    SEND: 1,
+  });
+
+  /**
+   * List of statuses of push notification.
+   *
+   * @enum {number}
+   */
+  WlClient.CorePushStatusSid = Object.freeze({
+    /** Push-notification was not sent because of an error */
+    FAIL: 3,
+    /** Push-notification is scheduled on the future */
+    FUTURE: 4,
+    /** Push-notification is pending */
+    PENDING: 1,
+    /** Push-notification was sent successfully */
+    SUCCESS: 2,
+  });
+
+  /**
+   * A list of SMS status.
+   *
+   * @enum {number}
+   */
+  WlClient.CoreSmsSmsStatusSid = Object.freeze({
+    /** SMS that was previously {@link WlClient.CoreSmsSmsStatusSid} and then cancelled */
+    CANCELLED: 7,
+    /** SMS has been sent, and confirmed as received by the recipient handset */
+    DELIVERED: 8,
+    /** SMS was never sent - an error occurred at the time of sending */
+    FAILED: 1,
+    /** SMS is scheduled internally to be sent at a later date */
+    FUTURE: 4,
+    /** SMS is currently pending being sent */
+    PENDING: 2,
+    /** SMS is scheduled with the external SMS provider to be sent at a later date */
+    SCHEDULED: 5,
+    /** SMS has been sent */
+    SENT: 3,
+    /** SMS has been sent, but the carrier has reported that it was not delivered */
+    UNDELIVERED: 9,
+    /** Unknown status */
+    UNKNOWN: 6,
+  });
+
+  /**
    * Defines if client has "Late cancel" or "No shows" sessions.
    *
    * @enum {number}
@@ -24120,6 +24268,80 @@
     TWINE: 28,
     /** Weight */
     WEIGHT: 29,
+  });
+
+  /**
+   * Brand Registration status for A2P10DLC registration.
+   *
+   * @enum {number}
+   */
+  WlClient.CoreSmsA2pBrandRegistrationStatusSid = Object.freeze({
+    /** Brand registration was deleted */
+    DELETED: 8,
+    /** Brand registration has not yet been submitted */
+    NOT_SUBMITTED: 1,
+    /** Brand registration has been submitted and is pending approval */
+    PENDING: 2,
+    /** Brand registration is approved, but is now pending OTP verification */
+    PENDING_OTP_VERIFICATION: 9,
+    /** Brand registration has been submitted and approved */
+    REGISTERED: 4,
+    /** Brand registration has been rejected - problem with customer profile */
+    REJECTED_CUSTOMER_PROFILE: 5,
+    /** Brand registration has been rejected - problem with trust product */
+    REJECTED_TRUST_PRODUCT: 7,
+    /** Brand registration is under manual third-party review */
+    REVIEW: 3,
+    /** Brand is suspended */
+    SUSPENDED: 10,
+    /** Status is unknown */
+    UNKNOWN: 6,
+  });
+
+  /**
+   * Campaign Registration status for A2P10DLC registration.
+   *
+   * @enum {number}
+   */
+  WlClient.CoreSmsA2pCampaignRegistrationStatusSid = Object.freeze({
+    /** Campaign registration was deleted */
+    DELETED: 6,
+    /** Campaign registration has not yet been submitted */
+    NOT_SUBMITTED: 1,
+    /** Campaign registration has been submitted and is pending approval */
+    PENDING: 2,
+    /** Campaign registration has been submitted and approved */
+    REGISTERED: 3,
+    /** Campaign registration has been rejected */
+    REJECTED: 4,
+    /** Campaign is suspended */
+    SUSPENDED: 7,
+    /** Status is unknown */
+    UNKNOWN: 5,
+  });
+
+  /**
+   * Registration status for Twilio A2P10DLC registration.
+   *
+   * @enum {number}
+   */
+  WlClient.WlSmsA2pRegistrationStatusSid = Object.freeze({
+    /** A2P10DLC registration is required for this business on a certain date */
+    DATE_LOOMING: 3,
+    /** A2P10DLC registration is required for this business on a certain date, and that date has passed */
+    DATE_OVERDUE: 4,
+    /** A2P10DLC registration is not required for this business */
+    NOT_REQUIRED: 1,
+    /** A2P10DLC registration has been submitted and is pending approval */
+    PENDING: 5,
+    /** A2P10DLC registration has been submitted and approved */
+    REGISTERED: 6,
+    /** A2P10DLC registration was rejected and needs to be resubmitted */
+    REJECTED: 7,
+    /** A2P10DLC registration is required for this business */
+    REQUIRED: 2,
+    /** A2P10DLC registration was suspended and needs to be rectified with Twilio support */
+    SUSPENDED: 8,
   });
 
   /**
