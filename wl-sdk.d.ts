@@ -5381,14 +5381,36 @@ export declare enum WlQuizResponseSourceSid {
     /** Quiz response received during registration process */
     REGISTRATION = 3
 }
-/** Types of the shapes. */
-export declare enum WlResourceLayoutShapeLayoutShapeSid {
-    /** Circles */
-    CIRCLE = 2,
-    /** Pies */
-    PIE = 3,
-    /** Rectangles and squares */
-    RECTANGLE = 1
+/** A list of service price types. */
+export declare enum RsServicePriceSid {
+    /** Fixed price */
+    FIXED = 1,
+    /** No need to pay */
+    FREE = 2,
+    /** Hide price */
+    HIDE = 4,
+    /** Various price */
+    VARIES = 3
+}
+/** Age restriction statuses. */
+export declare enum WlServiceAgeRestrictionStatusSid {
+    /** Client age must be between limits */
+    AGE_BETWEEN = 2,
+    /** Client is available to book service */
+    AVAILABLE = 1,
+    /** Client age must be less then max age */
+    MAX_AGE = 3,
+    /** Client age must be great then min age */
+    MIN_AGE = 4
+}
+/** Types of assets' images. */
+export declare enum WlResourceImageImageSid {
+    /** Predefined icon */
+    ICON = 2,
+    /** Manually uploaded picture */
+    PICTURE = 3,
+    /** Geometric figure */
+    SHAPE = 1
 }
 /** Predefined icons for assets. */
 export declare enum WlResourceImageImageIconSid {
@@ -5450,6 +5472,66 @@ export declare enum WlResourceImageImageIconSid {
     TWINE = 28,
     /** Weight */
     WEIGHT = 29
+}
+/** The kinds of shapes that can be used as an assets' images. */
+export declare enum WlResourceImageImageShapeSid {
+    /** Circle */
+    CIRCLE = 1,
+    /** Rectangle */
+    RECTANGLE = 2,
+    /** Square */
+    SQUARE = 3,
+    /** Triangle */
+    TRIANGLE = 4
+}
+/** State of displaying applicable purchase options during booking for staff and client. */
+export declare enum WlServiceEditPromotionAvailableModeSid {
+    /** Display applicable purchase options during booking for clients and staff members */
+    DISPLAY = 1,
+    /** Hide applicable purchase options from clients and staff members */
+    HIDE = 3,
+    /** Hide applicable purchase options from clients */
+    HIDE_FROM_CLIENTS = 2
+}
+/** A list of client booking flow types. */
+export declare enum RsServiceRequireSid {
+    /** Some part of the price is required. Type of the deposit can be flat or percentage */
+    ADVANCE = 4,
+    /** Full payment is required */
+    FULL = 2,
+    /** Nothing is required */
+    NOTHING = 1,
+    /** Clients can book, but online purchase is not available */
+    OFFLINE = 6,
+    /** Credit card authorisation without payment is required */
+    ZERO = 5
+}
+/** Manages types of users action. */
+export declare enum RsVisitActionSid {
+    /** User action undefined and must be set manually */
+    PENDING = 3,
+    /** User no show on visit */
+    TRUANCY = 2,
+    /** User made visit */
+    VISIT = 1
+}
+/** Wait List promotion setting. */
+export declare enum WlBusinessPolicyBusinessPolicyWaitListPromotionEnum {
+    /** Clients are promoted automatically in the order they joined the wait list */
+    AUTOMATIC_PROMOTION = 1,
+    /** All clients are notified at once. The first to confirm is promoted */
+    FASTEST_RESPONSE = 2,
+    /** Clients are notified in the order they joined the wait list and must confirm */
+    PRIORITY_CONFIRMATION = 3
+}
+/** Types of the shapes. */
+export declare enum WlResourceLayoutShapeLayoutShapeSid {
+    /** Circles */
+    CIRCLE = 2,
+    /** Pies */
+    PIE = 3,
+    /** Rectangles and squares */
+    RECTANGLE = 1
 }
 /** Available sizes of the elements on the layout. */
 export declare enum WlResourceLayoutLayoutItemSizeSid {
@@ -6488,6 +6570,13 @@ export declare enum WlPromotionEditorListListStatusEnum {
     /** Inactive Purchase Options: switched off or expired */
     INACTIVE = 2
 }
+/** A list of weight units. */
+export declare enum RsShopProductUnitSid {
+    /** Kilogram */
+    KG = 2,
+    /** Pound */
+    LB = 1
+}
 /** List of available features in the system that can be shown in owner's header. */
 export declare enum WlPageBackendFeatureFeatureSid {
     /** Ai Agent */
@@ -6587,19 +6676,6 @@ export declare enum WlServiceServiceBookFlowSid {
     /** Client selects the staff member and then the date and time */
     STAFF_DATE_ORDER = 1
 }
-/** A list of client booking flow types. */
-export declare enum RsServiceRequireSid {
-    /** Some part of the price is required. Type of the deposit can be flat or percentage */
-    ADVANCE = 4,
-    /** Full payment is required */
-    FULL = 2,
-    /** Nothing is required */
-    NOTHING = 1,
-    /** Clients can book, but online purchase is not available */
-    OFFLINE = 6,
-    /** Credit card authorisation without payment is required */
-    ZERO = 5
-}
 /** List of possible ways to solve a conflict. */
 export declare enum RsAppointmentEditConflictSid {
     /** Create an event with other staff, date or time */
@@ -6619,17 +6695,6 @@ export declare enum WlLoginLoginRoleSid {
     GUEST = 3,
     /** Staff member role */
     STAFF = 4
-}
-/** A list of service price types. */
-export declare enum RsServicePriceSid {
-    /** Fixed price */
-    FIXED = 1,
-    /** No need to pay */
-    FREE = 2,
-    /** Hide price */
-    HIDE = 4,
-    /** Various price */
-    VARIES = 3
 }
 /** Lead conversion type. */
 export declare enum WlLeadConversionLeadConversionTypeSid {
@@ -10572,7 +10637,7 @@ export interface WlVideoVideoElementGetResponse {
         uid_staff: string;
     };
     /** The user IDs of the staff members who are on the video (authoritative list for who is assigned to... */
-    a_staff_uid: Array<string>;
+    a_staff_uid: Array<string> | null;
     /** The video category keys where this video can be found. */
     a_video_category: Array<string>;
     /** The video tag keys. */
@@ -10586,7 +10651,7 @@ export interface WlVideoVideoElementGetResponse {
     /** The video embed code. */
     html_embed: string;
     /** The count of burned calories associated with the video. */
-    i_calorie: number;
+    i_calorie: number | null;
     /** The current time as a percentage of the video duration at which the user is at in the video. */
     i_current_percent: number;
     /** The current time in seconds at which the user is at in the video. */
@@ -10600,7 +10665,7 @@ export interface WlVideoVideoElementGetResponse {
     /** A list of two answers for any question: Yes or No. @see CoreSidYesNoSid */
     id_location_select: CoreSidYesNoSid;
     /** List of video types. @see WlVideoVideoSourceSid */
-    id_source: WlVideoVideoSourceSid;
+    id_source: WlVideoVideoSourceSid | null;
     /** If `true`, the calorie count will be displayed on the video. */
     is_calorie: boolean;
     /** If `true`, the video is converted. */
@@ -10628,7 +10693,7 @@ export interface WlVideoVideoElementGetResponse {
     /** The video level name. */
     text_level_title: string;
     /** The video name. */
-    text_title: string;
+    text_title: string | null;
     /** The URL of the video thumbnail. */
     url_thumbnail: string;
     /** The URL of the video file. */
@@ -10638,7 +10703,7 @@ export interface WlVideoVideoElementGetResponse {
     /** The direct URL of the video for iframe. */
     url_video_frame: string;
     /** The video description. */
-    xml_description: string;
+    xml_description: string | null;
 }
 export interface WlVideoVideoElementPostParams {
     /** If `true`, the API is being used from backend. Otherwise, this will be `false`. */
@@ -10681,7 +10746,7 @@ export interface WlVideoVideoListGetParams {
     /** A list of locations to show videos from. */
     a_location: Array<string>;
     /** A list of video sources. */
-    a_source: Array<WlVideoVideoSourceSid>;
+    a_source: Array<WlVideoVideoSourceSid | null>;
     /** A list of staff members who appear in videos. */
     a_staff: Array<string>;
     /** A list of staff members who appear in videos. */
@@ -10757,7 +10822,7 @@ export interface WlVideoVideoListGetResponse {
         /** Total number of views. */
         i_watch: number;
         /** List of video types. @see WlVideoVideoSourceSid */
-        id_source: WlVideoVideoSourceSid;
+        id_source: WlVideoVideoSourceSid | null;
         /** `true` if calorie information is enabled for this video; `false` otherwise. */
         is_calorie: boolean;
         /** `true` if the video has been converted to HLS format; `false` otherwise. */
@@ -21501,11 +21566,11 @@ export interface WlSchedulePagePageElementResponse {
         is_empty: boolean;
         /** Resource key. */
         k_resource: string;
-        /** Image kind. String representation of one of ImageSid constants. */
+        /** Image kind. String representation of one of {@link WlResourceImageImageSid} constants. */
         sid_image: string;
         /** Icon name. String representation of one of {@link WlResourceImageImageIconSid} constants. */
         sid_image_icon: string;
-        /** Shape name. String representation of one of ImageShapeSid constants. */
+        /** Shape name. String representation of one of {@link WlResourceImageImageShapeSid} constants. */
         sid_image_shape: string;
         /** Path to image. */
         url: string;
@@ -23533,6 +23598,281 @@ export interface WlResourceTypeResourceTypeListResponse {
         text_title: string;
     }>;
 }
+export interface WlResourceEditResourceEditDeleteParams {
+    /** Key of the business of the asset. */
+    k_business: string;
+    /** Key of the asset. `'0'` for a new asset. */
+    k_resource: string;
+}
+export interface WlResourceEditResourceEditDeleteResponse {
+    /** Count of the records of the removed asset that were removed with it. */
+    a_delete: {
+        /** Records of the asset in the bundles of services. */
+        i_bundle: number;
+        /** Records of the use of the asset by bookings. */
+        i_busy: number;
+        /** Records of the asset in the Book Now tabs. */
+        i_class_tab: number;
+        /** Records of the asset in the discount codes. */
+        i_discount_code: number;
+        /** Records of the asset in the drop-in purchases. */
+        i_drop_in: number;
+        /** Records of the asset in the make-up policy of the business. */
+        i_makeup_policy: number;
+        /** Records of the asset in the purchase options. */
+        i_promotion: number;
+        /** Session passes of the asset. */
+        i_session_pass: number;
+        /** Records of the QUICK buy products of the asset. */
+        i_shop_product: number;
+        /** Records of the working hours of the asset. */
+        i_work_period: number;
+    };
+}
+export interface WlResourceEditResourceEditGetParams {
+    /** Key of the business of the asset. */
+    k_business: string;
+    /** Key of the asset. `'0'` for a new asset. */
+    k_resource: string;
+    /** Key of the category of a new asset. Not used for a saved asset. */
+    k_resource_type: string;
+}
+export interface WlResourceEditResourceEditGetResponse {
+    /** Settings of the asset. */
+    a_resource: {
+        /** Keys of the Book Now tabs of the assets in which the asset is shown. `'0'` is the default tab of ... */
+        a_class_tab?: Array<string>;
+        /** Booking windows of the member groups, while `is_member_group_book_window` is set. The keys are th... */
+        a_member_group_book_window?: {
+            /** Clients of the group may book at most this time before the start of a session. */
+            i_book_future: number;
+            /** A class for managing time intervals. @see ADurationSid */
+            id_book_future: ADurationSid;
+        };
+        /** Booking durations and their prices. The keys are the durations in minutes; each value: */
+        a_period?: {
+            /** A list of service price types. @see RsServicePriceSid */
+            id_price: RsServicePriceSid;
+            /** Price of the duration. `0.00` for a free duration. */
+            m_price: string;
+        };
+        /** Keys of the search tags of the asset. */
+        a_search_tag?: Array<string>;
+        /** Keys of the QUICK buy products of the asset, while `is_quick_buy` is set. */
+        a_shop_product?: Array<string>;
+        /** Revenue categories of the asset, while the booking is on. The keys are the keys of the categories */
+        a_tag?: {
+            /** `true` if the category is the primary one, `false` otherwise. */
+            is_primary: boolean;
+        };
+        /** Keys of the taxes of the booking, while `is_tax_enable` is set. */
+        a_tax?: Array<string>;
+        /** Deposit of the booking, while `id_service_require` is {@link RsServiceRequireSid}. A percent of */
+        f_deposit?: string;
+        /** `true` if the asset is hidden in the mobile application, `false` otherwise. Changed by an adminis... */
+        hide_application?: boolean;
+        /** Months of the minimum age of a client. `null` if not set. */
+        i_age_from_month?: number | null;
+        /** Years of the minimum age of a client. `null` if not set. */
+        i_age_from_year?: number | null;
+        /** Months of the maximum age of a client. `null` if not set. */
+        i_age_to_month?: number | null;
+        /** Years of the maximum age of a client. `null` if not set. */
+        i_age_to_year?: number | null;
+        /** Rotation of the shape in degrees, from 0 to 359, while `id_image` is {@link WlResourceImageImageS... */
+        i_angle?: number;
+        /** Clients must book at least this time before the start of a session. */
+        i_book_before?: number;
+        /** Clients may book at most this time before the start of a session. */
+        i_book_future?: number;
+        /** Minutes after the start of a session in which a client may check in. */
+        i_book_open?: number;
+        /** Look ahead window of the staff. */
+        i_book_quick?: number;
+        /** Look ahead window of the clients. */
+        i_book_quick_app?: number;
+        /** Clients must cancel at least this time before a session to avoid a penalty. */
+        i_cancel?: number;
+        /** Time after a booking in which a client may cancel it without a penalty. */
+        i_grace_period?: number;
+        /** Booking interval in minutes. `0` for the custom interval of `i_interval_hour` and `i_interval_min... */
+        i_interval?: number;
+        /** Hours of the custom booking interval. */
+        i_interval_hour?: number;
+        /** Minutes of the custom booking interval. */
+        i_interval_minute?: number;
+        /** Hours of the time the asset is blocked after each booking, while `is_padding` is set. */
+        i_padding_after_hour?: number;
+        /** Minutes of the time the asset is blocked after each booking, while `is_padding` is set. */
+        i_padding_after_minute?: number;
+        /** Hours of the time the asset is blocked before each booking, while `is_padding` is set. */
+        i_padding_before_hour?: number;
+        /** Minutes of the time the asset is blocked before each booking, while `is_padding` is set. */
+        i_padding_before_minute?: number;
+        /** Time before a session when a client is moved from the wait list to the active list. */
+        i_promote?: number;
+        /** Time before a session in which the clients of the wait list are notified. */
+        i_promote_fastest_response?: number;
+        /** Time in which a client must confirm the move from the wait list to the active list. */
+        i_promote_require_confirm?: number;
+        /** Count of the units of the asset, from 1 to 1024. */
+        i_quantity: number;
+        /** Minutes before a virtual session when it starts automatically. */
+        i_service_virtual_auto_start?: number;
+        /** Count of the visits of a purchase option that a booking takes, while `is_visit_multiple` is set. */
+        i_visit?: number;
+        /** The maximum count of the clients in the wait list, while `is_wait_list_limit` is set. */
+        i_wait_list_limit?: number;
+        /** Age restriction statuses. @see WlServiceAgeRestrictionStatusSid */
+        id_age_restrict?: WlServiceAgeRestrictionStatusSid | null;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_book_before?: ADurationSid;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_book_future?: ADurationSid;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_book_quick?: ADurationSid;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_book_quick_app?: ADurationSid;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_cancel?: ADurationSid;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_grace_period?: ADurationSid;
+        /** Types of assets' images. @see WlResourceImageImageSid */
+        id_image?: WlResourceImageImageSid;
+        /** Predefined icons for assets. @see WlResourceImageImageIconSid */
+        id_image_icon?: WlResourceImageImageIconSid;
+        /** The kinds of shapes that can be used as an assets' images. @see WlResourceImageImageShapeSid */
+        id_image_shape?: WlResourceImageImageShapeSid;
+        /** A list of types of visit note. @see WlVisitNoteSidNoteSid */
+        id_note?: WlVisitNoteSidNoteSid;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_promote?: ADurationSid;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_promote_fastest_response?: ADurationSid;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_promote_require_confirm?: ADurationSid;
+        /** State of displaying applicable purchase options during booking for staff and client. @see WlServiceEditPromotionAvailableModeSid */
+        id_promotion_mode?: WlServiceEditPromotionAvailableModeSid;
+        /** A list of client booking flow types. @see RsServiceRequireSid */
+        id_service_require?: RsServiceRequireSid;
+        /** Manages types of users action. @see RsVisitActionSid */
+        id_visit_action?: RsVisitActionSid;
+        /** Wait List promotion setting. @see WlBusinessPolicyBusinessPolicyWaitListPromotionEnum */
+        id_wait_list_promotion?: WlBusinessPolicyBusinessPolicyWaitListPromotionEnum;
+        /** `true` if the asset is active, `false` otherwise. */
+        is_active: boolean;
+        /** `true` if the age restriction is shown to the clients, `false` otherwise. */
+        is_age_public?: boolean;
+        /** `true` if the age restriction is on, `false` otherwise. `null` for a new asset. */
+        is_age_restrict?: boolean | null;
+        /** `true` to apply the cancellation policy to the bookings that exist already, `false` otherwise. No... */
+        is_apply_already_scheduled?: boolean;
+        /** `true` if the clients are checked in automatically, `false` otherwise. */
+        is_attend_auto?: boolean;
+        /** `true` if an unpaid client may check in, `false` otherwise. */
+        is_attend_free?: boolean;
+        /** `true` if the clients may check in themselves, `false` otherwise. */
+        is_attend_self?: boolean;
+        /** `true` if the clients may check in through the attendance web application, `false` otherwise. */
+        is_attend_self_reception?: boolean;
+        /** `true` if a client promoted from the wait list is charged automatically, `false` otherwise. */
+        is_auto_charge_promotion?: boolean;
+        /** `true` to make the birthday of a client required while the age restriction is on, `false` otherwi... */
+        is_birthday_update_require?: boolean;
+        /** `true` if the asset may be booked apart from the services, `false` otherwise. */
+        is_book?: boolean;
+        /** `true` if the clients may book the asset themselves, `false` otherwise. */
+        is_book_client?: boolean;
+        /** `true` if the clients may book the asset for a guest, `false` otherwise. */
+        is_book_for_guest?: boolean;
+        /** `true` if a client may check in to a session in progress, `false` otherwise. */
+        is_book_open?: boolean;
+        /** `true` if the clients get the reminders of their bookings, `false` otherwise. */
+        is_client_notification?: boolean;
+        /** `true` if the asset has booking policies of its own, `false` if it takes those of the business. */
+        is_config?: boolean;
+        /** `true` if `f_deposit` is a percent of the price, `false` if it is an amount. */
+        is_deposit_percent?: boolean;
+        /** `true` if the clients may cancel their bookings, `false` otherwise. */
+        is_enable_client_cancel?: boolean;
+        /** `true` if `i_grace_period` is on, `false` otherwise. */
+        is_enable_grace_period?: boolean;
+        /** `true` if `a_member_group_book_window` is on, `false` otherwise. */
+        is_member_group_book_window?: boolean;
+        /** `true` if the asset is blocked before and after each booking, `false` otherwise. */
+        is_padding?: boolean;
+        /** `true` if a client with a negative balance may not book, `false` otherwise. */
+        is_prevent_booking?: boolean;
+        /** `true` if a client promoted from the wait list after the late cancellation period started gets no... */
+        is_promote_waive_penalty?: boolean;
+        /** `true` if the asset offers QUICK buy products, `false` otherwise. */
+        is_quick_buy?: boolean;
+        /** `true` if the unpaid visits are reconciled at the check-in, `false` otherwise. */
+        is_reconcile_auto?: boolean;
+        /** `true` if a requested booking is paid after the staff approves it, `false` if before. */
+        is_request_free?: boolean;
+        /** `true` if a client selects the unit of the asset on the layout, `false` otherwise. */
+        is_select?: boolean;
+        /** `true` if the clients may check in through the self check-in kiosk, `false` otherwise. */
+        is_self_reception?: boolean;
+        /** `true` if a virtual session starts automatically, `false` otherwise. */
+        is_service_virtual_auto_start?: boolean;
+        /** `true` if a single session may be bought, `false` otherwise. */
+        is_single_buy?: boolean;
+        /** `true` if a single session is the default purchase option, `false` otherwise. */
+        is_single_default?: boolean;
+        /** `true` if the staff must approve a booking, `false` otherwise. */
+        is_staff_confirm?: boolean;
+        /** `true` if the staff get the reminders of the bookings, `false` otherwise. */
+        is_staff_notification?: boolean;
+        /** `true` if `a_tax` is on, `false` otherwise. */
+        is_tax_enable?: boolean;
+        /** `true` if a booking takes `i_visit` visits of a purchase option, `false` if one visit. */
+        is_visit_multiple?: boolean;
+        /** `true` if the wait list is on, `false` otherwise. */
+        is_wait?: boolean;
+        /** `true` if `i_wait_list_limit` is on, `false` otherwise. */
+        is_wait_list_limit?: boolean;
+        /** `true` if a client of the wait list does not pay, `false` otherwise. */
+        is_wait_list_unpaid?: boolean;
+        /** City of an off-site venue. `'0'` if not set. */
+        k_city: string;
+        /** Key of the Book Now tab of the asset, while the booking is on. `null` if not set. */
+        k_class_tab?: string | null;
+        /** Key of the location of the asset. The only location of the business when it has one. */
+        k_location: string;
+        /** Key of the default purchase option. `null` if not set. */
+        k_promotion_default?: string | null;
+        /** Colors of the background and of the border in the calendar, separated by a space. */
+        s_color?: string;
+        /** Color of the background in the calendar, used when `s_color` is empty. Not saved: */
+        s_color_custom?: string;
+        /** Description of the asset. */
+        s_description: string;
+        /** Prompt of the selection of a unit, while `is_select` is set. 256 characters at most. */
+        s_select_prompt?: string;
+        /** Title of the asset. From 1 to 256 characters. */
+        s_title: string;
+        /** Address of an off-site venue. 1024 characters at most. */
+        text_address: string;
+        /** Second line of the address of an off-site venue. 1024 characters at most. */
+        text_guide: string;
+        /** Postal code of an off-site venue. 32 characters at most. */
+        text_postal: string;
+    };
+}
+export interface WlResourceEditResourceEditPostParams {
+    /** Key of the business of the asset. */
+    k_business: string;
+    /** Key of the asset. `'0'` for a new asset. */
+    k_resource: string;
+    /** Key of the category of a new asset. Not used for a saved asset. */
+    k_resource_type: string;
+}
+export interface WlResourceEditResourceEditPostResponse {
+    /** Key of the saved asset. The key of the new asset when an asset is created. */
+    k_resource_save: string;
+}
 export interface WlResourceResourceListListParams {
     /** Type of the resource. @see WlResourceResourceCategoryEnum */
     id_category: WlResourceResourceCategoryEnum;
@@ -23600,11 +23940,11 @@ export interface WlResourceLayoutLayoutGetResponse {
             is_empty: boolean;
             /** Resource key. */
             k_resource: string;
-            /** Image kind. String representation of one of ImageSid constants. */
+            /** Image kind. String representation of one of {@link WlResourceImageImageSid} constants. */
             sid_image: string;
             /** Icon name. String representation of one of {@link WlResourceImageImageIconSid} constants. */
             sid_image_icon: string;
-            /** Shape name. String representation of one of ImageShapeSid constants. */
+            /** Shape name. String representation of one of {@link WlResourceImageImageShapeSid} constants. */
             sid_image_shape: string;
             /** Path to image. */
             url: string;
@@ -24028,6 +24368,25 @@ export interface WlVisitBlameCheckResponse {
     is_blame: boolean;
     /** Whether display the confirmation modal. */
     show_confirm: boolean;
+}
+export interface WlVisitReceiptReceiptMailParams {
+    /** Key of the business in which the visit is located. */
+    k_business: string;
+    /** Key of the visit whose receipt is sent. */
+    k_visit: string;
+}
+export type WlVisitReceiptReceiptMailResponse = Record<string, unknown>;
+export interface WlVisitReceiptReceiptUrlParams {
+    /** Key of the business in which the visit is located. */
+    k_business: string;
+    /** Key of the visit whose receipt the links open. */
+    k_visit: string;
+}
+export interface WlVisitReceiptReceiptUrlResponse {
+    /** Link that opens the receipt of the visit as a PDF file, without a login. */
+    url_pdf: string;
+    /** Link that opens the receipt of the visit as a page to print, without a login. */
+    url_print: string;
 }
 export interface WlVisitKioskAttemptListParams {
     /** Page of the list, from `0`. A page holds 100 attempts. */
@@ -31044,6 +31403,219 @@ export interface WlPromotionEditorListListResponse {
     /** The link to the page that imports Purchase Options from a CSV file. An empty string if the user m... */
     url_import: string;
 }
+export interface WlShopProductEditProductEditDeleteParams {
+    /** The key of the business of the product. */
+    k_business: string;
+    /** The key of the product. */
+    k_shop_product?: string | null;
+}
+export interface WlShopProductEditProductEditDeleteResponse {
+    /** The links of the deleted product that were removed together with it. A kind of links that the pro... */
+    a_delete_link: {
+        /** The appointment types that offered the product as an add-on. Each element: */
+        a_addon?: {
+            /** The key of the appointment type. */
+            k_service: string;
+            /** The title of the appointment type, in the language of the request. */
+            text_title: string;
+        };
+        /** The booked appointments that held the product as an add-on. Each element: */
+        a_appointment?: {
+            /** The date and time of the appointment, in UTC. */
+            dtu_date: string;
+            /** The key of the appointment. */
+            k_appointment: string;
+        };
+        /** The automations that used the product. Each element: */
+        a_automation?: {
+            /** The key of the automation. */
+            k_automation: string;
+            /** The title of the automation. */
+            text_title: string;
+        };
+        /** The classes that offered the product for a QUICK buy. Each element: */
+        a_class?: {
+            /** The key of the class. */
+            k_class: string;
+            /** The title of the class, in the language of the request. */
+            text_title: string;
+        };
+        /** The gift cards that included the product. Each element: */
+        a_coupon?: {
+            /** The key of the gift card. */
+            k_coupon: string;
+            /** The title of the gift card, in the language of the request. */
+            text_title: string;
+        };
+        /** The discount codes that applied to the product. Each element: */
+        a_discount_code?: {
+            /** The key of the discount code. */
+            k_discount_code: string;
+            /** The title of the discount code, in the language of the request. */
+            text_title: string;
+        };
+        /** The packages that included the product. Each element: */
+        a_package?: {
+            /** The key of the package. */
+            k_promotion: string;
+            /** The title of the package, in the language of the request. */
+            text_title: string;
+        };
+        /** The bulk billing batches that included the product. Each element: */
+        a_purchase_batch?: {
+            /** The key of the bulk billing batch. */
+            k_purchase_batch: string;
+        };
+        /** The forms that were required for the product. Each element: */
+        a_quiz?: {
+            /** The key of the form. */
+            k_quiz: string;
+            /** The title of the form, in the language of the request. */
+            text_title: string;
+        };
+        /** The assets that offered the product for a QUICK buy. Each element: */
+        a_resource?: {
+            /** The key of the asset. */
+            k_resource: string;
+            /** The title of the asset, in the language of the request. */
+            text_title: string;
+        };
+        /** The appointment types that offered the product for a QUICK buy. Each element: */
+        a_service?: {
+            /** The key of the appointment type. */
+            k_service: string;
+            /** The title of the appointment type, in the language of the request. */
+            text_title: string;
+        };
+    };
+}
+export interface WlShopProductEditProductEditGetParams {
+    /** The key of the business of the product. */
+    k_business: string;
+    /** The key of the product. */
+    k_shop_product?: string | null;
+}
+export interface WlShopProductEditProductEditGetResponse {
+    /** The product. */
+    a_product: {
+        /** The keys of the member groups whose clients may buy the product when `id_restriction` is */
+        a_group_only: Array<string>;
+        /** The options of the product, in the order of `i_order`. A product of one option has one. A sent li... */
+        a_option: {
+            /** The appointment types that offer the option as an add-on. Not sent: the stored add-ons of the option */
+            a_addon: {
+                /** The time that the add-on adds to the appointment, in minutes, from 0 to 779. */
+                i_duration: number;
+                /** Whether the add-on is offered. Not sent: `true`. */
+                is_active: boolean;
+                /** The key of the appointment type. */
+                k_service: string;
+                /** The price that the add-on adds to the appointment, not negative. */
+                m_amount: string;
+            };
+            /** The stock of the option at the locations that the user may edit. The stock at other locations is not */
+            a_inventory: {
+                /** The number of items in stock. May be negative. */
+                i_current: number;
+                /** The number of items in stock at which the option is to be reordered. */
+                i_reorder: number;
+                /** The key of the location. `0` for the stock of a product that does not track the stock. */
+                k_location: string;
+            };
+            /** The price. */
+            f_price: string;
+            /** The discount price. Used only when `is_discount` is set. */
+            f_price_discount: string;
+            /** The weight, in the unit of `id_unit`. Saved only for a product that is shipped. */
+            f_weight: string;
+            /** The cost. */
+            f_wholesale: string;
+            /** The position of the option among the options. Not sent for a new option: its place in the list. */
+            i_order: number;
+            /** A list of weight units. @see RsShopProductUnitSid */
+            id_unit: RsShopProductUnitSid;
+            /** Whether the option is sold at the discount price. Only a product of one option has a discount. */
+            is_discount: boolean;
+            /** The key of the option. An empty string for an option that is not saved yet. */
+            k_shop_product_option: string;
+            /** The title of the option, in the language of the request. Required for a product of several options. */
+            s_title: string;
+        };
+        /** The keys of the classes that offer the product for a QUICK buy. */
+        a_quick_buy_class: Array<string>;
+        /** The keys of the appointment types that offer the product for a QUICK buy. */
+        a_quick_buy_service: Array<string>;
+        /** The keys of the categories of the store of the product. */
+        a_shop_category: Array<string>;
+        /** The commissions of the active staff members for the sales of the product. Each element: */
+        a_staff_rate: {
+            /** The key of the pay rate. */
+            k_staff_pay: string;
+            /** The key of the user of the staff member. */
+            uid_staff: string;
+        };
+        /** The revenue categories of the product. Each element: */
+        a_tag: {
+            /** Whether the category is the primary one. */
+            is_primary: boolean;
+            /** The key of the revenue category. */
+            k_tag: string;
+        };
+        /** The keys of the taxes of the product. A new product has the taxes of the business that have a rat... */
+        a_tax: Array<string>;
+        /** The keys of the client types whose clients may buy the product when `id_restriction` is */
+        a_type_only: Array<string>;
+        /** Whether the product is hidden in the application. Only an administrator may change it. */
+        hide_application: boolean;
+        /** Purchase restrictions. @see WlShopProductPurchaseRestrictionSid */
+        id_restriction: WlShopProductPurchaseRestrictionSid;
+        /** Whether the product is active. A product that is switched off is removed from all the packages. */
+        is_active: boolean;
+        /** Whether the product may be a component of a package only. */
+        is_component: boolean;
+        /** Whether the stock of the product is tracked. */
+        is_inventory: boolean;
+        /** Whether the product has several options. */
+        is_multiple: boolean;
+        /** Whether the product is sold online. */
+        is_online_sell: boolean;
+        /** Whether the product is offered for a QUICK buy. */
+        is_quick_buy: boolean;
+        /** Whether the product is shipped. */
+        is_ship: boolean;
+        /** Whether the purchased quantity of the product is shown on the profile of a client. May be changed... */
+        is_track: boolean;
+        /** The key of the supplier of the product. An empty string for none. */
+        k_shop_supplier: string;
+        /** The barcode, unique in the business, at most 15 characters. */
+        s_barcode: string;
+        /** The description, in the language of the request. Only staff who may create products may change it. */
+        s_description: string;
+        /** The manufacturer, at most 255 bytes. */
+        s_manufacture: string;
+        /** The SKU, at most 255 bytes. */
+        s_sku: string;
+        /** The title, in the language of the request, from 3 to 100 characters. Only staff who may create pr... */
+        s_title: string;
+    };
+}
+export interface WlShopProductEditProductEditPostParams {
+    /** The key of the business of the product. */
+    k_business: string;
+    /** The key of the product. */
+    k_shop_product?: string | null;
+}
+export interface WlShopProductEditProductEditPostResponse {
+    /** The packages from which the product was removed because the save switched it off. Empty when the ... */
+    a_package_remove: Array<{
+        /** The key of the package. */
+        k_promotion: string;
+        /** The title of the package, in the language of the request. */
+        text_title: string;
+    }>;
+    /** The key of the saved product: the key of the new product when a product is created. */
+    k_shop_product_save: string;
+}
 export interface WlShopCategoryStaffAppCategoryParams {
     /** Key of business to get categories for. */
     k_business: string;
@@ -35110,7 +35682,7 @@ export interface WlAppointmentBookAssetAssetListResponse {
             is_empty: boolean;
             /** The icon name. String representation of one of the {@link WlResourceImageImageIconSid} constants.... */
             sid_image_icon: string;
-            /** The shape name. String representation of one of the ImageShapeSid constants. This is set only if ... */
+            /** The shape name. String representation of one of the {@link WlResourceImageImageShapeSid} constant... */
             sid_image_shape: string;
             /** The asset logo URL. */
             url: string;
@@ -38175,11 +38747,11 @@ export interface WlScheduleScheduleListStaffAppResourceScheduleListResourceRespo
             is_empty: boolean;
             /** Resource key. */
             k_resource: string;
-            /** Image kind. String representation of one of ImageSid constants. */
+            /** Image kind. String representation of one of {@link WlResourceImageImageSid} constants. */
             sid_image: string;
             /** Icon name. String representation of one of {@link WlResourceImageImageIconSid} constants. */
             sid_image_icon: string;
-            /** Shape name. String representation of one of ImageShapeSid constants. */
+            /** Shape name. String representation of one of {@link WlResourceImageImageShapeSid} constants. */
             sid_image_shape: string;
             /** Path to image. */
             url: string;
@@ -38231,11 +38803,11 @@ export interface WlAppointmentBookAssetServiceServiceResponse {
                 is_empty: boolean;
                 /** Resource key. */
                 k_resource: string;
-                /** Image kind. String representation of one of ImageSid constants. */
+                /** Image kind. String representation of one of {@link WlResourceImageImageSid} constants. */
                 sid_image: string;
                 /** Icon name. String representation of one of {@link WlResourceImageImageIconSid} constants. */
                 sid_image_icon: string;
-                /** Shape name. String representation of one of ImageShapeSid constants. */
+                /** Shape name. String representation of one of {@link WlResourceImageImageShapeSid} constants. */
                 sid_image_shape: string;
                 /** Path to image. */
                 url: string;
@@ -40338,6 +40910,14 @@ export declare class WlVisitBlameNamespace {
     /** Gets visit status. */
     check(params?: WlVisitBlameCheckParams): Promise<WlVisitBlameCheckResponse>;
 }
+export declare class WlVisitReceiptNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Sends the Visit Receipt email of a visit to its client. */
+    receiptMail(params?: WlVisitReceiptReceiptMailParams): Promise<WlVisitReceiptReceiptMailResponse>;
+    /** Gives the links to the receipt of a visit. */
+    receiptUrl(params?: WlVisitReceiptReceiptUrlParams): Promise<WlVisitReceiptReceiptUrlResponse>;
+}
 export declare class WlVisitKioskNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -40386,6 +40966,7 @@ export declare class WlVisitNamespace {
     private readonly _client;
     readonly pay: WlVisitPayNamespace;
     readonly blame: WlVisitBlameNamespace;
+    readonly receipt: WlVisitReceiptNamespace;
     readonly kiosk: WlVisitKioskNamespace;
     readonly note: WlVisitNoteNamespace;
     readonly billing: WlVisitBillingNamespace;
@@ -41313,18 +41894,15 @@ export declare class WlShopCategoryNamespace {
     /** Sets the order of the store categories. */
     categoryOrder(params?: WlShopCategoryCategoryOrderParams): Promise<WlShopCategoryCategoryOrderResponse>;
 }
-export declare class WlShopSupplierEditNamespace {
+export declare class WlShopProductEditNamespace {
     private readonly _client;
     constructor(_client: WlClient);
-    /** Removes a supplier. */
-    supplierEditDelete(params?: WlShopSupplierEditSupplierEditDeleteParams): Promise<WlShopSupplierEditSupplierEditDeleteResponse>;
-    /** Creates or edits a supplier. */
-    supplierEditPost(params?: WlShopSupplierEditSupplierEditPostParams): Promise<WlShopSupplierEditSupplierEditPostResponse>;
-}
-export declare class WlShopSupplierNamespace {
-    private readonly _client;
-    readonly edit: WlShopSupplierEditNamespace;
-    constructor(_client: WlClient);
+    /** Deletes a product. */
+    productEditDelete(params?: WlShopProductEditProductEditDeleteParams): Promise<WlShopProductEditProductEditDeleteResponse>;
+    /** Returns a product. */
+    productEditGet(params?: WlShopProductEditProductEditGetParams): Promise<WlShopProductEditProductEditGetResponse>;
+    /** Creates or edits a product. */
+    productEditPost(params?: WlShopProductEditProductEditPostParams): Promise<WlShopProductEditProductEditPostResponse>;
 }
 export declare class WlShopProductOptionInventoryCountNamespace {
     private readonly _client;
@@ -41346,14 +41924,28 @@ export declare class WlShopProductOptionNamespace {
 }
 export declare class WlShopProductNamespace {
     private readonly _client;
+    readonly edit: WlShopProductEditNamespace;
     readonly option: WlShopProductOptionNamespace;
+    constructor(_client: WlClient);
+}
+export declare class WlShopSupplierEditNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Removes a supplier. */
+    supplierEditDelete(params?: WlShopSupplierEditSupplierEditDeleteParams): Promise<WlShopSupplierEditSupplierEditDeleteResponse>;
+    /** Creates or edits a supplier. */
+    supplierEditPost(params?: WlShopSupplierEditSupplierEditPostParams): Promise<WlShopSupplierEditSupplierEditPostResponse>;
+}
+export declare class WlShopSupplierNamespace {
+    private readonly _client;
+    readonly edit: WlShopSupplierEditNamespace;
     constructor(_client: WlClient);
 }
 export declare class WlShopNamespace {
     private readonly _client;
     readonly category: WlShopCategoryNamespace;
-    readonly supplier: WlShopSupplierNamespace;
     readonly product: WlShopProductNamespace;
+    readonly supplier: WlShopSupplierNamespace;
     constructor(_client: WlClient);
 }
 export declare class WlBillingBulkNamespace {
@@ -41741,6 +42333,16 @@ export declare class WlResourceTypeNamespace {
     /** Returns list of resource types in the business. */
     resourceTypeList(params?: WlResourceTypeResourceTypeListParams): Promise<WlResourceTypeResourceTypeListResponse>;
 }
+export declare class WlResourceEditNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Removes the asset. */
+    resourceEditDelete(params?: WlResourceEditResourceEditDeleteParams): Promise<WlResourceEditResourceEditDeleteResponse>;
+    /** Returns the settings of the asset. */
+    resourceEditGet(params?: WlResourceEditResourceEditGetParams): Promise<WlResourceEditResourceEditGetResponse>;
+    /** Creates or edits the asset. */
+    resourceEditPost(params?: WlResourceEditResourceEditPostParams): Promise<WlResourceEditResourceEditPostResponse>;
+}
 export declare class WlResourceResourceListNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -41792,6 +42394,7 @@ export declare class WlResourceNamespace {
     private readonly _client;
     readonly change: WlResourceChangeNamespace;
     readonly type: WlResourceTypeNamespace;
+    readonly edit: WlResourceEditNamespace;
     readonly resourceList: WlResourceResourceListNamespace;
     readonly layout: WlResourceLayoutNamespace;
     readonly schedule: WlResourceScheduleNamespace;

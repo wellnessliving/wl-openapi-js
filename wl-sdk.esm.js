@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261208114215
+// OpenAPI spec version: 1.1.20261208123814
 // Build date: 2026-12-08
-// Endpoints: 817
-// Enums: 275
+// Endpoints: 825
+// Enums: 282
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (275 total) ---
+// --- Enum types (282 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -5544,16 +5544,40 @@ export var WlQuizResponseSourceSid;
     /** Quiz response received during registration process */
     WlQuizResponseSourceSid[WlQuizResponseSourceSid["REGISTRATION"] = 3] = "REGISTRATION";
 })(WlQuizResponseSourceSid || (WlQuizResponseSourceSid = {}));
-/** Types of the shapes. */
-export var WlResourceLayoutShapeLayoutShapeSid;
-(function (WlResourceLayoutShapeLayoutShapeSid) {
-    /** Circles */
-    WlResourceLayoutShapeLayoutShapeSid[WlResourceLayoutShapeLayoutShapeSid["CIRCLE"] = 2] = "CIRCLE";
-    /** Pies */
-    WlResourceLayoutShapeLayoutShapeSid[WlResourceLayoutShapeLayoutShapeSid["PIE"] = 3] = "PIE";
-    /** Rectangles and squares */
-    WlResourceLayoutShapeLayoutShapeSid[WlResourceLayoutShapeLayoutShapeSid["RECTANGLE"] = 1] = "RECTANGLE";
-})(WlResourceLayoutShapeLayoutShapeSid || (WlResourceLayoutShapeLayoutShapeSid = {}));
+/** A list of service price types. */
+export var RsServicePriceSid;
+(function (RsServicePriceSid) {
+    /** Fixed price */
+    RsServicePriceSid[RsServicePriceSid["FIXED"] = 1] = "FIXED";
+    /** No need to pay */
+    RsServicePriceSid[RsServicePriceSid["FREE"] = 2] = "FREE";
+    /** Hide price */
+    RsServicePriceSid[RsServicePriceSid["HIDE"] = 4] = "HIDE";
+    /** Various price */
+    RsServicePriceSid[RsServicePriceSid["VARIES"] = 3] = "VARIES";
+})(RsServicePriceSid || (RsServicePriceSid = {}));
+/** Age restriction statuses. */
+export var WlServiceAgeRestrictionStatusSid;
+(function (WlServiceAgeRestrictionStatusSid) {
+    /** Client age must be between limits */
+    WlServiceAgeRestrictionStatusSid[WlServiceAgeRestrictionStatusSid["AGE_BETWEEN"] = 2] = "AGE_BETWEEN";
+    /** Client is available to book service */
+    WlServiceAgeRestrictionStatusSid[WlServiceAgeRestrictionStatusSid["AVAILABLE"] = 1] = "AVAILABLE";
+    /** Client age must be less then max age */
+    WlServiceAgeRestrictionStatusSid[WlServiceAgeRestrictionStatusSid["MAX_AGE"] = 3] = "MAX_AGE";
+    /** Client age must be great then min age */
+    WlServiceAgeRestrictionStatusSid[WlServiceAgeRestrictionStatusSid["MIN_AGE"] = 4] = "MIN_AGE";
+})(WlServiceAgeRestrictionStatusSid || (WlServiceAgeRestrictionStatusSid = {}));
+/** Types of assets' images. */
+export var WlResourceImageImageSid;
+(function (WlResourceImageImageSid) {
+    /** Predefined icon */
+    WlResourceImageImageSid[WlResourceImageImageSid["ICON"] = 2] = "ICON";
+    /** Manually uploaded picture */
+    WlResourceImageImageSid[WlResourceImageImageSid["PICTURE"] = 3] = "PICTURE";
+    /** Geometric figure */
+    WlResourceImageImageSid[WlResourceImageImageSid["SHAPE"] = 1] = "SHAPE";
+})(WlResourceImageImageSid || (WlResourceImageImageSid = {}));
 /** Predefined icons for assets. */
 export var WlResourceImageImageIconSid;
 (function (WlResourceImageImageIconSid) {
@@ -5616,6 +5640,72 @@ export var WlResourceImageImageIconSid;
     /** Weight */
     WlResourceImageImageIconSid[WlResourceImageImageIconSid["WEIGHT"] = 29] = "WEIGHT";
 })(WlResourceImageImageIconSid || (WlResourceImageImageIconSid = {}));
+/** The kinds of shapes that can be used as an assets' images. */
+export var WlResourceImageImageShapeSid;
+(function (WlResourceImageImageShapeSid) {
+    /** Circle */
+    WlResourceImageImageShapeSid[WlResourceImageImageShapeSid["CIRCLE"] = 1] = "CIRCLE";
+    /** Rectangle */
+    WlResourceImageImageShapeSid[WlResourceImageImageShapeSid["RECTANGLE"] = 2] = "RECTANGLE";
+    /** Square */
+    WlResourceImageImageShapeSid[WlResourceImageImageShapeSid["SQUARE"] = 3] = "SQUARE";
+    /** Triangle */
+    WlResourceImageImageShapeSid[WlResourceImageImageShapeSid["TRIANGLE"] = 4] = "TRIANGLE";
+})(WlResourceImageImageShapeSid || (WlResourceImageImageShapeSid = {}));
+/** State of displaying applicable purchase options during booking for staff and client. */
+export var WlServiceEditPromotionAvailableModeSid;
+(function (WlServiceEditPromotionAvailableModeSid) {
+    /** Display applicable purchase options during booking for clients and staff members */
+    WlServiceEditPromotionAvailableModeSid[WlServiceEditPromotionAvailableModeSid["DISPLAY"] = 1] = "DISPLAY";
+    /** Hide applicable purchase options from clients and staff members */
+    WlServiceEditPromotionAvailableModeSid[WlServiceEditPromotionAvailableModeSid["HIDE"] = 3] = "HIDE";
+    /** Hide applicable purchase options from clients */
+    WlServiceEditPromotionAvailableModeSid[WlServiceEditPromotionAvailableModeSid["HIDE_FROM_CLIENTS"] = 2] = "HIDE_FROM_CLIENTS";
+})(WlServiceEditPromotionAvailableModeSid || (WlServiceEditPromotionAvailableModeSid = {}));
+/** A list of client booking flow types. */
+export var RsServiceRequireSid;
+(function (RsServiceRequireSid) {
+    /** Some part of the price is required. Type of the deposit can be flat or percentage */
+    RsServiceRequireSid[RsServiceRequireSid["ADVANCE"] = 4] = "ADVANCE";
+    /** Full payment is required */
+    RsServiceRequireSid[RsServiceRequireSid["FULL"] = 2] = "FULL";
+    /** Nothing is required */
+    RsServiceRequireSid[RsServiceRequireSid["NOTHING"] = 1] = "NOTHING";
+    /** Clients can book, but online purchase is not available */
+    RsServiceRequireSid[RsServiceRequireSid["OFFLINE"] = 6] = "OFFLINE";
+    /** Credit card authorisation without payment is required */
+    RsServiceRequireSid[RsServiceRequireSid["ZERO"] = 5] = "ZERO";
+})(RsServiceRequireSid || (RsServiceRequireSid = {}));
+/** Manages types of users action. */
+export var RsVisitActionSid;
+(function (RsVisitActionSid) {
+    /** User action undefined and must be set manually */
+    RsVisitActionSid[RsVisitActionSid["PENDING"] = 3] = "PENDING";
+    /** User no show on visit */
+    RsVisitActionSid[RsVisitActionSid["TRUANCY"] = 2] = "TRUANCY";
+    /** User made visit */
+    RsVisitActionSid[RsVisitActionSid["VISIT"] = 1] = "VISIT";
+})(RsVisitActionSid || (RsVisitActionSid = {}));
+/** Wait List promotion setting. */
+export var WlBusinessPolicyBusinessPolicyWaitListPromotionEnum;
+(function (WlBusinessPolicyBusinessPolicyWaitListPromotionEnum) {
+    /** Clients are promoted automatically in the order they joined the wait list */
+    WlBusinessPolicyBusinessPolicyWaitListPromotionEnum[WlBusinessPolicyBusinessPolicyWaitListPromotionEnum["AUTOMATIC_PROMOTION"] = 1] = "AUTOMATIC_PROMOTION";
+    /** All clients are notified at once. The first to confirm is promoted */
+    WlBusinessPolicyBusinessPolicyWaitListPromotionEnum[WlBusinessPolicyBusinessPolicyWaitListPromotionEnum["FASTEST_RESPONSE"] = 2] = "FASTEST_RESPONSE";
+    /** Clients are notified in the order they joined the wait list and must confirm */
+    WlBusinessPolicyBusinessPolicyWaitListPromotionEnum[WlBusinessPolicyBusinessPolicyWaitListPromotionEnum["PRIORITY_CONFIRMATION"] = 3] = "PRIORITY_CONFIRMATION";
+})(WlBusinessPolicyBusinessPolicyWaitListPromotionEnum || (WlBusinessPolicyBusinessPolicyWaitListPromotionEnum = {}));
+/** Types of the shapes. */
+export var WlResourceLayoutShapeLayoutShapeSid;
+(function (WlResourceLayoutShapeLayoutShapeSid) {
+    /** Circles */
+    WlResourceLayoutShapeLayoutShapeSid[WlResourceLayoutShapeLayoutShapeSid["CIRCLE"] = 2] = "CIRCLE";
+    /** Pies */
+    WlResourceLayoutShapeLayoutShapeSid[WlResourceLayoutShapeLayoutShapeSid["PIE"] = 3] = "PIE";
+    /** Rectangles and squares */
+    WlResourceLayoutShapeLayoutShapeSid[WlResourceLayoutShapeLayoutShapeSid["RECTANGLE"] = 1] = "RECTANGLE";
+})(WlResourceLayoutShapeLayoutShapeSid || (WlResourceLayoutShapeLayoutShapeSid = {}));
 /** Available sizes of the elements on the layout. */
 export var WlResourceLayoutLayoutItemSizeSid;
 (function (WlResourceLayoutLayoutItemSizeSid) {
@@ -6732,6 +6822,14 @@ export var WlPromotionEditorListListStatusEnum;
     /** Inactive Purchase Options: switched off or expired */
     WlPromotionEditorListListStatusEnum[WlPromotionEditorListListStatusEnum["INACTIVE"] = 2] = "INACTIVE";
 })(WlPromotionEditorListListStatusEnum || (WlPromotionEditorListListStatusEnum = {}));
+/** A list of weight units. */
+export var RsShopProductUnitSid;
+(function (RsShopProductUnitSid) {
+    /** Kilogram */
+    RsShopProductUnitSid[RsShopProductUnitSid["KG"] = 2] = "KG";
+    /** Pound */
+    RsShopProductUnitSid[RsShopProductUnitSid["LB"] = 1] = "LB";
+})(RsShopProductUnitSid || (RsShopProductUnitSid = {}));
 /** List of available features in the system that can be shown in owner's header. */
 export var WlPageBackendFeatureFeatureSid;
 (function (WlPageBackendFeatureFeatureSid) {
@@ -6834,20 +6932,6 @@ export var WlServiceServiceBookFlowSid;
     /** Client selects the staff member and then the date and time */
     WlServiceServiceBookFlowSid[WlServiceServiceBookFlowSid["STAFF_DATE_ORDER"] = 1] = "STAFF_DATE_ORDER";
 })(WlServiceServiceBookFlowSid || (WlServiceServiceBookFlowSid = {}));
-/** A list of client booking flow types. */
-export var RsServiceRequireSid;
-(function (RsServiceRequireSid) {
-    /** Some part of the price is required. Type of the deposit can be flat or percentage */
-    RsServiceRequireSid[RsServiceRequireSid["ADVANCE"] = 4] = "ADVANCE";
-    /** Full payment is required */
-    RsServiceRequireSid[RsServiceRequireSid["FULL"] = 2] = "FULL";
-    /** Nothing is required */
-    RsServiceRequireSid[RsServiceRequireSid["NOTHING"] = 1] = "NOTHING";
-    /** Clients can book, but online purchase is not available */
-    RsServiceRequireSid[RsServiceRequireSid["OFFLINE"] = 6] = "OFFLINE";
-    /** Credit card authorisation without payment is required */
-    RsServiceRequireSid[RsServiceRequireSid["ZERO"] = 5] = "ZERO";
-})(RsServiceRequireSid || (RsServiceRequireSid = {}));
 /** List of possible ways to solve a conflict. */
 export var RsAppointmentEditConflictSid;
 (function (RsAppointmentEditConflictSid) {
@@ -6870,18 +6954,6 @@ export var WlLoginLoginRoleSid;
     /** Staff member role */
     WlLoginLoginRoleSid[WlLoginLoginRoleSid["STAFF"] = 4] = "STAFF";
 })(WlLoginLoginRoleSid || (WlLoginLoginRoleSid = {}));
-/** A list of service price types. */
-export var RsServicePriceSid;
-(function (RsServicePriceSid) {
-    /** Fixed price */
-    RsServicePriceSid[RsServicePriceSid["FIXED"] = 1] = "FIXED";
-    /** No need to pay */
-    RsServicePriceSid[RsServicePriceSid["FREE"] = 2] = "FREE";
-    /** Hide price */
-    RsServicePriceSid[RsServicePriceSid["HIDE"] = 4] = "HIDE";
-    /** Various price */
-    RsServicePriceSid[RsServicePriceSid["VARIES"] = 3] = "VARIES";
-})(RsServicePriceSid || (RsServicePriceSid = {}));
 /** Lead conversion type. */
 export var WlLeadConversionLeadConversionTypeSid;
 (function (WlLeadConversionLeadConversionTypeSid) {
@@ -9956,6 +10028,19 @@ export class WlVisitBlameNamespace {
         return this._client._request('/Wl/Visit/Blame/Check.json', params, 'GET');
     }
 }
+export class WlVisitReceiptNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Sends the Visit Receipt email of a visit to its client. */
+    receiptMail(params) {
+        return this._client._request('/Wl/Visit/Receipt/ReceiptMail.json', params, 'POST');
+    }
+    /** Gives the links to the receipt of a visit. */
+    receiptUrl(params) {
+        return this._client._request('/Wl/Visit/Receipt/ReceiptUrl.json', params, 'GET');
+    }
+}
 export class WlVisitKioskNamespace {
     constructor(_client) {
         this._client = _client;
@@ -10032,6 +10117,7 @@ export class WlVisitNamespace {
         this._client = _client;
         this.pay = new WlVisitPayNamespace(this._client);
         this.blame = new WlVisitBlameNamespace(this._client);
+        this.receipt = new WlVisitReceiptNamespace(this._client);
         this.kiosk = new WlVisitKioskNamespace(this._client);
         this.note = new WlVisitNoteNamespace(this._client);
         this.billing = new WlVisitBillingNamespace(this._client);
@@ -11476,23 +11562,21 @@ export class WlShopCategoryNamespace {
         return this._client._request('/Wl/Shop/Category/CategoryOrder.json', params, 'POST');
     }
 }
-export class WlShopSupplierEditNamespace {
+export class WlShopProductEditNamespace {
     constructor(_client) {
         this._client = _client;
     }
-    /** Removes a supplier. */
-    supplierEditDelete(params) {
-        return this._client._request('/Wl/Shop/Supplier/Edit/SupplierEdit.json', params, 'DELETE');
+    /** Deletes a product. */
+    productEditDelete(params) {
+        return this._client._request('/Wl/Shop/Product/Edit/ProductEdit.json', params, 'DELETE');
     }
-    /** Creates or edits a supplier. */
-    supplierEditPost(params) {
-        return this._client._request('/Wl/Shop/Supplier/Edit/SupplierEdit.json', params, 'POST');
+    /** Returns a product. */
+    productEditGet(params) {
+        return this._client._request('/Wl/Shop/Product/Edit/ProductEdit.json', params, 'GET');
     }
-}
-export class WlShopSupplierNamespace {
-    constructor(_client) {
-        this._client = _client;
-        this.edit = new WlShopSupplierEditNamespace(this._client);
+    /** Creates or edits a product. */
+    productEditPost(params) {
+        return this._client._request('/Wl/Shop/Product/Edit/ProductEdit.json', params, 'POST');
     }
 }
 export class WlShopProductOptionInventoryCountNamespace {
@@ -11523,15 +11607,35 @@ export class WlShopProductOptionNamespace {
 export class WlShopProductNamespace {
     constructor(_client) {
         this._client = _client;
+        this.edit = new WlShopProductEditNamespace(this._client);
         this.option = new WlShopProductOptionNamespace(this._client);
+    }
+}
+export class WlShopSupplierEditNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Removes a supplier. */
+    supplierEditDelete(params) {
+        return this._client._request('/Wl/Shop/Supplier/Edit/SupplierEdit.json', params, 'DELETE');
+    }
+    /** Creates or edits a supplier. */
+    supplierEditPost(params) {
+        return this._client._request('/Wl/Shop/Supplier/Edit/SupplierEdit.json', params, 'POST');
+    }
+}
+export class WlShopSupplierNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.edit = new WlShopSupplierEditNamespace(this._client);
     }
 }
 export class WlShopNamespace {
     constructor(_client) {
         this._client = _client;
         this.category = new WlShopCategoryNamespace(this._client);
-        this.supplier = new WlShopSupplierNamespace(this._client);
         this.product = new WlShopProductNamespace(this._client);
+        this.supplier = new WlShopSupplierNamespace(this._client);
     }
 }
 export class WlBillingBulkNamespace {
@@ -12141,6 +12245,23 @@ export class WlResourceTypeNamespace {
         return this._client._request('/Wl/Resource/Type/ResourceTypeList.json', params, 'GET');
     }
 }
+export class WlResourceEditNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Removes the asset. */
+    resourceEditDelete(params) {
+        return this._client._request('/Wl/Resource/Edit/ResourceEdit.json', params, 'DELETE');
+    }
+    /** Returns the settings of the asset. */
+    resourceEditGet(params) {
+        return this._client._request('/Wl/Resource/Edit/ResourceEdit.json', params, 'GET');
+    }
+    /** Creates or edits the asset. */
+    resourceEditPost(params) {
+        return this._client._request('/Wl/Resource/Edit/ResourceEdit.json', params, 'POST');
+    }
+}
 export class WlResourceResourceListNamespace {
     constructor(_client) {
         this._client = _client;
@@ -12219,6 +12340,7 @@ export class WlResourceNamespace {
         this._client = _client;
         this.change = new WlResourceChangeNamespace(this._client);
         this.type = new WlResourceTypeNamespace(this._client);
+        this.edit = new WlResourceEditNamespace(this._client);
         this.resourceList = new WlResourceResourceListNamespace(this._client);
         this.layout = new WlResourceLayoutNamespace(this._client);
         this.schedule = new WlResourceScheduleNamespace(this._client);

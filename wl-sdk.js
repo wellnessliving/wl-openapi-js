@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261208114215
+ * Spec version: 1.1.20261208123814
  * Build date:   2026-12-08
- * Endpoints:    817
+ * Endpoints:    825
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261208114215';
+  WlClient.SPEC_VERSION = '1.1.20261208123814';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (817 total)
+  // Generated API methods (825 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -2209,21 +2209,21 @@
    *  `a_location` {string[]} The keys of the locations where this video is available.
    *  `a_staff` {string[]} The legacy staff keys associated with the video.
    *  `a_staff_info` {Object} A list of staff members associated with the video. Every item has the followi...
-   *  `a_staff_uid` {string[]} The user IDs of the staff members who are on the video (authoritative list fo...
+   *  `a_staff_uid` {?string[]} The user IDs of the staff members who are on the video (authoritative list fo...
    *  `a_video_category` {string[]} The video category keys where this video can be found.
    *  `a_video_tag` {string[]} The video tag keys.
    *  `dtl_publish` {?string} The date and time when the video was published.
    *  `dtl_unpublish` {?string} The date and time when the video was unpublished.
    *  `dtl_upload` {string} The date when the video was uploaded.
    *  `html_embed` {string} The video embed code.
-   *  `i_calorie` {number} The count of burned calories associated with the video.
+   *  `i_calorie` {?number} The count of burned calories associated with the video.
    *  `i_current_percent` {number} The current time as a percentage of the video duration at which the user is a...
    *  `i_current_time` {number} The current time in seconds at which the user is at in the video.
    *  `i_duration` {number} The video duration in seconds.
    *  `i_watch` {number} The number of video views.
    *  `id_embed_source` {?number} List of embed video sources. See {@link WlClient.WlVideoVideoEmbedSourceSid}.
    *  `id_location_select` {number} A list of two answers for any question: Yes or No. See {@link WlClient.CoreSidYesNoSid}.
-   *  `id_source` {number} List of video types. See {@link WlClient.WlVideoVideoSourceSid}.
+   *  `id_source` {?number} List of video types. See {@link WlClient.WlVideoVideoSourceSid}.
    *  `is_calorie` {boolean} If `true`, the calorie count will be displayed on the video.
    *  `is_converted` {boolean} If `true`, the video is converted.
    *  `...` {*}
@@ -2240,6 +2240,9 @@
    * staff assignments, and access settings. When no video key is provided, a new record is
    * created; otherwise the existing record is updated. Requires backend access with the
    * video library management privilege and an active video subscription.
+   * 
+   * On an edit, a field that is not sent keeps its stored value, and the checks run on the values that are saved.
+   * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {boolean} params.is_backend If `true`, the API is being used from backend. Otherwise, this will be `false`.
@@ -2284,7 +2287,7 @@
    * @param {Object[]} params.a_duration The duration range ascribed to the video to use for the search.
    * @param {string[]} params.a_level A list of levels to show videos for. A level can refer to the difficulty ascribed to the video.
    * @param {string[]} params.a_location A list of locations to show videos from.
-   * @param {number[]} params.a_source A list of video sources.
+   * @param {?number[]} params.a_source A list of video sources.
    * @param {string[]} params.a_staff A list of staff members who appear in videos.
    * @param {string[]} params.a_staff_uid A list of staff members who appear in videos.
    * @param {string[]} params.a_video_category A list of video categories to show videos from.
@@ -2361,8 +2364,8 @@
    * Updates the featured status of the given review for the business.
    *
    * If featuring the review, unfeatures the currently featured review of the business and marks the specified
-   * review as featured; if unfeaturing, clears the featured flag of the business. Only a published review can be
-   * featured. The current user must have the privilege to manage client reviews and access to the location of the
+   * review as featured; if unfeaturing, clears the featured flag of the given review alone. Only a published review
+   * can be featured. The current user must have the privilege to manage client reviews and access to the location of the
    * review.
    *
    * @param {Object} [params] Request body fields.
@@ -8822,6 +8825,63 @@
   };
 
   /**
+   * Removes the asset.
+   *
+   * The asset is removed with every record of it: its bookings, its working hours, its records in the purchase
+   * options, the discount codes and the bundles. An asset used by an active service, by a class session that is
+   * not over, or reserved for a session that is not over, is not removed; nor is an asset bought in a purchase.
+   * Returns the count of the records of each kind that were removed with the asset.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business of the asset.
+   * @param {string} params.k_resource Key of the asset. `'0'` for a new asset.
+   * @returns {Promise<Object>} Response data.
+   *  `a_delete` {Object} Count of the records of the removed asset that were removed with it.
+   */
+  WlClient.prototype.wlResourceEditResourceEditDelete = function(params)
+  {
+    return this.request('/Wl/Resource/Edit/ResourceEdit.json', params || {}, 'DELETE');
+  };
+
+  /**
+   * Returns the settings of the asset.
+   *
+   * For a new asset (`k_resource` is `'0'`) returns the settings that a new asset of the category `k_resource_type`
+   * starts with, with the booking policies of the business.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business of the asset.
+   * @param {string} params.k_resource Key of the asset. `'0'` for a new asset.
+   * @param {string} params.k_resource_type Key of the category of a new asset. Not used for a saved asset.
+   * @returns {Promise<Object>} Response data.
+   *  `a_resource` {Object} Settings of the asset.
+   */
+  WlClient.prototype.wlResourceEditResourceEditGet = function(params)
+  {
+    return this.request('/Wl/Resource/Edit/ResourceEdit.json', params || {}, 'GET');
+  };
+
+  /**
+   * Creates or edits the asset.
+   *
+   * Saves the sent settings over the saved ones (over the settings of a new asset when `k_resource` is `'0'`), with
+   * the checks and the effects of the page of the back office that edits an asset. While the booking is off, the
+   * prices, the purchase rule, the deposit, the taxes and the booking interval are kept and checked as they are.
+   * Returns the key of the saved asset.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business of the asset.
+   * @param {string} params.k_resource Key of the asset. `'0'` for a new asset.
+   * @param {string} params.k_resource_type Key of the category of a new asset. Not used for a saved asset.
+   * @returns {Promise<Object>} Response data.
+   *  `k_resource_save` {string} Key of the saved asset. The key of the new asset when an asset is created.
+   */
+  WlClient.prototype.wlResourceEditResourceEditPost = function(params)
+  {
+    return this.request('/Wl/Resource/Edit/ResourceEdit.json', params || {}, 'POST');
+  };
+
+  /**
    * Returns assets list in the business.
    *
    * Returns all assets if `$id_category` is not specified or only certain category assets. Includes
@@ -9125,6 +9185,50 @@
   WlClient.prototype.wlVisitBlameCheck = function(params)
   {
     return this.request('/Wl/Visit/Blame/Check.json', params || {}, 'GET');
+  };
+
+  /**
+   * Sends the Visit Receipt email of a visit to its client.
+   *
+   * The caller must be signed in as a staff member who has access to the business and may see the profile of the
+   * client of the visit. The email can be sent only when the business has the Visit Receipt email turned on, and only
+   * for a visit of an appointment that has a client: any other visit gets an error. The email goes to the client of
+   * the visit.
+   * 
+   * Errors, by their codes:
+   * ...
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business in which the visit is located.
+   * @param {string} params.k_visit Key of the visit whose receipt is sent.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlVisitReceiptReceiptMail = function(params)
+  {
+    return this.request('/Wl/Visit/Receipt/ReceiptMail.json', params || {}, 'POST');
+  };
+
+  /**
+   * Gives the links to the receipt of a visit.
+   *
+   * The caller must be signed in as a staff member who has access to the business and may see the profile of the
+   * client of the visit. A visit of a walk-in client gets the links too.
+   * 
+   * The links open the receipt without a login for one hour
+   * . The receipt shows what
+   * the caller may see: the diagnostic billing codes are shown only to a staff member who may assign billing codes.
+   * ...
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business in which the visit is located.
+   * @param {string} params.k_visit Key of the visit whose receipt the links open.
+   * @returns {Promise<Object>} Response data.
+   *  `url_pdf` {string} Link that opens the receipt of the visit as a PDF file, without a login.
+   *  `url_print` {string} Link that opens the receipt of the visit as a page to print, without a login.
+   */
+  WlClient.prototype.wlVisitReceiptReceiptUrl = function(params)
+  {
+    return this.request('/Wl/Visit/Receipt/ReceiptUrl.json', params || {}, 'GET');
   };
 
   /**
@@ -14076,6 +14180,61 @@
   };
 
   /**
+   * Deletes a product.
+   *
+   * Deletes a product of the business that was never sold, together with its options and its links to packages,
+   * gift cards, discount codes, add-ons, QUICK buy, forms, automations and bulk billing batches. Returns the removed
+   * links in the field `a_delete_link`. The delete cannot be undone.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business of the product.
+   * @param {?string} [params.k_shop_product] The key of the product.
+   * @returns {Promise<Object>} Response data.
+   *  `a_delete_link` {Object} The links of the deleted product that were removed together with it. A kind o...
+   */
+  WlClient.prototype.wlShopProductEditProductEditDelete = function(params)
+  {
+    return this.request('/Wl/Shop/Product/Edit/ProductEdit.json', params || {}, 'DELETE');
+  };
+
+  /**
+   * Returns a product.
+   *
+   * Returns the product in the field `a_product`, or the values of a new product when no product key is sent. The
+   * stock is returned for the locations that the user may edit.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business of the product.
+   * @param {?string} [params.k_shop_product] The key of the product.
+   * @returns {Promise<Object>} Response data.
+   *  `a_product` {Object} The product.
+   */
+  WlClient.prototype.wlShopProductEditProductEditGet = function(params)
+  {
+    return this.request('/Wl/Shop/Product/Edit/ProductEdit.json', params || {}, 'GET');
+  };
+
+  /**
+   * Creates or edits a product.
+   *
+   * Creates a new product of the business when no product key is sent, and edits the product otherwise. An edit
+   * changes only the keys of `a_product` that are sent and keeps the stored values of the others. The checks are
+   * the ones of the page of a product. Returns the key of the saved product in the field `k_shop_product_save`, and
+   * the packages from which a switched off product was removed in the field `a_package_remove`.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business of the product.
+   * @param {?string} [params.k_shop_product] The key of the product.
+   * @returns {Promise<Object>} Response data.
+   *  `a_package_remove` {Object[]} The packages from which the product was removed because the save switched it ...
+   *  `k_shop_product_save` {string} The key of the saved product: the key of the new product when a product is cr...
+   */
+  WlClient.prototype.wlShopProductEditProductEditPost = function(params)
+  {
+    return this.request('/Wl/Shop/Product/Edit/ProductEdit.json', params || {}, 'POST');
+  };
+
+  /**
    * Loads the list of online store categories for the business.
    *
    * Returns the active shop categories configured for the business, together with their order,
@@ -18182,7 +18341,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (299 total)
+  // Enum constants (306 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -24388,17 +24547,49 @@
   });
 
   /**
-   * Types of the shapes.
+   * A list of service price types.
    *
    * @enum {number}
    */
-  WlClient.WlResourceLayoutShapeLayoutShapeSid = Object.freeze({
-    /** Circles */
-    CIRCLE: 2,
-    /** Pies */
-    PIE: 3,
-    /** Rectangles and squares */
-    RECTANGLE: 1,
+  WlClient.RsServicePriceSid = Object.freeze({
+    /** Fixed price */
+    FIXED: 1,
+    /** No need to pay */
+    FREE: 2,
+    /** Hide price */
+    HIDE: 4,
+    /** Various price */
+    VARIES: 3,
+  });
+
+  /**
+   * Age restriction statuses.
+   *
+   * @enum {number}
+   */
+  WlClient.WlServiceAgeRestrictionStatusSid = Object.freeze({
+    /** Client age must be between limits */
+    AGE_BETWEEN: 2,
+    /** Client is available to book service */
+    AVAILABLE: 1,
+    /** Client age must be less then max age */
+    MAX_AGE: 3,
+    /** Client age must be great then min age */
+    MIN_AGE: 4,
+  });
+
+  /**
+   * Types of assets' images.
+   *
+   * @enum {number}
+   */
+  WlClient.WlResourceImageImageSid = Object.freeze({
+    /** Predefined icon */
+    ICON: 2,
+    /** Manually uploaded picture */
+    PICTURE: 3,
+    /** Geometric figure */
+    SHAPE: 1,
   });
 
   /**
@@ -24465,6 +24656,96 @@
     TWINE: 28,
     /** Weight */
     WEIGHT: 29,
+  });
+
+  /**
+   * The kinds of shapes that can be used as an assets' images.
+   *
+   * @enum {number}
+   */
+  WlClient.WlResourceImageImageShapeSid = Object.freeze({
+    /** Circle */
+    CIRCLE: 1,
+    /** Rectangle */
+    RECTANGLE: 2,
+    /** Square */
+    SQUARE: 3,
+    /** Triangle */
+    TRIANGLE: 4,
+  });
+
+  /**
+   * State of displaying applicable purchase options during booking for staff and client.
+   *
+   * @enum {number}
+   */
+  WlClient.WlServiceEditPromotionAvailableModeSid = Object.freeze({
+    /** Display applicable purchase options during booking for clients and staff members */
+    DISPLAY: 1,
+    /** Hide applicable purchase options from clients and staff members */
+    HIDE: 3,
+    /** Hide applicable purchase options from clients */
+    HIDE_FROM_CLIENTS: 2,
+  });
+
+  /**
+   * A list of client booking flow types.
+   *
+   * @enum {number}
+   */
+  WlClient.RsServiceRequireSid = Object.freeze({
+    /** Some part of the price is required. Type of the deposit can be flat or percentage */
+    ADVANCE: 4,
+    /** Full payment is required */
+    FULL: 2,
+    /** Nothing is required */
+    NOTHING: 1,
+    /** Clients can book, but online purchase is not available */
+    OFFLINE: 6,
+    /** Credit card authorisation without payment is required */
+    ZERO: 5,
+  });
+
+  /**
+   * Manages types of users action.
+   *
+   * @enum {number}
+   */
+  WlClient.RsVisitActionSid = Object.freeze({
+    /** User action undefined and must be set manually */
+    PENDING: 3,
+    /** User no show on visit */
+    TRUANCY: 2,
+    /** User made visit */
+    VISIT: 1,
+  });
+
+  /**
+   * Wait List promotion setting.
+   *
+   * @enum {number}
+   */
+  WlClient.WlBusinessPolicyBusinessPolicyWaitListPromotionEnum = Object.freeze({
+    /** Clients are promoted automatically in the order they joined the wait list */
+    AUTOMATIC_PROMOTION: 1,
+    /** All clients are notified at once. The first to confirm is promoted */
+    FASTEST_RESPONSE: 2,
+    /** Clients are notified in the order they joined the wait list and must confirm */
+    PRIORITY_CONFIRMATION: 3,
+  });
+
+  /**
+   * Types of the shapes.
+   *
+   * @enum {number}
+   */
+  WlClient.WlResourceLayoutShapeLayoutShapeSid = Object.freeze({
+    /** Circles */
+    CIRCLE: 2,
+    /** Pies */
+    PIE: 3,
+    /** Rectangles and squares */
+    RECTANGLE: 1,
   });
 
   /**
@@ -25900,6 +26181,18 @@
   });
 
   /**
+   * A list of weight units.
+   *
+   * @enum {number}
+   */
+  WlClient.RsShopProductUnitSid = Object.freeze({
+    /** Kilogram */
+    KG: 2,
+    /** Pound */
+    LB: 1,
+  });
+
+  /**
    * List of available features in the system that can be shown in owner's header.
    *
    * @enum {number}
@@ -26014,24 +26307,6 @@
   });
 
   /**
-   * A list of client booking flow types.
-   *
-   * @enum {number}
-   */
-  WlClient.RsServiceRequireSid = Object.freeze({
-    /** Some part of the price is required. Type of the deposit can be flat or percentage */
-    ADVANCE: 4,
-    /** Full payment is required */
-    FULL: 2,
-    /** Nothing is required */
-    NOTHING: 1,
-    /** Clients can book, but online purchase is not available */
-    OFFLINE: 6,
-    /** Credit card authorisation without payment is required */
-    ZERO: 5,
-  });
-
-  /**
    * List of possible ways to solve a conflict.
    *
    * @enum {number}
@@ -26059,22 +26334,6 @@
     GUEST: 3,
     /** Staff member role */
     STAFF: 4,
-  });
-
-  /**
-   * A list of service price types.
-   *
-   * @enum {number}
-   */
-  WlClient.RsServicePriceSid = Object.freeze({
-    /** Fixed price */
-    FIXED: 1,
-    /** No need to pay */
-    FREE: 2,
-    /** Hide price */
-    HIDE: 4,
-    /** Various price */
-    VARIES: 3,
   });
 
   /**
