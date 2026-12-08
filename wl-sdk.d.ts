@@ -5451,6 +5451,15 @@ export declare enum WlResourceImageImageIconSid {
     /** Weight */
     WEIGHT = 29
 }
+/** Available sizes of the elements on the layout. */
+export declare enum WlResourceLayoutLayoutItemSizeSid {
+    /** Big elements */
+    LARGE = 1,
+    /** Medium elements */
+    MEDIUM = 2,
+    /** Small elements */
+    SMALL = 3
+}
 /** Brand Registration status for A2P10DLC registration. */
 export declare enum CoreSmsA2pBrandRegistrationStatusSid {
     /** Brand registration was deleted */
@@ -5967,6 +5976,125 @@ export declare enum WlLoginTypeShapeSid {
     HEXAGON = 3,
     /** Rectangle */
     STAR = 1
+}
+/** List of mail form modes. */
+export declare enum RsMailFormSid {
+    /** Form with all mail models. Means that you can manage mail, sms, postcard on the one form */
+    ALL = 1,
+    /** Form with mail model. Only mail form will be shown */
+    MAIL = 2,
+    /** Form with push notification model */
+    PUSH = 5,
+    /** Form with sms  model. Only sms form will be shown */
+    SMS = 3
+}
+/** Manages mails groups. */
+export declare enum RsMailGroupSid {
+    /** Abandoned checkout automation mails */
+    ABANDONED_CHECKOUT = 45,
+    /** Notification mails for administrator */
+    ADMIN = 1,
+    /** AI Agent–triggered notifications */
+    AI_AGENT = 41,
+    /** Appointment notification mails for client */
+    APPOINTMENT_CLIENT = 2,
+    /** Appointment notification mails for staff */
+    APPOINTMENT_STAFF = 3,
+    /** Attendance list notification mail */
+    ATTENDANCE = 4,
+    /** Automation mails */
+    AUTOMATION = 5,
+    /** Billing mails fo client */
+    BILLING_CLIENT = 7,
+    /** Billing memberships mails for staff */
+    BILLING_MEMBERSHIP = 40,
+    /** Billing mails for staff */
+    BILLING_STAFF = 8,
+    /** Notification mails for business */
+    BUSINESS = 6,
+    /** Business message chat notifications */
+    BUSINESS_SMS_CHAT = 30,
+    /** Class notification mails for client */
+    CLASS_CLIENT = 9,
+    /** Group of emails with a type {@link RsMailSid} */
+    CLASS_PROMOTE = 25,
+    /** Class notification mails for staff */
+    CLASS_STAFF = 10,
+    /** Client Birthday automation mails */
+    CLIENT_BIRTHDAY = 46,
+    /** Custom templates */
+    CUSTOM = 21,
+    /** Review notification for client */
+    CUSTOMER_REVIEW_CLIENT = 11,
+    /** Review notification for staff */
+    CUSTOMER_REVIEW_STAFF = 12,
+    /** Deprecated emails */
+    DEPRECATED = 37,
+    /** Enrollment notification mails for client */
+    ENROLLMENT_CLIENT = 13,
+    /** Enrollment notification mails for staff */
+    ENROLLMENT_STAFF = 14,
+    /** Group of emails with a type {@link RsMailSid} */
+    EVENT_PROMOTE = 31,
+    /** Fitbuilder */
+    FITBUILDER = 38,
+    /** Forms group for clients */
+    FORM_CLIENT = 34,
+    /** Forms group for staff */
+    FORM_STAFF = 33,
+    /** The mails of the automations started by the trigger "Form submitted" */
+    FORM_SUBMITTED = 48,
+    /** Guest Pass notifications group for clients */
+    GUEST_PASS_NOTIFICATIONS = 44,
+    /** Isaac AI Assistant */
+    ISAAC = 39,
+    /** Lead capture group */
+    LEAD_CAPTURE = 20,
+    /** Lead capture group staff */
+    LEAD_CAPTURE_STAFF = 32,
+    /** Members groups for clients */
+    MEMBER_GROUP_CLIENT = 42,
+    /** Notify staff automation action group */
+    NOTIFY_STAFF = 47,
+    /** Online Store Group */
+    ONLINE_STORE = 23,
+    /** Other notifications for client */
+    PROFILE_NOTIFICATION = 15,
+    /** Purchase campaign group */
+    PURCHASE_CAMPAIGN = 19,
+    /** Purchases for staff */
+    PURCHASES_STAFF = 29,
+    /** Group of mails that been used in registration */
+    REGISTRATION = 16,
+    /** Retention mails */
+    RETENTION = 17,
+    /** Client review group */
+    REVIEW_CLIENT = 43,
+    /** Client reward points group */
+    REWARD_POINTS_CLIENT = 27,
+    /** Staff reward points group */
+    REWARD_POINTS_STAFF = 28,
+    /** Staff tasks */
+    STAFF_TASK = 24,
+    /** For emails from Wellnessliving to businesses on the issues of conducting their business with the help of our software */
+    SUPPORT = 36,
+    /** System emails about businesses and subscriptions */
+    SYSTEM_NOTIFICATION = 35,
+    /** Group for {@link RsMailSid} emails */
+    USER_CAMPAIGN = 26,
+    /** Visit campaign group */
+    VISIT_CAMPAIGN = 22,
+    /** Win bach group of mails */
+    WIN_BACK = 18
+}
+/** Manages mail pages. */
+export declare enum RsMailPageSid {
+    /** Page with business mails */
+    ADMIN_BUSINESS = 4,
+    /** Page with client notification mails */
+    CLIENT_NOTIFICATION = 1,
+    /** Page with staff notification mails */
+    STAFF_NOTIFICATION = 2
 }
 /** Term slots available on the Custom Terms settings page. */
 export declare enum WlBusinessCustomTermsCustomTermSid {
@@ -23442,12 +23570,21 @@ export interface WlResourceResourceListListResponse {
         text_title: string;
     }>;
 }
-export interface WlResourceLayoutLayoutParams {
+export interface WlResourceLayoutLayoutDeleteParams {
     /** The key of the layout. */
     k_resource_layout: string;
+    /** The key of the business. */
+    k_business?: string | null;
 }
-export interface WlResourceLayoutLayoutResponse {
-    /** The list of assets. Every element contains the following keys: */
+export type WlResourceLayoutLayoutDeleteResponse = Record<string, unknown>;
+export interface WlResourceLayoutLayoutGetParams {
+    /** The key of the layout. */
+    k_resource_layout: string;
+    /** The key of the business. */
+    k_business?: string | null;
+}
+export interface WlResourceLayoutLayoutGetResponse {
+    /** The list of assets. */
     a_resource: Array<{
         /** The asset's appearance information. */
         a_image: {
@@ -23489,7 +23626,7 @@ export interface WlResourceLayoutLayoutResponse {
         /** The asset title. */
         s_title: string;
     }>;
-    /** A list of custom shapes. Every element is an array with the following keys: */
+    /** A list of custom shapes. */
     a_shape_custom: Array<{
         /** The height for the shape {@link WlResourceLayoutShapeLayoutShapeSid}. Empty for other shapes. */
         f_height: number;
@@ -23516,7 +23653,7 @@ export interface WlResourceLayoutLayoutResponse {
         /** The shape's title. */
         s_text: string;
     }>;
-    /** A list of shapes and icons. Every element is an array with the following keys: */
+    /** A list of shapes and icons. */
     a_shape_icon: Array<{
         /** The cell number, positioned by the horizontal axis. Empty if grid is turned off. */
         i_cell_x: number;
@@ -23529,10 +23666,16 @@ export interface WlResourceLayoutLayoutResponse {
         /** Predefined icons for assets. @see WlResourceImageImageIconSid */
         id_shape_icon: WlResourceImageImageIconSid;
     }>;
+    /** The ratio of the width of the layout to its height. */
+    f_resolution: number | null;
     /** The grid size. */
     i_grid: number;
+    /** Available sizes of the elements on the layout. @see WlResourceLayoutLayoutItemSizeSid */
+    id_resource_layout_item_size: WlResourceLayoutLayoutItemSizeSid | null;
     /** This will be `true` if snap to grid is enabled. Otherwise, this will be `false`. */
     is_grid: boolean;
+    /** The key of the location of the layout. */
+    k_location: string | null;
     /** The key of the asset category. */
     k_resource_type: string;
     /** The color for active assets. Hex encoding with prefix `#`. */
@@ -23541,6 +23684,14 @@ export interface WlResourceLayoutLayoutResponse {
     show_name: boolean;
     /** This will be `true` if asset numbers are displayed. Otherwise, this will be `false`. */
     show_number: boolean;
+}
+export interface WlResourceLayoutLayoutPostParams {
+    /** The key of the business. */
+    k_business?: string | null;
+}
+export interface WlResourceLayoutLayoutPostResponse {
+    /** The key of the layout. */
+    k_resource_layout: string;
 }
 export interface WlSmsPhoneBusinessPhoneParams {
     /** Key of the business. */
@@ -27914,6 +28065,60 @@ export interface WlProfileSettingDeleteDeletePostResponse {
     /** The address to which the whole window must be redirected to sign the deleted user out of `FusionA... */
     url_sign_out: string;
 }
+export type WlMailPatternEditMailPatternChannelParams = Record<string, unknown>;
+export interface WlMailPatternEditMailPatternChannelResponse {
+    /** Whether the email channel is shown on. */
+    is_mail: boolean;
+    /** Whether the whole notification is off. */
+    is_off: boolean;
+    /** Whether the push channel is shown on. */
+    is_push: boolean;
+    /** Whether the SMS channel is shown on. */
+    is_sms: boolean;
+    /** Whether turning the SMS channel on needs a confirmation of the user. */
+    is_sms_need_attention: boolean;
+    /** Key of the settings of the notification. */
+    k_mail_pattern: string;
+}
+export interface WlMailPatternEditMailPatternChannelListParams {
+    /** The page of the notifications. @see RsMailPageSid */
+    id_mail_page: RsMailPageSid;
+    /** Key of the business. */
+    k_business: string;
+}
+export interface WlMailPatternEditMailPatternChannelListResponse {
+    /** The notifications of the page. */
+    a_mail: Array<{
+        /** Whether the notification type has the email channel. */
+        has_mail: boolean;
+        /** Whether the notification type has the push channel. */
+        has_push: boolean;
+        /** Whether the notification type has the SMS channel. */
+        has_sms: boolean;
+        /** Delay of the variant, in the units of `id_duration_delay`. Only for a notification type with vari... */
+        i_delay?: number;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_duration_delay?: ADurationSid;
+        /** Mail types. @see RsMailSid */
+        id_mail: RsMailSid;
+        /** Manages mails groups. @see RsMailGroupSid */
+        id_mail_group: RsMailGroupSid;
+        /** Whether the email channel is shown on. `false` also when the whole notification is off. */
+        is_mail: boolean;
+        /** Whether the whole notification is off. */
+        is_off: boolean;
+        /** Whether the push channel is shown on. `false` also when the whole notification is off, and when the */
+        is_push: boolean;
+        /** Whether the SMS channel is shown on. `false` also when the whole notification is off, when the no... */
+        is_sms: boolean;
+        /** Key of the settings of the notification: of the business, or of the system variant that the business */
+        k_mail_pattern: string;
+        /** Title of the group of the notification. */
+        text_mail_group: string;
+        /** Title of the notification. */
+        text_title: string;
+    }>;
+}
 export interface WlBusinessCustomTermsCustomTermsGetParams {
     /** Business key. */
     k_business: string;
@@ -31441,6 +31646,8 @@ export interface WlAppointmentBookQuestionQuestionGetParams {
     k_appointment: string;
     /** The service key used for retrieving questions. */
     k_service: string;
+    /** The bundle the service is booked from. While the bundle asks its own questions, they are returned... */
+    k_service_bundle: string;
 }
 export interface WlAppointmentBookQuestionQuestionGetResponse {
     /** A list of questions for the service. Each element contains: */
@@ -34813,6 +35020,8 @@ export interface WlAppointmentBookQuizQuizParams {
     k_resource?: string | null;
     /** Service key. */
     k_service?: string | null;
+    /** Key of the service bundle the service is booked in. `null` if the service is booked on its own. */
+    k_service_bundle?: string | null;
     /** User key. */
     uid?: string | null;
 }
@@ -35223,6 +35432,152 @@ export interface WlResourceScheduleAddAddResponse {
     /** Resource period keys. */
     a_resource_period: Array<string>;
 }
+export interface WlResourceScheduleEditEditDeleteParams {
+    /** Last date of the range of dates to which the change applies, in MySQL format. */
+    dt_range_end: string;
+    /** First date of the range of dates to which the change applies, in MySQL format. */
+    dt_range_start: string;
+    /** Whether the bookings that the change cancels may be cancelled. */
+    is_confirm: boolean;
+    /** Whether the clients whose bookings the change cancels or changes are informed by email. */
+    is_inform_mail: boolean;
+    /** Whether the clients whose bookings the change cancels or changes are informed by SMS. */
+    is_inform_sms: boolean;
+    /** Key of the business of the asset. */
+    k_business: string;
+    /** Key of the period to edit or delete. */
+    k_resource_period: string;
+}
+export interface WlResourceScheduleEditEditDeleteResponse {
+    /** The clients booked to the appointments of the asset that the change impacts. */
+    a_booking: Array<{
+        /** Start of the appointment, in the time zone of its location, in MySQL format. */
+        dt_start_local: string;
+        /** `true` if the client is booked, `false` if the client already attended. */
+        is_book: boolean;
+        /** Key of the appointment. */
+        k_appointment: string;
+        /** Email of the client. Empty if the current user may not see the details of the clients. */
+        text_mail: string;
+        /** Full name of the client. */
+        text_name: string;
+        /** Cell phone of the client. Empty if the current user may not see the details of the clients. */
+        text_phone: string;
+        /** Key of the client. */
+        uid: string;
+    }>;
+    /** The periods of the asset that the change inserted or updated, as they are after the change. */
+    a_resource_period: Array<{
+        /** Last date of the period, in MySQL format. `null` if the period has no end date. */
+        dt_end_date: string | null;
+        /** End time of the period, in MySQL format. */
+        dt_end_time: string;
+        /** First date of the period, in MySQL format. */
+        dt_start_date: string;
+        /** Start time of the period, in MySQL format. */
+        dt_start_time: string;
+        /** Day of the week of the period. One of {@link ADateWeekSid} constants. */
+        i_day: number;
+        /** `true` if the asset is available in this period, `false` if it is unavailable. */
+        is_work: boolean;
+        /** Key of the location of the period. */
+        k_location: string;
+        /** Key of the asset of the period. */
+        k_resource: string;
+        /** Key of the period. */
+        k_resource_period: string;
+        /** Note of the period. */
+        text_note: string;
+    }>;
+    /** Keys of the periods of the asset that the change deleted. */
+    a_resource_period_remove: Array<string>;
+    /** Whether the change was saved. */
+    is_save: boolean;
+}
+export interface WlResourceScheduleEditEditPutParams {
+    /** Last date of the range of dates to which the change applies, in MySQL format. */
+    dt_range_end: string;
+    /** First date of the range of dates to which the change applies, in MySQL format. */
+    dt_range_start: string;
+    /** Whether the bookings that the change cancels may be cancelled. */
+    is_confirm: boolean;
+    /** Whether the clients whose bookings the change cancels or changes are informed by email. */
+    is_inform_mail: boolean;
+    /** Whether the clients whose bookings the change cancels or changes are informed by SMS. */
+    is_inform_sms: boolean;
+    /** Key of the business of the asset. */
+    k_business: string;
+    /** Key of the period to edit or delete. */
+    k_resource_period: string;
+}
+export interface WlResourceScheduleEditEditPutResponse {
+    /** The clients booked to the appointments of the asset that the change impacts. */
+    a_booking: Array<{
+        /** Start of the appointment, in the time zone of its location, in MySQL format. */
+        dt_start_local: string;
+        /** `true` if the client is booked, `false` if the client already attended. */
+        is_book: boolean;
+        /** Key of the appointment. */
+        k_appointment: string;
+        /** Email of the client. Empty if the current user may not see the details of the clients. */
+        text_mail: string;
+        /** Full name of the client. */
+        text_name: string;
+        /** Cell phone of the client. Empty if the current user may not see the details of the clients. */
+        text_phone: string;
+        /** Key of the client. */
+        uid: string;
+    }>;
+    /** The periods of the asset that the change inserted or updated, as they are after the change. */
+    a_resource_period: Array<{
+        /** Last date of the period, in MySQL format. `null` if the period has no end date. */
+        dt_end_date: string | null;
+        /** End time of the period, in MySQL format. */
+        dt_end_time: string;
+        /** First date of the period, in MySQL format. */
+        dt_start_date: string;
+        /** Start time of the period, in MySQL format. */
+        dt_start_time: string;
+        /** Day of the week of the period. One of {@link ADateWeekSid} constants. */
+        i_day: number;
+        /** `true` if the asset is available in this period, `false` if it is unavailable. */
+        is_work: boolean;
+        /** Key of the location of the period. */
+        k_location: string;
+        /** Key of the asset of the period. */
+        k_resource: string;
+        /** Key of the period. */
+        k_resource_period: string;
+        /** Note of the period. */
+        text_note: string;
+    }>;
+    /** Keys of the periods of the asset that the change deleted. */
+    a_resource_period_remove: Array<string>;
+    /** Whether the change was saved. */
+    is_save: boolean;
+}
+export interface WlResourceLayoutShapeLayoutShapeDeleteParams {
+    /** The key of the business of the shape. Required. */
+    k_business?: string | null;
+    /** The key of the shape. */
+    k_resource_layout_shape?: string | null;
+}
+export type WlResourceLayoutShapeLayoutShapeDeleteResponse = Record<string, unknown>;
+export interface WlResourceLayoutShapeLayoutShapePostParams {
+    /** The key of the business of the shape. Required. */
+    k_business?: string | null;
+}
+export interface WlResourceLayoutShapeLayoutShapePostResponse {
+    /** The key of the shape. */
+    k_resource_layout_shape: string | null;
+}
+export interface WlResourceLayoutShapeLayoutShapePutParams {
+    /** The key of the business of the shape. Required. */
+    k_business?: string | null;
+    /** The key of the shape. */
+    k_resource_layout_shape?: string | null;
+}
+export type WlResourceLayoutShapeLayoutShapePutResponse = Record<string, unknown>;
 export interface WlVisitNoteEditEditDeleteParams {
     /** Business key. */
     k_business: string;
@@ -37292,7 +37647,7 @@ export interface WlMailPatternAutomatedMarketingCustomTemplatePatternGetParams {
     is_custom_list: boolean;
     /** Mail pattern key. */
     k_mail_pattern: string;
-    /** SID of the mail form. String representation of one from RsMailFormSid class constants. */
+    /** SID of the mail form. String representation of one from {@link RsMailFormSid} class constants. */
     sid_mail_form: string;
     /** Business key. */
     k_business?: string | null;
@@ -39075,6 +39430,14 @@ export declare class WlMailCampaignNamespace {
     /** Lists the messages that the campaign sent and the delivery status of each one. */
     campaignRecipientList(params?: WlMailCampaignCampaignRecipientListParams): Promise<WlMailCampaignCampaignRecipientListResponse>;
 }
+export declare class WlMailPatternEditNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Turns a default notification of a business, or one of its channels, on or off. */
+    mailPatternChannel(params?: WlMailPatternEditMailPatternChannelParams): Promise<WlMailPatternEditMailPatternChannelResponse>;
+    /** Lists the default notifications of a business on one page. */
+    mailPatternChannelList(params?: WlMailPatternEditMailPatternChannelListParams): Promise<WlMailPatternEditMailPatternChannelListResponse>;
+}
 export declare class WlMailPatternAutomatedMarketingCustomTemplateNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -39090,6 +39453,7 @@ export declare class WlMailPatternAutomatedMarketingNamespace {
 }
 export declare class WlMailPatternNamespace {
     private readonly _client;
+    readonly edit: WlMailPatternEditNamespace;
     readonly automatedMarketing: WlMailPatternAutomatedMarketingNamespace;
     constructor(_client: WlClient);
 }
@@ -41383,11 +41747,26 @@ export declare class WlResourceResourceListNamespace {
     /** Returns assets list in the business. */
     list(params?: WlResourceResourceListListParams): Promise<WlResourceResourceListListResponse>;
 }
-export declare class WlResourceLayoutNamespace {
+export declare class WlResourceLayoutShapeNamespace {
     private readonly _client;
     constructor(_client: WlClient);
+    /** Deletes a custom shape. */
+    layoutShapeDelete(params?: WlResourceLayoutShapeLayoutShapeDeleteParams): Promise<WlResourceLayoutShapeLayoutShapeDeleteResponse>;
+    /** Creates a custom shape. */
+    layoutShapePost(params?: WlResourceLayoutShapeLayoutShapePostParams): Promise<WlResourceLayoutShapeLayoutShapePostResponse>;
+    /** Changes a custom shape. */
+    layoutShapePut(params?: WlResourceLayoutShapeLayoutShapePutParams): Promise<WlResourceLayoutShapeLayoutShapePutResponse>;
+}
+export declare class WlResourceLayoutNamespace {
+    private readonly _client;
+    readonly shape: WlResourceLayoutShapeNamespace;
+    constructor(_client: WlClient);
+    /** Deletes an asset layout. */
+    layoutDelete(params?: WlResourceLayoutLayoutDeleteParams): Promise<WlResourceLayoutLayoutDeleteResponse>;
     /** Returns information about the specified asset layout, including assets and custom shapes. */
-    layout(params?: WlResourceLayoutLayoutParams): Promise<WlResourceLayoutLayoutResponse>;
+    layoutGet(params?: WlResourceLayoutLayoutGetParams): Promise<WlResourceLayoutLayoutGetResponse>;
+    /** Creates or changes an asset layout. */
+    layoutPost(params?: WlResourceLayoutLayoutPostParams): Promise<WlResourceLayoutLayoutPostResponse>;
 }
 export declare class WlResourceScheduleAddNamespace {
     private readonly _client;
@@ -41395,9 +41774,18 @@ export declare class WlResourceScheduleAddNamespace {
     /** Saves new time interval. */
     add(params?: WlResourceScheduleAddAddParams): Promise<WlResourceScheduleAddAddResponse>;
 }
+export declare class WlResourceScheduleEditNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Deletes the period of the asset. */
+    editDelete(params?: WlResourceScheduleEditEditDeleteParams): Promise<WlResourceScheduleEditEditDeleteResponse>;
+    /** Edits the period of the asset. */
+    editPut(params?: WlResourceScheduleEditEditPutParams): Promise<WlResourceScheduleEditEditPutResponse>;
+}
 export declare class WlResourceScheduleNamespace {
     private readonly _client;
     readonly add: WlResourceScheduleAddNamespace;
+    readonly edit: WlResourceScheduleEditNamespace;
     constructor(_client: WlClient);
 }
 export declare class WlResourceNamespace {

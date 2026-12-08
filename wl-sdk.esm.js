@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261208110354
+// OpenAPI spec version: 1.1.20261208114215
 // Build date: 2026-12-08
-// Endpoints: 808
-// Enums: 271
+// Endpoints: 817
+// Enums: 275
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (271 total) ---
+// --- Enum types (275 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -5616,6 +5616,16 @@ export var WlResourceImageImageIconSid;
     /** Weight */
     WlResourceImageImageIconSid[WlResourceImageImageIconSid["WEIGHT"] = 29] = "WEIGHT";
 })(WlResourceImageImageIconSid || (WlResourceImageImageIconSid = {}));
+/** Available sizes of the elements on the layout. */
+export var WlResourceLayoutLayoutItemSizeSid;
+(function (WlResourceLayoutLayoutItemSizeSid) {
+    /** Big elements */
+    WlResourceLayoutLayoutItemSizeSid[WlResourceLayoutLayoutItemSizeSid["LARGE"] = 1] = "LARGE";
+    /** Medium elements */
+    WlResourceLayoutLayoutItemSizeSid[WlResourceLayoutLayoutItemSizeSid["MEDIUM"] = 2] = "MEDIUM";
+    /** Small elements */
+    WlResourceLayoutLayoutItemSizeSid[WlResourceLayoutLayoutItemSizeSid["SMALL"] = 3] = "SMALL";
+})(WlResourceLayoutLayoutItemSizeSid || (WlResourceLayoutLayoutItemSizeSid = {}));
 /** Brand Registration status for A2P10DLC registration. */
 export var CoreSmsA2pBrandRegistrationStatusSid;
 (function (CoreSmsA2pBrandRegistrationStatusSid) {
@@ -6174,6 +6184,128 @@ export var WlLoginTypeShapeSid;
     /** Rectangle */
     WlLoginTypeShapeSid[WlLoginTypeShapeSid["STAR"] = 1] = "STAR";
 })(WlLoginTypeShapeSid || (WlLoginTypeShapeSid = {}));
+/** List of mail form modes. */
+export var RsMailFormSid;
+(function (RsMailFormSid) {
+    /** Form with all mail models. Means that you can manage mail, sms, postcard on the one form */
+    RsMailFormSid[RsMailFormSid["ALL"] = 1] = "ALL";
+    /** Form with mail model. Only mail form will be shown */
+    RsMailFormSid[RsMailFormSid["MAIL"] = 2] = "MAIL";
+    /** Form with push notification model */
+    RsMailFormSid[RsMailFormSid["PUSH"] = 5] = "PUSH";
+    /** Form with sms  model. Only sms form will be shown */
+    RsMailFormSid[RsMailFormSid["SMS"] = 3] = "SMS";
+})(RsMailFormSid || (RsMailFormSid = {}));
+/** Manages mails groups. */
+export var RsMailGroupSid;
+(function (RsMailGroupSid) {
+    /** Abandoned checkout automation mails */
+    RsMailGroupSid[RsMailGroupSid["ABANDONED_CHECKOUT"] = 45] = "ABANDONED_CHECKOUT";
+    /** Notification mails for administrator */
+    RsMailGroupSid[RsMailGroupSid["ADMIN"] = 1] = "ADMIN";
+    /** AI Agent–triggered notifications */
+    RsMailGroupSid[RsMailGroupSid["AI_AGENT"] = 41] = "AI_AGENT";
+    /** Appointment notification mails for client */
+    RsMailGroupSid[RsMailGroupSid["APPOINTMENT_CLIENT"] = 2] = "APPOINTMENT_CLIENT";
+    /** Appointment notification mails for staff */
+    RsMailGroupSid[RsMailGroupSid["APPOINTMENT_STAFF"] = 3] = "APPOINTMENT_STAFF";
+    /** Attendance list notification mail */
+    RsMailGroupSid[RsMailGroupSid["ATTENDANCE"] = 4] = "ATTENDANCE";
+    /** Automation mails */
+    RsMailGroupSid[RsMailGroupSid["AUTOMATION"] = 5] = "AUTOMATION";
+    /** Billing mails fo client */
+    RsMailGroupSid[RsMailGroupSid["BILLING_CLIENT"] = 7] = "BILLING_CLIENT";
+    /** Billing memberships mails for staff */
+    RsMailGroupSid[RsMailGroupSid["BILLING_MEMBERSHIP"] = 40] = "BILLING_MEMBERSHIP";
+    /** Billing mails for staff */
+    RsMailGroupSid[RsMailGroupSid["BILLING_STAFF"] = 8] = "BILLING_STAFF";
+    /** Notification mails for business */
+    RsMailGroupSid[RsMailGroupSid["BUSINESS"] = 6] = "BUSINESS";
+    /** Business message chat notifications */
+    RsMailGroupSid[RsMailGroupSid["BUSINESS_SMS_CHAT"] = 30] = "BUSINESS_SMS_CHAT";
+    /** Class notification mails for client */
+    RsMailGroupSid[RsMailGroupSid["CLASS_CLIENT"] = 9] = "CLASS_CLIENT";
+    /** Group of emails with a type {@link RsMailSid} */
+    RsMailGroupSid[RsMailGroupSid["CLASS_PROMOTE"] = 25] = "CLASS_PROMOTE";
+    /** Class notification mails for staff */
+    RsMailGroupSid[RsMailGroupSid["CLASS_STAFF"] = 10] = "CLASS_STAFF";
+    /** Client Birthday automation mails */
+    RsMailGroupSid[RsMailGroupSid["CLIENT_BIRTHDAY"] = 46] = "CLIENT_BIRTHDAY";
+    /** Custom templates */
+    RsMailGroupSid[RsMailGroupSid["CUSTOM"] = 21] = "CUSTOM";
+    /** Review notification for client */
+    RsMailGroupSid[RsMailGroupSid["CUSTOMER_REVIEW_CLIENT"] = 11] = "CUSTOMER_REVIEW_CLIENT";
+    /** Review notification for staff */
+    RsMailGroupSid[RsMailGroupSid["CUSTOMER_REVIEW_STAFF"] = 12] = "CUSTOMER_REVIEW_STAFF";
+    /** Deprecated emails */
+    RsMailGroupSid[RsMailGroupSid["DEPRECATED"] = 37] = "DEPRECATED";
+    /** Enrollment notification mails for client */
+    RsMailGroupSid[RsMailGroupSid["ENROLLMENT_CLIENT"] = 13] = "ENROLLMENT_CLIENT";
+    /** Enrollment notification mails for staff */
+    RsMailGroupSid[RsMailGroupSid["ENROLLMENT_STAFF"] = 14] = "ENROLLMENT_STAFF";
+    /** Group of emails with a type {@link RsMailSid} */
+    RsMailGroupSid[RsMailGroupSid["EVENT_PROMOTE"] = 31] = "EVENT_PROMOTE";
+    /** Fitbuilder */
+    RsMailGroupSid[RsMailGroupSid["FITBUILDER"] = 38] = "FITBUILDER";
+    /** Forms group for clients */
+    RsMailGroupSid[RsMailGroupSid["FORM_CLIENT"] = 34] = "FORM_CLIENT";
+    /** Forms group for staff */
+    RsMailGroupSid[RsMailGroupSid["FORM_STAFF"] = 33] = "FORM_STAFF";
+    /** The mails of the automations started by the trigger "Form submitted" */
+    RsMailGroupSid[RsMailGroupSid["FORM_SUBMITTED"] = 48] = "FORM_SUBMITTED";
+    /** Guest Pass notifications group for clients */
+    RsMailGroupSid[RsMailGroupSid["GUEST_PASS_NOTIFICATIONS"] = 44] = "GUEST_PASS_NOTIFICATIONS";
+    /** Isaac AI Assistant */
+    RsMailGroupSid[RsMailGroupSid["ISAAC"] = 39] = "ISAAC";
+    /** Lead capture group */
+    RsMailGroupSid[RsMailGroupSid["LEAD_CAPTURE"] = 20] = "LEAD_CAPTURE";
+    /** Lead capture group staff */
+    RsMailGroupSid[RsMailGroupSid["LEAD_CAPTURE_STAFF"] = 32] = "LEAD_CAPTURE_STAFF";
+    /** Members groups for clients */
+    RsMailGroupSid[RsMailGroupSid["MEMBER_GROUP_CLIENT"] = 42] = "MEMBER_GROUP_CLIENT";
+    /** Notify staff automation action group */
+    RsMailGroupSid[RsMailGroupSid["NOTIFY_STAFF"] = 47] = "NOTIFY_STAFF";
+    /** Online Store Group */
+    RsMailGroupSid[RsMailGroupSid["ONLINE_STORE"] = 23] = "ONLINE_STORE";
+    /** Other notifications for client */
+    RsMailGroupSid[RsMailGroupSid["PROFILE_NOTIFICATION"] = 15] = "PROFILE_NOTIFICATION";
+    /** Purchase campaign group */
+    RsMailGroupSid[RsMailGroupSid["PURCHASE_CAMPAIGN"] = 19] = "PURCHASE_CAMPAIGN";
+    /** Purchases for staff */
+    RsMailGroupSid[RsMailGroupSid["PURCHASES_STAFF"] = 29] = "PURCHASES_STAFF";
+    /** Group of mails that been used in registration */
+    RsMailGroupSid[RsMailGroupSid["REGISTRATION"] = 16] = "REGISTRATION";
+    /** Retention mails */
+    RsMailGroupSid[RsMailGroupSid["RETENTION"] = 17] = "RETENTION";
+    /** Client review group */
+    RsMailGroupSid[RsMailGroupSid["REVIEW_CLIENT"] = 43] = "REVIEW_CLIENT";
+    /** Client reward points group */
+    RsMailGroupSid[RsMailGroupSid["REWARD_POINTS_CLIENT"] = 27] = "REWARD_POINTS_CLIENT";
+    /** Staff reward points group */
+    RsMailGroupSid[RsMailGroupSid["REWARD_POINTS_STAFF"] = 28] = "REWARD_POINTS_STAFF";
+    /** Staff tasks */
+    RsMailGroupSid[RsMailGroupSid["STAFF_TASK"] = 24] = "STAFF_TASK";
+    /** For emails from Wellnessliving to businesses on the issues of conducting their business with the help of our software */
+    RsMailGroupSid[RsMailGroupSid["SUPPORT"] = 36] = "SUPPORT";
+    /** System emails about businesses and subscriptions */
+    RsMailGroupSid[RsMailGroupSid["SYSTEM_NOTIFICATION"] = 35] = "SYSTEM_NOTIFICATION";
+    /** Group for {@link RsMailSid} emails */
+    RsMailGroupSid[RsMailGroupSid["USER_CAMPAIGN"] = 26] = "USER_CAMPAIGN";
+    /** Visit campaign group */
+    RsMailGroupSid[RsMailGroupSid["VISIT_CAMPAIGN"] = 22] = "VISIT_CAMPAIGN";
+    /** Win bach group of mails */
+    RsMailGroupSid[RsMailGroupSid["WIN_BACK"] = 18] = "WIN_BACK";
+})(RsMailGroupSid || (RsMailGroupSid = {}));
+/** Manages mail pages. */
+export var RsMailPageSid;
+(function (RsMailPageSid) {
+    /** Page with business mails */
+    RsMailPageSid[RsMailPageSid["ADMIN_BUSINESS"] = 4] = "ADMIN_BUSINESS";
+    /** Page with client notification mails */
+    RsMailPageSid[RsMailPageSid["CLIENT_NOTIFICATION"] = 1] = "CLIENT_NOTIFICATION";
+    /** Page with staff notification mails */
+    RsMailPageSid[RsMailPageSid["STAFF_NOTIFICATION"] = 2] = "STAFF_NOTIFICATION";
+})(RsMailPageSid || (RsMailPageSid = {}));
 /** Term slots available on the Custom Terms settings page. */
 export var WlBusinessCustomTermsCustomTermSid;
 (function (WlBusinessCustomTermsCustomTermSid) {
@@ -8453,6 +8585,19 @@ export class WlMailCampaignNamespace {
         return this._client._request('/Wl/Mail/Campaign/CampaignRecipientList.json', params, 'GET');
     }
 }
+export class WlMailPatternEditNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Turns a default notification of a business, or one of its channels, on or off. */
+    mailPatternChannel(params) {
+        return this._client._request('/Wl/Mail/Pattern/Edit/MailPatternChannel.json', params, 'POST');
+    }
+    /** Lists the default notifications of a business on one page. */
+    mailPatternChannelList(params) {
+        return this._client._request('/Wl/Mail/Pattern/Edit/MailPatternChannelList.json', params, 'GET');
+    }
+}
 export class WlMailPatternAutomatedMarketingCustomTemplateNamespace {
     constructor(_client) {
         this._client = _client;
@@ -8475,6 +8620,7 @@ export class WlMailPatternAutomatedMarketingNamespace {
 export class WlMailPatternNamespace {
     constructor(_client) {
         this._client = _client;
+        this.edit = new WlMailPatternEditNamespace(this._client);
         this.automatedMarketing = new WlMailPatternAutomatedMarketingNamespace(this._client);
     }
 }
@@ -12004,13 +12150,39 @@ export class WlResourceResourceListNamespace {
         return this._client._request('/Wl/Resource/ResourceList/List.json', params, 'GET');
     }
 }
-export class WlResourceLayoutNamespace {
+export class WlResourceLayoutShapeNamespace {
     constructor(_client) {
         this._client = _client;
     }
+    /** Deletes a custom shape. */
+    layoutShapeDelete(params) {
+        return this._client._request('/Wl/Resource/Layout/Shape/LayoutShape.json', params, 'DELETE');
+    }
+    /** Creates a custom shape. */
+    layoutShapePost(params) {
+        return this._client._request('/Wl/Resource/Layout/Shape/LayoutShape.json', params, 'POST');
+    }
+    /** Changes a custom shape. */
+    layoutShapePut(params) {
+        return this._client._request('/Wl/Resource/Layout/Shape/LayoutShape.json', params, 'PUT');
+    }
+}
+export class WlResourceLayoutNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.shape = new WlResourceLayoutShapeNamespace(this._client);
+    }
+    /** Deletes an asset layout. */
+    layoutDelete(params) {
+        return this._client._request('/Wl/Resource/Layout/Layout.json', params, 'DELETE');
+    }
     /** Returns information about the specified asset layout, including assets and custom shapes. */
-    layout(params) {
+    layoutGet(params) {
         return this._client._request('/Wl/Resource/Layout/Layout.json', params, 'GET');
+    }
+    /** Creates or changes an asset layout. */
+    layoutPost(params) {
+        return this._client._request('/Wl/Resource/Layout/Layout.json', params, 'POST');
     }
 }
 export class WlResourceScheduleAddNamespace {
@@ -12022,10 +12194,24 @@ export class WlResourceScheduleAddNamespace {
         return this._client._request('/Wl/Resource/Schedule/Add/Add.json', params, 'POST');
     }
 }
+export class WlResourceScheduleEditNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Deletes the period of the asset. */
+    editDelete(params) {
+        return this._client._request('/Wl/Resource/Schedule/Edit/Edit.json', params, 'DELETE');
+    }
+    /** Edits the period of the asset. */
+    editPut(params) {
+        return this._client._request('/Wl/Resource/Schedule/Edit/Edit.json', params, 'PUT');
+    }
+}
 export class WlResourceScheduleNamespace {
     constructor(_client) {
         this._client = _client;
         this.add = new WlResourceScheduleAddNamespace(this._client);
+        this.edit = new WlResourceScheduleEditNamespace(this._client);
     }
 }
 export class WlResourceNamespace {

@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261208110354
+ * Spec version: 1.1.20261208114215
  * Build date:   2026-12-08
- * Endpoints:    808
+ * Endpoints:    817
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261208110354';
+  WlClient.SPEC_VERSION = '1.1.20261208114215';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (808 total)
+  // Generated API methods (817 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -8840,27 +8840,70 @@
   };
 
   /**
+   * Deletes an asset layout.
+   *
+   * Deletes the layout {@link WlClient#wlResourceLayoutLayoutGet} of the business {@link WlClient#wlResourceLayoutLayoutGet}. The
+   * assets and the custom shapes of the layout stay.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {?string} [params.k_business] The key of the business.
+   * @param {string} params.k_resource_layout The key of the layout.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlResourceLayoutLayoutDelete = function(params)
+  {
+    return this.request('/Wl/Resource/Layout/Layout.json', params || {}, 'DELETE');
+  };
+
+  /**
    * Returns information about the specified asset layout, including assets and custom shapes.
    *
    * Returns the full layout configuration including the asset list with positions and images, custom shapes with
    * coordinates and colors, and display settings such as grid dimensions and number visibility.
+   * Only the assets of the asset category and of the location of the layout are returned, and only the custom shapes
+   * of the business of the location. If {@link WlClient#wlResourceLayoutLayoutGet} is sent, a layout of another business is
+   * refused. The result has every field that POST takes, under the same names.
    *
    * @param {Object} [params] Request parameters.
+   * @param {?string} [params.k_business] The key of the business.
    * @param {string} params.k_resource_layout The key of the layout.
    * @returns {Promise<Object>} Response data.
-   *  `a_resource` {Object[]} The list of assets. Every element contains the following keys:
-   *  `a_shape_custom` {Object[]} A list of custom shapes. Every element is an array with the following keys:
-   *  `a_shape_icon` {Object[]} A list of shapes and icons. Every element is an array with the following keys:
+   *  `a_resource` {Object[]} The list of assets.
+   *  `a_shape_custom` {Object[]} A list of custom shapes.
+   *  `a_shape_icon` {Object[]} A list of shapes and icons.
+   *  `f_resolution` {?number} The ratio of the width of the layout to its height.
    *  `i_grid` {number} The grid size.
+   *  `id_resource_layout_item_size` {?number} Available sizes of the elements on the layout. See {@link WlClient.WlResourceLayoutLayoutItemSizeSid}.
    *  `is_grid` {boolean} This will be `true` if snap to grid is enabled. Otherwise, this will be `false`.
+   *  `k_location` {?string} The key of the location of the layout.
    *  `k_resource_type` {string} The key of the asset category.
    *  `s_color_active` {string} The color for active assets. Hex encoding with prefix `#`.
    *  `show_name` {boolean} This will be `true` if asset names are displayed. Otherwise, this will be `fa...
    *  `show_number` {boolean} This will be `true` if asset numbers are displayed. Otherwise, this will be `...
    */
-  WlClient.prototype.wlResourceLayoutLayout = function(params)
+  WlClient.prototype.wlResourceLayoutLayoutGet = function(params)
   {
     return this.request('/Wl/Resource/Layout/Layout.json', params || {}, 'GET');
+  };
+
+  /**
+   * Creates or changes an asset layout.
+   *
+   * Saves the layout of the asset category {@link WlClient#wlResourceLayoutLayoutGet} at the location
+   * {@link WlClient#wlResourceLayoutLayoutGet} of the business {@link WlClient#wlResourceLayoutLayoutGet}: creates it if the category has no
+   * layout at the location yet, and changes it otherwise. A field that is not sent keeps its stored value, or takes
+   * its default for a new layout. The result of GET may be sent back as it is: it changes nothing. A layout is never
+   * deleted by POST: a layout without assets is refused. The key of the saved layout is returned in
+   * {@link WlClient#wlResourceLayoutLayoutGet}.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {?string} [params.k_business] The key of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `k_resource_layout` {string} The key of the layout.
+   */
+  WlClient.prototype.wlResourceLayoutLayoutPost = function(params)
+  {
+    return this.request('/Wl/Resource/Layout/Layout.json', params || {}, 'POST');
   };
 
   /**
@@ -12421,6 +12464,49 @@
   };
 
   /**
+   * Turns a default notification of a business, or one of its channels, on or off.
+   *
+   * Changes one setting: the whole notification or one channel. The other channels stay as they are stored. A
+   * channel changed while the whole notification is off stays shown off until the notification is turned on.
+   * A request that does not change the stored setting saves nothing and returns the state.
+   * 
+   * Turning the SMS channel on may need a confirmation of the user, see `is_sms_need_attention`.
+   * 
+   * ...
+   *
+   * @param {Object} [params] Request body fields.
+   * @returns {Promise<Object>} Response data.
+   *  `is_mail` {boolean} Whether the email channel is shown on.
+   *  `is_off` {boolean} Whether the whole notification is off.
+   *  `is_push` {boolean} Whether the push channel is shown on.
+   *  `is_sms` {boolean} Whether the SMS channel is shown on.
+   *  `is_sms_need_attention` {boolean} Whether turning the SMS channel on needs a confirmation of the user.
+   *  `k_mail_pattern` {string} Key of the settings of the notification.
+   */
+  WlClient.prototype.wlMailPatternEditMailPatternChannel = function(params)
+  {
+    return this.request('/Wl/Mail/Pattern/Edit/MailPatternChannel.json', params || {}, 'POST');
+  };
+
+  /**
+   * Lists the default notifications of a business on one page.
+   *
+   * Every item gives the notification type, its group, the channels that it has, and the state of the notification
+   * and of its channels as the list of the notifications shows it. A business that has not changed a notification
+   * gets the state that it sends: the system settings of the notification.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {number} params.id_mail_page The page of the notifications. See {@link WlClient.RsMailPageSid}.
+   * @param {string} params.k_business Key of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `a_mail` {Object[]} The notifications of the page.
+   */
+  WlClient.prototype.wlMailPatternEditMailPatternChannelList = function(params)
+  {
+    return this.request('/Wl/Mail/Pattern/Edit/MailPatternChannelList.json', params || {}, 'GET');
+  };
+
+  /**
    * Returns the current value of every term slot of {@link WlClient#wlBusinessCustomTermsCustomTermsGet}.
    *
    * No access check - the terms a business picked (e.g. "Session" instead of "Class") are not sensitive, and
@@ -14244,6 +14330,7 @@
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_appointment Appointment key used to load or save question answers.
    * @param {string} params.k_service The service key used for retrieving questions.
+   * @param {string} params.k_service_bundle The bundle the service is booked from. While the bundle asks its own questions, they are returned...
    * @returns {Promise<Object>} Response data.
    *  `a_question` {Object[]} A list of questions for the service. Each element contains:
    */
@@ -15627,6 +15714,7 @@
    * @param {?string} [params.k_id] Promotion key or appointment key. Depends on {@link WlClient#wlAppointmentBookQuizQuiz}.
    * @param {?string} [params.k_resource] Resource key.
    * @param {?string} [params.k_service] Service key.
+   * @param {?string} [params.k_service_bundle] Key of the service bundle the service is booked in. `null` if the service is booked on its own.
    * @param {?string} [params.uid] User key.
    * @returns {Promise<Object>} Response data.
    *  `a_quiz` {Object[]} List of required quizzes.
@@ -15861,6 +15949,115 @@
   WlClient.prototype.wlResourceScheduleAddAdd = function(params)
   {
     return this.request('/Wl/Resource/Schedule/Add/Add.json', params || {}, 'POST');
+  };
+
+  /**
+   * Deletes the period of the asset.
+   *
+   * Deletes the period {@link WlClient#wlResourceScheduleEditEditPut} of an asset, or only the part of it within the range
+   * {@link WlClient#wlResourceScheduleEditEditPut} - {@link WlClient#wlResourceScheduleEditEditPut}: the parts before and after the range stay.
+   * The bookings of the asset within the deleted time are cancelled. If there are such bookings and
+   * {@link WlClient#wlResourceScheduleEditEditPut} is not set, nothing is deleted, and the bookings are returned in
+   * {@link WlClient#wlResourceScheduleEditEditPut}, so that the user can confirm the call.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.dt_range_end Last date of the range of dates to which the change applies, in MySQL format.
+   * @param {string} params.dt_range_start First date of the range of dates to which the change applies, in MySQL format.
+   * @param {boolean} params.is_confirm Whether the bookings that the change cancels may be cancelled.
+   * @param {boolean} params.is_inform_mail Whether the clients whose bookings the change cancels or changes are informed by email.
+   * @param {boolean} params.is_inform_sms Whether the clients whose bookings the change cancels or changes are informed by SMS.
+   * @param {string} params.k_business Key of the business of the asset.
+   * @param {string} params.k_resource_period Key of the period to edit or delete.
+   * @returns {Promise<Object>} Response data.
+   *  `a_booking` {Object[]} The clients booked to the appointments of the asset that the change impacts.
+   *  `a_resource_period` {Object[]} The periods of the asset that the change inserted or updated, as they are aft...
+   *  `a_resource_period_remove` {string[]} Keys of the periods of the asset that the change deleted.
+   *  `is_save` {boolean} Whether the change was saved.
+   */
+  WlClient.prototype.wlResourceScheduleEditEditDelete = function(params)
+  {
+    return this.request('/Wl/Resource/Schedule/Edit/Edit.json', params || {}, 'DELETE');
+  };
+
+  /**
+   * Edits the period of the asset.
+   *
+   * Changes the dates, the times, the note or the asset of the period {@link WlClient#wlResourceScheduleEditEditPut}; only
+   * the fields that are sent are changed. A change of the times, the note or the asset applies to the whole period,
+   * or only to the range {@link WlClient#wlResourceScheduleEditEditPut} - {@link WlClient#wlResourceScheduleEditEditPut}: the parts of the period
+   * before and after the range stay as they are. If {@link WlClient#wlResourceScheduleEditEditPut} is set, the bookings that the change
+   * impacts are cancelled; if there are such bookings and {@link WlClient#wlResourceScheduleEditEditPut} is not set, nothing is
+   * saved, and the bookings are returned in {@link WlClient#wlResourceScheduleEditEditPut}, so that the user can confirm the call.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.dt_range_end Last date of the range of dates to which the change applies, in MySQL format.
+   * @param {string} params.dt_range_start First date of the range of dates to which the change applies, in MySQL format.
+   * @param {boolean} params.is_confirm Whether the bookings that the change cancels may be cancelled.
+   * @param {boolean} params.is_inform_mail Whether the clients whose bookings the change cancels or changes are informed by email.
+   * @param {boolean} params.is_inform_sms Whether the clients whose bookings the change cancels or changes are informed by SMS.
+   * @param {string} params.k_business Key of the business of the asset.
+   * @param {string} params.k_resource_period Key of the period to edit or delete.
+   * @returns {Promise<Object>} Response data.
+   *  `a_booking` {Object[]} The clients booked to the appointments of the asset that the change impacts.
+   *  `a_resource_period` {Object[]} The periods of the asset that the change inserted or updated, as they are aft...
+   *  `a_resource_period_remove` {string[]} Keys of the periods of the asset that the change deleted.
+   *  `is_save` {boolean} Whether the change was saved.
+   */
+  WlClient.prototype.wlResourceScheduleEditEditPut = function(params)
+  {
+    return this.request('/Wl/Resource/Schedule/Edit/Edit.json', params || {}, 'PUT');
+  };
+
+  /**
+   * Deletes a custom shape.
+   *
+   * Deletes the shape {@link WlClient#wlResourceLayoutShapeLayoutShapePost} of the business
+   * {@link WlClient#wlResourceLayoutShapeLayoutShapePost}. The asset layouts that hold the shape keep its position until they are saved
+   * again: the saving drops it, and GET of a layout does not return it.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {?string} [params.k_business] The key of the business of the shape. Required.
+   * @param {?string} [params.k_resource_layout_shape] The key of the shape.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlResourceLayoutShapeLayoutShapeDelete = function(params)
+  {
+    return this.request('/Wl/Resource/Layout/Shape/LayoutShape.json', params || {}, 'DELETE');
+  };
+
+  /**
+   * Creates a custom shape.
+   *
+   * Creates a shape of the type {@link WlClient#wlResourceLayoutShapeLayoutShapePost} for the business
+   * {@link WlClient#wlResourceLayoutShapeLayoutShapePost}, and returns its key in {@link WlClient#wlResourceLayoutShapeLayoutShapePost}.
+   * The colors that are not sent take the default colors, the label is empty if it is not sent, and the angles are
+   * `0` if they are not sent.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {?string} [params.k_business] The key of the business of the shape. Required.
+   * @returns {Promise<Object>} Response data.
+   *  `k_resource_layout_shape` {?string} The key of the shape.
+   */
+  WlClient.prototype.wlResourceLayoutShapeLayoutShapePost = function(params)
+  {
+    return this.request('/Wl/Resource/Layout/Shape/LayoutShape.json', params || {}, 'POST');
+  };
+
+  /**
+   * Changes a custom shape.
+   *
+   * Changes the shape {@link WlClient#wlResourceLayoutShapeLayoutShapePost} of the business
+   * {@link WlClient#wlResourceLayoutShapeLayoutShapePost}. A field that is not sent keeps its stored value. The angles are stored for
+   * the shape {@link WlClient.WlResourceLayoutShapeLayoutShapeSid} only.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {?string} [params.k_business] The key of the business of the shape. Required.
+   * @param {?string} [params.k_resource_layout_shape] The key of the shape.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlResourceLayoutShapeLayoutShapePut = function(params)
+  {
+    return this.request('/Wl/Resource/Layout/Shape/LayoutShape.json', params || {}, 'PUT');
   };
 
   /**
@@ -17346,7 +17543,7 @@
    * @param {?string} [params.k_business] Business key.
    * @param {string} params.k_mail_pattern Mail pattern key.
    * @param {?string} [params.k_service] Key of the service being booked.
-   * @param {string} params.sid_mail_form SID of the mail form. String representation of one from RsMailFormSid class constants.
+   * @param {string} params.sid_mail_form SID of the mail form. String representation of one from {@link WlClient.RsMailFormSid} class cons...
    * @returns {Promise<Object>} Response data.
    *  `a_business_data` {Object} Business data.
    *  `a_help_data` {?Object} Help data for variables.
@@ -17985,7 +18182,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (292 total)
+  // Enum constants (299 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -24271,6 +24468,20 @@
   });
 
   /**
+   * Available sizes of the elements on the layout.
+   *
+   * @enum {number}
+   */
+  WlClient.WlResourceLayoutLayoutItemSizeSid = Object.freeze({
+    /** Big elements */
+    LARGE: 1,
+    /** Medium elements */
+    MEDIUM: 2,
+    /** Small elements */
+    SMALL: 3,
+  });
+
+  /**
    * Brand Registration status for A2P10DLC registration.
    *
    * @enum {number}
@@ -24990,6 +25201,140 @@
     HEXAGON: 3,
     /** Rectangle */
     STAR: 1,
+  });
+
+  /**
+   * List of mail form modes.
+   *
+   * @enum {number}
+   */
+  WlClient.RsMailFormSid = Object.freeze({
+    /** Form with all mail models. Means that you can manage mail, sms, postcard on the one form */
+    ALL: 1,
+    /** Form with mail model. Only mail form will be shown */
+    MAIL: 2,
+    /** Form with push notification model */
+    PUSH: 5,
+    /** Form with sms  model. Only sms form will be shown */
+    SMS: 3,
+  });
+
+  /**
+   * Manages mails groups.
+   *
+   * @enum {number}
+   */
+  WlClient.RsMailGroupSid = Object.freeze({
+    /** Abandoned checkout automation mails */
+    ABANDONED_CHECKOUT: 45,
+    /** Notification mails for administrator */
+    ADMIN: 1,
+    /** AI Agent–triggered notifications */
+    AI_AGENT: 41,
+    /** Appointment notification mails for client */
+    APPOINTMENT_CLIENT: 2,
+    /** Appointment notification mails for staff */
+    APPOINTMENT_STAFF: 3,
+    /** Attendance list notification mail */
+    ATTENDANCE: 4,
+    /** Automation mails */
+    AUTOMATION: 5,
+    /** Billing mails fo client */
+    BILLING_CLIENT: 7,
+    /** Billing memberships mails for staff */
+    BILLING_MEMBERSHIP: 40,
+    /** Billing mails for staff */
+    BILLING_STAFF: 8,
+    /** Notification mails for business */
+    BUSINESS: 6,
+    /** Business message chat notifications */
+    BUSINESS_SMS_CHAT: 30,
+    /** Class notification mails for client */
+    CLASS_CLIENT: 9,
+    /** Group of emails with a type {@link WlClient.RsMailSid} */
+    CLASS_PROMOTE: 25,
+    /** Class notification mails for staff */
+    CLASS_STAFF: 10,
+    /** Client Birthday automation mails */
+    CLIENT_BIRTHDAY: 46,
+    /** Custom templates */
+    CUSTOM: 21,
+    /** Review notification for client */
+    CUSTOMER_REVIEW_CLIENT: 11,
+    /** Review notification for staff */
+    CUSTOMER_REVIEW_STAFF: 12,
+    /** Deprecated emails */
+    DEPRECATED: 37,
+    /** Enrollment notification mails for client */
+    ENROLLMENT_CLIENT: 13,
+    /** Enrollment notification mails for staff */
+    ENROLLMENT_STAFF: 14,
+    /** Group of emails with a type {@link WlClient.RsMailSid} */
+    EVENT_PROMOTE: 31,
+    /** Fitbuilder */
+    FITBUILDER: 38,
+    /** Forms group for clients */
+    FORM_CLIENT: 34,
+    /** Forms group for staff */
+    FORM_STAFF: 33,
+    /** The mails of the automations started by the trigger "Form submitted" */
+    FORM_SUBMITTED: 48,
+    /** Guest Pass notifications group for clients */
+    GUEST_PASS_NOTIFICATIONS: 44,
+    /** Isaac AI Assistant */
+    ISAAC: 39,
+    /** Lead capture group */
+    LEAD_CAPTURE: 20,
+    /** Lead capture group staff */
+    LEAD_CAPTURE_STAFF: 32,
+    /** Members groups for clients */
+    MEMBER_GROUP_CLIENT: 42,
+    /** Notify staff automation action group */
+    NOTIFY_STAFF: 47,
+    /** Online Store Group */
+    ONLINE_STORE: 23,
+    /** Other notifications for client */
+    PROFILE_NOTIFICATION: 15,
+    /** Purchase campaign group */
+    PURCHASE_CAMPAIGN: 19,
+    /** Purchases for staff */
+    PURCHASES_STAFF: 29,
+    /** Group of mails that been used in registration */
+    REGISTRATION: 16,
+    /** Retention mails */
+    RETENTION: 17,
+    /** Client review group */
+    REVIEW_CLIENT: 43,
+    /** Client reward points group */
+    REWARD_POINTS_CLIENT: 27,
+    /** Staff reward points group */
+    REWARD_POINTS_STAFF: 28,
+    /** Staff tasks */
+    STAFF_TASK: 24,
+    /** For emails from Wellnessliving to businesses on the issues of conducting their business with the help of our software */
+    SUPPORT: 36,
+    /** System emails about businesses and subscriptions */
+    SYSTEM_NOTIFICATION: 35,
+    /** Group for {@link WlClient.RsMailSid} emails */
+    USER_CAMPAIGN: 26,
+    /** Visit campaign group */
+    VISIT_CAMPAIGN: 22,
+    /** Win bach group of mails */
+    WIN_BACK: 18,
+  });
+
+  /**
+   * Manages mail pages.
+   *
+   * @enum {number}
+   */
+  WlClient.RsMailPageSid = Object.freeze({
+    /** Page with business mails */
+    ADMIN_BUSINESS: 4,
+    /** Page with client notification mails */
+    CLIENT_NOTIFICATION: 1,
+    /** Page with staff notification mails */
+    STAFF_NOTIFICATION: 2,
   });
 
   /**
