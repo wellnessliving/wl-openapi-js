@@ -1,8 +1,8 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — stable channel
-// OpenAPI spec version: 1.1.20261208060331
+// OpenAPI spec version: 1.1.20261208074939
 // Build date: 2026-12-08
-// Endpoints: 718
+// Endpoints: 720
 // Enums: 231
 export class WlApiError extends Error {
     constructor(status, body) {
@@ -7410,6 +7410,19 @@ export class WlPromotionNamespace {
         return this._client._request('/Wl/Promotion/PromotionList.json', params, 'GET');
     }
 }
+export class WlVisitReceiptNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Sends the Visit Receipt email of a visit to its client. */
+    receiptMail(params) {
+        return this._client._request('/Wl/Visit/Receipt/ReceiptMail.json', params, 'POST');
+    }
+    /** Gives the links to the receipt of a visit. */
+    receiptUrl(params) {
+        return this._client._request('/Wl/Visit/Receipt/ReceiptUrl.json', params, 'GET');
+    }
+}
 export class WlVisitBlameNamespace {
     constructor(_client) {
         this._client = _client;
@@ -7506,6 +7519,7 @@ export class WlVisitNoteNamespace {
 export class WlVisitNamespace {
     constructor(_client) {
         this._client = _client;
+        this.receipt = new WlVisitReceiptNamespace(this._client);
         this.blame = new WlVisitBlameNamespace(this._client);
         this.pay = new WlVisitPayNamespace(this._client);
         this.kiosk = new WlVisitKioskNamespace(this._client);

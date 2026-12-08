@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261208060331
+ * Spec version: 1.1.20261208074939
  * Build date:   2026-12-08
- * Endpoints:    718
+ * Endpoints:    720
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/stable/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261208060331';
+  WlClient.SPEC_VERSION = '1.1.20261208074939';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (718 total)
+  // Generated API methods (720 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -4572,6 +4572,50 @@
   };
 
   /**
+   * Sends the Visit Receipt email of a visit to its client.
+   *
+   * The caller must be signed in as a staff member who has access to the business and may see the profile of the
+   * client of the visit. The email can be sent only when the business has the Visit Receipt email turned on, and only
+   * for a visit of an appointment that has a client: any other visit gets an error. The email goes to the client of
+   * the visit.
+   * 
+   * Errors, by their codes:
+   * ...
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business in which the visit is located.
+   * @param {string} params.k_visit Key of the visit whose receipt is sent.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlVisitReceiptReceiptMail = function(params)
+  {
+    return this.request('/Wl/Visit/Receipt/ReceiptMail.json', params || {}, 'POST');
+  };
+
+  /**
+   * Gives the links to the receipt of a visit.
+   *
+   * The caller must be signed in as a staff member who has access to the business and may see the profile of the
+   * client of the visit. A visit of a walk-in client gets the links too.
+   * 
+   * The links open the receipt without a login for one hour
+   * . The receipt shows what
+   * the caller may see: the diagnostic billing codes are shown only to a staff member who may assign billing codes.
+   * ...
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business in which the visit is located.
+   * @param {string} params.k_visit Key of the visit whose receipt the links open.
+   * @returns {Promise<Object>} Response data.
+   *  `url_pdf` {string} Link that opens the receipt of the visit as a PDF file, without a login.
+   *  `url_print` {string} Link that opens the receipt of the visit as a page to print, without a login.
+   */
+  WlClient.prototype.wlVisitReceiptReceiptUrl = function(params)
+  {
+    return this.request('/Wl/Visit/Receipt/ReceiptUrl.json', params || {}, 'GET');
+  };
+
+  /**
    * Gets visit status.
    *
    * Checks the specified visit against the business late cancellation and no show rules,
@@ -4917,8 +4961,8 @@
    * promotions, products, events, and coupons - merged across the business's categories. The separate
    * de-duplicated list and category list support both the flat and category-tabbed views.
    * 
-   * In the paged mode, when `i_last` is set or `a_item` is not empty, the items are read from a list cached for
-   * 10 minutes, filtered and sorted by `a_filter`, and one page of them is returned with the categories of the
+   * With `is_visitor` and without `uid`, the events are the ones a visitor who is not signed in gets.
+   * 
    * ...
    *
    * @param {Object} [params] Request parameters.
@@ -4928,6 +4972,7 @@
    * @param {?number} [params.i_last] Offset of the page: the number of the items shown before it. `0` for the first page.
    * @param {number} params.i_limit Number of the items in a page of the paged mode. See {@link WlClient#wlCatalogCatalogListList}.
    * @param {boolean} params.is_credit_card_check `true` to consider the requirement to have a credit card for booking
+   * @param {boolean} params.is_visitor Whether to return the events as the store shows them to a visitor who is not signed in.
    * @param {string} params.k_business The business key.
    * @param {string} params.k_location The key of a location. If `0`, all products in the business are retrieved.
    * @param {string} params.uid The key of user.

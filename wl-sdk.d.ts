@@ -12920,6 +12920,25 @@ export interface WlAppointmentPhonePhonePutResponse {
     /** The phone number. */
     text_phone: string | null;
 }
+export interface WlVisitReceiptReceiptMailParams {
+    /** Key of the business in which the visit is located. */
+    k_business: string;
+    /** Key of the visit whose receipt is sent. */
+    k_visit: string;
+}
+export type WlVisitReceiptReceiptMailResponse = Record<string, unknown>;
+export interface WlVisitReceiptReceiptUrlParams {
+    /** Key of the business in which the visit is located. */
+    k_business: string;
+    /** Key of the visit whose receipt the links open. */
+    k_visit: string;
+}
+export interface WlVisitReceiptReceiptUrlResponse {
+    /** Link that opens the receipt of the visit as a PDF file, without a login. */
+    url_pdf: string;
+    /** Link that opens the receipt of the visit as a page to print, without a login. */
+    url_print: string;
+}
 export interface WlVisitBlameCheckParams {
     /** Visit status. One of {@link WlVisitVisitSid} constants. */
     id_visit: WlVisitVisitSid;
@@ -13938,6 +13957,8 @@ export interface WlCatalogCatalogListListParams {
     i_limit: number;
     /** `true` to consider the requirement to have a credit card for booking */
     is_credit_card_check: boolean;
+    /** Whether to return the events as the store shows them to a visitor who is not signed in. */
+    is_visitor: boolean;
     /** The business key. */
     k_business: string;
     /** The key of a location. If `0`, all products in the business are retrieved. */
@@ -35228,6 +35249,14 @@ export declare class WlPromotionNamespace {
     /** Returns promotion list of the specified business. */
     promotionList(params?: WlPromotionPromotionListParams): Promise<WlPromotionPromotionListResponse>;
 }
+export declare class WlVisitReceiptNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Sends the Visit Receipt email of a visit to its client. */
+    receiptMail(params?: WlVisitReceiptReceiptMailParams): Promise<WlVisitReceiptReceiptMailResponse>;
+    /** Gives the links to the receipt of a visit. */
+    receiptUrl(params?: WlVisitReceiptReceiptUrlParams): Promise<WlVisitReceiptReceiptUrlResponse>;
+}
 export declare class WlVisitBlameNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -35288,6 +35317,7 @@ export declare class WlVisitNoteNamespace {
 }
 export declare class WlVisitNamespace {
     private readonly _client;
+    readonly receipt: WlVisitReceiptNamespace;
     readonly blame: WlVisitBlameNamespace;
     readonly pay: WlVisitPayNamespace;
     readonly kiosk: WlVisitKioskNamespace;
