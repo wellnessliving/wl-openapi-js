@@ -14940,6 +14940,8 @@ export interface WlLoginAttendanceAttendanceListResponse {
         k_location: string;
         /** The key of the client's Purchase Option. */
         k_login_promotion: string;
+        /** The key of the Purchase Option whose visit was spent when the visit was cancelled early and a mak... */
+        k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
@@ -14977,6 +14979,8 @@ export interface WlLoginAttendanceAttendanceListResponse {
         text_promotion_return?: string;
         /** The description of the type of Purchase Option. */
         text_promotion: string;
+        /** The title of the Purchase Option whose visit was spent when the visit was cancelled early and a m... */
+        text_promotion_spend: string;
         /** The Purchase Option restriction description. It can be empty string when the Purchase Option has ... */
         text_restrict_title: string;
         /** The class visit status. */
@@ -15213,6 +15217,8 @@ export interface WlLoginAttendanceAttendanceListResponse {
         k_location: string;
         /** The key of the client's Purchase Option. */
         k_login_promotion: string;
+        /** The key of the Purchase Option whose visit was spent when the visit was cancelled early and a mak... */
+        k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
@@ -15250,6 +15256,8 @@ export interface WlLoginAttendanceAttendanceListResponse {
         text_promotion_return?: string;
         /** The description of the type of Purchase Option. */
         text_promotion: string;
+        /** The title of the Purchase Option whose visit was spent when the visit was cancelled early and a m... */
+        text_promotion_spend: string;
         /** The Purchase Option restriction description. It can be empty string when the Purchase Option has ... */
         text_restrict_title: string;
         /** The class visit status. */
@@ -15486,6 +15494,8 @@ export interface WlLoginAttendanceAttendanceListResponse {
         k_location: string;
         /** The key of the client's Purchase Option. */
         k_login_promotion: string;
+        /** The key of the Purchase Option whose visit was spent when the visit was cancelled early and a mak... */
+        k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
@@ -15523,6 +15533,8 @@ export interface WlLoginAttendanceAttendanceListResponse {
         text_promotion_return?: string;
         /** The description of the type of Purchase Option. */
         text_promotion: string;
+        /** The title of the Purchase Option whose visit was spent when the visit was cancelled early and a m... */
+        text_promotion_spend: string;
         /** The Purchase Option restriction description. It can be empty string when the Purchase Option has ... */
         text_restrict_title: string;
         /** The class visit status. */
@@ -15785,6 +15797,8 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         k_location: string;
         /** The key of the client's Purchase Option. */
         k_login_promotion: string;
+        /** The key of the Purchase Option whose visit was spent when the visit was cancelled early and a mak... */
+        k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
@@ -15822,6 +15836,8 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         text_promotion_return?: string;
         /** The description of the type of Purchase Option. */
         text_promotion: string;
+        /** The title of the Purchase Option whose visit was spent when the visit was cancelled early and a m... */
+        text_promotion_spend: string;
         /** The Purchase Option restriction description. It can be empty string when the Purchase Option has ... */
         text_restrict_title: string;
         /** The class visit status. */
@@ -16058,6 +16074,8 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         k_location: string;
         /** The key of the client's Purchase Option. */
         k_login_promotion: string;
+        /** The key of the Purchase Option whose visit was spent when the visit was cancelled early and a mak... */
+        k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
@@ -16095,6 +16113,8 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         text_promotion_return?: string;
         /** The description of the type of Purchase Option. */
         text_promotion: string;
+        /** The title of the Purchase Option whose visit was spent when the visit was cancelled early and a m... */
+        text_promotion_spend: string;
         /** The Purchase Option restriction description. It can be empty string when the Purchase Option has ... */
         text_restrict_title: string;
         /** The class visit status. */
@@ -16331,6 +16351,8 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         k_location: string;
         /** The key of the client's Purchase Option. */
         k_login_promotion: string;
+        /** The key of the Purchase Option whose visit was spent when the visit was cancelled early and a mak... */
+        k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
@@ -16368,6 +16390,8 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         text_promotion_return?: string;
         /** The description of the type of Purchase Option. */
         text_promotion: string;
+        /** The title of the Purchase Option whose visit was spent when the visit was cancelled early and a m... */
+        text_promotion_spend: string;
         /** The Purchase Option restriction description. It can be empty string when the Purchase Option has ... */
         text_restrict_title: string;
         /** The class visit status. */
@@ -33294,7 +33318,7 @@ export interface WlAchieveEligibilityApiEligibilityParams {
     k_business: string;
     /** The offer to weigh. */
     s_offer: string;
-    /** The client the offer would be shown to. */
+    /** The client the offer would be shown to. It must be the signed-in user. */
     uid: string;
 }
 export interface WlAchieveEligibilityApiEligibilityResponse {

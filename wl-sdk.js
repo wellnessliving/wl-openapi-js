@@ -1,7 +1,7 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261207125338
- * Build date:   2026-12-07
+ * Spec version: 1.1.20261208023111
+ * Build date:   2026-12-08
  * Endpoints:    718
  *
  * Auto-generated from:
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261207125338';
+  WlClient.SPEC_VERSION = '1.1.20261208023111';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (718 total)
@@ -14653,7 +14653,7 @@
    * @param {number} params.id_placement The placement the offer would be shown in. The identifier of one {@link WlClient.WlAchieveEligibi... See {@link WlClient.WlAchieveEligibilityEligibilityPlacementEnum}.
    * @param {string} params.k_business Business the client is viewing, which the offer would be shown on.
    * @param {string} params.s_offer The offer to weigh.
-   * @param {string} params.uid The client the offer would be shown to.
+   * @param {string} params.uid The client the offer would be shown to. It must be the signed-in user.
    * @returns {Promise<Object>} Response data.
    *  `i_age_min` {?number} The minimum age in years applied to the answer, or `null` if the age rule did...
    *  `id_reason` {?number} The reason a health-offer eligibility check returned not eligible (WL-95593). See {@link WlClient.WlAchieveEligibilityEligibilityReasonEnum}.
