@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261209102729
+// OpenAPI spec version: 1.1.20261209115456
 // Build date: 2026-12-09
-// Endpoints: 836
-// Enums: 283
+// Endpoints: 837
+// Enums: 284
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (283 total) ---
+// --- Enum types (284 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -6102,6 +6102,16 @@ export var WlBusinessPromotePromoteEnum;
     /** Promote to the program `FitPassport Discovery Pass` of Explorer */
     WlBusinessPromotePromoteEnum[WlBusinessPromotePromoteEnum["FIT_PASSPORT"] = 7] = "FIT_PASSPORT";
 })(WlBusinessPromotePromoteEnum || (WlBusinessPromotePromoteEnum = {}));
+/** Source of a reservation that a client made through the application of Explorer. */
+export var WlExplorerReservationReservationSourceEnum;
+(function (WlExplorerReservationReservationSourceEnum) {
+    /** The visit is paid by the program `FitPassport Discovery Pass` */
+    WlExplorerReservationReservationSourceEnum[WlExplorerReservationReservationSourceEnum["DISCOVERY_PASS"] = 1] = "DISCOVERY_PASS";
+    /** The visit is paid by the program `FitCircle` */
+    WlExplorerReservationReservationSourceEnum[WlExplorerReservationReservationSourceEnum["FIT_CIRCLE"] = 2] = "FIT_CIRCLE";
+    /** The visit is paid in the ordinary way, as a single class */
+    WlExplorerReservationReservationSourceEnum[WlExplorerReservationReservationSourceEnum["PAY_PER_CLASS"] = 3] = "PAY_PER_CLASS";
+})(WlExplorerReservationReservationSourceEnum || (WlExplorerReservationReservationSourceEnum = {}));
 /** A list of account holder types which can be chosen. */
 export var RsPayBankAchHolderSid;
 (function (RsPayBankAchHolderSid) {
@@ -13320,10 +13330,20 @@ export class WlExplorerProgramNamespace {
         return this._client._request('/Wl/Explorer/Program/ProgramGroupList.json', params, 'GET');
     }
 }
+export class WlExplorerReservationNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Retrieves the reservations that the client made through Explorer. */
+    reservationList(params) {
+        return this._client._request('/Wl/Explorer/Reservation/ReservationList.json', params, 'GET');
+    }
+}
 export class WlExplorerNamespace {
     constructor(_client) {
         this._client = _client;
         this.program = new WlExplorerProgramNamespace(this._client);
+        this.reservation = new WlExplorerReservationNamespace(this._client);
     }
 }
 export class WlPageBackendFeatureNamespace {

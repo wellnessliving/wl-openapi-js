@@ -5898,6 +5898,15 @@ export declare enum WlBusinessPromotePromoteEnum {
     /** Promote to the program `FitPassport Discovery Pass` of Explorer */
     FIT_PASSPORT = 7
 }
+/** Source of a reservation that a client made through the application of Explorer. */
+export declare enum WlExplorerReservationReservationSourceEnum {
+    /** The visit is paid by the program `FitPassport Discovery Pass` */
+    DISCOVERY_PASS = 1,
+    /** The visit is paid by the program `FitCircle` */
+    FIT_CIRCLE = 2,
+    /** The visit is paid in the ordinary way, as a single class */
+    PAY_PER_CLASS = 3
+}
 /** A list of account holder types which can be chosen. */
 export declare enum RsPayBankAchHolderSid {
     /** Account holder is a business */
@@ -27437,6 +27446,32 @@ export interface WlExplorerProgramProgramGroupListResponse {
     /** The settings and the sets of schedules of the programs, for each requested location. */
     a_program: Record<string, unknown>;
 }
+export type WlExplorerReservationReservationListParams = Record<string, unknown>;
+export interface WlExplorerReservationReservationListResponse {
+    /** Reservations of the client, sorted by the date of the session and then by the key of the visit. E... */
+    a_reservation: Array<{
+        /** Date and time of the session in UTC. */
+        dtu_date: string;
+        /** Overall rating from 1 to 5 that the client gave to this visit in a review. `null` for */
+        i_rate: number | null;
+        /** Number of clients in the active list of the class. `null` for an appointment. */
+        i_spot_filled: number | null;
+        /** Source of a reservation that a client made through the application of Explorer. @see WlExplorerReservationReservationSourceEnum */
+        id_source: WlExplorerReservationReservationSourceEnum;
+        /** Possible states of the visit: book, attended, cancelled, etc. @see WlVisitVisitSid */
+        id_visit: WlVisitVisitSid;
+        /** `true` if the session has ended, `false` if it is upcoming. */
+        is_past: boolean;
+        /** Business where the reservation is made. */
+        k_business: string;
+        /** Visit key. */
+        k_visit: string;
+        /** Name of the business. */
+        text_business: string | null;
+        /** Title of the class or of the service. `null` if it is not known. */
+        text_title: string | null;
+    }>;
+}
 export type ThothPayProcessorNuveiTerminalNuveiOmnichannelTerminalPaymentVoidParams = Record<string, unknown>;
 export type ThothPayProcessorNuveiTerminalNuveiOmnichannelTerminalPaymentVoidResponse = Record<string, unknown>;
 export interface WlPayAddressWidgetWidgetEditParams {
@@ -43535,9 +43570,16 @@ export declare class WlExplorerProgramNamespace {
     /** Gets the settings and the sets of schedules of the programs of the locations. */
     programGroupList(params?: WlExplorerProgramProgramGroupListParams): Promise<WlExplorerProgramProgramGroupListResponse>;
 }
+export declare class WlExplorerReservationNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Retrieves the reservations that the client made through Explorer. */
+    reservationList(params?: WlExplorerReservationReservationListParams): Promise<WlExplorerReservationReservationListResponse>;
+}
 export declare class WlExplorerNamespace {
     private readonly _client;
     readonly program: WlExplorerProgramNamespace;
+    readonly reservation: WlExplorerReservationNamespace;
     constructor(_client: WlClient);
 }
 export declare class WlPageBackendFeatureNamespace {

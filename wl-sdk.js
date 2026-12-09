@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261209102729
+ * Spec version: 1.1.20261209115456
  * Build date:   2026-12-09
- * Endpoints:    836
+ * Endpoints:    837
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261209102729';
+  WlClient.SPEC_VERSION = '1.1.20261209115456';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (836 total)
+  // Generated API methods (837 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -11790,6 +11790,22 @@
   };
 
   /**
+   * Retrieves the reservations that the client made through Explorer.
+   *
+   * Returns the upcoming and the past reservations of the signed-in client in all the businesses, ordered by the date of
+   * the session, with the source of each one. Used to populate the list of the reservations in the application of
+   * Explorer.
+   *
+   * @param {Object} [params] Request parameters.
+   * @returns {Promise<Object>} Response data.
+   *  `a_reservation` {Object[]} Reservations of the client, sorted by the date of the session and then by the...
+   */
+  WlClient.prototype.wlExplorerReservationReservationList = function(params)
+  {
+    return this.request('/Wl/Explorer/Reservation/ReservationList.json', params || {}, 'GET');
+  };
+
+  /**
    * Cancels a payment made through a `Nuvei` omnichannel terminal.
    *
    * Validates the business merchant and pay transaction, confirms the requesting user owns the
@@ -18613,7 +18629,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (307 total)
+  // Enum constants (308 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -25538,6 +25554,20 @@
     FIT_CIRCLE: 8,
     /** Promote to the program `FitPassport Discovery Pass` of Explorer */
     FIT_PASSPORT: 7,
+  });
+
+  /**
+   * Source of a reservation that a client made through the application of Explorer.
+   *
+   * @enum {number}
+   */
+  WlClient.WlExplorerReservationReservationSourceEnum = Object.freeze({
+    /** The visit is paid by the program `FitPassport Discovery Pass` */
+    DISCOVERY_PASS: 1,
+    /** The visit is paid by the program `FitCircle` */
+    FIT_CIRCLE: 2,
+    /** The visit is paid in the ordinary way, as a single class */
+    PAY_PER_CLASS: 3,
   });
 
   /**
