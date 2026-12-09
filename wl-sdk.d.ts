@@ -7789,6 +7789,8 @@ export interface WlLocationLocationGetParams {
     k_location_get?: string | null;
 }
 export interface WlLocationLocationGetResponse {
+    /** The contract of the location, in HTML. */
+    html_contract: string | null;
     /** The description of the location, in HTML. */
     html_description: string | null;
     /** `true` to list the location in Explorer, `false` to remove it from there. */

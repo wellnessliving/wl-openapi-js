@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261209012659
+ * Spec version: 1.1.20261209072034
  * Build date:   2026-12-09
  * Endpoints:    836
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261209012659';
+  WlClient.SPEC_VERSION = '1.1.20261209072034';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (836 total)
@@ -746,14 +746,15 @@
    * every field that a POST request takes, in the same form, so the answer can be posted back as it is: the keys in
    * {@link WlClient#wlLocationLocationGet} and {@link WlClient#wlLocationLocationGet}, the stored values of the location, and an
    * empty string for a text that the location does not have. The links to the social networks are empty strings
-   * while the links are off. {@link WlClient#wlLocationLocationGet} is `null` for a user without the privilege of
-   * `WellnessLiving` staff to edit locations, so that a POST request of the answer does not send it. The current
+   * while the links are off. The current user must have the access to edit the location.
+   * 
    * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {?string} [params.k_business_get] The key of the business, for a GET request.
    * @param {?string} [params.k_location_get] The key of the location, for a GET request.
    * @returns {Promise<Object>} Response data.
+   *  `html_contract` {?string} The contract of the location, in HTML.
    *  `html_description` {?string} The description of the location, in HTML.
    *  `is_directory` {?boolean} `true` to list the location in Explorer, `false` to remove it from there.
    *  `is_phone` {?boolean} `true` to show the phone number of the location on its page, `false` to hide it.
@@ -773,7 +774,6 @@
    *  `text_postal` {?string} The postal code.
    *  `text_title` {?string} The title of the location.
    *  `url_facebook` {?string} The link to the Facebook page of the location, for example `http://facebook.c...
-   *  `url_instagram` {?string} The link to the Instagram page of the location, for example `http://instagram...
    *  `...` {*}
    */
   WlClient.prototype.wlLocationLocationGet = function(params)
@@ -785,9 +785,9 @@
    * Creates new location or edits the existing location.
    *
    * When {@link WlClient#wlLocationLocationGet} is omitted, creates a new location requiring {@link WlClient#wlLocationLocationGet},
-   *  {@link WlClient#wlLocationLocationGet}, and {@link WlClient#wlLocationLocationGet}.
+   * {@link WlClient#wlLocationLocationGet}, and {@link WlClient#wlLocationLocationGet}.
    * When {@link WlClient#wlLocationLocationGet} is provided, updates only the supplied fields of the existing location.
-   *  Returns the key of the created or updated location.
+   * Returns the key of the created or updated location.
    * An empty string in {@link WlClient#wlLocationLocationGet}, {@link WlClient#wlLocationLocationGet} or
    * {@link WlClient#wlLocationLocationGet} removes the stored value of that field.
    * ...
@@ -18163,9 +18163,9 @@
   /**
    * Saves the payment settings of the store of a business.
    *
-   * Saves only the fields that are sent: a field that is not sent keeps its value. Nothing is saved if any of the
-   * sent fields is invalid. A sent list replaces the saved one. The change is written to the log of the store
-   * settings. Returns the saved settings, as the GET request does.
+   * Saves only the fields that are sent: a field that is not sent keeps the value of the row that is locked for the
+   * saving. Nothing is saved if any of the sent fields is invalid. A sent list replaces the saved one. The change is
+   * written to the log of the store settings. Returns the saved settings, as the GET request does.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Key of the business.
