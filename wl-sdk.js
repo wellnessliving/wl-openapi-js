@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261209072034
+ * Spec version: 1.1.20261209102729
  * Build date:   2026-12-09
  * Endpoints:    836
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261209072034';
+  WlClient.SPEC_VERSION = '1.1.20261209102729';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (836 total)
@@ -16928,9 +16928,13 @@
   /**
    * Saves the Progress Log settings of a business.
    *
-   * Only the settings that are sent are changed, the others keep their stored values. The settings are checked
-   * together after the change, and nothing is saved when any of them is wrong. The result holds all the settings
-   * as they are saved.
+   * Only the settings that are sent are changed, the others keep their stored values, with one exception: a
+   * setting that works only together with another one is cleared when that one is switched off or changed. So
+   * {@link WlClient#wlMemberProgressConfigConfigGet} is cleared when {@link WlClient#wlMemberProgressConfigConfigGet} becomes `false`,
+   * {@link WlClient#wlMemberProgressConfigConfigGet} when {@link WlClient#wlMemberProgressConfigConfigGet} becomes `false`, and the day of the week and
+   * of the month when {@link WlClient#wlMemberProgressConfigConfigGet} changes. Such a setting is not saved either when it is sent
+   * while the other one is off.
+   * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Key of the business whose settings are read or saved.
