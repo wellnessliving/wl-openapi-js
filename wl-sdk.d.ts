@@ -10868,16 +10868,6 @@ export interface CorePassportLoginInfoResponse {
     /** The URL to the registration page. */
     url_register: string;
 }
-export interface CorePassportFusionAuthSignInUrlParams {
-    /** The URL to which the user must return after the sign-in: the address of the view that has asked f... */
-    url_return: string;
-    /** The key of the business whose sign-in form the application shows. */
-    k_business?: string | null;
-}
-export interface CorePassportFusionAuthSignInUrlResponse {
-    /** The address to which the browser must be redirected to sign in. */
-    url_sign_in: string;
-}
 export type CorePassportPasskeyPasskeyEnterGetParams = Record<string, unknown>;
 export interface CorePassportPasskeyPasskeyEnterGetResponse {
     /** JSON-encoded `PublicKeyCredentialRequestOptions` to pass to `navigator.credentials.get()`. */
@@ -34764,12 +34754,6 @@ export declare class CorePassportLoginNamespace {
     /** Returns information about user that is currently signed in. */
     info(params?: CorePassportLoginInfoParams): Promise<CorePassportLoginInfoResponse>;
 }
-export declare class CorePassportFusionAuthNamespace {
-    private readonly _client;
-    constructor(_client: WlClient);
-    /** Makes the address of the sign-in on `FusionAuth`. */
-    signInUrl(params?: CorePassportFusionAuthSignInUrlParams): Promise<CorePassportFusionAuthSignInUrlResponse>;
-}
 export declare class CorePassportPasskeyNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -34821,7 +34805,6 @@ export declare class CorePassportUserNamespace {
 export declare class CorePassportNamespace {
     private readonly _client;
     readonly login: CorePassportLoginNamespace;
-    readonly fusionAuth: CorePassportFusionAuthNamespace;
     readonly passkey: CorePassportPasskeyNamespace;
     readonly changePassword: CorePassportChangePasswordNamespace;
     readonly enter: CorePassportEnterNamespace;

@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261209095512
+ * Spec version: 1.1.20261209131918
  * Build date:   2026-12-09
- * Endpoints:    720
+ * Endpoints:    719
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/stable/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261209095512';
+  WlClient.SPEC_VERSION = '1.1.20261209131918';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (720 total)
+  // Generated API methods (719 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -3008,23 +3008,6 @@
   WlClient.prototype.corePassportLoginInfo = function(params)
   {
     return this.request('/Core/Passport/Login/Info.json', params || {}, 'GET');
-  };
-
-  /**
-   * Makes the address of the sign-in on `FusionAuth`.
-   *
-   * Signs the return URL, so that the sign-in page of `FusionAuth` accepts it, and gives the address of the page that
-   * starts the sign-in. The address is empty if the application must show its own sign-in form.
-   *
-   * @param {Object} [params] Request parameters.
-   * @param {?string} [params.k_business] The key of the business whose sign-in form the application shows.
-   * @param {string} params.url_return The URL to which the user must return after the sign-in: the address of the view that has asked f...
-   * @returns {Promise<Object>} Response data.
-   *  `url_sign_in` {string} The address to which the browser must be redirected to sign in.
-   */
-  WlClient.prototype.corePassportFusionAuthSignInUrl = function(params)
-  {
-    return this.request('/Core/Passport/FusionAuth/SignInUrl.json', params || {}, 'GET');
   };
 
   /**
