@@ -27466,7 +27466,7 @@ export interface WlExplorerReservationReservationListResponse {
         k_business: string;
         /** Visit key. */
         k_visit: string;
-        /** Name of the business. */
+        /** Name of the business. `null` if the business has no title. */
         text_business: string | null;
         /** Title of the class or of the service. `null` if it is not known. */
         text_title: string | null;
@@ -28762,11 +28762,6 @@ export interface WlProfileAttendanceSchedulePaymentMultipleGetResponse {
     };
     /** List of available staff members for tips. */
     a_staff_list: {
-        /** Staff key. */
-        k_staff: string;
-        /** Name of the staff. */
-        text_name: string;
-    } | {
         /** Staff full name. */
         text_name: string;
         /** Staff user key. */

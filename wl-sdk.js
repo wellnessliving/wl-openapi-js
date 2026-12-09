@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261209115456
+ * Spec version: 1.1.20261209144510
  * Build date:   2026-12-09
  * Endpoints:    837
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261209115456';
+  WlClient.SPEC_VERSION = '1.1.20261209144510';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (837 total)
@@ -12674,9 +12674,9 @@
    * Loads unpaid appointments data for the multiple payment panel.
    *
    * Loads unpaid appointments together with their addons, applicable purchase options, and
-   *  purchase options already owned by the client. Appointments are loaded either for a client
-   *  and their relatives on a specific day, or for an explicit list of appointments specified in
-   *  {@link WlClient#wlProfileAttendanceSchedulePaymentMultipleGet}.
+   * purchase options already owned by the client. Appointments are loaded either for a client
+   * and their relatives on a specific day, or for an explicit list of appointments specified in
+   * {@link WlClient#wlProfileAttendanceSchedulePaymentMultipleGet}.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_appointment List of appointment keys for which to load unpaid data.
@@ -12690,7 +12690,7 @@
    * @param {string} params.uid The user's key.
    * @returns {Promise<Object>} Response data.
    *  `a_client` {Object} Clients' data.
-   *  `a_staff_list` {Object|Object} List of available staff members for tips.
+   *  `a_staff_list` {Object} List of available staff members for tips.
    *  `i_unpaid_number` {number} Total number of unpaid appointments.
    *  `is_tip` {boolean} Whether tips are accepted.
    */
@@ -12703,8 +12703,8 @@
    * Applies existing purchase options for appointments pay and generates a link for payment in the store.
    *
    * Applies purchase options and session passes already owned by the client to the selected
-   *  visits. Redirects to the store cart or checkout page so the client can complete payment for
-   *  any remaining unpaid addons or newly purchased purchase options.
+   * visits. Redirects to the store cart or checkout page so the client can complete payment for
+   * any remaining unpaid addons or newly purchased purchase options.
    *
    * @param {Object} [params] Request parameters.
    * @param {Object[]} params.a_visit_pay Visits payment data.
