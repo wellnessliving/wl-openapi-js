@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261209160717
+ * Spec version: 1.1.20261209192609
  * Build date:   2026-12-09
  * Endpoints:    837
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261209160717';
+  WlClient.SPEC_VERSION = '1.1.20261209192609';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (837 total)
@@ -18147,7 +18147,7 @@
    * ACH payments, the sales taxes with their locations, the active locations of the business itself, the kinds of
    * items the taxes apply to, the selection of a
    * location at checkout with the location selected by default, the list of the discount codes at staff checkout, the
-   * purchases as a guest, the name of the currency, and the links of the pages of the discount codes, of the fields of
+   * purchases as a guest, the saving of the payment methods of the clients, the credit card that clients must add to
    * ...
    *
    * @param {Object} [params] Request parameters.
@@ -18166,13 +18166,13 @@
    *  `is_apply_surcharge` {?boolean} Whether a surcharge is added to credit card payments.
    *  `is_apply_surcharge_ach` {?boolean} Whether a surcharge is added to ACH payments.
    *  `is_auto_product_commission` {?boolean} Whether the commissions of the staff members chosen in the settings of a prod...
+   *  `is_booking_require_card` {?boolean} Whether clients must add a credit card to their profile to book services online.
+   *  `is_client_remove_method` {?boolean} Whether clients may remove their saved payment methods from their profile.
    *  `is_commission` {?boolean} Whether staff members may apply commissions manually at checkout.
    *  `is_discount_code_mode_select` {?boolean} Whether staff members choose a discount code from a list of the discount code...
    *  `is_guest_purchase` {?boolean} Whether clients may buy in the online store as a guest, without signing in or...
    *  `is_location_client_select` {?boolean} Whether clients must select a location at checkout in the online store.
    *  `is_location_regardless` {?boolean} Whether the online store shows the purchase options of all the locations, not...
-   *  `is_location_select` {?boolean} Whether staff members must select a location at checkout.
-   *  `is_tax_product` {?boolean} Whether the sales taxes apply to products by default.
    *  `...` {*}
    */
   WlClient.prototype.wlBusinessConfigEditStoreSettingStoreSettingGet = function(params)
@@ -18203,13 +18203,13 @@
    *  `is_apply_surcharge` {?boolean} Whether a surcharge is added to credit card payments.
    *  `is_apply_surcharge_ach` {?boolean} Whether a surcharge is added to ACH payments.
    *  `is_auto_product_commission` {?boolean} Whether the commissions of the staff members chosen in the settings of a prod...
+   *  `is_booking_require_card` {?boolean} Whether clients must add a credit card to their profile to book services online.
+   *  `is_client_remove_method` {?boolean} Whether clients may remove their saved payment methods from their profile.
    *  `is_commission` {?boolean} Whether staff members may apply commissions manually at checkout.
    *  `is_discount_code_mode_select` {?boolean} Whether staff members choose a discount code from a list of the discount code...
    *  `is_guest_purchase` {?boolean} Whether clients may buy in the online store as a guest, without signing in or...
    *  `is_location_client_select` {?boolean} Whether clients must select a location at checkout in the online store.
    *  `is_location_regardless` {?boolean} Whether the online store shows the purchase options of all the locations, not...
-   *  `is_location_select` {?boolean} Whether staff members must select a location at checkout.
-   *  `is_tax_product` {?boolean} Whether the sales taxes apply to products by default.
    *  `...` {*}
    */
   WlClient.prototype.wlBusinessConfigEditStoreSettingStoreSettingPost = function(params)

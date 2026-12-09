@@ -39030,6 +39030,10 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
     is_apply_surcharge_ach: boolean | null;
     /** Whether the commissions of the staff members chosen in the settings of a product or a purchase op... */
     is_auto_product_commission: boolean | null;
+    /** Whether clients must add a credit card to their profile to book services online. */
+    is_booking_require_card: boolean | null;
+    /** Whether clients may remove their saved payment methods from their profile. */
+    is_client_remove_method: boolean | null;
     /** Whether staff members may apply commissions manually at checkout. */
     is_commission: boolean | null;
     /** Whether staff members choose a discount code from a list of the discount codes of the business at... */
@@ -39042,6 +39046,12 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
     is_location_regardless: boolean | null;
     /** Whether staff members must select a location at checkout. */
     is_location_select: boolean | null;
+    /** Whether clients must add a credit card to their profile to register. */
+    is_register_require_card: boolean | null;
+    /** Whether a new credit card or bank account of a client is saved to the profile of the client by de... */
+    is_save: boolean | null;
+    /** Whether clients choose whether their credit card or bank account is saved when they pay online. W... */
+    is_save_optional: boolean | null;
     /** Whether the sales taxes apply to products by default. */
     is_tax_product: boolean | null;
     /** Whether the sales taxes apply to purchase options by default. */
@@ -39132,6 +39142,10 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
     is_apply_surcharge_ach: boolean | null;
     /** Whether the commissions of the staff members chosen in the settings of a product or a purchase op... */
     is_auto_product_commission: boolean | null;
+    /** Whether clients must add a credit card to their profile to book services online. */
+    is_booking_require_card: boolean | null;
+    /** Whether clients may remove their saved payment methods from their profile. */
+    is_client_remove_method: boolean | null;
     /** Whether staff members may apply commissions manually at checkout. */
     is_commission: boolean | null;
     /** Whether staff members choose a discount code from a list of the discount codes of the business at... */
@@ -39144,6 +39158,12 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
     is_location_regardless: boolean | null;
     /** Whether staff members must select a location at checkout. */
     is_location_select: boolean | null;
+    /** Whether clients must add a credit card to their profile to register. */
+    is_register_require_card: boolean | null;
+    /** Whether a new credit card or bank account of a client is saved to the profile of the client by de... */
+    is_save: boolean | null;
+    /** Whether clients choose whether their credit card or bank account is saved when they pay online. W... */
+    is_save_optional: boolean | null;
     /** Whether the sales taxes apply to products by default. */
     is_tax_product: boolean | null;
     /** Whether the sales taxes apply to purchase options by default. */
