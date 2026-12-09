@@ -38976,6 +38976,13 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingGetParams {
 export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
     /** The card types that the business accepts. Each is one of {@link ACardSystemSid} constants. */
     a_card_system: Array<ACardSystemSid | null> | null;
+    /** The card types that a business may accept, in the order of the Store Settings page, whether they ... */
+    a_card_system_available: Array<{
+        /** A class for a list of card systems. @see ACardSystemSid */
+        id_card_system: ACardSystemSid | null;
+        /** The name of the card type, in the language of the user. */
+        text_title: string;
+    }>;
     /** The active locations of the business itself, in the order of the business. The locations of its f... */
     a_location: Array<{
         /** The key of the location. */
@@ -39055,6 +39062,8 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
     m_surcharge_ach: string | null;
     /** The name of the currency of the business, for example `Canadian dollars`. */
     text_currency: string;
+    /** The sign of the currency of the business, for example `$`: the sign of a fixed surcharge. */
+    text_currency_sign: string;
     /** The URL of the page of the discount codes of the business, where the codes listed at staff checko... */
     url_discount_code: string;
     /** The URL of the page of the fields of the client profile, where the fields that a guest fills in a... */
@@ -39069,6 +39078,13 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingPostParams {
 export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
     /** The card types that the business accepts. Each is one of {@link ACardSystemSid} constants. */
     a_card_system: Array<ACardSystemSid | null> | null;
+    /** The card types that a business may accept, in the order of the Store Settings page, whether they ... */
+    a_card_system_available: Array<{
+        /** A class for a list of card systems. @see ACardSystemSid */
+        id_card_system: ACardSystemSid | null;
+        /** The name of the card type, in the language of the user. */
+        text_title: string;
+    }>;
     /** The active locations of the business itself, in the order of the business. The locations of its f... */
     a_location: Array<{
         /** The key of the location. */
@@ -39148,6 +39164,8 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
     m_surcharge_ach: string | null;
     /** The name of the currency of the business, for example `Canadian dollars`. */
     text_currency: string;
+    /** The sign of the currency of the business, for example `$`: the sign of a fixed surcharge. */
+    text_currency_sign: string;
     /** The URL of the page of the discount codes of the business, where the codes listed at staff checko... */
     url_discount_code: string;
     /** The URL of the page of the fields of the client profile, where the fields that a guest fills in a... */

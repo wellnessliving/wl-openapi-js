@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261209144510
+ * Spec version: 1.1.20261209151525
  * Build date:   2026-12-09
  * Endpoints:    837
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261209144510';
+  WlClient.SPEC_VERSION = '1.1.20261209151525';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (837 total)
@@ -18154,6 +18154,7 @@
    * @param {string} params.k_business Key of the business.
    * @returns {Promise<Object>} Response data.
    *  `a_card_system` {??number[]} The card types that the business accepts. Each is one of {@link WlClient.ACar...
+   *  `a_card_system_available` {Object[]} The card types that a business may accept, in the order of the Store Settings...
    *  `a_location` {Object[]} The active locations of the business itself, in the order of the business. Th...
    *  `a_pay_method` {??number[]} The standard payment methods that the business accepts. Each is one of {@link...
    *  `a_pay_method_standard` {Object[]} The standard payment methods that the business may accept, in the order of th...
@@ -18172,7 +18173,6 @@
    *  `is_location_regardless` {?boolean} Whether the online store shows the purchase options of all the locations, not...
    *  `is_location_select` {?boolean} Whether staff members must select a location at checkout.
    *  `is_tax_product` {?boolean} Whether the sales taxes apply to products by default.
-   *  `is_tax_promotion` {?boolean} Whether the sales taxes apply to purchase options by default.
    *  `...` {*}
    */
   WlClient.prototype.wlBusinessConfigEditStoreSettingStoreSettingGet = function(params)
@@ -18191,6 +18191,7 @@
    * @param {string} params.k_business Key of the business.
    * @returns {Promise<Object>} Response data.
    *  `a_card_system` {??number[]} The card types that the business accepts. Each is one of {@link WlClient.ACar...
+   *  `a_card_system_available` {Object[]} The card types that a business may accept, in the order of the Store Settings...
    *  `a_location` {Object[]} The active locations of the business itself, in the order of the business. Th...
    *  `a_pay_method` {??number[]} The standard payment methods that the business accepts. Each is one of {@link...
    *  `a_pay_method_standard` {Object[]} The standard payment methods that the business may accept, in the order of th...
@@ -18209,7 +18210,6 @@
    *  `is_location_regardless` {?boolean} Whether the online store shows the purchase options of all the locations, not...
    *  `is_location_select` {?boolean} Whether staff members must select a location at checkout.
    *  `is_tax_product` {?boolean} Whether the sales taxes apply to products by default.
-   *  `is_tax_promotion` {?boolean} Whether the sales taxes apply to purchase options by default.
    *  `...` {*}
    */
   WlClient.prototype.wlBusinessConfigEditStoreSettingStoreSettingPost = function(params)
