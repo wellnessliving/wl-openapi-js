@@ -1,7 +1,7 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261208152937
- * Build date:   2026-12-08
+ * Spec version: 1.1.20261209012659
+ * Build date:   2026-12-09
  * Endpoints:    836
  *
  * Auto-generated from:
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261208152937';
+  WlClient.SPEC_VERSION = '1.1.20261209012659';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (836 total)
@@ -2441,8 +2441,11 @@
    *
    * If featuring the review, unfeatures the currently featured review of the business and marks the specified
    * review as featured; if unfeaturing, clears the featured flag of the given review alone. Only a published review
-   * can be featured, besides the one that is featured already. The current user must have the privilege to manage
-   * client reviews and access to the location of the review.
+   * can be featured, besides the one that is featured already, for which nothing is written. The current user must
+   * have the privilege to manage client reviews and access to the location of the review.
+   * 
+   * A business has one featured review, not a location: a staff member who may manage the reviews of one location
+   * ...
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
@@ -12845,7 +12848,7 @@
    *  `is_push` {boolean} Whether the push channel is shown on.
    *  `is_sms` {boolean} Whether the SMS channel is shown on.
    *  `is_sms_need_attention` {boolean} Whether turning the SMS channel on needs a confirmation of the user.
-   *  `k_mail_pattern` {string} Key of the settings of the notification.
+   *  `k_mail_pattern` {string} Key of the settings of the notification of the business.
    */
   WlClient.prototype.wlMailPatternEditMailPatternChannel = function(params)
   {
@@ -18121,16 +18124,17 @@
    *
    * Returns the list of the standard payment methods with the accepted ones, the accepted card types, the settings of
    * the tips with the preset tip percentages, the commissions of the staff members, the surcharges of credit card and
-   * ACH payments, the sales taxes with their locations, the kinds of items the taxes apply to, the selection of a
+   * ACH payments, the sales taxes with their locations, the active locations of the business itself, the kinds of
+   * items the taxes apply to, the selection of a
    * location at checkout with the location selected by default, the list of the discount codes at staff checkout, the
    * purchases as a guest, the name of the currency, and the links of the pages of the discount codes, of the fields of
-   * the client profile and of the staff members. A business that has not chosen its payment methods gets the default
    * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Key of the business.
    * @returns {Promise<Object>} Response data.
    *  `a_card_system` {??number[]} The card types that the business accepts. Each is one of {@link WlClient.ACar...
+   *  `a_location` {Object[]} The active locations of the business itself, in the order of the business. Th...
    *  `a_pay_method` {??number[]} The standard payment methods that the business accepts. Each is one of {@link...
    *  `a_pay_method_standard` {Object[]} The standard payment methods that the business may accept, in the order of th...
    *  `a_tax` {?Object[]} The sales taxes of the business, each with the locations where it applies.
@@ -18149,7 +18153,6 @@
    *  `is_location_select` {?boolean} Whether staff members must select a location at checkout.
    *  `is_tax_product` {?boolean} Whether the sales taxes apply to products by default.
    *  `is_tax_promotion` {?boolean} Whether the sales taxes apply to purchase options by default.
-   *  `is_tax_visit` {?boolean} Whether the sales taxes apply to services by default.
    *  `...` {*}
    */
   WlClient.prototype.wlBusinessConfigEditStoreSettingStoreSettingGet = function(params)
@@ -18168,6 +18171,7 @@
    * @param {string} params.k_business Key of the business.
    * @returns {Promise<Object>} Response data.
    *  `a_card_system` {??number[]} The card types that the business accepts. Each is one of {@link WlClient.ACar...
+   *  `a_location` {Object[]} The active locations of the business itself, in the order of the business. Th...
    *  `a_pay_method` {??number[]} The standard payment methods that the business accepts. Each is one of {@link...
    *  `a_pay_method_standard` {Object[]} The standard payment methods that the business may accept, in the order of th...
    *  `a_tax` {?Object[]} The sales taxes of the business, each with the locations where it applies.
@@ -18186,7 +18190,6 @@
    *  `is_location_select` {?boolean} Whether staff members must select a location at checkout.
    *  `is_tax_product` {?boolean} Whether the sales taxes apply to products by default.
    *  `is_tax_promotion` {?boolean} Whether the sales taxes apply to purchase options by default.
-   *  `is_tax_visit` {?boolean} Whether the sales taxes apply to services by default.
    *  `...` {*}
    */
   WlClient.prototype.wlBusinessConfigEditStoreSettingStoreSettingPost = function(params)

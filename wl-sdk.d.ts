@@ -28924,7 +28924,7 @@ export interface WlMailPatternEditMailPatternChannelResponse {
     is_sms: boolean;
     /** Whether turning the SMS channel on needs a confirmation of the user. */
     is_sms_need_attention: boolean;
-    /** Key of the settings of the notification. */
+    /** Key of the settings of the notification of the business. */
     k_mail_pattern: string;
 }
 export interface WlMailPatternEditMailPatternChannelListParams {
@@ -28942,10 +28942,6 @@ export interface WlMailPatternEditMailPatternChannelListResponse {
         has_push: boolean;
         /** Whether the notification type has the SMS channel. */
         has_sms: boolean;
-        /** Delay of the variant, in the units of `id_duration_delay`. Only for a notification type with vari... */
-        i_delay?: number;
-        /** A class for managing time intervals. @see ADurationSid */
-        id_duration_delay?: ADurationSid;
         /** Mail types. @see RsMailSid */
         id_mail: RsMailSid;
         /** Manages mails groups. @see RsMailGroupSid */
@@ -28958,7 +28954,7 @@ export interface WlMailPatternEditMailPatternChannelListResponse {
         is_push: boolean;
         /** Whether the SMS channel is shown on. `false` also when the whole notification is off, when the no... */
         is_sms: boolean;
-        /** Key of the settings of the notification: of the business, or of the system variant that the business */
+        /** Key of the settings of the notification of the business. Empty when the business has no settings ... */
         k_mail_pattern: string;
         /** Title of the group of the notification. */
         text_mail_group: string;
@@ -31849,6 +31845,8 @@ export interface WlPromotionEditorListListResponse {
         id_program_type: RsProgramTypeSid;
         /** Whether the Purchase Option is active now: it is switched on and has not expired. */
         is_active: boolean;
+        /** Whether the Purchase Option is switched on but has expired. It is not active, and it can not be m... */
+        is_expired: boolean;
         /** Whether the Purchase Option is an introductory offer. */
         is_introductory: boolean;
         /** With the column {@link WlPromotionEditorListListColumnEnum}. Whether the Purchase Option is sold ... */
@@ -35263,6 +35261,8 @@ export interface WlAppointmentBookFinishFinishMultipleResponse {
         a_uid_staff_list: Array<string>;
         /** The date and time of the visit of the appointment, in MySQL format in UTC. */
         dt_date: string;
+        /** `true` if the visit of the client is on the wait list of the appointment ({@link WlVisitVisitSid}... */
+        is_wait: boolean;
         /** The appointment key. */
         k_appointment: string;
         /** The recurring series of the appointment. */
@@ -38944,6 +38944,13 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingGetParams {
 export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
     /** The card types that the business accepts. Each is one of {@link ACardSystemSid} constants. */
     a_card_system: Array<ACardSystemSid | null> | null;
+    /** The active locations of the business itself, in the order of the business. The locations of its f... */
+    a_location: Array<{
+        /** The key of the location. */
+        k_location: string;
+        /** The name of the location. */
+        text_title: string;
+    }>;
     /** The standard payment methods that the business accepts. Each is one of {@link RsPayMethodSid} con... */
     a_pay_method: Array<RsPayMethodSid | null> | null;
     /** The standard payment methods that the business may accept, in the order of the Store Settings pag... */
@@ -39030,6 +39037,13 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingPostParams {
 export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
     /** The card types that the business accepts. Each is one of {@link ACardSystemSid} constants. */
     a_card_system: Array<ACardSystemSid | null> | null;
+    /** The active locations of the business itself, in the order of the business. The locations of its f... */
+    a_location: Array<{
+        /** The key of the location. */
+        k_location: string;
+        /** The name of the location. */
+        text_title: string;
+    }>;
     /** The standard payment methods that the business accepts. Each is one of {@link RsPayMethodSid} con... */
     a_pay_method: Array<RsPayMethodSid | null> | null;
     /** The standard payment methods that the business may accept, in the order of the Store Settings pag... */
