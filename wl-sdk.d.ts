@@ -31859,12 +31859,6 @@ export interface WlPromotionEditorListListResponse {
         a_location: Array<string>;
         /** With the column {@link WlPromotionEditorListListColumnEnum}. The titles of the store categories o... */
         a_shop_category: Array<string>;
-        /** With the column {@link WlPromotionEditorListListColumnEnum}. The date when the Purchase Option is... */
-        dl_terminate: string | null;
-        /** With the column {@link WlPromotionEditorListListColumnEnum}. The date and time when the Purchase ... */
-        dtl_publish: string | null;
-        /** With the column {@link WlPromotionEditorListListColumnEnum}. The date and time when the Purchase ... */
-        dtl_unpublish: string | null;
         /** The number of the clients who use the Purchase Option. A client counts once however many purchase... */
         i_client: number;
         /** With the column {@link WlPromotionEditorListListColumnEnum}. How many times one client can buy th... */
@@ -31905,10 +31899,16 @@ export interface WlPromotionEditorListListResponse {
         text_price_period: string;
         /** The title of the type of the Purchase Option. */
         text_program_type: string;
+        /** With the column {@link WlPromotionEditorListListColumnEnum}. The date when the Purchase Option is... */
+        text_publish: string;
         /** The titles of the service categories of the Purchase Option, those of its components for a package. */
         text_service_category: string;
+        /** With the column {@link WlPromotionEditorListListColumnEnum}. The date when the Purchase Option is... */
+        text_terminate: string;
         /** The title of the Purchase Option in the language of the business. */
         text_title: string;
+        /** With the column {@link WlPromotionEditorListListColumnEnum}. The date when the Purchase Option is... */
+        text_unpublish: string;
         /** The visits that the Purchase Option includes, with the attending restriction, or the word for no ... */
         text_visit: string;
         /** The link to the page where the Purchase Option is edited. */
