@@ -26505,24 +26505,24 @@ export interface WlAppointmentBookFinishClientChangeParams {
     k_appointment: string;
     /** The business key. */
     k_business: string;
-    /** The location of the original appointment and of the new booking. */
+    /** The location of the new booking. It may differ from the location of the original appointment: the... */
     k_location: string;
-    /** The visit key of the original visit being cancelled. */
+    /** The visit key of the original visit being ended. */
     k_visit: string;
-    /** The user key of the new client to book. */
+    /** The user key of the new client to book. Empty for a walk-in. */
     uid_new: string;
-    /** The user key of the original client whose visit is being cancelled. */
+    /** The user key of the original client whose visit is being ended. */
     uid_original: string;
 }
 export interface WlAppointmentBookFinishClientChangeResponse {
-    /** The booked appointments. Every element has the key: */
+    /** The booked appointments of the new client. Every element is described by */
     a_appointment: Array<{
         /** The appointment key. */
         k_appointment: string;
     }>;
-    /** The activity IDs of bookings that have been made. */
+    /** The activity keys of bookings that have been made. */
     a_login_activity_visit: Array<string>;
-    /** The visit IDs of the newly booked appointments. */
+    /** The visit keys of the newly booked appointments. */
     a_visit: Array<string>;
     /** Keys of booked visits. */
     a_visit_provider: Array<Array<string>>;

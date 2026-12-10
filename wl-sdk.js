@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261210031032
+ * Spec version: 1.1.20261210064736
  * Build date:   2026-12-10
  * Endpoints:    719
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261210031032';
+  WlClient.SPEC_VERSION = '1.1.20261210064736';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (719 total)
@@ -11352,9 +11352,9 @@
    * Completes the appointment booking for one or more providers, optionally creating a new client.
    *
    * Accepts booking details for one or more providers in {@link WlClient#wlAppointmentBookFinishFinishMultiple},
-   *  processes payment using the selected Purchase Option, creates appointment records, and sends
-   *  booking confirmation notifications. A new client account can be created by supplying user
-   *  details in {@link WlClient#wlAppointmentBookFinishFinishMultiple} when no UID is provided.
+   * processes payment using the selected Purchase Option, creates appointment records, and sends
+   * booking confirmation notifications. A new client account can be created by supplying user
+   * details in {@link WlClient#wlAppointmentBookFinishFinishMultiple} when no UID is provided.
    *
    * @param {Object} [params] Request parameters.
    * @param {number[]} params.a_pay The payment type ID for each provider.
@@ -11492,14 +11492,14 @@
    * @param {boolean} params.is_walk_in `true` if the new client is a walk-in: a client without a profile, who has no key. {@link WlClien...
    * @param {string} params.k_appointment The appointment key of the original appointment whose client is being changed.
    * @param {string} params.k_business The business key.
-   * @param {string} params.k_location The location of the original appointment and of the new booking.
-   * @param {string} params.k_visit The visit key of the original visit being cancelled.
-   * @param {string} params.uid_new The user key of the new client to book.
-   * @param {string} params.uid_original The user key of the original client whose visit is being cancelled.
+   * @param {string} params.k_location The location of the new booking. It may differ from the location of the original appointment: the...
+   * @param {string} params.k_visit The visit key of the original visit being ended.
+   * @param {string} params.uid_new The user key of the new client to book. Empty for a walk-in.
+   * @param {string} params.uid_original The user key of the original client whose visit is being ended.
    * @returns {Promise<Object>} Response data.
-   *  `a_appointment` {Object[]} The booked appointments. Every element has the key:
-   *  `a_login_activity_visit` {string[]} The activity IDs of bookings that have been made.
-   *  `a_visit` {string[]} The visit IDs of the newly booked appointments.
+   *  `a_appointment` {Object[]} The booked appointments of the new client. Every element is described by
+   *  `a_login_activity_visit` {string[]} The activity keys of bookings that have been made.
+   *  `a_visit` {string[]} The visit keys of the newly booked appointments.
    *  `a_visit_provider` {string[][]} Keys of booked visits.
    */
   WlClient.prototype.wlAppointmentBookFinishClientChange = function(params)
