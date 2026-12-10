@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261210182258
+ * Spec version: 1.1.20261210201947
  * Build date:   2026-12-10
  * Endpoints:    837
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261210182258';
+  WlClient.SPEC_VERSION = '1.1.20261210201947';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (837 total)
@@ -4998,19 +4998,23 @@
   };
 
   /**
-   * Retrieves a list of activity items to show in user profile.
+   * Retrieves a list of activity items to show in user profile, optionally of one group of types and with details.
    *
    * Returns the client's activity history for the specified business, filtered by an optional
-   *  date range. Requires profile-view access and respects activity-type visibility rules for the
-   *  requesting user.
+   * date range and an optional group of activity types. Requires profile-view access and respects
+   * activity-type visibility rules for the requesting user. On request, also returns the details of
+   * every listed item: its date, type, object and description.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.dl_end Ending date of the date range. Optional.
    * @param {string} params.dl_start Starting date of the date range. Optional.
+   * @param {number} params.id_login_activity_filter The group of the types of the activities to list. One of {@link WlClient.WlProfileActivityLoginAc... See {@link WlClient.WlProfileActivityLoginActivityFilterSid}.
+   * @param {boolean} params.is_detail Whether to return the details of the listed activities in {@link WlClient#wlProfileActivityList}.
    * @param {string} params.k_business The key of the business to show information for.
    * @param {string} params.uid The key of the client to show information for.
    * @returns {Promise<Object>} Response data.
    *  `a_activity` {string[]} An array listing client activities, where each activity is provided as an ID ...
+   *  `a_activity_detail` {Object[]} The details of the activities of {@link WlClient#wlProfileActivityList}: one ...
    */
   WlClient.prototype.wlProfileActivityList = function(params)
   {
@@ -5747,14 +5751,20 @@
    * Gets the booking, cancellation and wait list policies of a business, and its penalties.
    *
    * The result holds the values of the page "Business Policies" of the setup of the business, the same values that
-   * the method POST takes. The current user needs the privilege to edit the business policies in the business.
+   * the method POST takes. The result also holds the return-visit policy of the section "Cancellation" of the page,
+   * which the method POST does not take: `can_return_penalty`, `can_return_truancy`, `a_return_penalty` and
+   * `a_return_truancy`. The current user needs the privilege to edit the business policies in the business.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Key of the business.
    * @returns {Promise<Object>} Response data.
    *  `a_member_group_book_window` {?Object} Custom booking windows of the client groups: how long before a session the cl...
    *  `a_penalty` {?Object[]} The penalties for a late cancellation and a no-show. Each element:
+   *  `a_return_penalty` {string[]} The purchase options to which a visit is returned on a late cancellation, whi...
+   *  `a_return_truancy` {string[]} The purchase options to which a visit is returned on a no-show, while `can_re...
    *  `a_wait_service` {?Object} The services that have a wait list.
+   *  `can_return_penalty` {boolean} Whether a visit is returned to the purchase option of the client on a late ca...
+   *  `can_return_truancy` {boolean} Whether a visit is returned to the purchase option of the client on a no-show...
    *  `i_book_before` {?number} How long before the start of a session the clients may book it at the latest,...
    *  `i_book_future` {?number} How long before the start of a session the clients may book it at the earlies...
    *  `i_book_in_progress` {?number} For how many minutes after its start a session may be booked, while `is_book_...
@@ -5768,10 +5778,6 @@
    *  `i_wait_list_limit` {?number} The capacity of the wait list of a session, while `is_wait_list_limit` is `tr...
    *  `id_book_before` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
    *  `id_book_future` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
-   *  `id_cancel` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
-   *  `id_cancel_attendance_check` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
-   *  `id_grace_period` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
-   *  `id_promote` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
    *  `...` {*}
    */
   WlClient.prototype.wlBusinessConfigBusinessPolicyGet = function(params)
@@ -7522,14 +7528,18 @@
    *
    * Used to populate the gift card picker in the store and booking flows. Returns all gift card types
    * offered by the business. In franchise mode, gift cards from all franchise locations are included.
+   * With `is_setup`, also returns the setup of each gift card and the gift card images of the business, as the
+   * Gift Cards page of the backend shows them.
    *
    * @param {Object} [params] Request parameters.
    * @param {boolean} params.is_franchise Whether to return franchisee-created coupons (if business is franchisor).
    * @param {boolean} params.is_frontend `true` to get only gift cards available for current user; `false` to get all gift cards.
    * @param {boolean} params.is_inactive_include A flag to include disabled items in the query result
+   * @param {boolean} params.is_setup `true` to add the setup of each gift card to {@link WlClient#wlCouponCouponListList} and to retur...
    * @param {string} params.k_business The business key to retrieve a list of all the gift cards in a business.
    * @returns {Promise<Object>} Response data.
-   *  `a_coupon` {Object[]} A list of gift cards. Every element has the following keys:
+   *  `a_coupon` {Object[]} A list of gift cards. The keys in brackets are returned only when {@link WlCl...
+   *  `a_image` {Object[]} The gift card images of the business. They belong to the business, not to one...
    */
   WlClient.prototype.wlCouponCouponListList = function(params)
   {
@@ -8379,8 +8389,8 @@
    * Gets information about appointment.
    *
    * Returns detailed information about the specified appointment, including service details, staff member,
-   *  date and time in the location's timezone, booking status, client information, and any associated
-   *  assets or add-ons. Access is validated against the current user's permissions.
+   * date and time in the location's timezone, booking status, client information, and any associated
+   * assets or add-ons. Access is validated against the current user's permissions.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_appointment Appointment key to get information for.
@@ -8394,6 +8404,7 @@
    *  `a_shop_product_option` {Object[]} List of appointment add-ons. Every element has next keys:
    *  `a_uid_staff_list` {string[]} Staff members who conduct this appointment: the main staff member first (the ...
    *  `dt_date_local` {string} Date/time of appointment in location timezone.
+   *  `dtu_cancel` {string} The date and time when the appointment was cancelled, in UTC in MySQL format,...
    *  `i_color_background` {number} Background color of the appointment on the schedule (RGB).
    *  `i_color_border` {number} Border color of the appointment on the schedule (RGB).
    *  `i_duration` {?number} Appointment duration (in minutes).
@@ -8404,7 +8415,6 @@
    *  `is_phone_call` {boolean} Whether the booking was made as a Phone Call.
    *  `is_virtual` {boolean} Whether the service is virtual.
    *  `k_location` {string} Location key.
-   *  `k_login_promotion` {?string} Purchased promotion which provides this appointment.
    *  `...` {*}
    */
   WlClient.prototype.wlAppointmentInfoInfo = function(params)
@@ -9205,13 +9215,13 @@
    *  `is_calendar_google` {boolean} This will be `true` if the user has Google Calendar linked to their account; ...
    *  `is_calendar_microsoft` {boolean} This will be `true` if the user has Microsoft Calendar linked to their accoun...
    *  `is_customer_new` {boolean} This will be `true` if the user has never made purchases or reservations in t...
+   *  `is_reward` {boolean} This will be `true` if the user takes part in the rewards program (earns poin...
    *  `is_traveller` {boolean} This will be `true` if the user is a traveler. A traveler is someone whose ho...
    *  `k_city` {?string} City key.
    *  `k_login_type` {string} The key of the login type. The login type describes the user's client type in...
    *  `s_first_name` {string} The user's first name.
    *  `s_last_name` {string} The user's last name.
    *  `s_mail` {string} The user's email address.
-   *  `s_member` {string} The user's member ID in the business. Also referred to as the client ID in th...
    *  `...` {*}
    */
   WlClient.prototype.wlUserInfoUserInfo = function(params)
@@ -14808,7 +14818,7 @@
    *  and staff availability for the selected date range.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-   *  own confirmed bookings of the same service are excluded.
+   * own confirmed bookings of the same service are excluded.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
@@ -14862,7 +14872,7 @@
    *  both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-   *  own confirmed bookings of the same service are excluded.
+   * own confirmed bookings of the same service are excluded.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
@@ -14909,7 +14919,7 @@
    *  both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-   *  own confirmed bookings of the same service are excluded.
+   * own confirmed bookings of the same service are excluded.
    * @deprecated Use {@link \Wl\Appointment\Book\Schedule\DayTime73Api}
    *
    * @param {Object} [params] Request parameters.
@@ -14978,7 +14988,7 @@
    *  and staff availability for the selected date range.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-   *  own confirmed bookings of the same service are excluded.
+   * own confirmed bookings of the same service are excluded.
    * @deprecated Use {@link \Wl\Appointment\Book\Schedule\Calendar73Api}
    *
    * @param {Object} [params] Request parameters.
@@ -15081,7 +15091,7 @@
    *  and staff availability for the selected date range.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-   *  own confirmed bookings of the same service are excluded.
+   * own confirmed bookings of the same service are excluded.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
@@ -15136,7 +15146,7 @@
    *  both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-   *  own confirmed bookings of the same service are excluded.
+   * own confirmed bookings of the same service are excluded.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
@@ -15232,7 +15242,7 @@
    *  and staff availability for the selected date range.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-   *  own confirmed bookings of the same service are excluded.
+   * own confirmed bookings of the same service are excluded.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
@@ -15288,7 +15298,7 @@
    *  both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-   *  own confirmed bookings of the same service are excluded.
+   * own confirmed bookings of the same service are excluded.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
@@ -15945,8 +15955,8 @@
    * Calculates pricing information for an appointment booking, including taxes, discounts, surcharges, and totals.
    *
    * Returns the full breakdown of amounts owed for the booking, including available Purchase Options,
-   *  applicable discount codes, surcharge amounts, and the final total. Intended to be called before
-   *  submitting payment so the client side can display a pricing summary to the user.
+   * applicable discount codes, surcharge amounts, and the final total. Intended to be called before
+   * submitting payment so the client side can display a pricing summary to the user.
    * @deprecated Use {@link \Wl\Appointment\Book\Payment\PaymentPostApi} instead.
    *
    * @param {Object} [params] Request parameters.
@@ -15985,8 +15995,8 @@
    * Allows to pay an appointment or appointment purchase option for the client.
    *
    * Accepts payment method and booking data, charges the client for the appointment or the selected
-   *  Purchase Option, and records the transaction. Requires the client to be authenticated and the
-   *  booking data to include a valid service or asset key.
+   * Purchase Option, and records the transaction. Requires the client to be authenticated and the
+   * booking data to include a valid service or asset key.
    * @deprecated Use {@link \Wl\Appointment\Book\Payment\PaymentPostApi} instead.
    *
    * @param {Object} [params] Request parameters.
@@ -16015,9 +16025,9 @@
    * Calculates pricing information for a batch of appointment bookings, including taxes, discounts, surcharges, and per-provider totals.
    *
    * Returns the full pricing breakdown for all providers specified in the booking data, including
-   *  available Purchase Options, applicable discount codes, surcharge amounts, and the final total
-   *  for each provider. Intended to be called before submitting payment so the client side can
-   *  display a pricing summary.
+   * available Purchase Options, applicable discount codes, surcharge amounts, and the final total
+   * for each provider. Intended to be called before submitting payment so the client side can
+   * display a pricing summary.
    *
    * @param {Object} [params] Request parameters.
    * @param {Object} params.a_book_data The booking process information:
@@ -16060,8 +16070,8 @@
    * Allows to pay an appointment or appointment purchase option for the client.
    *
    * Accepts payment method and multi-provider booking data, charges the client for all appointments
-   *  or selected Purchase Options in the batch, and records the transactions. Requires the client
-   *  to be authenticated and each provider entry to include a valid service or asset key with date.
+   * or selected Purchase Options in the batch, and records the transactions. Requires the client
+   * to be authenticated and each provider entry to include a valid service or asset key with date.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_uid List of user keys to book appointments.
@@ -16086,8 +16096,8 @@
    * Calculates pricing information for an appointment booking, including taxes, discounts, surcharges, and totals.
    *
    * Returns the full breakdown of amounts owed for the booking, including available Purchase Options,
-   *  applicable discount codes, surcharge amounts, and the final total. Intended to be called before
-   *  submitting payment so the client side can display a pricing summary to the user.
+   * applicable discount codes, surcharge amounts, and the final total. Intended to be called before
+   * submitting payment so the client side can display a pricing summary to the user.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_uid List of user keys to book appointments.
@@ -16124,8 +16134,8 @@
    * Allows to pay an appointment or appointment purchase option for the client.
    *
    * Accepts payment method and booking data, charges the client for the appointment or the selected
-   *  Purchase Option, and records the transaction. Requires the client to be authenticated and the
-   *  booking data to include a valid service or asset key.
+   * Purchase Option, and records the transaction. Requires the client to be authenticated and the
+   * booking data to include a valid service or asset key.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_uid List of user keys to book appointments.
@@ -18638,7 +18648,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (312 total)
+  // Enum constants (314 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -23150,6 +23160,54 @@
   });
 
   /**
+   * Manages identifiers of user activity filter.
+   *
+   * @enum {number}
+   */
+  WlClient.WlProfileActivityLoginActivityFilterSid = Object.freeze({
+    /** Filter visible bookings appointments */
+    APPOINTMENT_BOOKINGS: 2,
+    /** Filter visible cancellations appointments logs */
+    APPOINTMENT_CANCELLATIONS: 3,
+    /** Filter visible attended appointments */
+    APPOINTMENTS_ATTENDED: 4,
+    /** Filter visible bookings classes logs */
+    CLASS_BOOKINGS: 8,
+    /** Filter visible cancellations classes logs */
+    CLASS_CANCELLATIONS: 9,
+    /** Filter visible attended classes logs */
+    CLASSES_ATTENDED: 10,
+    /** Filter visible client referrals logs */
+    CLIENT_REFERRALS: 17,
+    /** Filter visible bookings events logs */
+    EVENT_BOOKINGS: 5,
+    /** Filter visible cancellations events logs */
+    EVENT_CANCELLATIONS: 6,
+    /** Filter visible attended events logs */
+    EVENTS_ATTENDED: 7,
+    /** Filter visible gift card transfers logs */
+    GIFT_CARD_TRANSFERS: 13,
+    /** Filter visible guest pass logs: sent, revoked, redeemed and expired invitations (WL-94137) */
+    GUEST_PASSES: 20,
+    /** Filter visible gym visit attended logs */
+    GYM_VISIT_ATTENDED: 11,
+    /** Filter visible lead stage change logs */
+    LEAD_STAGE_CHANGES: 19,
+    /** Filter visible purchase options transfers logs */
+    PURCHASE_OPTIONS_TRANSFERS: 14,
+    /** Filter visible purchases logs */
+    PURCHASES: 12,
+    /** Filter visible all registrations logs */
+    REGISTRATION: 1,
+    /** Filter visible all reviews logs */
+    REVIEWS: 18,
+    /** Filter visible all rewards logs */
+    REWARDS: 16,
+    /** Filter visible all activity with social nets logs */
+    SOCIAL_CONNECTIONS: 15,
+  });
+
+  /**
    * List of file extensions.
    *
    * @enum {number}
@@ -24641,6 +24699,20 @@
     SCHEDULE: 3,
     /** The note of the session itself, even an empty one */
     SESSION: 2,
+  });
+
+  /**
+   * Purchase restrictions.
+   *
+   * @enum {number}
+   */
+  WlClient.WlCouponPurchaseRestrictionSid = Object.freeze({
+    /** Purchase option available for all clients */
+    ALL: 1,
+    /** Purchase option introductory offer, available for new clients only */
+    INTRODUCTORY: 2,
+    /** Purchase option available for clients with special login type or member group */
+    TYPE: 3,
   });
 
   /**

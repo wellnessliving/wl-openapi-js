@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261210182258
+// OpenAPI spec version: 1.1.20261210201947
 // Build date: 2026-12-10
 // Endpoints: 837
-// Enums: 286
+// Enums: 288
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (286 total) ---
+// --- Enum types (288 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -4090,6 +4090,50 @@ export var RsLoginActivityTypeSid;
     /** Client disconnected his Twitter account */
     RsLoginActivityTypeSid[RsLoginActivityTypeSid["TWITTER_DISCONNECT"] = 20] = "TWITTER_DISCONNECT";
 })(RsLoginActivityTypeSid || (RsLoginActivityTypeSid = {}));
+/** Manages identifiers of user activity filter. */
+export var WlProfileActivityLoginActivityFilterSid;
+(function (WlProfileActivityLoginActivityFilterSid) {
+    /** Filter visible bookings appointments */
+    WlProfileActivityLoginActivityFilterSid[WlProfileActivityLoginActivityFilterSid["APPOINTMENT_BOOKINGS"] = 2] = "APPOINTMENT_BOOKINGS";
+    /** Filter visible cancellations appointments logs */
+    WlProfileActivityLoginActivityFilterSid[WlProfileActivityLoginActivityFilterSid["APPOINTMENT_CANCELLATIONS"] = 3] = "APPOINTMENT_CANCELLATIONS";
+    /** Filter visible attended appointments */
+    WlProfileActivityLoginActivityFilterSid[WlProfileActivityLoginActivityFilterSid["APPOINTMENTS_ATTENDED"] = 4] = "APPOINTMENTS_ATTENDED";
+    /** Filter visible bookings classes logs */
+    WlProfileActivityLoginActivityFilterSid[WlProfileActivityLoginActivityFilterSid["CLASS_BOOKINGS"] = 8] = "CLASS_BOOKINGS";
+    /** Filter visible cancellations classes logs */
+    WlProfileActivityLoginActivityFilterSid[WlProfileActivityLoginActivityFilterSid["CLASS_CANCELLATIONS"] = 9] = "CLASS_CANCELLATIONS";
+    /** Filter visible attended classes logs */
+    WlProfileActivityLoginActivityFilterSid[WlProfileActivityLoginActivityFilterSid["CLASSES_ATTENDED"] = 10] = "CLASSES_ATTENDED";
+    /** Filter visible client referrals logs */
+    WlProfileActivityLoginActivityFilterSid[WlProfileActivityLoginActivityFilterSid["CLIENT_REFERRALS"] = 17] = "CLIENT_REFERRALS";
+    /** Filter visible bookings events logs */
+    WlProfileActivityLoginActivityFilterSid[WlProfileActivityLoginActivityFilterSid["EVENT_BOOKINGS"] = 5] = "EVENT_BOOKINGS";
+    /** Filter visible cancellations events logs */
+    WlProfileActivityLoginActivityFilterSid[WlProfileActivityLoginActivityFilterSid["EVENT_CANCELLATIONS"] = 6] = "EVENT_CANCELLATIONS";
+    /** Filter visible attended events logs */
+    WlProfileActivityLoginActivityFilterSid[WlProfileActivityLoginActivityFilterSid["EVENTS_ATTENDED"] = 7] = "EVENTS_ATTENDED";
+    /** Filter visible gift card transfers logs */
+    WlProfileActivityLoginActivityFilterSid[WlProfileActivityLoginActivityFilterSid["GIFT_CARD_TRANSFERS"] = 13] = "GIFT_CARD_TRANSFERS";
+    /** Filter visible guest pass logs: sent, revoked, redeemed and expired invitations (WL-94137) */
+    WlProfileActivityLoginActivityFilterSid[WlProfileActivityLoginActivityFilterSid["GUEST_PASSES"] = 20] = "GUEST_PASSES";
+    /** Filter visible gym visit attended logs */
+    WlProfileActivityLoginActivityFilterSid[WlProfileActivityLoginActivityFilterSid["GYM_VISIT_ATTENDED"] = 11] = "GYM_VISIT_ATTENDED";
+    /** Filter visible lead stage change logs */
+    WlProfileActivityLoginActivityFilterSid[WlProfileActivityLoginActivityFilterSid["LEAD_STAGE_CHANGES"] = 19] = "LEAD_STAGE_CHANGES";
+    /** Filter visible purchase options transfers logs */
+    WlProfileActivityLoginActivityFilterSid[WlProfileActivityLoginActivityFilterSid["PURCHASE_OPTIONS_TRANSFERS"] = 14] = "PURCHASE_OPTIONS_TRANSFERS";
+    /** Filter visible purchases logs */
+    WlProfileActivityLoginActivityFilterSid[WlProfileActivityLoginActivityFilterSid["PURCHASES"] = 12] = "PURCHASES";
+    /** Filter visible all registrations logs */
+    WlProfileActivityLoginActivityFilterSid[WlProfileActivityLoginActivityFilterSid["REGISTRATION"] = 1] = "REGISTRATION";
+    /** Filter visible all reviews logs */
+    WlProfileActivityLoginActivityFilterSid[WlProfileActivityLoginActivityFilterSid["REVIEWS"] = 18] = "REVIEWS";
+    /** Filter visible all rewards logs */
+    WlProfileActivityLoginActivityFilterSid[WlProfileActivityLoginActivityFilterSid["REWARDS"] = 16] = "REWARDS";
+    /** Filter visible all activity with social nets logs */
+    WlProfileActivityLoginActivityFilterSid[WlProfileActivityLoginActivityFilterSid["SOCIAL_CONNECTIONS"] = 15] = "SOCIAL_CONNECTIONS";
+})(WlProfileActivityLoginActivityFilterSid || (WlProfileActivityLoginActivityFilterSid = {}));
 /** List of file extensions. */
 export var WlProfileAttachAttachPreviewSid;
 (function (WlProfileAttachAttachPreviewSid) {
@@ -5384,6 +5428,16 @@ export var WlClassesStaffNoteStaffNoteLayerEnum;
     /** The note of the session itself, even an empty one */
     WlClassesStaffNoteStaffNoteLayerEnum[WlClassesStaffNoteStaffNoteLayerEnum["SESSION"] = 2] = "SESSION";
 })(WlClassesStaffNoteStaffNoteLayerEnum || (WlClassesStaffNoteStaffNoteLayerEnum = {}));
+/** Purchase restrictions. */
+export var WlCouponPurchaseRestrictionSid;
+(function (WlCouponPurchaseRestrictionSid) {
+    /** Purchase option available for all clients */
+    WlCouponPurchaseRestrictionSid[WlCouponPurchaseRestrictionSid["ALL"] = 1] = "ALL";
+    /** Purchase option introductory offer, available for new clients only */
+    WlCouponPurchaseRestrictionSid[WlCouponPurchaseRestrictionSid["INTRODUCTORY"] = 2] = "INTRODUCTORY";
+    /** Purchase option available for clients with special login type or member group */
+    WlCouponPurchaseRestrictionSid[WlCouponPurchaseRestrictionSid["TYPE"] = 3] = "TYPE";
+})(WlCouponPurchaseRestrictionSid || (WlCouponPurchaseRestrictionSid = {}));
 /** List of possible types of Gift Cards. */
 export var WlCouponTypeSid;
 (function (WlCouponTypeSid) {
@@ -8425,7 +8479,7 @@ export class WlProfileActivityNamespace {
     element(params) {
         return this._client._request('/Wl/Profile/Activity/Element.json', params, 'GET');
     }
-    /** Retrieves a list of activity items to show in user profile. */
+    /** Retrieves a list of activity items to show in user profile, optionally of one group of types and with details. */
     list(params) {
         return this._client._request('/Wl/Profile/Activity/List.json', params, 'GET');
     }

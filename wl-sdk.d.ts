@@ -3987,6 +3987,49 @@ export declare enum RsLoginActivityTypeSid {
     /** Client disconnected his Twitter account */
     TWITTER_DISCONNECT = 20
 }
+/** Manages identifiers of user activity filter. */
+export declare enum WlProfileActivityLoginActivityFilterSid {
+    /** Filter visible bookings appointments */
+    APPOINTMENT_BOOKINGS = 2,
+    /** Filter visible cancellations appointments logs */
+    APPOINTMENT_CANCELLATIONS = 3,
+    /** Filter visible attended appointments */
+    APPOINTMENTS_ATTENDED = 4,
+    /** Filter visible bookings classes logs */
+    CLASS_BOOKINGS = 8,
+    /** Filter visible cancellations classes logs */
+    CLASS_CANCELLATIONS = 9,
+    /** Filter visible attended classes logs */
+    CLASSES_ATTENDED = 10,
+    /** Filter visible client referrals logs */
+    CLIENT_REFERRALS = 17,
+    /** Filter visible bookings events logs */
+    EVENT_BOOKINGS = 5,
+    /** Filter visible cancellations events logs */
+    EVENT_CANCELLATIONS = 6,
+    /** Filter visible attended events logs */
+    EVENTS_ATTENDED = 7,
+    /** Filter visible gift card transfers logs */
+    GIFT_CARD_TRANSFERS = 13,
+    /** Filter visible guest pass logs: sent, revoked, redeemed and expired invitations (WL-94137) */
+    GUEST_PASSES = 20,
+    /** Filter visible gym visit attended logs */
+    GYM_VISIT_ATTENDED = 11,
+    /** Filter visible lead stage change logs */
+    LEAD_STAGE_CHANGES = 19,
+    /** Filter visible purchase options transfers logs */
+    PURCHASE_OPTIONS_TRANSFERS = 14,
+    /** Filter visible purchases logs */
+    PURCHASES = 12,
+    /** Filter visible all registrations logs */
+    REGISTRATION = 1,
+    /** Filter visible all reviews logs */
+    REVIEWS = 18,
+    /** Filter visible all rewards logs */
+    REWARDS = 16,
+    /** Filter visible all activity with social nets logs */
+    SOCIAL_CONNECTIONS = 15
+}
 /** List of file extensions. */
 export declare enum WlProfileAttachAttachPreviewSid {
     /** Image file */
@@ -5230,6 +5273,15 @@ export declare enum WlClassesStaffNoteStaffNoteLayerEnum {
     SCHEDULE = 3,
     /** The note of the session itself, even an empty one */
     SESSION = 2
+}
+/** Purchase restrictions. */
+export declare enum WlCouponPurchaseRestrictionSid {
+    /** Purchase option available for all clients */
+    ALL = 1,
+    /** Purchase option introductory offer, available for new clients only */
+    INTRODUCTORY = 2,
+    /** Purchase option available for clients with special login type or member group */
+    TYPE = 3
 }
 /** List of possible types of Gift Cards. */
 export declare enum WlCouponTypeSid {
@@ -8203,6 +8255,10 @@ export interface WlPromotionPromotionGetResponse {
         dl_expire: string;
         /** Date when promotion should be terminated. `null` if there is no terminate date. */
         dl_terminate: string;
+        /** The local date and time from which clients can buy the Purchase Option online. */
+        dtl_publish?: string | null;
+        /** The local date and time from which clients can no longer buy the Purchase Option online. */
+        dtl_unpublish?: string | null;
         /** Approximate revenue per session value. */
         f_revenue_single: string;
         /** The number of periods for the 'Period' duration type. */
@@ -16102,6 +16158,10 @@ export interface WlProfileActivityListParams {
     dl_end: string;
     /** Starting date of the date range. Optional. */
     dl_start: string;
+    /** The group of the types of the activities to list. One of {@link WlProfileActivityLoginActivityFil... @see WlProfileActivityLoginActivityFilterSid */
+    id_login_activity_filter: WlProfileActivityLoginActivityFilterSid;
+    /** Whether to return the details of the listed activities in {@link WlProfileActivityListResponse.a_... */
+    is_detail: boolean;
     /** The key of the business to show information for. */
     k_business: string;
     /** The key of the client to show information for. */
@@ -16110,6 +16170,19 @@ export interface WlProfileActivityListParams {
 export interface WlProfileActivityListResponse {
     /** An array listing client activities, where each activity is provided as an ID number. */
     a_activity: Array<string>;
+    /** The details of the activities of {@link WlProfileActivityListResponse.a_activity}: one row for ea... */
+    a_activity_detail: Array<{
+        /** The date and time of the activity in UTC in MySQL format, for example `2026-03-29 14:03:01`. The ... */
+        dtu_date: string;
+        /** Manages identifiers of user activity. @see RsLoginActivityTypeSid */
+        id_type: RsLoginActivityTypeSid;
+        /** Key of the object of the activity, for example the class of a cancel of a class. `null` if the ac... */
+        k_id: string | null;
+        /** Key of the activity. */
+        k_login_activity: string;
+        /** The description of the activity: what was done and by whom, the same text that */
+        text_message: string;
+    }>;
 }
 export interface WlProfileTermTermParams {
     /** The key of the current business. */
@@ -16922,8 +16995,16 @@ export interface WlBusinessConfigBusinessPolicyGetResponse {
         /** `true` if the penalty applies to all the services, `false` to the ones chosen by the other keys. */
         is_service_all: boolean;
     }> | null;
+    /** The purchase options to which a visit is returned on a late cancellation, while `can_return_penal... */
+    a_return_penalty: Array<string>;
+    /** The purchase options to which a visit is returned on a no-show, while `can_return_truancy` is `tr... */
+    a_return_truancy: Array<string>;
     /** The services that have a wait list. */
     a_wait_service: Record<string, unknown> | null;
+    /** Whether a visit is returned to the purchase option of the client on a late cancellation, the sett... */
+    can_return_penalty: boolean;
+    /** Whether a visit is returned to the purchase option of the client on a no-show, the setting "Retur... */
+    can_return_truancy: boolean;
     /** How long before the start of a session the clients may book it at the latest, in the unit of `id_... */
     i_book_before: number | null;
     /** How long before the start of a session the clients may book it at the earliest, in the unit of */
@@ -20351,12 +20432,18 @@ export interface WlClassesClassViewElementResponse {
             dl_end: string;
             /** The start date of the schedule in location's time zone. */
             dl_start: string;
+            /** The date and time from which clients see the schedule, in the local time of the location, in the ... */
+            dtl_publish?: string | null;
+            /** The date and time from which clients no longer see the schedule, in the local time of the locatio... */
+            dtl_unpublish?: string | null;
             /** The day of the week, where the class schedule exists, starting with 1 for Monday and ending with ... */
             i_day: number;
             /** The duration of the schedule sessions in minutes. */
             i_duration: number;
             /** Defines whether the schedule canceled or not. */
             is_cancel: boolean;
+            /** `true` if clients see the schedule now by its publish and unpublish dates, `false` otherwise. */
+            is_published?: boolean;
             /** The location key of the schedule. */
             k_location: string;
             /** The price of a single session of the schedule. */
@@ -20591,18 +20678,85 @@ export interface WlCouponCouponListListParams {
     is_frontend: boolean;
     /** A flag to include disabled items in the query result */
     is_inactive_include: boolean;
+    /** `true` to add the setup of each gift card to {@link WlCouponCouponListListResponse.a_coupon} and ... */
+    is_setup: boolean;
     /** The business key to retrieve a list of all the gift cards in a business. */
     k_business: string;
 }
 export interface WlCouponCouponListListResponse {
-    /** A list of gift cards. Every element has the following keys: */
+    /** A list of gift cards. The keys in brackets are returned only when {@link WlCouponCouponListNamesp... */
     a_coupon: Array<{
+        /** The amounts that a client chooses from when buying a gift card of the type */
+        a_amount?: {
+            /** The key of the amount. */
+            k_coupon_amount: string;
+            /** The amount. */
+            m_amount: string;
+        };
+        /** The items included in a gift card of the type {@link WlCouponTypeSid}: the classes and events */
+        a_component?: {
+            /** The discount on the item: a percent when `is_percent` is `true`, an amount of money otherwise. */
+            f_discount: string;
+            /** The quantity of the item in the gift card. */
+            i_quantity: number;
+            /** A list of purchase types. @see RsPurchaseItemSid */
+            id_purchase_item: RsPurchaseItemSid;
+            /** `true` if `f_discount` is a percent, `false` if it is an amount of money. */
+            is_percent: boolean;
+            /** The key of the item: of the class or the event, of the product option, or of the purchase option, */
+            k_id: string;
+            /** The title of the item, as the store shows it. */
+            text_title: string;
+        };
+        /** The keys of the client types that may buy the gift card when `id_restriction` is */
+        a_login_type?: Array<string>;
+        /** The keys of the client groups that may buy the gift card when `id_restriction` is */
+        a_member_group?: Array<string>;
+        /** The keys of the store categories of the gift card. */
+        a_shop_category?: Array<string>;
+        /** The local date when the gift card expires. `null` if the date is not set. */
+        dl_expire?: string | null;
+        /** The local date when the gift card starts. `null` if the date is not set. */
+        dl_start?: string | null;
+        /** The number of the periods of `id_duration` during which the gift card is active. */
+        i_duration?: number;
+        /** Coupon date start rule. @see WlCouponEditActivationSid */
+        id_activation?: WlCouponEditActivationSid;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_duration?: ADurationSid;
+        /** Class to process string identifiers for duration types @see WlCouponEditDurationTypeSid */
+        id_duration_type?: WlCouponEditDurationTypeSid;
+        /** Purchase restrictions. @see WlCouponPurchaseRestrictionSid */
+        id_restriction: WlCouponPurchaseRestrictionSid;
         /** List of possible types of Gift Cards. @see WlCouponTypeSid */
         id_type: WlCouponTypeSid;
+        /** `true` if the gift card is active, `false` if it is disabled. */
+        is_active: boolean;
+        /** `true` if a client may enter a custom amount for the gift card, `false` if the amount is chosen from */
+        is_custom?: boolean;
+        /** `true` if clients may buy the gift card online, `false` if only staff members sell it. */
+        is_online_sell?: boolean;
+        /** The key of the business of the gift card. */
+        k_business: string;
         /** The gift card key. */
         k_coupon: string;
+        /** The price of the gift card. */
+        m_price?: string;
+        /** The message to the recipient of the gift card. An empty string if it is not set. */
+        text_advertisement?: string;
+        /** The description of the gift card. An empty string if it is not set. */
+        text_description?: string;
         /** The title of the gift card. */
         text_title: string;
+    }>;
+    /** The gift card images of the business. They belong to the business, not to one gift card: they are... */
+    a_image: Array<{
+        /** The height of the original image, in pixels. */
+        i_height: number;
+        /** The width of the original image, in pixels. */
+        i_width: number;
+        /** The URL of the original image. */
+        url_view: string;
     }>;
 }
 export interface WlPromotionIndexPromotionIndexParams {
@@ -22851,6 +23005,8 @@ export interface WlAppointmentInfoInfoResponse {
     a_uid_staff_list: Array<string>;
     /** Date/time of appointment in location timezone. */
     dt_date_local: string;
+    /** The date and time when the appointment was cancelled, in UTC in MySQL format, for example `2026-0... */
+    dtu_cancel: string;
     /** Background color of the appointment on the schedule (RGB). */
     i_color_background: number;
     /** Border color of the appointment on the schedule (RGB). */
@@ -24595,6 +24751,8 @@ export interface WlUserInfoUserInfoResponse {
         id_language: CoreLocaleLanguageLocaleLanguageSid;
         /** This will be `true` if the user has never made purchases or reservations in this business. */
         is_customer_new: boolean;
+        /** This will be `true` if the user takes part in the rewards program (earns points and appears on the */
+        is_reward: boolean;
         /** This will be `true` if the user is a traveler. A traveler is someone whose home location isn't th... */
         is_traveller: boolean;
         /** The key of the business. */
@@ -24638,6 +24796,8 @@ export interface WlUserInfoUserInfoResponse {
     is_calendar_microsoft: boolean;
     /** This will be `true` if the user has never made purchases or reservations in this business. */
     is_customer_new: boolean;
+    /** This will be `true` if the user takes part in the rewards program (earns points and appears on th... */
+    is_reward: boolean;
     /** This will be `true` if the user is a traveler. A traveler is someone whose home location isn't th... */
     is_traveller: boolean;
     /** City key. */
@@ -40571,7 +40731,7 @@ export declare class WlProfileActivityNamespace {
     constructor(_client: WlClient);
     /** Retrieves information about activity item. */
     element(params?: WlProfileActivityElementParams): Promise<WlProfileActivityElementResponse>;
-    /** Retrieves a list of activity items to show in user profile. */
+    /** Retrieves a list of activity items to show in user profile, optionally of one group of types and with details. */
     list(params?: WlProfileActivityListParams): Promise<WlProfileActivityListResponse>;
 }
 export declare class WlProfileTermNamespace {
