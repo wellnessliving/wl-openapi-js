@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261210070718
+ * Spec version: 1.1.20261210082341
  * Build date:   2026-12-10
  * Endpoints:    719
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261210070718';
+  WlClient.SPEC_VERSION = '1.1.20261210082341';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (719 total)
@@ -4519,12 +4519,18 @@
    * `rs.appointment.edit` and to active staff of the business.
    * The default number for a future booking is available to a user with the {@link WlClient.WlPrivilegePrivilegeSid}
    * privilege for the client. The number is returned in the international E.164 format.
+   * 
+   * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.
    * @param {string} params.k_visit Visit key.
    * @param {string} params.uid Key of the client of a future booking. Used only when `k_visit` is empty.
    * @returns {Promise<Object>} Response data.
+   *  `dl_forward_last` {string} The local date of the last visit that a change of the number for this and all...
+   *  `i_forward` {number} How many visits a change of the number for this and all following sessions wo...
+   *  `i_forward_different` {number} How many visits of `i_forward` have a number different from the number of the...
+   *  `is_forward_endless` {boolean} `true` if the visit is in a recurring series that has no end.
    *  `text_phone` {?string} The phone number.
    */
   WlClient.prototype.wlAppointmentPhonePhoneGet = function(params)
@@ -4547,6 +4553,8 @@
    * @param {string} params.k_business Business key.
    * @param {string} params.k_visit Visit key.
    * @returns {Promise<Object>} Response data.
+   *  `a_visit_change` {number[]} Keys of the visits whose number the change covered, in the order of their dat...
+   *  `i_visit_change` {number} How many visits the change of the number covered, the visit itself included.
    *  `text_phone` {?string} The phone number.
    */
   WlClient.prototype.wlAppointmentPhonePhonePut = function(params)
@@ -6720,8 +6728,8 @@
    * Retrieves information about 1 purchase item.
    *
    * Loads the full details of a single purchase item for display on the client profile, including
-   *  pricing, discounts, taxes, refunds, and current status. The item can be identified by
-   *  purchase item key, redemption code, or login promotion key.
+   * pricing, discounts, taxes, refunds, and current status. The item can be identified by
+   * purchase item key, redemption code, or login promotion key.
    *
    * @param {Object} [params] Request parameters.
    * @param {number} params.i_image_height Image Height in pixels. Please specify this value if you need purchase image to be returned in sp...
@@ -10847,7 +10855,7 @@
    *  both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-   *  own confirmed bookings of the same service are excluded.
+   * own confirmed bookings of the same service are excluded.
    * @deprecated Use {@link \Wl\Appointment\Book\Schedule\DayTime73Api}
    *
    * @param {Object} [params] Request parameters.
@@ -10893,7 +10901,7 @@
    *  and staff availability for the selected date range.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-   *  own confirmed bookings of the same service are excluded.
+   * own confirmed bookings of the same service are excluded.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
@@ -10944,7 +10952,7 @@
    *  both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-   *  own confirmed bookings of the same service are excluded.
+   * own confirmed bookings of the same service are excluded.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
@@ -11008,7 +11016,7 @@
    *  and staff availability for the selected date range.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-   *  own confirmed bookings of the same service are excluded.
+   * own confirmed bookings of the same service are excluded.
    * @deprecated Use {@link \Wl\Appointment\Book\Schedule\Calendar73Api}
    *
    * @param {Object} [params] Request parameters.
@@ -11105,7 +11113,7 @@
    *  and staff availability for the selected date range.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-   *  own confirmed bookings of the same service are excluded.
+   * own confirmed bookings of the same service are excluded.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
@@ -11157,7 +11165,7 @@
    *  both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-   *  own confirmed bookings of the same service are excluded.
+   * own confirmed bookings of the same service are excluded.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
@@ -19943,6 +19951,18 @@
   });
 
   /**
+   * Different types of range to apply rescheduling. Important for recurring appointments that
+   *
+   * @enum {number}
+   */
+  WlClient.WlAppointmentEditEditRangeSid = Object.freeze({
+    /** Change all appointment from current one until the end of the recurring appointments */
+    FORWARD: 2,
+    /** Change only one appointment */
+    ONCE: 1,
+  });
+
+  /**
    * Results of a scan at the staff check-in kiosk.
    *
    * @enum {number}
@@ -22482,20 +22502,6 @@
     IGNORE: 1,
     /** Do not create conflicted event */
     SKIP: 2,
-  });
-
-  /**
-   * Different types of range to apply rescheduling. Important for recurring appointments that
-   *
-   * @enum {number}
-   */
-  WlClient.WlAppointmentEditEditRangeSid = Object.freeze({
-    /** Change all appointment from current one until the end of the recurring appointments */
-    FORWARD: 2,
-    /** Change only one appointment */
-    ONCE: 1,
-    /** Change all appointments withing the given date range */
-    RANGE: 3,
   });
 
   /**

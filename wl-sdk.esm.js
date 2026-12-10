@@ -1,6 +1,6 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — stable channel
-// OpenAPI spec version: 1.1.20261210070718
+// OpenAPI spec version: 1.1.20261210082341
 // Build date: 2026-12-10
 // Endpoints: 719
 // Enums: 231
@@ -3786,6 +3786,14 @@ export var WlVisitNoteSidNoteSid;
     /** Accompanying medical note for the customer visit */
     WlVisitNoteSidNoteSid[WlVisitNoteSidNoteSid["SOAP"] = 1] = "SOAP";
 })(WlVisitNoteSidNoteSid || (WlVisitNoteSidNoteSid = {}));
+/** Different types of range to apply rescheduling. Important for recurring appointments that */
+export var WlAppointmentEditEditRangeSid;
+(function (WlAppointmentEditEditRangeSid) {
+    /** Change all appointment from current one until the end of the recurring appointments */
+    WlAppointmentEditEditRangeSid[WlAppointmentEditEditRangeSid["FORWARD"] = 2] = "FORWARD";
+    /** Change only one appointment */
+    WlAppointmentEditEditRangeSid[WlAppointmentEditEditRangeSid["ONCE"] = 1] = "ONCE";
+})(WlAppointmentEditEditRangeSid || (WlAppointmentEditEditRangeSid = {}));
 /** Results of a scan at the staff check-in kiosk. */
 export var WlVisitKioskScanResultSid;
 (function (WlVisitKioskScanResultSid) {
@@ -5932,16 +5940,6 @@ export var RsAppointmentEditConflictSid;
     /** Do not create conflicted event */
     RsAppointmentEditConflictSid[RsAppointmentEditConflictSid["SKIP"] = 2] = "SKIP";
 })(RsAppointmentEditConflictSid || (RsAppointmentEditConflictSid = {}));
-/** Different types of range to apply rescheduling. Important for recurring appointments that */
-export var WlAppointmentEditEditRangeSid;
-(function (WlAppointmentEditEditRangeSid) {
-    /** Change all appointment from current one until the end of the recurring appointments */
-    WlAppointmentEditEditRangeSid[WlAppointmentEditEditRangeSid["FORWARD"] = 2] = "FORWARD";
-    /** Change only one appointment */
-    WlAppointmentEditEditRangeSid[WlAppointmentEditEditRangeSid["ONCE"] = 1] = "ONCE";
-    /** Change all appointments withing the given date range */
-    WlAppointmentEditEditRangeSid[WlAppointmentEditEditRangeSid["RANGE"] = 3] = "RANGE";
-})(WlAppointmentEditEditRangeSid || (WlAppointmentEditEditRangeSid = {}));
 /** A list of service price types. */
 export var RsServicePriceSid;
 (function (RsServicePriceSid) {
