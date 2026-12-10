@@ -15859,6 +15859,8 @@ export interface WlProfilePurchaseListPurchaseListElementResponse {
     dt_purchase: string;
     /** The date in MySQL format when gift card was redeemed. Only available if the item is a gift card. */
     dt_redeem: string;
+    /** The date and time of the last edit of the edited copy of the purchase option, in UTC in MySQL for... */
+    dtu_edit: string | null;
     /** The percentage value of the discount for the client type. This will be empty if a discount wasn't... */
     f_discount_login_type_percent: number;
     /** The description of the purchased item. */
@@ -15915,6 +15917,8 @@ export interface WlProfilePurchaseListPurchaseListElementResponse {
     is_component: boolean;
     /** If `true`, then this promotion will be converted to a different promotion after it expires. If `f... */
     is_convert: boolean;
+    /** `true` if the purchase option of the client is an edited copy: its settings were changed for this... */
+    is_edited: boolean | null;
     /** `true` if the purchase item is an event; `false` otherwise. */
     is_event: boolean;
     /** This is `true` only if the purchased item is a promotion that has expired. Otherwise, this will b... */
@@ -15943,6 +15947,10 @@ export interface WlProfilePurchaseListPurchaseListElementResponse {
     k_id: string;
     /** The key of the purchased promotion. This won't be `0` only for promotions. */
     k_login_promotion_result: string;
+    /** The key of the purchase option that the client holds in this purchase. If the purchase option was... */
+    k_promotion: string | null;
+    /** The key of the purchase option of the business that the edited copy */
+    k_promotion_base: string | null;
     /** The key of the whole purchase, including the given purchased item. */
     k_purchase_result: string;
     /** The cost of the purchased item. */
@@ -15995,6 +16003,8 @@ export interface WlProfilePurchaseListPurchaseListElementResponse {
     text_guest_pass: string;
     /** The full name of the user who pays for this purchase option instead of the default payer of its h... */
     text_promotion_payer: string | null;
+    /** The key of the user who made the last edit of the edited copy of the purchase option. */
+    uid_edit: string | null;
     /** The key of the user who paid for this purchase. */
     uid_payer: string | null;
     /** The key of the user who pays for this purchase option instead of the default payer of its holder. */
@@ -27070,6 +27080,8 @@ export interface WlSkinWidgetSkinWidgetListResponse {
     a_widget_skin: Array<{
         /** Skin key. */
         k_skin: string;
+        /** ID of the widget in the widget service: the `k_schema` of its shareable link. */
+        s_foreign_id: string;
         /** Widget name. */
         text_widget_name: string;
     }>;
@@ -29094,6 +29106,8 @@ export interface WlBusinessAccountSubscriptionSubscriptionInfoParams {
     k_business: string;
 }
 export interface WlBusinessAccountSubscriptionSubscriptionInfoResponse {
+    /** Date since which the currently active plan of the subscription is active. */
+    dl_activate: string | null;
     /** A list of locales. @see CoreLocaleLocaleSid */
     id_locale: CoreLocaleLocaleSid;
     /** Currently active plan ID for requested subscription. */
@@ -32362,6 +32376,31 @@ export interface WlScheduleScheduleListStaffAppScheduleListResponse {
         k_location: string;
         /** This is the key of the appointment type, while `k_appointment` is the specific instance. */
         k_service: string;
+        /** The series of a recurring appointment. Present only when `is_repeat` is `true`: */
+        o_series?: {
+            /** The days of the week, sorted, one of {@link ADateWeekSid} each. */
+            a_week: Array<number>;
+            /** The local date of the last session of the series that is booked and not cancelled. */
+            dl_booked_end: string;
+            /** The local date when the series ends. */
+            dl_end: string;
+            /** The day of the month of a monthly series by the date. `0` for the others. */
+            i_day_month: number;
+            /** How many `id_period` units are between two repeats. */
+            i_period: number;
+            /** The number of the week in the month of a monthly series by the day of the week: */
+            i_week_month: number;
+            /** Possible ways to stop repeatable events. @see RsRepeatEndSid */
+            id_end: RsRepeatEndSid;
+            /** A class for managing time intervals. @see ADurationSid */
+            id_period: ADurationSid;
+            /** `true` for a monthly series by the date, `false` otherwise. */
+            is_month: boolean;
+            /** `true` if the series is not booked to its end: it is stopped, nothing is booked, */
+            is_partial: boolean;
+            /** `true` if an ongoing series that is not cancelled can not be continued: its appointment type is */
+            is_stopped: boolean;
+        };
         /** The name of the session. */
         s_title: string;
         /** `true` when need show quiz icon, `false` otherwise. */
@@ -32492,6 +32531,31 @@ export interface WlScheduleScheduleListStaffAppScheduleListByTokenResponse {
         k_location: string;
         /** This is the key of the appointment type, while `k_appointment` is the specific instance. */
         k_service: string;
+        /** The series of a recurring appointment. Present only when `is_repeat` is `true`: */
+        o_series?: {
+            /** The days of the week, sorted, one of {@link ADateWeekSid} each. */
+            a_week: Array<number>;
+            /** The local date of the last session of the series that is booked and not cancelled. */
+            dl_booked_end: string;
+            /** The local date when the series ends. */
+            dl_end: string;
+            /** The day of the month of a monthly series by the date. `0` for the others. */
+            i_day_month: number;
+            /** How many `id_period` units are between two repeats. */
+            i_period: number;
+            /** The number of the week in the month of a monthly series by the day of the week: */
+            i_week_month: number;
+            /** Possible ways to stop repeatable events. @see RsRepeatEndSid */
+            id_end: RsRepeatEndSid;
+            /** A class for managing time intervals. @see ADurationSid */
+            id_period: ADurationSid;
+            /** `true` for a monthly series by the date, `false` otherwise. */
+            is_month: boolean;
+            /** `true` if the series is not booked to its end: it is stopped, nothing is booked, */
+            is_partial: boolean;
+            /** `true` if an ongoing series that is not cancelled can not be continued: its appointment type is */
+            is_stopped: boolean;
+        };
         /** The name of the session. */
         s_title: string;
         /** Alert message. */
@@ -39078,8 +39142,17 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
         /** The name of the tax. */
         text_title: string;
     }> | null;
+    /** The time zones that the batch report may be set to: the zones of the locale of the business, with... */
+    a_timezone: Array<{
+        /** Key of the time zone, the value of {@link WlBusinessConfigEditStoreSettingStoreSettingGetResponse... */
+        k_timezone: string;
+        /** The name of the time zone, for example `(GMT-05:00) Eastern Time - Toronto`. */
+        text_title: string;
+    }>;
     /** The preset tip percentages that are offered at checkout, for example `15.00`. */
     a_tip_percent: Array<string> | null;
+    /** The cut-off time of the batch report: the time of the day, in seconds from midnight, after which ... */
+    i_time_batch_report: number | null;
     /** String identifiers for tax type. @see RsCommissionTypeSid */
     id_commission_type: RsCommissionTypeSid;
     /** String identifiers for tax type. @see RsCommissionTypeSid */
@@ -39092,12 +39165,16 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
     is_apply_surcharge_ach: boolean | null;
     /** Whether the commissions of the staff members chosen in the settings of a product or a purchase op... */
     is_auto_product_commission: boolean | null;
+    /** Whether the batch report can be set for the business: `false` if the payment processor of any mer... */
+    is_batch_available: boolean;
     /** Whether clients must add a credit card to their profile to book services online. */
     is_booking_require_card: boolean | null;
     /** Whether clients may remove their saved payment methods from their profile. */
     is_client_remove_method: boolean | null;
     /** Whether staff members may apply commissions manually at checkout. */
     is_commission: boolean | null;
+    /** Whether staff members may add a custom note to the receipt of a client at checkout. */
+    is_custom_receipt_note: boolean | null;
     /** Whether staff members choose a discount code from a list of the discount codes of the business at... */
     is_discount_code_mode_select: boolean | null;
     /** Whether clients may buy in the online store as a guest, without signing in or creating an account. */
@@ -39116,6 +39193,8 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
     is_save: boolean | null;
     /** Whether clients choose whether their credit card or bank account is saved when they pay online. W... */
     is_save_optional: boolean | null;
+    /** Whether the batch numbers of the payment processor are used in the All Sales Report and the Batch... */
+    is_sync_batch_number: boolean | null;
     /** Whether the sales taxes apply to products by default. */
     is_tax_product: boolean | null;
     /** Whether the sales taxes apply to purchase options by default. */
@@ -39130,14 +39209,20 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
     is_tip_predefine: boolean | null;
     /** Whether the client must sign after selecting a tip. */
     is_tip_sign: boolean | null;
+    /** The key of the timezone in which the cut-off time of the batch report is counted. */
+    k_timezone_batch_report: string | null;
     /** The surcharge of credit card payments: the amount for the type {@link RsCommissionTypeSid}, or the */
     m_surcharge: string | null;
     /** The surcharge of ACH payments: the amount for the type {@link RsCommissionTypeSid}, or the percen... */
     m_surcharge_ach: string | null;
+    /** The text that is shown at the bottom of every receipt of a client, in the current language. */
+    s_receipt: string | null;
     /** The name of the currency of the business, for example `Canadian dollars`. */
     text_currency: string;
     /** The sign of the currency of the business, for example `$`: the sign of a fixed surcharge. */
     text_currency_sign: string;
+    /** The current date and time in the timezone of the batch report, in the format of the locale of the... */
+    text_date_current: string;
     /** The URL of the page of the discount codes of the business, where the codes listed at staff checko... */
     url_discount_code: string;
     /** The URL of the page of the fields of the client profile, where the fields that a guest fills in a... */
@@ -39194,8 +39279,17 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
         /** The name of the tax. */
         text_title: string;
     }> | null;
+    /** The time zones that the batch report may be set to: the zones of the locale of the business, with... */
+    a_timezone: Array<{
+        /** Key of the time zone, the value of {@link WlBusinessConfigEditStoreSettingStoreSettingGetResponse... */
+        k_timezone: string;
+        /** The name of the time zone, for example `(GMT-05:00) Eastern Time - Toronto`. */
+        text_title: string;
+    }>;
     /** The preset tip percentages that are offered at checkout, for example `15.00`. */
     a_tip_percent: Array<string> | null;
+    /** The cut-off time of the batch report: the time of the day, in seconds from midnight, after which ... */
+    i_time_batch_report: number | null;
     /** String identifiers for tax type. @see RsCommissionTypeSid */
     id_commission_type: RsCommissionTypeSid;
     /** String identifiers for tax type. @see RsCommissionTypeSid */
@@ -39208,12 +39302,16 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
     is_apply_surcharge_ach: boolean | null;
     /** Whether the commissions of the staff members chosen in the settings of a product or a purchase op... */
     is_auto_product_commission: boolean | null;
+    /** Whether the batch report can be set for the business: `false` if the payment processor of any mer... */
+    is_batch_available: boolean;
     /** Whether clients must add a credit card to their profile to book services online. */
     is_booking_require_card: boolean | null;
     /** Whether clients may remove their saved payment methods from their profile. */
     is_client_remove_method: boolean | null;
     /** Whether staff members may apply commissions manually at checkout. */
     is_commission: boolean | null;
+    /** Whether staff members may add a custom note to the receipt of a client at checkout. */
+    is_custom_receipt_note: boolean | null;
     /** Whether staff members choose a discount code from a list of the discount codes of the business at... */
     is_discount_code_mode_select: boolean | null;
     /** Whether clients may buy in the online store as a guest, without signing in or creating an account. */
@@ -39232,6 +39330,8 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
     is_save: boolean | null;
     /** Whether clients choose whether their credit card or bank account is saved when they pay online. W... */
     is_save_optional: boolean | null;
+    /** Whether the batch numbers of the payment processor are used in the All Sales Report and the Batch... */
+    is_sync_batch_number: boolean | null;
     /** Whether the sales taxes apply to products by default. */
     is_tax_product: boolean | null;
     /** Whether the sales taxes apply to purchase options by default. */
@@ -39246,14 +39346,20 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
     is_tip_predefine: boolean | null;
     /** Whether the client must sign after selecting a tip. */
     is_tip_sign: boolean | null;
+    /** The key of the timezone in which the cut-off time of the batch report is counted. */
+    k_timezone_batch_report: string | null;
     /** The surcharge of credit card payments: the amount for the type {@link RsCommissionTypeSid}, or the */
     m_surcharge: string | null;
     /** The surcharge of ACH payments: the amount for the type {@link RsCommissionTypeSid}, or the percen... */
     m_surcharge_ach: string | null;
+    /** The text that is shown at the bottom of every receipt of a client, in the current language. */
+    s_receipt: string | null;
     /** The name of the currency of the business, for example `Canadian dollars`. */
     text_currency: string;
     /** The sign of the currency of the business, for example `$`: the sign of a fixed surcharge. */
     text_currency_sign: string;
+    /** The current date and time in the timezone of the batch report, in the format of the locale of the... */
+    text_date_current: string;
     /** The URL of the page of the discount codes of the business, where the codes listed at staff checko... */
     url_discount_code: string;
     /** The URL of the page of the fields of the client profile, where the fields that a guest fills in a... */

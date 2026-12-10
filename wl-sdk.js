@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261210145916
+ * Spec version: 1.1.20261210182258
  * Build date:   2026-12-10
  * Endpoints:    837
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261210145916';
+  WlClient.SPEC_VERSION = '1.1.20261210182258';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (837 total)
@@ -1890,10 +1890,10 @@
    * Schedules or joins a virtual meeting for an appointment or a class session.
    *
    * Validates that the requested appointment or class period exists, has not already passed,
-   *  and that the current user is allowed to view or attend it. When the session start is
-   *  within the create-ahead window, creates the virtual meeting (or reuses one already created
-   *  by a concurrent request) and returns the redirect URL to join it. Otherwise returns the
-   *  number of seconds to wait before the meeting can be created.
+   * and that the current user is allowed to view or attend it. When the session start is
+   * within the create-ahead window, creates the virtual meeting (or reuses one already created
+   * by a concurrent request) and returns the redirect URL to join it. Otherwise returns the
+   * number of seconds to wait before the meeting can be created.
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
@@ -4939,9 +4939,9 @@
    *  `dt_hold_start` {string} The start date of the promotion hold. Only available if the item is a promoti...
    *  `dt_purchase` {string} The purchase date of the purchased item. This is given in UTC in MySQL format.
    *  `dt_redeem` {string} The date in MySQL format when gift card was redeemed. Only available if the i...
+   *  `dtu_edit` {?string} The date and time of the last edit of the edited copy of the purchase option,...
    *  `f_discount_login_type_percent` {number} The percentage value of the discount for the client type. This will be empty ...
    *  `html_description` {string} The description of the purchased item.
-   *  `i_book` {number} The number of sessions remaining for a promotion. This value is used only for...
    *  `...` {*}
    */
   WlClient.prototype.wlProfilePurchaseListPurchaseListElement = function(params)
@@ -11235,6 +11235,11 @@
    *
    * Returns all configured widget skins for the business, organized by widget type. Used to
    * populate the widget management list so administrators can select and edit existing skins.
+   * 
+   * The ID of a widget in the widget service, `s_foreign_id` of {@link WlClient#wlSkinWidgetSkinWidgetList}, is
+   * returned only to a `WellnessLiving` administrator and to a staff member of the business who may view or edit
+   * its widgets ({@link WlClient.WlPrivilegePrivilegeSid} or {@link WlClient.WlPrivilegePrivilegeSid}).
+   * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.
@@ -13009,13 +13014,14 @@
    * Gets information about subscription.
    *
    * Used in the backend settings UI to read the current state of a business subscription (e.g., Achieve or
-   * another product). Returns whether the subscription is active, the current plan tier, and the business
-   * locale. Requires backend access to the business.
+   * another product). Returns whether the subscription is active, the current plan tier, the date since which
+   * the current plan is active, and the business locale. Requires backend access to the business.
    *
    * @param {Object} [params] Request parameters.
    * @param {number} params.cid_subscription CID of the subscription information of which is requested.
    * @param {string} params.k_business Business key for which subscription information is requested.
    * @returns {Promise<Object>} Response data.
+   *  `dl_activate` {?string} Date since which the currently active plan of the subscription is active.
    *  `id_locale` {number} A list of locales. See {@link WlClient.CoreLocaleLocaleSid}.
    *  `id_plan` {number|number|number|number} Currently active plan ID for requested subscription.
    *  `is_active` {boolean} Whether subscription is active.
@@ -18162,20 +18168,20 @@
    *  `a_pay_method` {??number[]} The standard payment methods that the business accepts. Each is one of {@link...
    *  `a_pay_method_standard` {Object[]} The standard payment methods that the business may accept, in the order of th...
    *  `a_tax` {?Object[]} The sales taxes of the business, each with the locations where it applies.
+   *  `a_timezone` {Object[]} The time zones that the batch report may be set to: the zones of the locale o...
    *  `a_tip_percent` {?string[]} The preset tip percentages that are offered at checkout, for example `15.00`.
+   *  `i_time_batch_report` {?number} The cut-off time of the batch report: the time of the day, in seconds from mi...
    *  `id_commission_type` {number} String identifiers for tax type. See {@link WlClient.RsCommissionTypeSid}.
    *  `id_commission_type_ach` {number} String identifiers for tax type. See {@link WlClient.RsCommissionTypeSid}.
    *  `id_location_default` {?number} Actual only for staff's account view when staff members must select a locatio... See {@link WlClient.WlBusinessConfigLocationDefaultSid}.
    *  `is_apply_surcharge` {?boolean} Whether a surcharge is added to credit card payments.
    *  `is_apply_surcharge_ach` {?boolean} Whether a surcharge is added to ACH payments.
    *  `is_auto_product_commission` {?boolean} Whether the commissions of the staff members chosen in the settings of a prod...
+   *  `is_batch_available` {boolean} Whether the batch report can be set for the business: `false` if the payment ...
    *  `is_booking_require_card` {?boolean} Whether clients must add a credit card to their profile to book services online.
    *  `is_client_remove_method` {?boolean} Whether clients may remove their saved payment methods from their profile.
    *  `is_commission` {?boolean} Whether staff members may apply commissions manually at checkout.
-   *  `is_discount_code_mode_select` {?boolean} Whether staff members choose a discount code from a list of the discount code...
-   *  `is_guest_purchase` {?boolean} Whether clients may buy in the online store as a guest, without signing in or...
-   *  `is_location_client_select` {?boolean} Whether clients must select a location at checkout in the online store.
-   *  `is_location_regardless` {?boolean} Whether the online store shows the purchase options of all the locations, not...
+   *  `is_custom_receipt_note` {?boolean} Whether staff members may add a custom note to the receipt of a client at che...
    *  `...` {*}
    */
   WlClient.prototype.wlBusinessConfigEditStoreSettingStoreSettingGet = function(params)
@@ -18199,20 +18205,20 @@
    *  `a_pay_method` {??number[]} The standard payment methods that the business accepts. Each is one of {@link...
    *  `a_pay_method_standard` {Object[]} The standard payment methods that the business may accept, in the order of th...
    *  `a_tax` {?Object[]} The sales taxes of the business, each with the locations where it applies.
+   *  `a_timezone` {Object[]} The time zones that the batch report may be set to: the zones of the locale o...
    *  `a_tip_percent` {?string[]} The preset tip percentages that are offered at checkout, for example `15.00`.
+   *  `i_time_batch_report` {?number} The cut-off time of the batch report: the time of the day, in seconds from mi...
    *  `id_commission_type` {number} String identifiers for tax type. See {@link WlClient.RsCommissionTypeSid}.
    *  `id_commission_type_ach` {number} String identifiers for tax type. See {@link WlClient.RsCommissionTypeSid}.
    *  `id_location_default` {?number} Actual only for staff's account view when staff members must select a locatio... See {@link WlClient.WlBusinessConfigLocationDefaultSid}.
    *  `is_apply_surcharge` {?boolean} Whether a surcharge is added to credit card payments.
    *  `is_apply_surcharge_ach` {?boolean} Whether a surcharge is added to ACH payments.
    *  `is_auto_product_commission` {?boolean} Whether the commissions of the staff members chosen in the settings of a prod...
+   *  `is_batch_available` {boolean} Whether the batch report can be set for the business: `false` if the payment ...
    *  `is_booking_require_card` {?boolean} Whether clients must add a credit card to their profile to book services online.
    *  `is_client_remove_method` {?boolean} Whether clients may remove their saved payment methods from their profile.
    *  `is_commission` {?boolean} Whether staff members may apply commissions manually at checkout.
-   *  `is_discount_code_mode_select` {?boolean} Whether staff members choose a discount code from a list of the discount code...
-   *  `is_guest_purchase` {?boolean} Whether clients may buy in the online store as a guest, without signing in or...
-   *  `is_location_client_select` {?boolean} Whether clients must select a location at checkout in the online store.
-   *  `is_location_regardless` {?boolean} Whether the online store shows the purchase options of all the locations, not...
+   *  `is_custom_receipt_note` {?boolean} Whether staff members may add a custom note to the receipt of a client at che...
    *  `...` {*}
    */
   WlClient.prototype.wlBusinessConfigEditStoreSettingStoreSettingPost = function(params)
