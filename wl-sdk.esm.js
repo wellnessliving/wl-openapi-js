@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261210121729
+// OpenAPI spec version: 1.1.20261210145916
 // Build date: 2026-12-10
-// Endpoints: 836
-// Enums: 284
+// Endpoints: 837
+// Enums: 286
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (284 total) ---
+// --- Enum types (286 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -1541,7 +1541,7 @@ export var RsFieldGeneralSid;
     RsFieldGeneralSid[RsFieldGeneralSid["PHONE_WORK"] = 6] = "PHONE_WORK";
     /** Referred by */
     RsFieldGeneralSid[RsFieldGeneralSid["REFERRER"] = 12] = "REFERRER";
-    /** Client status (client/member types). System default client/member types see SystemSid */
+    /** Client status (client/member types). System default client/member types see {@link WlLoginTypeSystemSid} */
     RsFieldGeneralSid[RsFieldGeneralSid["STATUS"] = 14] = "STATUS";
     /** Timezone field */
     RsFieldGeneralSid[RsFieldGeneralSid["TIMEZONE"] = 15] = "TIMEZONE";
@@ -3813,11 +3813,21 @@ export var WlLoginTypeClientTypeSid;
 (function (WlLoginTypeClientTypeSid) {
     /** Record contains type of member */
     WlLoginTypeClientTypeSid[WlLoginTypeClientTypeSid["MEMBER"] = 3] = "MEMBER";
-    /** Record is SystemSid::PROSPECT */
+    /** Record is {@link WlLoginTypeSystemSid} */
     WlLoginTypeClientTypeSid[WlLoginTypeClientTypeSid["NOTHING"] = 1] = "NOTHING";
     /** Record contains type of client */
     WlLoginTypeClientTypeSid[WlLoginTypeClientTypeSid["PASSHOLDER"] = 2] = "PASSHOLDER";
 })(WlLoginTypeClientTypeSid || (WlLoginTypeClientTypeSid = {}));
+/** System default client/member types. */
+export var WlLoginTypeSystemSid;
+(function (WlLoginTypeSystemSid) {
+    /** Active client or member */
+    WlLoginTypeSystemSid[WlLoginTypeSystemSid["ACTIVE"] = 1] = "ACTIVE";
+    /** Inactive client or member */
+    WlLoginTypeSystemSid[WlLoginTypeSystemSid["INACTIVE"] = 2] = "INACTIVE";
+    /** Newcomer, who has not bought anything that can make him a regular client of the business */
+    WlLoginTypeSystemSid[WlLoginTypeSystemSid["PROSPECT"] = 3] = "PROSPECT";
+})(WlLoginTypeSystemSid || (WlLoginTypeSystemSid = {}));
 /** Level at which a client profile field is asked at a given collection entry point. */
 export var WlFieldFieldLevelEnum;
 (function (WlFieldFieldLevelEnum) {
@@ -4434,6 +4444,20 @@ export var WlPageBackendNavMenuThemeSid;
     /** Navigation menu in light style */
     WlPageBackendNavMenuThemeSid[WlPageBackendNavMenuThemeSid["LIGHT"] = 2] = "LIGHT";
 })(WlPageBackendNavMenuThemeSid || (WlPageBackendNavMenuThemeSid = {}));
+/** A business integration SID class. */
+export var WlBusinessIntegrationSid;
+(function (WlBusinessIntegrationSid) {
+    /** CENTRED integration */
+    WlBusinessIntegrationSid[WlBusinessIntegrationSid["CENTRED"] = 5] = "CENTRED";
+    /** Class pass integration */
+    WlBusinessIntegrationSid[WlBusinessIntegrationSid["CLASS_PASS"] = 1] = "CLASS_PASS";
+    /** Reserve with google */
+    WlBusinessIntegrationSid[WlBusinessIntegrationSid["GOOGLE_RESERVE"] = 3] = "GOOGLE_RESERVE";
+    /** Gym pass integration */
+    WlBusinessIntegrationSid[WlBusinessIntegrationSid["GYM_PASS"] = 4] = "GYM_PASS";
+    /** Mind Body, YFPassport and Fight2Fitness integration */
+    WlBusinessIntegrationSid[WlBusinessIntegrationSid["WELLNESSLIVING"] = 2] = "WELLNESSLIVING";
+})(WlBusinessIntegrationSid || (WlBusinessIntegrationSid = {}));
 /** Possible ways to stop repeatable events. */
 export var RsRepeatEndSid;
 (function (RsRepeatEndSid) {
@@ -9083,6 +9107,15 @@ export class WlBusinessSkinNamespace {
         return this._client._request('/Wl/Business/Skin/BusinessSkinEdit.json', params, 'POST');
     }
 }
+export class WlBusinessIntegrationNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Returns the state of the `ClassPass` and Wellhub integrations of a business and of each of its locations. */
+    integration(params) {
+        return this._client._request('/Wl/Business/Integration/Integration.json', params, 'GET');
+    }
+}
 export class WlBusinessCustomTermsNamespace {
     constructor(_client) {
         this._client = _client;
@@ -9222,6 +9255,7 @@ export class WlBusinessNamespace {
         this.phone = new WlBusinessPhoneNamespace(this._client);
         this.select = new WlBusinessSelectNamespace(this._client);
         this.skin = new WlBusinessSkinNamespace(this._client);
+        this.integration = new WlBusinessIntegrationNamespace(this._client);
         this.custom = new WlBusinessCustomNamespace(this._client);
         this.franchise = new WlBusinessFranchiseNamespace(this._client);
         this.edit = new WlBusinessEditNamespace(this._client);

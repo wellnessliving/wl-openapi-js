@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261210121729
+ * Spec version: 1.1.20261210145916
  * Build date:   2026-12-10
- * Endpoints:    836
+ * Endpoints:    837
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261210121729';
+  WlClient.SPEC_VERSION = '1.1.20261210145916';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (836 total)
+  // Generated API methods (837 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -4375,9 +4375,9 @@
   /**
    * Gets a login types list of a business.
    *
-   * Returns all client types configured for the specified business, each with its key, title, client type ID, and
-   * a deprecated membership flag. If `is_franchisor` is `true`, returns the combined login types of all franchisees
-   * under the franchisor business.
+   * Returns all client types configured for the specified business, each with its key, title, client type ID,
+   * priority, predefined kind, and a deprecated membership flag. If `is_franchisor` is `true`, returns the combined
+   * login types of all franchisees under the franchisor business.
    *
    * @param {Object} [params] Request parameters.
    * @param {boolean} params.is_franchisor If `true`, this `k_business` is a franchisor, and login types of all franchisees should be returned.
@@ -6230,6 +6230,26 @@
   WlClient.prototype.wlBusinessSkinBusinessSkinEditPost = function(params)
   {
     return this.request('/Wl/Business/Skin/BusinessSkinEdit.json', params || {}, 'POST');
+  };
+
+  /**
+   * Returns the state of the `ClassPass` and Wellhub integrations of a business and of each of its locations.
+   *
+   * The current user must be a staff member of the business with the privilege to edit the business. Returns
+   * whether the business turned each integration on, the state of both integrations in every location of the
+   * business, removed locations included, and the classes of the business that are connected to Wellhub.
+   * Changes nothing.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Business key.
+   * @returns {Promise<Object>} Response data.
+   *  `a_class_gym_pass` {string[]} Keys of the classes of the business that are connected to Wellhub.
+   *  `a_location` {Object[]} The state of the `ClassPass` and Wellhub integrations of every location of th...
+   *  `a_partner` {Object[]} The state of the `ClassPass` and Wellhub integrations of the business, as the...
+   */
+  WlClient.prototype.wlBusinessIntegrationIntegration = function(params)
+  {
+    return this.request('/Wl/Business/Integration/Integration.json', params || {}, 'GET');
   };
 
   /**
@@ -18612,7 +18632,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (308 total)
+  // Enum constants (312 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -20225,7 +20245,7 @@
     PHONE_WORK: 6,
     /** Referred by */
     REFERRER: 12,
-    /** Client status (client/member types). System default client/member types see SystemSid */
+    /** Client status (client/member types). System default client/member types see {@link WlClient.WlLoginTypeSystemSid} */
     STATUS: 14,
     /** Timezone field */
     TIMEZONE: 15,
@@ -22813,10 +22833,24 @@
   WlClient.WlLoginTypeClientTypeSid = Object.freeze({
     /** Record contains type of member */
     MEMBER: 3,
-    /** Record is SystemSid::PROSPECT */
+    /** Record is {@link WlClient.WlLoginTypeSystemSid} */
     NOTHING: 1,
     /** Record contains type of client */
     PASSHOLDER: 2,
+  });
+
+  /**
+   * System default client/member types.
+   *
+   * @enum {number}
+   */
+  WlClient.WlLoginTypeSystemSid = Object.freeze({
+    /** Active client or member */
+    ACTIVE: 1,
+    /** Inactive client or member */
+    INACTIVE: 2,
+    /** Newcomer, who has not bought anything that can make him a regular client of the business */
+    PROSPECT: 3,
   });
 
   /**
@@ -23577,6 +23611,24 @@
     DARK: 1,
     /** Navigation menu in light style */
     LIGHT: 2,
+  });
+
+  /**
+   * A business integration SID class.
+   *
+   * @enum {number}
+   */
+  WlClient.WlBusinessIntegrationSid = Object.freeze({
+    /** CENTRED integration */
+    CENTRED: 5,
+    /** Class pass integration */
+    CLASS_PASS: 1,
+    /** Reserve with google */
+    GOOGLE_RESERVE: 3,
+    /** Gym pass integration */
+    GYM_PASS: 4,
+    /** Mind Body, YFPassport and Fight2Fitness integration */
+    WELLNESSLIVING: 2,
   });
 
   /**

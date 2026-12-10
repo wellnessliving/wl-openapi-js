@@ -1525,7 +1525,7 @@ export declare enum RsFieldGeneralSid {
     PHONE_WORK = 6,
     /** Referred by */
     REFERRER = 12,
-    /** Client status (client/member types). System default client/member types see SystemSid */
+    /** Client status (client/member types). System default client/member types see {@link WlLoginTypeSystemSid} */
     STATUS = 14,
     /** Timezone field */
     TIMEZONE = 15,
@@ -3718,10 +3718,19 @@ export declare enum WlVisitPassProspectSid {
 export declare enum WlLoginTypeClientTypeSid {
     /** Record contains type of member */
     MEMBER = 3,
-    /** Record is SystemSid::PROSPECT */
+    /** Record is {@link WlLoginTypeSystemSid} */
     NOTHING = 1,
     /** Record contains type of client */
     PASSHOLDER = 2
+}
+/** System default client/member types. */
+export declare enum WlLoginTypeSystemSid {
+    /** Active client or member */
+    ACTIVE = 1,
+    /** Inactive client or member */
+    INACTIVE = 2,
+    /** Newcomer, who has not bought anything that can make him a regular client of the business */
+    PROSPECT = 3
 }
 /** Level at which a client profile field is asked at a given collection entry point. */
 export declare enum WlFieldFieldLevelEnum {
@@ -4302,6 +4311,19 @@ export declare enum WlPageBackendNavMenuThemeSid {
     DARK = 1,
     /** Navigation menu in light style */
     LIGHT = 2
+}
+/** A business integration SID class. */
+export declare enum WlBusinessIntegrationSid {
+    /** CENTRED integration */
+    CENTRED = 5,
+    /** Class pass integration */
+    CLASS_PASS = 1,
+    /** Reserve with google */
+    GOOGLE_RESERVE = 3,
+    /** Gym pass integration */
+    GYM_PASS = 4,
+    /** Mind Body, YFPassport and Fight2Fitness integration */
+    WELLNESSLIVING = 2
 }
 /** Possible ways to stop repeatable events. */
 export declare enum RsRepeatEndSid {
@@ -14881,8 +14903,12 @@ export interface WlLoginTypeLoginTypeParams {
 export interface WlLoginTypeLoginTypeResponse {
     /** A list of login types, keys, and information. Each element is an array with the following informa... */
     a_login_type_list: Array<{
+        /** The rank of the login type among the login types with the same `id_client_type`. A higher value r... */
+        i_priority: number | null;
         /** A list of client type IDs. @see WlLoginTypeClientTypeSid */
         id_client_type: WlLoginTypeClientTypeSid;
+        /** System default client/member types. @see WlLoginTypeSystemSid */
+        id_login_type_system: WlLoginTypeSystemSid | null;
         /** Deprecated Use `id_client_type` instead. */
         is_member: boolean;
         /** The login type key. */
@@ -17515,6 +17541,36 @@ export interface WlBusinessSkinBusinessSkinEditPostResponse {
     s_page_map_hover: string | null;
     /** Name of the business shown in the header of the staff back office, 256 characters at most. An emp... */
     text_business_name: string | null;
+}
+export interface WlBusinessIntegrationIntegrationParams {
+    /** Business key. */
+    k_business: string;
+}
+export interface WlBusinessIntegrationIntegrationResponse {
+    /** Keys of the classes of the business that are connected to Wellhub. */
+    a_class_gym_pass: Array<string>;
+    /** The state of the `ClassPass` and Wellhub integrations of every location of the business, removed ... */
+    a_location: Array<{
+        /** `true` if the location is connected to `ClassPass`, `false` otherwise. */
+        is_class_pass: boolean;
+        /** `true` if the location is integrated with Wellhub: its Wellhub connection is active and has a gym... */
+        is_gym_pass: boolean;
+        /** Location key. */
+        k_location: string;
+        /** ID of the gym of the location in Wellhub, also when its Wellhub connection is not active. */
+        s_gym_id: string;
+        /** Location title. */
+        text_title: string;
+    }>;
+    /** The state of the `ClassPass` and Wellhub integrations of the business, as the business turned the... */
+    a_partner: Array<{
+        /** Date and time in UTC when the integration was last turned on or off, in the MySQL format: */
+        dtu_change: string | null;
+        /** A business integration SID class. @see WlBusinessIntegrationSid */
+        id_business_integration: WlBusinessIntegrationSid;
+        /** `true` if the integration is turned on in the business, */
+        is_active: boolean;
+    }>;
 }
 export interface WlBookProcessProcessGroupParams {
     /** Date/time to which session is booked. */
@@ -39052,6 +39108,8 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
     is_location_regardless: boolean | null;
     /** Whether staff members must select a location at checkout. */
     is_location_select: boolean | null;
+    /** Whether the products of the business can be set to track their usage: the products that clients b... */
+    is_product_track: boolean | null;
     /** Whether clients must add a credit card to their profile to register. */
     is_register_require_card: boolean | null;
     /** Whether a new credit card or bank account of a client is saved to the profile of the client by de... */
@@ -39084,6 +39142,8 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
     url_discount_code: string;
     /** The URL of the page of the fields of the client profile, where the fields that a guest fills in a... */
     url_field: string;
+    /** The URL of the list of the products of the business, where the tracking of the usage of a product... */
+    url_product: string;
     /** The URL of the list of the staff members of the business, where the commission rates of a staff m... */
     url_staff: string;
 }
@@ -39164,6 +39224,8 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
     is_location_regardless: boolean | null;
     /** Whether staff members must select a location at checkout. */
     is_location_select: boolean | null;
+    /** Whether the products of the business can be set to track their usage: the products that clients b... */
+    is_product_track: boolean | null;
     /** Whether clients must add a credit card to their profile to register. */
     is_register_require_card: boolean | null;
     /** Whether a new credit card or bank account of a client is saved to the profile of the client by de... */
@@ -39196,6 +39258,8 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
     url_discount_code: string;
     /** The URL of the page of the fields of the client profile, where the fields that a guest fills in a... */
     url_field: string;
+    /** The URL of the list of the products of the business, where the tracking of the usage of a product... */
+    url_product: string;
     /** The URL of the list of the staff members of the business, where the commission rates of a staff m... */
     url_staff: string;
 }
@@ -40840,6 +40904,12 @@ export declare class WlBusinessSkinNamespace {
     /** Saves the look of the staff back office of the business. */
     businessSkinEditPost(params?: WlBusinessSkinBusinessSkinEditPostParams): Promise<WlBusinessSkinBusinessSkinEditPostResponse>;
 }
+export declare class WlBusinessIntegrationNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Returns the state of the `ClassPass` and Wellhub integrations of a business and of each of its locations. */
+    integration(params?: WlBusinessIntegrationIntegrationParams): Promise<WlBusinessIntegrationIntegrationResponse>;
+}
 export declare class WlBusinessCustomTermsNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -40940,6 +41010,7 @@ export declare class WlBusinessNamespace {
     readonly phone: WlBusinessPhoneNamespace;
     readonly select: WlBusinessSelectNamespace;
     readonly skin: WlBusinessSkinNamespace;
+    readonly integration: WlBusinessIntegrationNamespace;
     readonly custom: WlBusinessCustomNamespace;
     readonly franchise: WlBusinessFranchiseNamespace;
     readonly edit: WlBusinessEditNamespace;
