@@ -6949,6 +6949,8 @@ export interface WlVisitVisitStatusGetResponse {
     text_abbr_timezone: string;
     /** The full address of the location for the visit (not the name of the location). */
     text_location: string;
+    /** The main phone number of a Phone Call appointment, in the international E.164 format. It is the s... */
+    text_phone: string | null;
     /** The full name of the staff member who conducts this visit. */
     text_staff: string;
     /** The service title. */
@@ -25742,6 +25744,8 @@ export interface WlAppointmentBookScheduleCalendar78Params {
     is_back_to_back: boolean;
     /** If calendar should be displayed in month view mode. */
     is_month_view: boolean;
+    /** `true` to mark a day as available when at least one asset of the location that clients can book i... */
+    is_resource_any: boolean;
     /** `true` if the request is made by staff member; in this case booking policy restrictions are ignored. */
     is_staff: boolean;
     /** `true` - search in all tabs. */
@@ -25756,6 +25760,8 @@ export interface WlAppointmentBookScheduleCalendar78Params {
     k_location: string;
     /** The resource key to show which days are available for booking. */
     k_resource: string;
+    /** Key of the asset category that limits {@link WlAppointmentBookScheduleNamespace#calendar78} to th... */
+    k_resource_category: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
     /** The staff key to show what days are available for booking. */
@@ -25877,6 +25883,8 @@ export interface WlAppointmentBookScheduleDayTime78Params {
     id_gender_staff: AGenderSid;
     /** Determines whether multiple appointments are booked in back-to-back mode. */
     is_back_to_back: boolean;
+    /** `true` to return the times when at least one asset of the location that clients can book is free,... */
+    is_resource_any: boolean;
     /** `true` if the request is made by staff member; in this case booking policy restrictions are ignored. */
     is_staff: boolean;
     /** `true` - search in all tabs. */
@@ -25891,6 +25899,8 @@ export interface WlAppointmentBookScheduleDayTime78Params {
     k_location: string;
     /** The resource key to show which days are available for booking. */
     k_resource: string;
+    /** Key of the asset category that limits {@link WlAppointmentBookScheduleNamespace#dayTime78} to the... */
+    k_resource_category: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
     /** The staff key to show what days are available for booking. */
