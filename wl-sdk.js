@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261210081103
+ * Spec version: 1.1.20261210121729
  * Build date:   2026-12-10
- * Endpoints:    837
+ * Endpoints:    836
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261210081103';
+  WlClient.SPEC_VERSION = '1.1.20261210121729';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (837 total)
+  // Generated API methods (836 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -468,8 +468,8 @@
    * Creates a new client profile with the provided personal details in the specified business.
    *
    * Creates or retrieves a user account by email or phone, saves personal details such as name,
-   *  address, phones, birthday, gender, and vaccination status, registers the user in the
-   *  business, and optionally adds them to the lead report and sets intents.
+   * address, phones, birthday, gender, and vaccination status, registers the user in the
+   * business, and optionally adds them to the lead report and sets intents.
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
@@ -2867,7 +2867,7 @@
    * Initializes a `Stripe` payment.
    *
    * Starts a payment transaction and creates a not-captured Payment Intent at `stripe.com`, returning
-   *  its status and client secret to continue the payment flow on the frontend.
+   * its status and client secret to continue the payment flow on the frontend.
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
@@ -2891,7 +2891,7 @@
    * Updates a `Stripe` Payment Intent.
    *
    * Adjusts the amount and surcharge of the Payment Intent created for the Stripe Payment Element
-   *  form when the cart contents change, keeping the underlying payment transaction in sync.
+   * form when the cart contents change, keeping the underlying payment transaction in sync.
    *
    * @param {Object} [params] Request parameters.
    * @param {?number} params.id_pay_actor ID of the actor. One of {@link WlClient.RsPayActorSid} constants.
@@ -3476,23 +3476,6 @@
   WlClient.prototype.corePassportChangePasswordChangePasswordBegin = function(params)
   {
     return this.request('/Core/Passport/ChangePassword/ChangePasswordBegin.json', params || {}, 'POST');
-  };
-
-  /**
-   * Makes the address of the sign-in on `FusionAuth`.
-   *
-   * Signs the return URL, so that the sign-in page of `FusionAuth` accepts it, and gives the address of the page that
-   * starts the sign-in. The address is empty if the application must show its own sign-in form.
-   *
-   * @param {Object} [params] Request parameters.
-   * @param {?string} [params.k_business] The key of the business whose sign-in form the application shows.
-   * @param {string} params.url_return The URL to which the user must return after the sign-in: the address of the view that has asked f...
-   * @returns {Promise<Object>} Response data.
-   *  `url_sign_in` {string} The address to which the browser must be redirected to sign in.
-   */
-  WlClient.prototype.corePassportFusionAuthSignInUrl = function(params)
-  {
-    return this.request('/Core/Passport/FusionAuth/SignInUrl.json', params || {}, 'GET');
   };
 
   /**
@@ -4925,8 +4908,8 @@
    * Retrieves information about 1 purchase item.
    *
    * Loads the full details of a single purchase item for display on the client profile, including
-   *  pricing, discounts, taxes, refunds, and current status. The item can be identified by
-   *  purchase item key, redemption code, or login promotion key.
+   * pricing, discounts, taxes, refunds, and current status. The item can be identified by
+   * purchase item key, redemption code, or login promotion key.
    *
    * @param {Object} [params] Request parameters.
    * @param {number} params.i_image_height Image Height in pixels. Please specify this value if you need purchase image to be returned in sp...
@@ -15719,9 +15702,9 @@
    * Completes the appointment booking for one or more providers, optionally creating a new client.
    *
    * Accepts booking details for one or more providers in {@link WlClient#wlAppointmentBookFinishFinishMultiple},
-   *  processes payment using the selected Purchase Option, creates appointment records, and sends
-   *  booking confirmation notifications. A new client account can be created by supplying user
-   *  details in {@link WlClient#wlAppointmentBookFinishFinishMultiple} when no UID is provided.
+   * processes payment using the selected Purchase Option, creates appointment records, and sends
+   * booking confirmation notifications. A new client account can be created by supplying user
+   * details in {@link WlClient#wlAppointmentBookFinishFinishMultiple} when no UID is provided.
    *
    * @param {Object} [params] Request parameters.
    * @param {number[]} params.a_pay The payment type ID for each provider.
@@ -15807,14 +15790,14 @@
    * @param {boolean} params.is_walk_in `true` if the new client is a walk-in: a client without a profile, who has no key. {@link WlClien...
    * @param {string} params.k_appointment The appointment key of the original appointment whose client is being changed.
    * @param {string} params.k_business The business key.
-   * @param {string} params.k_location The location of the original appointment and of the new booking.
-   * @param {string} params.k_visit The visit key of the original visit being cancelled.
-   * @param {string} params.uid_new The user key of the new client to book.
-   * @param {string} params.uid_original The user key of the original client whose visit is being cancelled.
+   * @param {string} params.k_location The location of the new booking. It may differ from the location of the original appointment: the...
+   * @param {string} params.k_visit The visit key of the original visit being ended.
+   * @param {string} params.uid_new The user key of the new client to book. Empty for a walk-in.
+   * @param {string} params.uid_original The user key of the original client whose visit is being ended.
    * @returns {Promise<Object>} Response data.
-   *  `a_appointment` {Object[]} The booked appointments. Every element has the key:
-   *  `a_login_activity_visit` {string[]} The activity IDs of bookings that have been made.
-   *  `a_visit` {string[]} The visit IDs of the newly booked appointments.
+   *  `a_appointment` {Object[]} The booked appointments of the new client. Every element is described by
+   *  `a_login_activity_visit` {string[]} The activity keys of bookings that have been made.
+   *  `a_visit` {string[]} The visit keys of the newly booked appointments.
    *  `a_visit_provider` {string[][]} Keys of booked visits.
    */
   WlClient.prototype.wlAppointmentBookFinishClientChange = function(params)
@@ -17821,7 +17804,7 @@
    * Returns a list of guest pass invitations for the given membership or user.
    *
    * Supports filtering by host membership, guest user, host user, date range, and whether expired
-   *  or revoked invitations are included.
+   * or revoked invitations are included.
    *
    * @param {Object} [params] Request parameters.
    * @param {?string} [params.dl_end] End of the guest pass activity period.

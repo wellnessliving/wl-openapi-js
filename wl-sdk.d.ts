@@ -12194,16 +12194,6 @@ export interface CorePassportChangePasswordChangePasswordBeginResponse {
     /** The error code. This will be an empty string if the email has been sent successfully. */
     text_error: string;
 }
-export interface CorePassportFusionAuthSignInUrlParams {
-    /** The URL to which the user must return after the sign-in: the address of the view that has asked f... */
-    url_return: string;
-    /** The key of the business whose sign-in form the application shows. */
-    k_business?: string | null;
-}
-export interface CorePassportFusionAuthSignInUrlResponse {
-    /** The address to which the browser must be redirected to sign in. */
-    url_sign_in: string;
-}
 export interface CoreDriveImageUploadImageUploadTemporaryParams {
     /** The key of the image within {@link CoreDriveImageUploadNamespace#imageUploadTemporary}. */
     k_id: string;
@@ -35426,24 +35416,40 @@ export interface WlAppointmentBookFinishClientChangeParams {
     k_appointment: string;
     /** The business key. */
     k_business: string;
-    /** The location of the original appointment and of the new booking. */
+    /** The location of the new booking. It may differ from the location of the original appointment: the... */
     k_location: string;
-    /** The visit key of the original visit being cancelled. */
+    /** The visit key of the original visit being ended. */
     k_visit: string;
-    /** The user key of the new client to book. */
+    /** The user key of the new client to book. Empty for a walk-in. */
     uid_new: string;
-    /** The user key of the original client whose visit is being cancelled. */
+    /** The user key of the original client whose visit is being ended. */
     uid_original: string;
 }
 export interface WlAppointmentBookFinishClientChangeResponse {
-    /** The booked appointments. Every element has the key: */
+    /** The booked appointments of the new client. Every element is described by */
     a_appointment: Array<{
+        /** The staff members who conduct the appointment, in their order, the main one first. Every element ... */
+        a_uid_staff_list: Array<string>;
+        /** The date and time of the visit of the appointment, in MySQL format in UTC. */
+        dt_date: string;
+        /** `true` if the visit of the client is on the wait list of the appointment ({@link WlVisitVisitSid}... */
+        is_wait: boolean;
         /** The appointment key. */
         k_appointment: string;
+        /** The recurring series of the appointment. */
+        k_appointment_repeat: string | null;
+        /** The location of the appointment. */
+        k_location: string;
+        /** The appointment type, or `null` for an asset booking. */
+        k_service: string | null;
+        /** The visit of the client. */
+        k_visit: string;
+        /** The client of the visit. */
+        uid: string;
     }>;
-    /** The activity IDs of bookings that have been made. */
+    /** The activity keys of bookings that have been made. */
     a_login_activity_visit: Array<string>;
-    /** The visit IDs of the newly booked appointments. */
+    /** The visit keys of the newly booked appointments. */
     a_visit: Array<string>;
     /** Keys of booked visits. */
     a_visit_provider: Array<Array<string>>;
@@ -39875,12 +39881,6 @@ export declare class CorePassportChangePasswordNamespace {
     /** Sends to user "password recovery" mail. */
     changePasswordBegin(params?: CorePassportChangePasswordChangePasswordBeginParams): Promise<CorePassportChangePasswordChangePasswordBeginResponse>;
 }
-export declare class CorePassportFusionAuthNamespace {
-    private readonly _client;
-    constructor(_client: WlClient);
-    /** Makes the address of the sign-in on `FusionAuth`. */
-    signInUrl(params?: CorePassportFusionAuthSignInUrlParams): Promise<CorePassportFusionAuthSignInUrlResponse>;
-}
 export declare class CorePassportUserEmailNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -39908,7 +39908,6 @@ export declare class CorePassportNamespace {
     readonly login: CorePassportLoginNamespace;
     readonly passkey: CorePassportPasskeyNamespace;
     readonly changePassword: CorePassportChangePasswordNamespace;
-    readonly fusionAuth: CorePassportFusionAuthNamespace;
     readonly user: CorePassportUserNamespace;
     readonly enter: CorePassportEnterNamespace;
     constructor(_client: WlClient);

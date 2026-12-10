@@ -1,8 +1,8 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261210081103
+// OpenAPI spec version: 1.1.20261210121729
 // Build date: 2026-12-10
-// Endpoints: 837
+// Endpoints: 836
 // Enums: 284
 export class WlApiError extends Error {
     constructor(status, body) {
@@ -7613,15 +7613,6 @@ export class CorePassportChangePasswordNamespace {
         return this._client._request('/Core/Passport/ChangePassword/ChangePasswordBegin.json', params, 'POST');
     }
 }
-export class CorePassportFusionAuthNamespace {
-    constructor(_client) {
-        this._client = _client;
-    }
-    /** Makes the address of the sign-in on `FusionAuth`. */
-    signInUrl(params) {
-        return this._client._request('/Core/Passport/FusionAuth/SignInUrl.json', params, 'GET');
-    }
-}
 export class CorePassportUserEmailNamespace {
     constructor(_client) {
         this._client = _client;
@@ -7658,7 +7649,6 @@ export class CorePassportNamespace {
         this.login = new CorePassportLoginNamespace(this._client);
         this.passkey = new CorePassportPasskeyNamespace(this._client);
         this.changePassword = new CorePassportChangePasswordNamespace(this._client);
-        this.fusionAuth = new CorePassportFusionAuthNamespace(this._client);
         this.user = new CorePassportUserNamespace(this._client);
         this.enter = new CorePassportEnterNamespace(this._client);
     }
