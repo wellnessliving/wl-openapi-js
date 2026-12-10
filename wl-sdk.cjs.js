@@ -2,7 +2,7 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
 // OpenAPI spec version: 1.1.20261209202147
-// Build date: 2026-12-09
+// Build date: 2026-12-10
 // Endpoints: 837
 // Enums: 284
 Object.defineProperty(exports, "__esModule", { value: true });
