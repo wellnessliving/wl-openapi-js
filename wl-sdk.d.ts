@@ -7572,6 +7572,13 @@ export interface WlTicketTicketListResponse {
         /** Link to the page with the tickets of the order for the event of the list, not for its other insta... */
         url_viewer: string;
     }>;
+    /** Off-site location of the session: an asset of the Off-site Location category assigned to the clas... */
+    a_resource_location: {
+        /** Key of the asset. The same value as `k_resource_location` of */
+        k_resource_location: string;
+        /** Name of the asset in the current language. */
+        text_title: string;
+    } | null;
     /** Staff members of the session, who lead it. Every item has the next structure: */
     a_staff: Array<{
         /** Full name of the staff member. */

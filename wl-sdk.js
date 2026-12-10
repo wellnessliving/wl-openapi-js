@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261210082341
+ * Spec version: 1.1.20261210095955
  * Build date:   2026-12-10
  * Endpoints:    719
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261210082341';
+  WlClient.SPEC_VERSION = '1.1.20261210095955';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (719 total)
@@ -942,7 +942,7 @@
    * Returns tickets and orders of the session.
    *
    * Returns every ticket of the session, cancelled ones included, the orders they belong to, the counters of the
-   * session, and the data needed to show the session: its name, location, start and end.
+   * session, and the data needed to show the session: its name, location, off-site location, start and end.
    * Requires access of the current staff member to the business.
    *
    * @param {Object} [params] Request parameters.
@@ -952,6 +952,7 @@
    * @returns {Promise<Object>} Response data.
    *  `a_location` {Object} Location of the session. Has the next structure:
    *  `a_order` {Object[]} Orders of the session, from the most recent purchase to the oldest one. Every...
+   *  `a_resource_location` {?Object} Off-site location of the session: an asset of the Off-site Location category ...
    *  `a_staff` {Object[]} Staff members of the session, who lead it. Every item has the next structure:
    *  `a_ticket` {Object[]} Tickets of the session, cancelled ones included. Every item has the next stru...
    *  `a_ticket_option` {Object[]} Ticket types of the event, including the ones with nothing sold. Hidden types...
@@ -969,7 +970,7 @@
    *  `m_total` {string} Total paid for the tickets of the session, net of refunds. Decimal string, in...
    *  `text_title` {string} Name of the event, with no date in it.
    *  `url_booking` {string} Link to book the event of the session directly. Empty: the event is not shown...
-   *  `url_checkout` {string} Link to the checkout page of the event of the session.
+   *  `...` {*}
    */
   WlClient.prototype.wlTicketTicketList = function(params)
   {
