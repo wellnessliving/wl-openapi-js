@@ -1,8 +1,8 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — stable channel
-// OpenAPI spec version: 1.1.20261211131423
+// OpenAPI spec version: 1.1.20261211141025
 // Build date: 2026-12-11
-// Endpoints: 719
+// Endpoints: 720
 // Enums: 231
 export class WlApiError extends Error {
     constructor(status, body) {
@@ -12025,6 +12025,10 @@ export class ThothReportSalesReportClientClientStatementHistoryReportNamespace {
     /** Returns the PDF of an account statement. */
     clientStatementHistoryDownload(params) {
         return this._client._request('/Thoth/Report/SalesReport/Client/ClientStatementHistoryReport/ClientStatementHistoryDownload.json', params, 'GET');
+    }
+    /** Returns the HTML of an account statement. */
+    clientStatementHistoryPreview(params) {
+        return this._client._request('/Thoth/Report/SalesReport/Client/ClientStatementHistoryReport/ClientStatementHistoryPreview.json', params, 'GET');
     }
 }
 export class ThothReportSalesReportClientNamespace {

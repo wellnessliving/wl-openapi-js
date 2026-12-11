@@ -33403,6 +33403,16 @@ export interface ThothReportSalesReportClientClientStatementHistoryReportClientS
     /** Suggested file name for the downloaded PDF. */
     text_filename: string;
 }
+export interface ThothReportSalesReportClientClientStatementHistoryReportClientStatementHistoryPreviewParams {
+    /** Business key. */
+    k_business?: string | null;
+    /** Statement key. */
+    k_statement?: string | null;
+}
+export interface ThothReportSalesReportClientClientStatementHistoryReportClientStatementHistoryPreviewResponse {
+    /** The complete HTML document of the statement, to be shown in an isolated frame. */
+    html_statement: string;
+}
 export interface ThothReportCoreQueryEngineReportCustomizationReportQueryCustomizationFormGetParams {
     /** Report page CID. */
     cid_page: number;
@@ -38312,6 +38322,8 @@ export declare class ThothReportSalesReportClientClientStatementHistoryReportNam
     constructor(_client: WlClient);
     /** Returns the PDF of an account statement. */
     clientStatementHistoryDownload(params?: ThothReportSalesReportClientClientStatementHistoryReportClientStatementHistoryDownloadParams): Promise<ThothReportSalesReportClientClientStatementHistoryReportClientStatementHistoryDownloadResponse>;
+    /** Returns the HTML of an account statement. */
+    clientStatementHistoryPreview(params?: ThothReportSalesReportClientClientStatementHistoryReportClientStatementHistoryPreviewParams): Promise<ThothReportSalesReportClientClientStatementHistoryReportClientStatementHistoryPreviewResponse>;
 }
 export declare class ThothReportSalesReportClientNamespace {
     private readonly _client;

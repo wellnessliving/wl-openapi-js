@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261211131423
+ * Spec version: 1.1.20261211141025
  * Build date:   2026-12-11
- * Endpoints:    719
+ * Endpoints:    720
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/stable/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261211131423';
+  WlClient.SPEC_VERSION = '1.1.20261211141025';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (719 total)
+  // Generated API methods (720 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -14761,6 +14761,23 @@
   WlClient.prototype.thothReportSalesReportClientClientStatementHistoryReportClientStatementHistoryDownload = function(params)
   {
     return this.request('/Thoth/Report/SalesReport/Client/ClientStatementHistoryReport/ClientStatementHistoryDownload.json', params || {}, 'GET');
+  };
+
+  /**
+   * Returns the HTML of an account statement.
+   *
+   * Checks that the statement belongs to the business and that the caller has access to the profile of the client,
+   * then gives the statement as a complete HTML document for a preview in an isolated frame.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {?string} [params.k_business] Business key.
+   * @param {?string} [params.k_statement] Statement key.
+   * @returns {Promise<Object>} Response data.
+   *  `html_statement` {string} The complete HTML document of the statement, to be shown in an isolated frame.
+   */
+  WlClient.prototype.thothReportSalesReportClientClientStatementHistoryReportClientStatementHistoryPreview = function(params)
+  {
+    return this.request('/Thoth/Report/SalesReport/Client/ClientStatementHistoryReport/ClientStatementHistoryPreview.json', params || {}, 'GET');
   };
 
   /**
