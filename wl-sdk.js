@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261211020138
+ * Spec version: 1.1.20261211114127
  * Build date:   2026-12-11
- * Endpoints:    843
+ * Endpoints:    845
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261211020138';
+  WlClient.SPEC_VERSION = '1.1.20261211114127';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (843 total)
+  // Generated API methods (845 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -4925,6 +4925,7 @@
    *  `a_component` {Object|Object[]} A list of components. This won't be empty if this purchase element is a packa...
    *  `a_logo` {?Object} An array containing information about the image of the purchased item. Every ...
    *  `a_restrict` {Object[]} This field is used only for promotions. It contains restrictions that will ap...
+   *  `a_restrict_log` {Object[]} The detailed calculation log of the visit limits of the purchase option: the ...
    *  `a_tax` {Object[]} The list of taxes paid for the purchased item. Every element has the followin...
    *  `can_renew` {boolean} This is `true` only if the purchased item is a promotion and the user can con...
    *  `dl_cancel` {string} The cancellation date of the promotion. Only available if the item is a promo...
@@ -4941,7 +4942,6 @@
    *  `dt_redeem` {string} The date in MySQL format when gift card was redeemed. Only available if the i...
    *  `dtu_edit` {?string} The date and time of the last edit of the edited copy of the purchase option,...
    *  `f_discount_login_type_percent` {number} The percentage value of the discount for the client type. This will be empty ...
-   *  `html_description` {string} The description of the purchased item.
    *  `...` {*}
    */
   WlClient.prototype.wlProfilePurchaseListPurchaseListElement = function(params)
@@ -7577,6 +7577,66 @@
   };
 
   /**
+   * Returns the settings of a Gift Card.
+   *
+   * For a saved Gift Card returns its settings, for a new Gift Card of the given type the settings that it starts
+   * with: it is sold from the moment of the sale and never expires, it is active and sold online, it has no texts,
+   * no amounts and no items, and a Gift Card of the type {@link WlClient.WlCouponTypeSid} lets the client enter an amount.
+   * A setting that the Gift Card does not have is `null`.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {number} [params.id_type] The type of the Gift Card. See {@link WlClient.WlCouponTypeSid}.
+   * @param {string} params.k_business Key of the business of the Gift Card.
+   * @param {?string} [params.k_coupon] Key of the Gift Card to show or to change.
+   * @returns {Promise<Object>} Response data.
+   *  `a_amount` {?number[]} The amounts that a client chooses from when buying the Gift Card, in the curr...
+   *  `a_component` {?Object[]} The items included in the Gift Card. Each item has the following structure:
+   *  `a_franchise_region` {?string[]} Keys of the franchise regions where the Gift Card is sold.
+   *  `a_login_type` {?string[]} Keys of the login types that may buy the Gift Card. An empty list if any logi...
+   *  `a_member_group` {?string[]} Keys of the client groups that may buy the Gift Card. An empty list if any cl...
+   *  `a_shop_category` {?number[]} Keys of the store categories where the Gift Card is shown.
+   *  `a_tag` {?Object[]} The revenue categories of the Gift Card. Each of them has the following struc...
+   *  `dl_expire` {?string} The local date when the Gift Card expires, for example `2027-12-31`.
+   *  `dl_start` {?string} The local date when the Gift Card starts, for example `2027-01-01`.
+   *  `i_duration` {number} Class to process string identifiers for duration types See {@link WlClient.WlCouponEditDurationTypeSid}.
+   *  `id_activation` {number} Coupon date start rule. See {@link WlClient.WlCouponEditActivationSid}.
+   *  `id_duration` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
+   *  `id_duration_type` {number} Class to process string identifiers for duration types See {@link WlClient.WlCouponEditDurationTypeSid}.
+   *  `id_restriction` {?number} Purchase restrictions. See {@link WlClient.WlShopProductPurchaseRestrictionSid}.
+   *  `id_type` {number} List of possible types of Gift Cards. See {@link WlClient.WlCouponTypeSid}.
+   *  `is_active` {?boolean} `true` if the Gift Card is active and may be sold, `false` if it may not be s...
+   *  `is_custom` {?boolean} `true` if a client may enter an amount of their own when buying the Gift Card...
+   *  `is_online_sell` {?boolean} `true` if clients may buy the Gift Card online, `false` if only the staff may...
+   *  `text_title` {?string} The title of the Gift Card, at most 1024 characters. It must not be empty.
+   *  `xml_advertisement` {?string} The advertisement of the Gift Card in HTML, at most 2048 characters.
+   *  `...` {*}
+   */
+  WlClient.prototype.wlCouponEditorCouponEditorGet = function(params)
+  {
+    return this.request('/Wl/Coupon/Editor/CouponEditor.json', params || {}, 'GET');
+  };
+
+  /**
+   * Creates or changes a Gift Card.
+   *
+   * Creates a Gift Card of the given type when no Gift Card is given, changes the given Gift Card otherwise, and
+   * returns the key of the saved Gift Card. A setting that is not sent keeps its saved value (for a new Gift Card,
+   * the value that GET returns for it), and a list that is sent replaces the saved list. A setting that the Gift
+   * Card does not have by its type, its activation or its way to expire is refused when it is sent.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {number} [params.id_type] The type of the Gift Card. See {@link WlClient.WlCouponTypeSid}.
+   * @param {string} params.k_business Key of the business of the Gift Card.
+   * @param {?string} [params.k_coupon] Key of the Gift Card to show or to change.
+   * @returns {Promise<Object>} Response data.
+   *  `k_coupon_save` {string} Key of the saved Gift Card: of the new one, or the same as {@link WlClient#wl...
+   */
+  WlClient.prototype.wlCouponEditorCouponEditorPost = function(params)
+  {
+    return this.request('/Wl/Coupon/Editor/CouponEditor.json', params || {}, 'POST');
+  };
+
+  /**
    * Gets a list of packages/passes/memberships.
    *
    * Returns introductory promotion offers available at the specified location, optionally filtered by program type,
@@ -8434,6 +8494,7 @@
    *  `a_shop_product_option` {Object[]} List of appointment add-ons. Every element has next keys:
    *  `a_uid_staff_list` {string[]} Staff members who conduct this appointment: the main staff member first (the ...
    *  `dt_date_local` {string} Date/time of appointment in location timezone.
+   *  `dtu_book` {?string} Date and time when the booking was made, in UTC, in MySQL format.
    *  `dtu_cancel` {string} The date and time when the appointment was cancelled, in UTC in MySQL format,...
    *  `i_color_background` {number} Background color of the appointment on the schedule (RGB).
    *  `i_color_border` {number} Border color of the appointment on the schedule (RGB).
@@ -8444,7 +8505,6 @@
    *  `is_cancel_staff` {boolean} Whether a user marked the appointment as cancelled or as a no-show.
    *  `is_phone_call` {boolean} Whether the booking was made as a Phone Call.
    *  `is_virtual` {boolean} Whether the service is virtual.
-   *  `k_location` {string} Location key.
    *  `...` {*}
    */
   WlClient.prototype.wlAppointmentInfoInfo = function(params)
@@ -14605,6 +14665,7 @@
    *  `a_filter_shop_category` {Object[]} The store categories that the list can be filtered by, in the order of the st...
    *  `a_promotion` {Object[]} The Purchase Options of the requested page, in the requested order.
    *  `i_total` {number} The number of the Purchase Options in the whole list, not only on the request...
+   *  `is_status_edit` {boolean} Whether the user may change the status of the Purchase Options (Make active, ...
    *  `url_import` {string} The link to the page that imports Purchase Options from a CSV file. An empty ...
    */
   WlClient.prototype.wlPromotionEditorListList = function(params)
@@ -18783,7 +18844,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (314 total)
+  // Enum constants (315 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -23119,6 +23180,18 @@
   });
 
   /**
+   * Types of the attendance restrictions.
+   *
+   * @enum {number}
+   */
+  WlClient.WlLoginPromotionAttendanceRestrictionCalculateSid = Object.freeze({
+    /** Based on calendar. Start of the period is always start of the week, month, year */
+    CALENDAR: 1,
+    /** Based on membership payment periods */
+    PAYMENT: 2,
+  });
+
+  /**
    * List of available design icons.
    *
    * @enum {number}
@@ -24862,6 +24935,20 @@
     COMPONENT: 1,
     /** Quick Gift Card */
     QUICK: 3,
+  });
+
+  /**
+   * Purchase restrictions.
+   *
+   * @enum {number}
+   */
+  WlClient.WlShopProductPurchaseRestrictionSid = Object.freeze({
+    /** Purchase option available for all clients */
+    ALL: 1,
+    /** Purchase option introductory offer, available for new clients only */
+    INTRODUCTORY: 2,
+    /** Purchase option available for clients with special login type or member group */
+    TYPE: 3,
   });
 
   /**
@@ -26626,20 +26713,6 @@
     MANUAL: 3,
     /** Discount by reward prize */
     PRIZE: 2,
-  });
-
-  /**
-   * Purchase restrictions.
-   *
-   * @enum {number}
-   */
-  WlClient.WlShopProductPurchaseRestrictionSid = Object.freeze({
-    /** Purchase option available for all clients */
-    ALL: 1,
-    /** Purchase option introductory offer, available for new clients only */
-    INTRODUCTORY: 2,
-    /** Purchase option available for clients with special login type or member group */
-    TYPE: 3,
   });
 
   /**

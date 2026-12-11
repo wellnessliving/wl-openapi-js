@@ -3821,6 +3821,13 @@ export declare enum RsCommissionTypeSid {
     /** Percent type */
     PERCENT = 2
 }
+/** Types of the attendance restrictions. */
+export declare enum WlLoginPromotionAttendanceRestrictionCalculateSid {
+    /** Based on calendar. Start of the period is always start of the week, month, year */
+    CALENDAR = 1,
+    /** Based on membership payment periods */
+    PAYMENT = 2
+}
 /** List of available design icons. */
 export declare enum WlDesignIconSid {
     /** Signs that session or pass is an appointment connected */
@@ -5292,6 +5299,15 @@ export declare enum WlCouponTypeSid {
     /** Quick Gift Card */
     QUICK = 3
 }
+/** Purchase restrictions. */
+export declare enum WlShopProductPurchaseRestrictionSid {
+    /** Purchase option available for all clients */
+    ALL = 1,
+    /** Purchase option introductory offer, available for new clients only */
+    INTRODUCTORY = 2,
+    /** Purchase option available for clients with special login type or member group */
+    TYPE = 3
+}
 /** Attendance Restriction cycle type. */
 export declare enum WlPromotionEditLimitCycleSid {
     /** Attendance Restriction is applied at the start of the calendar cycle */
@@ -6580,15 +6596,6 @@ export declare enum WlDiscountDiscountRuleSid {
     MANUAL = 3,
     /** Discount by reward prize */
     PRIZE = 2
-}
-/** Purchase restrictions. */
-export declare enum WlShopProductPurchaseRestrictionSid {
-    /** Purchase option available for all clients */
-    ALL = 1,
-    /** Purchase option introductory offer, available for new clients only */
-    INTRODUCTORY = 2,
-    /** Purchase option available for clients with special login type or member group */
-    TYPE = 3
 }
 /** The list of possible actions for class modify wizard. */
 export declare enum RsClassModifyActionSid {
@@ -13288,6 +13295,10 @@ export interface WlLoginAttendanceAttendanceListResponse {
         dt_expire: string;
         /** The date the client checked in for the visit, in UTC. */
         dt_register: string;
+        /** The date and time in UTC when the last offer of a spot from the wait list (the confirmation email... */
+        dtu_wait_confirm: string;
+        /** The date and time in UTC when the visit moved from the wait list to the active list, for example */
+        dtu_wait_promote: string;
         /** The client age. */
         html_age: string;
         /** The name of the person who booked this visit. */
@@ -13350,6 +13361,8 @@ export interface WlLoginAttendanceAttendanceListResponse {
         is_wait: boolean;
         /** This will be `true` if the visit is awaiting confirmation. */
         is_wait_confirm: boolean;
+        /** `true` if an offer of a spot to this visit expired and the record of that spot is still stored, `... */
+        is_wait_confirm_expire: boolean;
         /** This will be `true` if the visit has priority on the wait list. */
         is_wait_priority: boolean;
         /** The key of the location. */
@@ -13577,6 +13590,10 @@ export interface WlLoginAttendanceAttendanceListResponse {
         dt_expire: string;
         /** The date the client checked in for the visit, in UTC. */
         dt_register: string;
+        /** The date and time in UTC when the last offer of a spot from the wait list (the confirmation email... */
+        dtu_wait_confirm: string;
+        /** The date and time in UTC when the visit moved from the wait list to the active list, for example */
+        dtu_wait_promote: string;
         /** The client age. */
         html_age: string;
         /** The name of the person who booked this visit. */
@@ -13639,6 +13656,8 @@ export interface WlLoginAttendanceAttendanceListResponse {
         is_wait: boolean;
         /** This will be `true` if the visit is awaiting confirmation. */
         is_wait_confirm: boolean;
+        /** `true` if an offer of a spot to this visit expired and the record of that spot is still stored, `... */
+        is_wait_confirm_expire: boolean;
         /** This will be `true` if the visit has priority on the wait list. */
         is_wait_priority: boolean;
         /** The key of the location. */
@@ -13866,6 +13885,10 @@ export interface WlLoginAttendanceAttendanceListResponse {
         dt_expire: string;
         /** The date the client checked in for the visit, in UTC. */
         dt_register: string;
+        /** The date and time in UTC when the last offer of a spot from the wait list (the confirmation email... */
+        dtu_wait_confirm: string;
+        /** The date and time in UTC when the visit moved from the wait list to the active list, for example */
+        dtu_wait_promote: string;
         /** The client age. */
         html_age: string;
         /** The name of the person who booked this visit. */
@@ -13928,6 +13951,8 @@ export interface WlLoginAttendanceAttendanceListResponse {
         is_wait: boolean;
         /** This will be `true` if the visit is awaiting confirmation. */
         is_wait_confirm: boolean;
+        /** `true` if an offer of a spot to this visit expired and the record of that spot is still stored, `... */
+        is_wait_confirm_expire: boolean;
         /** This will be `true` if the visit has priority on the wait list. */
         is_wait_priority: boolean;
         /** The key of the location. */
@@ -14181,6 +14206,10 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         dt_expire: string;
         /** The date the client checked in for the visit, in UTC. */
         dt_register: string;
+        /** The date and time in UTC when the last offer of a spot from the wait list (the confirmation email... */
+        dtu_wait_confirm: string;
+        /** The date and time in UTC when the visit moved from the wait list to the active list, for example */
+        dtu_wait_promote: string;
         /** The client age. */
         html_age: string;
         /** The name of the person who booked this visit. */
@@ -14243,6 +14272,8 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         is_wait: boolean;
         /** This will be `true` if the visit is awaiting confirmation. */
         is_wait_confirm: boolean;
+        /** `true` if an offer of a spot to this visit expired and the record of that spot is still stored, `... */
+        is_wait_confirm_expire: boolean;
         /** This will be `true` if the visit has priority on the wait list. */
         is_wait_priority: boolean;
         /** The key of the location. */
@@ -14470,6 +14501,10 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         dt_expire: string;
         /** The date the client checked in for the visit, in UTC. */
         dt_register: string;
+        /** The date and time in UTC when the last offer of a spot from the wait list (the confirmation email... */
+        dtu_wait_confirm: string;
+        /** The date and time in UTC when the visit moved from the wait list to the active list, for example */
+        dtu_wait_promote: string;
         /** The client age. */
         html_age: string;
         /** The name of the person who booked this visit. */
@@ -14532,6 +14567,8 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         is_wait: boolean;
         /** This will be `true` if the visit is awaiting confirmation. */
         is_wait_confirm: boolean;
+        /** `true` if an offer of a spot to this visit expired and the record of that spot is still stored, `... */
+        is_wait_confirm_expire: boolean;
         /** This will be `true` if the visit has priority on the wait list. */
         is_wait_priority: boolean;
         /** The key of the location. */
@@ -14759,6 +14796,10 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         dt_expire: string;
         /** The date the client checked in for the visit, in UTC. */
         dt_register: string;
+        /** The date and time in UTC when the last offer of a spot from the wait list (the confirmation email... */
+        dtu_wait_confirm: string;
+        /** The date and time in UTC when the visit moved from the wait list to the active list, for example */
+        dtu_wait_promote: string;
         /** The client age. */
         html_age: string;
         /** The name of the person who booked this visit. */
@@ -14821,6 +14862,8 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         is_wait: boolean;
         /** This will be `true` if the visit is awaiting confirmation. */
         is_wait_confirm: boolean;
+        /** `true` if an offer of a spot to this visit expired and the record of that spot is still stored, `... */
+        is_wait_confirm_expire: boolean;
         /** This will be `true` if the visit has priority on the wait list. */
         is_wait_priority: boolean;
         /** The key of the location. */
@@ -15887,6 +15930,52 @@ export interface WlProfilePurchaseListPurchaseListElementResponse {
         i_remain: number;
         /** The name of the period type. */
         text_date: string;
+    }>;
+    /** The detailed calculation log of the visit limits of the purchase option: the same numbers as the ... */
+    a_restrict_log: Array<{
+        /** The periods of the visit limit. Every element has the following keys: */
+        a_list: {
+            /** The last day of the period, a local date in MySQL format, for example `2026-12-31`. */
+            dl_end: string;
+            /** The first day of the period, a local date in MySQL format, for example `2026-12-01`. */
+            dl_start: string;
+            /** The number of visits added for the period according to the number of its active days. */
+            i_add: number;
+            /** The number of active days of the period: the days of the period that are not on hold. */
+            i_day_active: number;
+            /** The total number of days of the period. */
+            i_day_total: number;
+            /** The number of visits of the period that can be rolled over to the next period. */
+            i_rollup: number;
+            /** The accumulated number of rolled-over visits at the start of the period. */
+            i_rollup_total: number;
+            /** The number of visits used in the period. */
+            i_use: number;
+            /** `true` if the period has days on hold: `i_day_total` is greater than `i_day_active`. `false` othe... */
+            is_hold: boolean;
+            /** `true` if today's date is within the period. `false` otherwise. */
+            is_today: boolean;
+        };
+        /** The number of visits that the client can use in a period. */
+        i_limit: number;
+        /** The length of a period in the units of `id_duration`: "every n" units. */
+        i_period: number;
+        /** Types of the attendance restrictions. @see WlLoginPromotionAttendanceRestrictionCalculateSid */
+        id_calculate: WlLoginPromotionAttendanceRestrictionCalculateSid;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_duration: ADurationSid;
+        /** `true` if unpaid visits are paid off when the visit limit resets. `false` otherwise. */
+        is_reconcile_visit: boolean;
+        /** `true` if rolled-over visits expire. `false` otherwise. */
+        is_roll_over_expire: boolean;
+        /** `true` if the client can use rolled-over visits during a hold. `false` otherwise. */
+        is_roll_over_hold: boolean;
+        /** `true` if the visits can be used after the purchase option expires. `false` otherwise. */
+        is_visit_conversion: boolean;
+        /** The title of `id_calculate`. */
+        text_calculate: string;
+        /** The title of `id_duration`. */
+        text_duration: string;
     }>;
     /** The list of taxes paid for the purchased item. Every element has the following fields: */
     a_tax: Array<{
@@ -20915,6 +21004,86 @@ export interface WlCouponCouponListListResponse {
         url_view: string;
     }>;
 }
+export interface WlCouponEditorCouponEditorGetParams {
+    /** Key of the business of the Gift Card. */
+    k_business: string;
+    /** The type of the Gift Card. @see WlCouponTypeSid */
+    id_type?: WlCouponTypeSid;
+    /** Key of the Gift Card to show or to change. */
+    k_coupon?: string | null;
+}
+export interface WlCouponEditorCouponEditorGetResponse {
+    /** The amounts that a client chooses from when buying the Gift Card, in the currency of the business... */
+    a_amount: Array<WlCouponTypeSid> | null;
+    /** The items included in the Gift Card. Each item has the following structure: */
+    a_component: Array<{
+        /** The discount for the item: an amount in the currency of the business, or percents when `is_percen... */
+        f_discount: string;
+        /** How many of the item the Gift Card includes. */
+        i_quantity: number;
+        /** A list of purchase types. @see RsPurchaseItemSid */
+        id_purchase_item: RsPurchaseItemSid;
+        /** `true` if `f_discount` is in percents, `false` if it is an amount. */
+        is_percent: boolean;
+        /** The key of the item: the key of the event, of the option of the product, or of the purchase option. */
+        k_id: string;
+    }> | null;
+    /** Keys of the franchise regions where the Gift Card is sold. */
+    a_franchise_region: Array<string> | null;
+    /** Keys of the login types that may buy the Gift Card. An empty list if any login type may buy it. */
+    a_login_type: Array<string> | null;
+    /** Keys of the client groups that may buy the Gift Card. An empty list if any client may buy it. */
+    a_member_group: Array<string> | null;
+    /** Keys of the store categories where the Gift Card is shown. */
+    a_shop_category: Array<WlCouponTypeSid> | null;
+    /** The revenue categories of the Gift Card. Each of them has the following structure: */
+    a_tag: Array<{
+        /** `true` if this is the primary revenue category of the Gift Card. At most one of them is primary. */
+        is_primary: boolean;
+        /** Key of the revenue category. */
+        k_tag: string;
+    }> | null;
+    /** The local date when the Gift Card expires, for example `2027-12-31`. */
+    dl_expire: string | null;
+    /** The local date when the Gift Card starts, for example `2027-01-01`. */
+    dl_start: string | null;
+    /** Class to process string identifiers for duration types @see WlCouponEditDurationTypeSid */
+    i_duration: WlCouponEditDurationTypeSid;
+    /** Coupon date start rule. @see WlCouponEditActivationSid */
+    id_activation: WlCouponEditActivationSid;
+    /** A class for managing time intervals. @see ADurationSid */
+    id_duration: ADurationSid;
+    /** Class to process string identifiers for duration types @see WlCouponEditDurationTypeSid */
+    id_duration_type: WlCouponEditDurationTypeSid;
+    /** Purchase restrictions. @see WlShopProductPurchaseRestrictionSid */
+    id_restriction: WlShopProductPurchaseRestrictionSid | null;
+    /** List of possible types of Gift Cards. @see WlCouponTypeSid */
+    id_type: WlCouponTypeSid;
+    /** `true` if the Gift Card is active and may be sold, `false` if it may not be sold. */
+    is_active: boolean | null;
+    /** `true` if a client may enter an amount of their own when buying the Gift Card, `false` if the cli... */
+    is_custom: boolean | null;
+    /** `true` if clients may buy the Gift Card online, `false` if only the staff may sell it. */
+    is_online_sell: boolean | null;
+    /** The title of the Gift Card, at most 1024 characters. It must not be empty. */
+    text_title: string | null;
+    /** The advertisement of the Gift Card in HTML, at most 2048 characters. */
+    xml_advertisement: string | null;
+    /** The description of the Gift Card in HTML, at most 65535 bytes. */
+    xml_description: string | null;
+}
+export interface WlCouponEditorCouponEditorPostParams {
+    /** Key of the business of the Gift Card. */
+    k_business: string;
+    /** The type of the Gift Card. @see WlCouponTypeSid */
+    id_type?: WlCouponTypeSid;
+    /** Key of the Gift Card to show or to change. */
+    k_coupon?: string | null;
+}
+export interface WlCouponEditorCouponEditorPostResponse {
+    /** Key of the saved Gift Card: of the new one, or the same as {@link WlCouponEditorNamespace#couponE... */
+    k_coupon_save: string;
+}
 export interface WlPromotionIndexPromotionIndexParams {
     /** Image height in pixels. Please specify this value if you need image to be returned in specific size. */
     i_image_height: number;
@@ -23161,6 +23330,8 @@ export interface WlAppointmentInfoInfoResponse {
     a_uid_staff_list: Array<string>;
     /** Date/time of appointment in location timezone. */
     dt_date_local: string;
+    /** Date and time when the booking was made, in UTC, in MySQL format. */
+    dtu_book: string | null;
     /** The date and time when the appointment was cancelled, in UTC in MySQL format, for example `2026-0... */
     dtu_cancel: string;
     /** Background color of the appointment on the schedule (RGB). */
@@ -23197,6 +23368,8 @@ export interface WlAppointmentInfoInfoResponse {
     k_session_pass: string | null;
     /** Staff member who conducts this appointment. */
     k_staff: string | null;
+    /** Who made the booking, as plain text, the same as the class roster shows it. */
+    text_book_by: string | null;
     /** Who marked the appointment as cancelled or as a no-show, translated to the language of the curren... */
     text_cancel_name: string;
     /** The reason of the cancel, as it was entered when the appointment was cancelled. */
@@ -23207,6 +23380,8 @@ export interface WlAppointmentInfoInfoResponse {
     text_title: string;
     /** User for whom this appointment was booked. */
     uid_appointment: string;
+    /** User who made the booking. */
+    uid_book: string | null;
     /** Staff member who conducts this appointment. */
     uid_staff: string | null;
     /** The absolute URL of the profile of the staff member named in `text_cancel_name`, for example */
@@ -25437,10 +25612,10 @@ export interface WlRewardPrizePrizeWriteGetResponse {
         k_service: string | null;
         /** The product of the store that a discount applies to. `null` for any product. */
         k_shop_product: string | null;
-        /** The text of a custom prize. An empty string if it is not set. */
-        s_prize: string;
         /** The description of the prize as plain text, the one that the clients see. An empty string for a m... */
         text_description: string;
+        /** The text of a custom prize. An empty string if it is not set. */
+        text_prize: string;
     }>;
 }
 export interface WlRewardPrizePrizeWritePostParams {
@@ -25480,10 +25655,10 @@ export interface WlRewardPrizePrizeWritePostResponse {
         k_service: string | null;
         /** The product of the store that a discount applies to. `null` for any product. */
         k_shop_product: string | null;
-        /** The text of a custom prize. An empty string if it is not set. */
-        s_prize: string;
         /** The description of the prize as plain text, the one that the clients see. An empty string for a m... */
         text_description: string;
+        /** The text of a custom prize. An empty string if it is not set. */
+        text_prize: string;
     }>;
     /** `true` if POST turned on again the old prizes of a type that was turned off, `false` if it added ... */
     is_restore: boolean;
@@ -32029,7 +32204,7 @@ export interface WlCatalogStaffAppCatalogListCatalogListResponse {
         /** The number of tickets that can still be sold for the event instance. */
         i_ticket_left?: number;
         /** Purchase restrictions. @see WlShopProductPurchaseRestrictionSid */
-        id_restriction: WlShopProductPurchaseRestrictionSid;
+        id_restriction: WlShopProductPurchaseRestrictionSid | null;
         /** List of sale categories on the store page. @see RsSaleSid */
         id_sale: RsSaleSid | null;
         /** Determines whether the sale item can be purchased by the client. */
@@ -32373,17 +32548,17 @@ export interface WlPromotionEditorListListResponse {
     /** The Purchase Options of the requested page, in the requested order. */
     a_promotion: Array<{
         /** With the column {@link WlPromotionEditorListListColumnEnum}. The titles of the client groups that... */
-        a_client_group: Array<string>;
+        a_client_group?: Array<string>;
         /** With the column {@link WlPromotionEditorListListColumnEnum}. The titles of the client types that ... */
-        a_client_type: Array<string>;
+        a_client_type?: Array<string>;
         /** With the column {@link WlPromotionEditorListListColumnEnum}. The titles of the locations where th... */
-        a_location: Array<string>;
+        a_location?: Array<string>;
         /** With the column {@link WlPromotionEditorListListColumnEnum}. The titles of the store categories o... */
-        a_shop_category: Array<string>;
+        a_shop_category?: Array<string>;
         /** The number of the clients who use the Purchase Option. A client counts once however many purchase... */
         i_client: number;
         /** With the column {@link WlPromotionEditorListListColumnEnum}. How many times one client can buy th... */
-        i_quantity_limit: number | null;
+        i_quantity_limit?: number | null;
         /** Program types. @see RsProgramSid */
         id_program: RsProgramSid;
         /** Program type categories. @see RsProgramCategorySid */
@@ -32397,21 +32572,21 @@ export interface WlPromotionEditorListListResponse {
         /** Whether the Purchase Option is an introductory offer. */
         is_introductory: boolean;
         /** With the column {@link WlPromotionEditorListListColumnEnum}. Whether the Purchase Option is sold ... */
-        is_location_all: boolean;
+        is_location_all?: boolean;
         /** Whether clients can buy the Purchase Option online. `false` if only the staff can sell it. */
         is_online_sell: boolean;
         /** With the column {@link WlPromotionEditorListListColumnEnum}. Whether the Purchase Option renews i... */
-        is_renew: boolean;
+        is_renew?: boolean;
         /** The key of the Purchase Option. */
         k_promotion: string;
         /** With the column {@link WlPromotionEditorListListColumnEnum}. Who created the Purchase Option: the... */
-        text_create_by: string;
+        text_create_by?: string;
         /** With the column {@link WlPromotionEditorListListColumnEnum}. When the Purchase Option was created... */
-        text_create_date: string;
+        text_create_date?: string;
         /** With the column {@link WlPromotionEditorListListColumnEnum}. Who changed the Purchase Option last... */
-        text_edit_by: string;
+        text_edit_by?: string;
         /** With the column {@link WlPromotionEditorListListColumnEnum}. When the Purchase Option was changed... */
-        text_edit_date: string;
+        text_edit_date?: string;
         /** How long the Purchase Option lasts: the number of periods, the last date or the word for no end. ... */
         text_length: string;
         /** The price in the currency of the Purchase Option, or the word for a free one. */
@@ -32421,15 +32596,15 @@ export interface WlPromotionEditorListListResponse {
         /** The title of the type of the Purchase Option. */
         text_program_type: string;
         /** With the column {@link WlPromotionEditorListListColumnEnum}. The date when the Purchase Option is... */
-        text_publish: string;
+        text_publish?: string;
         /** The titles of the service categories of the Purchase Option, those of its components for a package. */
         text_service_category: string;
         /** With the column {@link WlPromotionEditorListListColumnEnum}. The date when the Purchase Option is... */
-        text_terminate: string;
+        text_terminate?: string;
         /** The title of the Purchase Option in the language of the business. */
         text_title: string;
         /** With the column {@link WlPromotionEditorListListColumnEnum}. The date when the Purchase Option is... */
-        text_unpublish: string;
+        text_unpublish?: string;
         /** The visits that the Purchase Option includes, with the attending restriction, or the word for no ... */
         text_visit: string;
         /** The link to the page where the Purchase Option is edited. */
@@ -32439,6 +32614,8 @@ export interface WlPromotionEditorListListResponse {
     }>;
     /** The number of the Purchase Options in the whole list, not only on the requested page. */
     i_total: number;
+    /** Whether the user may change the status of the Purchase Options (Make active, Make inactive): the ... */
+    is_status_edit: boolean;
     /** The link to the page that imports Purchase Options from a CSV file. An empty string if the user m... */
     url_import: string;
 }
@@ -32607,7 +32784,7 @@ export interface WlShopProductEditProductEditGetResponse {
         /** Whether the product is hidden in the application. Only an administrator may change it. */
         hide_application: boolean;
         /** Purchase restrictions. @see WlShopProductPurchaseRestrictionSid */
-        id_restriction: WlShopProductPurchaseRestrictionSid;
+        id_restriction: WlShopProductPurchaseRestrictionSid | null;
         /** Whether the product is active. A product that is switched off is removed from all the packages. */
         is_active: boolean;
         /** Whether the product may be a component of a package only. */
@@ -43171,9 +43348,18 @@ export declare class WlCouponCouponListNamespace {
     /** Gets list of coupons. */
     list(params?: WlCouponCouponListListParams): Promise<WlCouponCouponListListResponse>;
 }
+export declare class WlCouponEditorNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Returns the settings of a Gift Card. */
+    couponEditorGet(params?: WlCouponEditorCouponEditorGetParams): Promise<WlCouponEditorCouponEditorGetResponse>;
+    /** Creates or changes a Gift Card. */
+    couponEditorPost(params?: WlCouponEditorCouponEditorPostParams): Promise<WlCouponEditorCouponEditorPostResponse>;
+}
 export declare class WlCouponNamespace {
     private readonly _client;
     readonly couponList: WlCouponCouponListNamespace;
+    readonly editor: WlCouponEditorNamespace;
     constructor(_client: WlClient);
 }
 export declare class WlShopCategoryStaffAppNamespace {

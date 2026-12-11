@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261211020138
+// OpenAPI spec version: 1.1.20261211114127
 // Build date: 2026-12-11
-// Endpoints: 843
-// Enums: 288
+// Endpoints: 845
+// Enums: 289
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (288 total) ---
+// --- Enum types (289 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -3922,6 +3922,14 @@ export var RsCommissionTypeSid;
     /** Percent type */
     RsCommissionTypeSid[RsCommissionTypeSid["PERCENT"] = 2] = "PERCENT";
 })(RsCommissionTypeSid || (RsCommissionTypeSid = {}));
+/** Types of the attendance restrictions. */
+export var WlLoginPromotionAttendanceRestrictionCalculateSid;
+(function (WlLoginPromotionAttendanceRestrictionCalculateSid) {
+    /** Based on calendar. Start of the period is always start of the week, month, year */
+    WlLoginPromotionAttendanceRestrictionCalculateSid[WlLoginPromotionAttendanceRestrictionCalculateSid["CALENDAR"] = 1] = "CALENDAR";
+    /** Based on membership payment periods */
+    WlLoginPromotionAttendanceRestrictionCalculateSid[WlLoginPromotionAttendanceRestrictionCalculateSid["PAYMENT"] = 2] = "PAYMENT";
+})(WlLoginPromotionAttendanceRestrictionCalculateSid || (WlLoginPromotionAttendanceRestrictionCalculateSid = {}));
 /** List of available design icons. */
 export var WlDesignIconSid;
 (function (WlDesignIconSid) {
@@ -5448,6 +5456,16 @@ export var WlCouponTypeSid;
     /** Quick Gift Card */
     WlCouponTypeSid[WlCouponTypeSid["QUICK"] = 3] = "QUICK";
 })(WlCouponTypeSid || (WlCouponTypeSid = {}));
+/** Purchase restrictions. */
+export var WlShopProductPurchaseRestrictionSid;
+(function (WlShopProductPurchaseRestrictionSid) {
+    /** Purchase option available for all clients */
+    WlShopProductPurchaseRestrictionSid[WlShopProductPurchaseRestrictionSid["ALL"] = 1] = "ALL";
+    /** Purchase option introductory offer, available for new clients only */
+    WlShopProductPurchaseRestrictionSid[WlShopProductPurchaseRestrictionSid["INTRODUCTORY"] = 2] = "INTRODUCTORY";
+    /** Purchase option available for clients with special login type or member group */
+    WlShopProductPurchaseRestrictionSid[WlShopProductPurchaseRestrictionSid["TYPE"] = 3] = "TYPE";
+})(WlShopProductPurchaseRestrictionSid || (WlShopProductPurchaseRestrictionSid = {}));
 /** Attendance Restriction cycle type. */
 export var WlPromotionEditLimitCycleSid;
 (function (WlPromotionEditLimitCycleSid) {
@@ -6832,16 +6850,6 @@ export var WlDiscountDiscountRuleSid;
     /** Discount by reward prize */
     WlDiscountDiscountRuleSid[WlDiscountDiscountRuleSid["PRIZE"] = 2] = "PRIZE";
 })(WlDiscountDiscountRuleSid || (WlDiscountDiscountRuleSid = {}));
-/** Purchase restrictions. */
-export var WlShopProductPurchaseRestrictionSid;
-(function (WlShopProductPurchaseRestrictionSid) {
-    /** Purchase option available for all clients */
-    WlShopProductPurchaseRestrictionSid[WlShopProductPurchaseRestrictionSid["ALL"] = 1] = "ALL";
-    /** Purchase option introductory offer, available for new clients only */
-    WlShopProductPurchaseRestrictionSid[WlShopProductPurchaseRestrictionSid["INTRODUCTORY"] = 2] = "INTRODUCTORY";
-    /** Purchase option available for clients with special login type or member group */
-    WlShopProductPurchaseRestrictionSid[WlShopProductPurchaseRestrictionSid["TYPE"] = 3] = "TYPE";
-})(WlShopProductPurchaseRestrictionSid || (WlShopProductPurchaseRestrictionSid = {}));
 /** The list of possible actions for class modify wizard. */
 export var RsClassModifyActionSid;
 (function (RsClassModifyActionSid) {
@@ -11699,10 +11707,24 @@ export class WlCouponCouponListNamespace {
         return this._client._request('/Wl/Coupon/CouponList/List.json', params, 'GET');
     }
 }
+export class WlCouponEditorNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Returns the settings of a Gift Card. */
+    couponEditorGet(params) {
+        return this._client._request('/Wl/Coupon/Editor/CouponEditor.json', params, 'GET');
+    }
+    /** Creates or changes a Gift Card. */
+    couponEditorPost(params) {
+        return this._client._request('/Wl/Coupon/Editor/CouponEditor.json', params, 'POST');
+    }
+}
 export class WlCouponNamespace {
     constructor(_client) {
         this._client = _client;
         this.couponList = new WlCouponCouponListNamespace(this._client);
+        this.editor = new WlCouponEditorNamespace(this._client);
     }
 }
 export class WlShopCategoryStaffAppNamespace {
