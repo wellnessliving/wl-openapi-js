@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261211144728
+ * Spec version: 1.1.20261211165026
  * Build date:   2026-12-11
  * Endpoints:    845
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261211144728';
+  WlClient.SPEC_VERSION = '1.1.20261211165026';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (845 total)
@@ -14883,6 +14883,7 @@
    * @param {number} params.id_edit_range Scope of a staff reschedule of a recurring appointment. See {@link WlClient.WlAppointmentEditEditRangeSid}.
    * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
    * @param {string} params.k_appointment Appointment key. Empty for a new appointment.
+   * @param {string} params.k_appointment_extend A session of a recurring series to extend. Empty for a booking that does not extend a series.
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource Asset key. Empty for service booking.
    * @param {string} params.k_service Service key. Empty for asset booking.
@@ -14920,6 +14921,7 @@
    * @param {number} params.id_edit_range Scope of a staff reschedule of a recurring appointment. See {@link WlClient.WlAppointmentEditEditRangeSid}.
    * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
    * @param {string} params.k_appointment Appointment key. Empty for a new appointment.
+   * @param {string} params.k_appointment_extend A session of a recurring series to extend. Empty for a booking that does not extend a series.
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource Asset key. Empty for service booking.
    * @param {string} params.k_service Service key. Empty for asset booking.
@@ -14958,6 +14960,7 @@
    * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
    * @param {string} params.json_service_addon Keys of the selected add-ons of the appointment, in JSON.
    * @param {string} params.k_appointment Appointment key. Empty for a new appointment.
+   * @param {string} params.k_appointment_extend A session of a recurring series to extend. Empty for a booking that does not extend a series.
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource Asset key. Empty for service booking.
    * @param {string} params.k_service Service key. Empty for asset booking.

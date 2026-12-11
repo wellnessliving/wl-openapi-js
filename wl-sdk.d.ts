@@ -33248,6 +33248,8 @@ export interface WlAppointmentBookConflictConflict56Params {
     is_walk_in: boolean;
     /** Appointment key. Empty for a new appointment. */
     k_appointment: string;
+    /** A session of a recurring series to extend. Empty for a booking that does not extend a series. */
+    k_appointment_extend: string;
     /** Location to show available appointment booking schedule. */
     k_location: string;
     /** Asset key. Empty for service booking. */
@@ -33350,6 +33352,8 @@ export interface WlAppointmentBookConflictConflictParams {
     is_walk_in: boolean;
     /** Appointment key. Empty for a new appointment. */
     k_appointment: string;
+    /** A session of a recurring series to extend. Empty for a booking that does not extend a series. */
+    k_appointment_extend: string;
     /** Location to show available appointment booking schedule. */
     k_location: string;
     /** Asset key. Empty for service booking. */
@@ -33456,6 +33460,8 @@ export interface WlAppointmentBookConflictConflict78Params {
     json_service_addon: string;
     /** Appointment key. Empty for a new appointment. */
     k_appointment: string;
+    /** A session of a recurring series to extend. Empty for a booking that does not extend a series. */
+    k_appointment_extend: string;
     /** Location to show available appointment booking schedule. */
     k_location: string;
     /** Asset key. Empty for service booking. */
