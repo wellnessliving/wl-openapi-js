@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261210120117
+ * Spec version: 1.1.20261211050801
  * Build date:   2026-12-11
  * Endpoints:    719
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261210120117';
+  WlClient.SPEC_VERSION = '1.1.20261211050801';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (719 total)
@@ -6395,8 +6395,8 @@
    * Returns current user profile information.
    *
    * Returns the profile field definitions and current values for the specified user, or an empty
-   *  structure when creating a new account. Used to populate the profile edit form with the
-   *  correct fields, validation rules, and inheritance options for the business.
+   * structure when creating a new account. Used to populate the profile edit form with the
+   * correct fields, validation rules, and inheritance options for the business.
    *
    * @param {Object} [params] Request parameters.
    * @param {?number} [params.id_family_relation] Family role for a new user. One of {@link WlClient.RsFamilyRelationSid} constants.
@@ -6429,8 +6429,8 @@
    * Creates a new user.
    *
    * Registers a new user in the business using the submitted profile field values, enforces
-   *  IP-based registration rate limiting, and handles family relations and phone or address
-   *  inheritance. Returns the identifier of the newly created account.
+   * IP-based registration rate limiting, and handles family relations and phone or address
+   * inheritance. Returns the identifier of the newly created account.
    *
    * @param {Object} [params] Request parameters.
    * @param {?number} [params.id_mode] ID of source mode. One of {@link WlClient.WlModeModeSid} constants.
@@ -6462,7 +6462,7 @@
    * Updates values of profile fields.
    *
    * Saves the updated profile field values for the existing user, propagates phone and address
-   *  inheritance changes, triggers relevant notifications, and re-indexes the user for search.
+   * inheritance changes, triggers relevant notifications, and re-indexes the user for search.
    *
    * @param {Object} [params] Request parameters.
    * @param {?number} [params.id_register_source] Registration source ID. See {@link WlClient.WlProfileRegisterSourceSid}.
@@ -6499,8 +6499,8 @@
    * Returns current user profile information.
    *
    * Returns the profile field definitions and current values for the specified user, or an empty
-   *  structure when creating a new account. Used to populate the profile edit form with the
-   *  correct fields, validation rules, and inheritance options for the business.
+   * structure when creating a new account. Used to populate the profile edit form with the
+   * correct fields, validation rules, and inheritance options for the business.
    *
    * @param {Object} [params] Request parameters.
    * @param {?number} [params.id_family_relation] Family role for a new user. One of {@link WlClient.RsFamilyRelationSid} constants.
@@ -6534,8 +6534,8 @@
    * Creates a new user.
    *
    * Registers a new user in the business using the submitted profile field values, enforces
-   *  IP-based registration rate limiting, and handles family relations and phone or address
-   *  inheritance. Returns the identifier of the newly created account.
+   * IP-based registration rate limiting, and handles family relations and phone or address
+   * inheritance. Returns the identifier of the newly created account.
    *
    * @param {Object} [params] Request parameters.
    * @param {?number} [params.id_mode] ID of source mode. One of {@link WlClient.WlModeModeSid} constants.
@@ -6567,7 +6567,7 @@
    * Updates values of profile fields.
    *
    * Saves the updated profile field values for the existing user, propagates phone and address
-   *  inheritance changes, triggers relevant notifications, and re-indexes the user for search.
+   * inheritance changes, triggers relevant notifications, and re-indexes the user for search.
    *
    * @param {Object} [params] Request parameters.
    * @param {?number} [params.id_register_source] Registration source ID. See {@link WlClient.WlProfileRegisterSourceSid}.
@@ -11882,9 +11882,9 @@
    * Calculates pricing information for a batch of appointment bookings, including taxes, discounts, surcharges, and per-provider totals.
    *
    * Returns the full pricing breakdown for all providers specified in the booking data, including
-   *  available Purchase Options, applicable discount codes, surcharge amounts, and the final total
-   *  for each provider. Intended to be called before submitting payment so the client side can
-   *  display a pricing summary.
+   * available Purchase Options, applicable discount codes, surcharge amounts, and the final total
+   * for each provider. Intended to be called before submitting payment so the client side can
+   * display a pricing summary.
    *
    * @param {Object} [params] Request parameters.
    * @param {Object} params.a_book_data The booking process information:
@@ -11927,8 +11927,8 @@
    * Allows to pay an appointment or appointment purchase option for the client.
    *
    * Accepts payment method and multi-provider booking data, charges the client for all appointments
-   *  or selected Purchase Options in the batch, and records the transactions. Requires the client
-   *  to be authenticated and each provider entry to include a valid service or asset key with date.
+   * or selected Purchase Options in the batch, and records the transactions. Requires the client
+   * to be authenticated and each provider entry to include a valid service or asset key with date.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_uid List of user keys to book appointments.
