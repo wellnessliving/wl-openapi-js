@@ -39820,7 +39820,7 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
     a_tax: Array<{
         /** The keys of the locations where the tax applies. Empty, or not sent, when the tax applies to all the */
         a_location?: Array<string>;
-        /** The value of the tax. Its meaning depends on `id_tax`: a percent of the price for a percent tax. */
+        /** The value of the tax. Its meaning depends on `id_tax`: a percent of the price for a percent tax. ... */
         f_value: number;
         /** Types of taxes. @see RsTaxSid */
         id_tax: RsTaxSid | null;
@@ -39957,7 +39957,7 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
     a_tax: Array<{
         /** The keys of the locations where the tax applies. Empty, or not sent, when the tax applies to all the */
         a_location?: Array<string>;
-        /** The value of the tax. Its meaning depends on `id_tax`: a percent of the price for a percent tax. */
+        /** The value of the tax. Its meaning depends on `id_tax`: a percent of the price for a percent tax. ... */
         f_value: number;
         /** Types of taxes. @see RsTaxSid */
         id_tax: RsTaxSid | null;
