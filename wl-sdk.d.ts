@@ -9886,6 +9886,8 @@ export interface WlTicketTicketListResponse {
         m_total: string;
         /** Full name of the staff member who skipped the contract, see `uid_contract_skip`. The name is read... */
         text_contract_skip_staff: string | null;
+        /** Email that the confirmation of the order goes to when it is sent again without an address, the one */
+        text_mail: string | null;
         /** Full name of the buyer. For a guest, the name given at the time of the order. Empty if a guest gave */
         text_name: string;
         /** Key of the buyer, for the link to the profile. `null` for a guest. */
