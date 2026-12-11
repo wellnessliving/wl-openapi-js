@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261210201947
- * Build date:   2026-12-10
- * Endpoints:    837
+ * Spec version: 1.1.20261211020138
+ * Build date:   2026-12-11
+ * Endpoints:    843
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261210201947';
+  WlClient.SPEC_VERSION = '1.1.20261211020138';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (837 total)
+  // Generated API methods (843 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -6773,10 +6773,10 @@
    *
    * @param {Object} [params] Request parameters.
    * @param {Object} params.a_direct_link Arguments from direct purchase link, which can give additional access to products, which are avai...
-   * @param {Object} params.a_filter Filter and sort of the paged mode. Read only when {@link WlClient#wlCatalogCatalogListList} is se...
-   * @param {Object[]} params.a_item Items to look up by their keys. When not empty, {@link WlClient#wlCatalogCatalogListList} holds t...
+   * @param {Object} params.a_filter Filter and sort of the paged mode. Read only when {@link WlClient#wlCatalogCatalogListListGet} is...
+   * @param {Object[]} params.a_item Items to look up by their keys. When not empty, {@link WlClient#wlCatalogCatalogListListGet} hold...
    * @param {?number} [params.i_last] Offset of the page: the number of the items shown before it. `0` for the first page.
-   * @param {number} params.i_limit Number of the items in a page of the paged mode. See {@link WlClient#wlCatalogCatalogListList}.
+   * @param {number} params.i_limit Number of the items in a page of the paged mode. See {@link WlClient#wlCatalogCatalogListListGet}.
    * @param {boolean} params.is_credit_card_check `true` to consider the requirement to have a credit card for booking
    * @param {boolean} params.is_visitor Whether to return the events as the store shows them to a visitor who is not signed in.
    * @param {string} params.k_business The business key.
@@ -6789,9 +6789,39 @@
    *  `is_catalog_empty` {boolean} Whether the catalog of the paged mode has no items at all.
    *  `is_load_more` {boolean} Whether there are more items after the page of the paged mode.
    */
-  WlClient.prototype.wlCatalogCatalogListList = function(params)
+  WlClient.prototype.wlCatalogCatalogListListGet = function(params)
   {
     return this.request('/Wl/Catalog/CatalogList/List.json', params || {}, 'GET');
+  };
+
+  /**
+   * Retrieves a list of all sale items, with the filter and the items to look up sent in the body of the request.
+   *
+   * Works exactly as `get()` method. This method exists so that the filter and the sort of the
+   * paged mode ({@link WlClient#wlCatalogCatalogListListGet}) and the items to look up ({@link WlClient#wlCatalogCatalogListListGet}) can be
+   * sent in the body of the request instead of the URL, which avoids the limit of the length of the URL. They
+   * replace {@link WlClient#wlCatalogCatalogListListGet} and {@link WlClient#wlCatalogCatalogListListGet}, which are not read from a POST request; the
+   * other inputs stay in the URL.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {Object} params.a_direct_link Arguments from direct purchase link, which can give additional access to products, which are avai...
+   * @param {?number} [params.i_last] Offset of the page: the number of the items shown before it. `0` for the first page.
+   * @param {number} params.i_limit Number of the items in a page of the paged mode. See {@link WlClient#wlCatalogCatalogListListGet}.
+   * @param {boolean} params.is_credit_card_check `true` to consider the requirement to have a credit card for booking
+   * @param {boolean} params.is_visitor Whether to return the events as the store shows them to a visitor who is not signed in.
+   * @param {string} params.k_business The business key.
+   * @param {string} params.k_location The key of a location. If `0`, all products in the business are retrieved.
+   * @param {string} params.uid The key of user.
+   * @returns {Promise<Object>} Response data.
+   *  `a_product` {Object[]} The list of all sale items (de-duplicated). In the paged mode, only the items...
+   *  `a_product_duplicate` {Object} The list of products to show with duplicates.
+   *  `a_shop_category` {Object[]} Categories of the sidebar of the paged mode, sorted by their order. Only the ...
+   *  `is_catalog_empty` {boolean} Whether the catalog of the paged mode has no items at all.
+   *  `is_load_more` {boolean} Whether there are more items after the page of the paged mode.
+   */
+  WlClient.prototype.wlCatalogCatalogListListPost = function(params)
+  {
+    return this.request('/Wl/Catalog/CatalogList/List.json', params || {}, 'POST');
   };
 
   /**
@@ -12407,6 +12437,29 @@
   };
 
   /**
+   * Lists the clients of the business without a saved credit card, or with one.
+   *
+   * The clients are the same as the Power Search criterion "Credit Card Saved" of the client search finds, with the
+   * answer "no", or "yes" when {@link WlClient#wlLoginSearchCreditCardSavedList} is `true`. Inactive clients are listed too. The list
+   * holds only the clients whose profiles the current staff member may see, and it is as fresh as the index of the
+   * client search. The list is paged: a page holds `PAGE_SIZE` clients, and the page with the number
+   * {@link WlClient#wlLoginSearchCreditCardSavedList} is returned. The current user must be a staff member of the business with the
+   * privilege to see the client reports.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {number} params.i_page Number of the page to return, `1` for the first one.
+   * @param {boolean} params.is_saved `true` to list the clients with a saved credit card.
+   * @param {string} params.k_business Key of the business whose clients to list.
+   * @returns {Promise<Object>} Response data.
+   *  `a_client` {Object[]} Clients of the requested page, in the order of their keys.
+   *  `i_count` {number} Number of the clients that the search finds, the page not applied.
+   */
+  WlClient.prototype.wlLoginSearchCreditCardSavedList = function(params)
+  {
+    return this.request('/Wl/Login/Search/CreditCardSaved/List.json', params || {}, 'GET');
+  };
+
+  /**
    * Returns data for a single attendance list row.
    *
    * Loads the visit, its form statuses and the action URLs for each form
@@ -12905,6 +12958,54 @@
   WlClient.prototype.wlMailPatternEditMailPatternChannelList = function(params)
   {
     return this.request('/Wl/Mail/Pattern/Edit/MailPatternChannelList.json', params || {}, 'GET');
+  };
+
+  /**
+   * Reads the template of one notification of a business.
+   *
+   * Returns every field that a POST request changes, as the template stores it. When the business has no template
+   * of its own, the result holds the template that the business uses now: the template of the system or the default
+   * one, with the name and the address of the business as the sender.
+   * 
+   * A notification type that may have several templates in one business is read by the key of one of them. The
+   * caller is a system administrator, or a staff member of the business with the privilege to manage the emails of
+   * ...
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {number} [params.id_mail] The notification type. One of {@link WlClient.RsMailSid} constants.
+   * @param {?string} [params.k_business] Key of the business whose template is read or changed.
+   * @param {?string} [params.k_mail_pattern] Key of the template.
+   * @returns {Promise<Object>} Response data.
+   *  `a_template` {Object} The template as it is stored, after the change for a POST request:
+   *  `k_mail_pattern_business` {?string} Key of the template of the business that holds {@link WlClient#wlMailPatternE...
+   */
+  WlClient.prototype.wlMailPatternEditMailPatternEditorGet = function(params)
+  {
+    return this.request('/Wl/Mail/Pattern/Edit/MailPatternEditor.json', params || {}, 'GET');
+  };
+
+  /**
+   * Changes the template of one notification of a business.
+   *
+   * A field that is not sent, or is `null`, keeps its stored value. The checks are the ones of the editor of the
+   * templates: the subject, the HTML, the SMS and the push notification that are turned on must not be empty, the
+   * texts must fit their limits, the delay and the settings must be valid for the notification type, and the client
+   * types and the client groups must be of the business. A field that the notification type does not have is
+   * refused.
+   * 
+   * ...
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {number} [params.id_mail] The notification type. One of {@link WlClient.RsMailSid} constants.
+   * @param {?string} [params.k_business] Key of the business whose template is read or changed.
+   * @param {?string} [params.k_mail_pattern] Key of the template.
+   * @returns {Promise<Object>} Response data.
+   *  `a_template` {Object} The template as it is stored, after the change for a POST request:
+   *  `k_mail_pattern_business` {?string} Key of the template of the business that holds {@link WlClient#wlMailPatternE...
+   */
+  WlClient.prototype.wlMailPatternEditMailPatternEditorPost = function(params)
+  {
+    return this.request('/Wl/Mail/Pattern/Edit/MailPatternEditor.json', params || {}, 'POST');
   };
 
   /**
@@ -14290,9 +14391,10 @@
    * Saves new time interval.
    *
    * Validates the business, location, and staff identifiers, resolving the deprecated `k_staff`
-   *  input to `uid_staff` when needed. Checks that the current staff member has access to edit
-   *  the target staff schedule, validates the submitted schedule data, and saves the new working
-   *  or unavailable time interval.
+   * input to `uid_staff` when needed. Checks that the current staff member has access to edit
+   * the target staff schedule, validates the submitted schedule data, and saves the new working
+   * or unavailable time interval. Working time that overlaps the unavailable time of the staff member is refused,
+   * unless `is_intersection_ignore` is set or the smart availability is on in the business.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.
@@ -14302,6 +14404,39 @@
   WlClient.prototype.wlStaffScheduleAddAdd = function(params)
   {
     return this.request('/Wl/Staff/Schedule/Add/Add.json', params || {}, 'POST');
+  };
+
+  /**
+   * Deletes the working hours for a range of dates.
+   *
+   * Deletes the part of the selected working hours that falls into the range; the part before the range and the
+   * part after it stay. The appointments of the staff member in the deleted part are cancelled, and the clients are
+   * told about it when `is_inform_mail` or `is_inform_sms` is set.
+   *
+   * @param {Object} [params] Request body fields.
+   * @returns {Promise<Object>} Response data.
+   *  `a_staff_period_save` {string[]} The working hours that hold the range after the change: the part before the r...
+   */
+  WlClient.prototype.wlStaffScheduleEditEditDelete = function(params)
+  {
+    return this.request('/Wl/Staff/Schedule/Edit/Edit.json', params || {}, 'DELETE');
+  };
+
+  /**
+   * Changes the working hours for a range of dates.
+   *
+   * Applies the changes to the part of the selected working hours that falls into the range; the part before the
+   * range and the part after it keep the old values. Only the fields that are sent are changed. The appointments
+   * that the new working hours leave out are cancelled when `is_appointment_cancel` is set, and kept otherwise; the
+   * clients are told about it when `is_inform_mail` or `is_inform_sms` is set.
+   *
+   * @param {Object} [params] Request body fields.
+   * @returns {Promise<Object>} Response data.
+   *  `a_staff_period_save` {string[]} The working hours that hold the range after the change: the part before the r...
+   */
+  WlClient.prototype.wlStaffScheduleEditEditPut = function(params)
+  {
+    return this.request('/Wl/Staff/Schedule/Edit/Edit.json', params || {}, 'PUT');
   };
 
   /**
@@ -14670,9 +14805,9 @@
    * Gets booking conflicts.
    *
    * Validates the requested date, duration, location, staff member, and either the selected
-   *  asset or service, then checks for scheduling conflicts (staff working hours, holidays,
-   *  asset availability) and, for services with an age restriction, for client age conflicts.
-   *  The result is written to {@link WlClient#wlAppointmentBookConflictConflict56}.
+   * asset or service, then checks for scheduling conflicts (staff working hours, holidays,
+   * asset availability) and, for services with an age restriction, for client age conflicts.
+   * The result is written to {@link WlClient#wlAppointmentBookConflictConflict56}.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_product List of add-ons.
@@ -14706,9 +14841,9 @@
    * Gets booking conflicts.
    *
    * Validates the requested date, duration, location, staff member, and either the selected
-   *  asset or service, then checks for scheduling conflicts (staff working hours, holidays,
-   *  asset availability) and, for services with an age restriction, for client age conflicts.
-   *  The result is written to {@link WlClient#wlAppointmentBookConflictConflict56}.
+   * asset or service, then checks for scheduling conflicts (staff working hours, holidays,
+   * asset availability) and, for services with an age restriction, for client age conflicts.
+   * The result is written to {@link WlClient#wlAppointmentBookConflictConflict56}.
    * @deprecated New version {@link \Wl\Appointment\Book\Conflict\Conflict56Api} should be used instead.
    *
    * @param {Object} [params] Request parameters.
@@ -14743,9 +14878,9 @@
    * Gets booking conflicts.
    *
    * Validates the requested date, duration, location, staff member, and either the selected
-   *  asset or service, then checks for scheduling conflicts (staff working hours, holidays,
-   *  asset availability) and, for services with an age restriction, for client age conflicts.
-   *  The result is written to {@link WlClient#wlAppointmentBookConflictConflict56}.
+   * asset or service, then checks for scheduling conflicts (staff working hours, holidays,
+   * asset availability) and, for services with an age restriction, for client age conflicts.
+   * The result is written to {@link WlClient#wlAppointmentBookConflictConflict56}.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_product List of add-ons.

@@ -12245,6 +12245,12 @@ export interface CorePassportPasskeyPasskeyCredentialGetResponse {
         s_user_handle: string;
         /** Name of this credential, assigned at registration and changed by `put()`. */
         text_device: string;
+        /** Name of the provider of the authenticator (for example the password manager) in the current langu... */
+        text_provider: string;
+        /** URL of the icon of the provider for a dark theme, or an empty string if the provider is not known... */
+        url_icon_dark: string;
+        /** URL of the icon of the provider for a light theme, or an empty string if the provider is not know... */
+        url_icon_light: string;
     }>;
     /** Relying Party ID of the passkeys, the `rpId` the `WebAuthn` signal methods need. */
     s_rp_id: string;
@@ -18829,7 +18835,7 @@ export interface WlCatalogCatalogListElementPostResponse {
     /** Special instructions. */
     xml_special: string | null;
 }
-export interface WlCatalogCatalogListListParams {
+export interface WlCatalogCatalogListListGetParams {
     /** Arguments from direct purchase link, which can give additional access to products, which are avai... */
     a_direct_link: {
         /** List of sale categories on the store page. @see RsSaleSid */
@@ -18839,7 +18845,7 @@ export interface WlCatalogCatalogListListParams {
         /** Key of item. */
         k_id: string;
     };
-    /** Filter and sort of the paged mode. Read only when {@link WlCatalogCatalogListNamespace#list} is s... */
+    /** Filter and sort of the paged mode. Read only when {@link WlCatalogCatalogListNamespace#listGet} i... */
     a_filter: {
         /** Sale types to show. One of {@link RsSaleSid} constants each. Empty to show all the types. */
         a_sale_id?: Array<number>;
@@ -18849,23 +18855,23 @@ export interface WlCatalogCatalogListListParams {
             a_item?: {
                 /** List of sale categories on the store page. @see RsSaleSid */
                 id_sale: RsSaleSid | null;
-                /** Key of the item, as `k_id` of {@link WlCatalogCatalogListListResponse.a_product}. */
+                /** Key of the item, as `k_id` of {@link WlCatalogCatalogListListGetResponse.a_product}. */
                 k_id: string;
             };
             /** `true` to show all the items of the category, `false` to show only the items of `a_item`. */
             is_all?: boolean;
-            /** Key of the category. `0` for the items without a category. */
+            /** Key of the category. `0` for the items without a category. An element whose key is not a category of */
             k_shop_category: string;
         };
         /** The items a widget is configured to show, by their types. When at least one of the keys below is ... */
         a_settings?: {
-            /** Keys of the gift cards to show, as `k_id` of {@link WlCatalogCatalogListListResponse.a_product}. */
+            /** Keys of the gift cards to show, as `k_id` of {@link WlCatalogCatalogListListGetResponse.a_product}. */
             a_coupon?: Array<string>;
-            /** Keys of the events to show, as `k_id` of {@link WlCatalogCatalogListListResponse.a_product}. */
+            /** Keys of the events to show, as `k_id` of {@link WlCatalogCatalogListListGetResponse.a_product}. */
             a_event?: Array<string>;
-            /** Keys of the products to show, as `k_id` of {@link WlCatalogCatalogListListResponse.a_product}. */
+            /** Keys of the products to show, as `k_id` of {@link WlCatalogCatalogListListGetResponse.a_product}. */
             a_product?: Array<string>;
-            /** Keys of the purchase options to show, as `k_id` of {@link WlCatalogCatalogListListResponse.a_prod... */
+            /** Keys of the purchase options to show, as `k_id` of {@link WlCatalogCatalogListListGetResponse.a_p... */
             a_promotion?: Array<string>;
         };
         /** Categories to show the items of. `0` for the items without a category. Empty to not filter by cat... */
@@ -18883,18 +18889,18 @@ export interface WlCatalogCatalogListListParams {
         /** Text to search in the titles of the items. Empty to not search. */
         text_search?: string;
     };
-    /** Items to look up by their keys. When not empty, {@link WlCatalogCatalogListListResponse.a_product... */
+    /** Items to look up by their keys. When not empty, {@link WlCatalogCatalogListListGetResponse.a_prod... */
     a_item: Array<{
         /** List of sale categories on the store page. @see RsSaleSid */
         id_sale?: RsSaleSid | null;
         /** `true` to find a purchase option by `k_id` whatever its sale type is, `false` otherwise. */
         is_promotion?: boolean;
-        /** Key of the item, as `k_id` of {@link WlCatalogCatalogListListResponse.a_product}. Not needed for ... */
+        /** Key of the item, as `k_id` of {@link WlCatalogCatalogListListGetResponse.a_product}. Not needed f... */
         k_id?: string;
         /** Key of a product option. When set, the product of this option is found, and the other keys are no... */
         k_shop_product_option?: string;
     }>;
-    /** Number of the items in a page of the paged mode. See {@link WlCatalogCatalogListNamespace#list}. */
+    /** Number of the items in a page of the paged mode. See {@link WlCatalogCatalogListNamespace#listGet}. */
     i_limit: number;
     /** `true` to consider the requirement to have a credit card for booking */
     is_credit_card_check: boolean;
@@ -18909,7 +18915,151 @@ export interface WlCatalogCatalogListListParams {
     /** Offset of the page: the number of the items shown before it. `0` for the first page. */
     i_last?: number | null;
 }
-export interface WlCatalogCatalogListListResponse {
+export interface WlCatalogCatalogListListGetResponse {
+    /** The list of all sale items (de-duplicated). In the paged mode, only the items of the page or the ... */
+    a_product: Array<{
+        /** The list of location keys where the sale item is available. */
+        a_location: Array<string>;
+        /** Shop category keys the item belongs to. */
+        a_shop_category: Array<string>;
+        /** How many tickets can be sold for the event and how many of those are still available. Empty if the */
+        a_ticket_inventory: {
+            /** Total number of tickets that can be sold for the event. */
+            i_capacity: number;
+            /** Maximum number of tickets that can be ordered in one purchase. `0` if there is no limit. */
+            i_order_limit: number;
+            /** Number of tickets still available to sell. `0` if the event is sold out. */
+            i_remain: number;
+        };
+        /** List of ticket options available for booking the event. Empty if the item is not a */
+        a_tickets: {
+            /** Globally unique identifier of the ticket option. */
+            k_ticket_option: string;
+            /** One ticket price. */
+            m_price: string;
+            /** Ticket option name. */
+            text_title: string;
+        };
+        /** UTC creation date of the item in MySQL format. */
+        dtu_create: string;
+        /** The item price. */
+        f_price: string;
+        /** `true` if the item should be hidden from the application, `false` otherwise. */
+        hide_application: boolean;
+        /** List of sale categories on the store page. @see RsSaleSid */
+        id_sale: RsSaleSid | null;
+        /** `true` if the item was accessed via a direct purchase link, `false` otherwise. */
+        is_direct: boolean;
+        /** `true` if the item is an introductory offer, `false` otherwise. */
+        is_introductory: boolean;
+        /** `true` if the item is a ticketed event, `false` otherwise. */
+        is_ticket: boolean;
+        /** `true` if a client can buy tickets without creating an account. `false` if the item is not a */
+        is_ticket_guest_allowed: boolean;
+        /** The item key. */
+        k_id: string;
+        /** The primary shop category key for this item entry. */
+        k_shop_category: string;
+        /** The unique string key identifying the item (product key combined with its DB SID). */
+        s_key: string;
+        /** The item title. */
+        s_title: string;
+        /** Direct URL to the catalog view page for this item. */
+        url_catalog: string;
+    }>;
+    /** The list of products to show with duplicates. */
+    a_product_duplicate: {
+        /** The list of location keys where the sale item is available. */
+        a_location: Array<string>;
+        /** Shop category keys the item belongs to. */
+        a_shop_category: Array<string>;
+        /** How many tickets can be sold for the event and how many of those are still available. Empty if the */
+        a_ticket_inventory: {
+            /** Total number of tickets that can be sold for the event. */
+            i_capacity: number;
+            /** Maximum number of tickets that can be ordered in one purchase. `0` if there is no limit. */
+            i_order_limit: number;
+            /** Number of tickets still available to sell. `0` if the event is sold out. */
+            i_remain: number;
+        };
+        /** List of ticket options available for booking the event. Empty if the item is not a */
+        a_tickets: {
+            /** Globally unique identifier of the ticket option. */
+            k_ticket_option: string;
+            /** One ticket price. */
+            m_price: string;
+            /** Ticket option name. */
+            text_title: string;
+        };
+        /** UTC creation date of the item in MySQL format. */
+        dtu_create: string;
+        /** The item price. */
+        f_price: string;
+        /** `true` if the item should be hidden from the application, `false` otherwise. */
+        hide_application: boolean;
+        /** List of sale categories on the store page. @see RsSaleSid */
+        id_sale: RsSaleSid | null;
+        /** `true` if the item was accessed via a direct purchase link, `false` otherwise. */
+        is_direct: boolean;
+        /** `true` if the item is an introductory offer, `false` otherwise. */
+        is_introductory: boolean;
+        /** `true` if the item is a ticketed event, `false` otherwise. */
+        is_ticket: boolean;
+        /** `true` if a client can buy tickets without creating an account. `false` if the item is not a */
+        is_ticket_guest_allowed: boolean;
+        /** The item key. */
+        k_id: string;
+        /** The primary shop category key for this item entry. */
+        k_shop_category: string;
+        /** The unique string key identifying the item (product key combined with its DB SID). */
+        s_key: string;
+        /** The item title. */
+        s_title: string;
+        /** Direct URL to the catalog view page for this item. */
+        url_catalog: string;
+    };
+    /** Categories of the sidebar of the paged mode, sorted by their order. Only the categories that have... */
+    a_shop_category: Array<{
+        /** Order of the category in the sidebar. */
+        i_order: number;
+        /** `true` if the category is selected by default, `false` otherwise. */
+        is_default: boolean;
+        /** Key of the category. `0` for the system category of the items without a category. */
+        k_shop_category: string;
+        /** Title of the category. */
+        text_title: string;
+    }>;
+    /** Whether the catalog of the paged mode has no items at all. */
+    is_catalog_empty: boolean;
+    /** Whether there are more items after the page of the paged mode. */
+    is_load_more: boolean;
+}
+export interface WlCatalogCatalogListListPostParams {
+    /** Arguments from direct purchase link, which can give additional access to products, which are avai... */
+    a_direct_link: {
+        /** List of sale categories on the store page. @see RsSaleSid */
+        id_sale: RsSaleSid | null;
+        /** `true` if `k_id` value is product key, `false` if `k_id` value is product option key. */
+        is_product: boolean;
+        /** Key of item. */
+        k_id: string;
+    };
+    /** Number of the items in a page of the paged mode. See {@link WlCatalogCatalogListNamespace#listGet}. */
+    i_limit: number;
+    /** `true` to consider the requirement to have a credit card for booking */
+    is_credit_card_check: boolean;
+    /** Whether to return the events as the store shows them to a visitor who is not signed in. */
+    is_visitor: boolean;
+    /** The business key. */
+    k_business: string;
+    /** The key of a location. If `0`, all products in the business are retrieved. */
+    k_location: string;
+    /** The key of user. */
+    uid: string;
+    /** Offset of the page: the number of the items shown before it. `0` for the first page. */
+    i_last?: number | null;
+}
+export interface WlCatalogCatalogListListPostResponse {
     /** The list of all sale items (de-duplicated). In the paged mode, only the items of the page or the ... */
     a_product: Array<{
         /** The list of location keys where the sale item is available. */
@@ -20247,6 +20397,12 @@ export interface WlStaffPasskeyPasskeyListResponse {
             k_passkey_credential: string;
             /** Name of the passkey. */
             text_device: string;
+            /** Name of the provider of the authenticator (for example the password manager) in the current langu... */
+            text_provider: string;
+            /** URL of the icon of the provider for a dark theme, or an empty string if the provider is not known... */
+            url_icon_dark: string;
+            /** URL of the icon of the provider for a light theme, or an empty string if the provider is not know... */
+            url_icon_light: string;
         };
         /** Whether the signed-in user may remove the passkeys of this staff member. */
         can_remove: boolean;
@@ -28498,6 +28654,27 @@ export interface WlLoginSearchStaffAppListResponse {
     /** If `true`, then this user can add other users via the Add Client page. */
     can_add: boolean;
 }
+export interface WlLoginSearchCreditCardSavedListParams {
+    /** Number of the page to return, `1` for the first one. */
+    i_page: number;
+    /** `true` to list the clients with a saved credit card. */
+    is_saved: boolean;
+    /** Key of the business whose clients to list. */
+    k_business: string;
+}
+export interface WlLoginSearchCreditCardSavedListResponse {
+    /** Clients of the requested page, in the order of their keys. */
+    a_client: Array<{
+        /** Member ID of the client in the business. An empty string if the client has no member ID. */
+        text_member: string;
+        /** Full name of the client. */
+        text_name: string;
+        /** Key of the client. */
+        uid: string;
+    }>;
+    /** Number of the clients that the search finds, the page not applied. */
+    i_count: number;
+}
 export interface WlLoginAttendanceRowRowParams {
     /** Visit date and time in UTC, MySQL format. */
     dtu_date: string;
@@ -29211,6 +29388,120 @@ export interface WlMailPatternEditMailPatternChannelListResponse {
         /** Title of the notification. */
         text_title: string;
     }>;
+}
+export interface WlMailPatternEditMailPatternEditorGetParams {
+    /** The notification type. One of {@link RsMailSid} constants. */
+    id_mail?: RsMailSid;
+    /** Key of the business whose template is read or changed. */
+    k_business?: string | null;
+    /** Key of the template. */
+    k_mail_pattern?: string | null;
+}
+export interface WlMailPatternEditMailPatternEditorGetResponse {
+    /** The template as it is stored, after the change for a POST request: */
+    a_template: {
+        /** The settings of the notification type: keys are the names of the settings, values are their value... */
+        a_config: Record<string, unknown>;
+        /** The keys of the client types to whom the notification is sent. */
+        a_login_type: Array<string>;
+        /** The keys of the client groups to whom the notification is sent. */
+        a_member_group: Array<string>;
+        /** The delay of the sending, in the units of `id_duration_delay`. */
+        i_delay: number;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_duration_delay: ADurationSid;
+        /** A list of types of mail copies. @see RsMailCopySid */
+        id_mail_copy_business: RsMailCopySid;
+        /** A list of types of mail copies. @see RsMailCopySid */
+        id_mail_copy_staff: RsMailCopySid;
+        /** `true` if the notification is sent only to the client types of `a_login_type`. */
+        is_login_type: boolean;
+        /** `true` if the notification is sent by email. */
+        is_mail: boolean;
+        /** `true` if the notification is sent only to the client groups of `a_member_group`. */
+        is_member_group: boolean;
+        /** `true` if the notification is sent as a push notification. */
+        is_push: boolean;
+        /** `true` if the notification is sent by SMS. */
+        is_sms: boolean;
+        /** The addresses that get the copy of the email for the business. */
+        s_business_mail: string;
+        /** The name of the sender of the email. */
+        s_business_name: string;
+        /** The address to which the client replies. */
+        s_business_reply: string;
+        /** The description of the notification. */
+        s_describe: string;
+        /** The HTML of the email. */
+        s_html: string;
+        /** The text of the push notification. */
+        s_push: string;
+        /** The text of the SMS. */
+        s_sms: string;
+        /** The subject of the email. */
+        s_subject: string;
+        /** The plain text of the email. */
+        s_text: string;
+    };
+    /** Key of the template of the business that holds {@link WlMailPatternEditMailPatternEditorGetRespon... */
+    k_mail_pattern_business: string | null;
+}
+export interface WlMailPatternEditMailPatternEditorPostParams {
+    /** The notification type. One of {@link RsMailSid} constants. */
+    id_mail?: RsMailSid;
+    /** Key of the business whose template is read or changed. */
+    k_business?: string | null;
+    /** Key of the template. */
+    k_mail_pattern?: string | null;
+}
+export interface WlMailPatternEditMailPatternEditorPostResponse {
+    /** The template as it is stored, after the change for a POST request: */
+    a_template: {
+        /** The settings of the notification type: keys are the names of the settings, values are their value... */
+        a_config: Record<string, unknown>;
+        /** The keys of the client types to whom the notification is sent. */
+        a_login_type: Array<string>;
+        /** The keys of the client groups to whom the notification is sent. */
+        a_member_group: Array<string>;
+        /** The delay of the sending, in the units of `id_duration_delay`. */
+        i_delay: number;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_duration_delay: ADurationSid;
+        /** A list of types of mail copies. @see RsMailCopySid */
+        id_mail_copy_business: RsMailCopySid;
+        /** A list of types of mail copies. @see RsMailCopySid */
+        id_mail_copy_staff: RsMailCopySid;
+        /** `true` if the notification is sent only to the client types of `a_login_type`. */
+        is_login_type: boolean;
+        /** `true` if the notification is sent by email. */
+        is_mail: boolean;
+        /** `true` if the notification is sent only to the client groups of `a_member_group`. */
+        is_member_group: boolean;
+        /** `true` if the notification is sent as a push notification. */
+        is_push: boolean;
+        /** `true` if the notification is sent by SMS. */
+        is_sms: boolean;
+        /** The addresses that get the copy of the email for the business. */
+        s_business_mail: string;
+        /** The name of the sender of the email. */
+        s_business_name: string;
+        /** The address to which the client replies. */
+        s_business_reply: string;
+        /** The description of the notification. */
+        s_describe: string;
+        /** The HTML of the email. */
+        s_html: string;
+        /** The text of the push notification. */
+        s_push: string;
+        /** The text of the SMS. */
+        s_sms: string;
+        /** The subject of the email. */
+        s_subject: string;
+        /** The plain text of the email. */
+        s_text: string;
+    };
+    /** Key of the template of the business that holds {@link WlMailPatternEditMailPatternEditorGetRespon... */
+    k_mail_pattern_business: string | null;
 }
 export interface WlBusinessCustomTermsCustomTermsGetParams {
     /** Business key. */
@@ -31881,6 +32172,16 @@ export interface WlStaffScheduleAddAddResponse {
     /** Staff period key. */
     a_staff_period: Array<string>;
 }
+export type WlStaffScheduleEditEditDeleteParams = Record<string, unknown>;
+export interface WlStaffScheduleEditEditDeleteResponse {
+    /** The working hours that hold the range after the change: the part before the range and the part af... */
+    a_staff_period_save: Array<string>;
+}
+export type WlStaffScheduleEditEditPutParams = Record<string, unknown>;
+export interface WlStaffScheduleEditEditPutResponse {
+    /** The working hours that hold the range after the change: the part before the range and the part af... */
+    a_staff_period_save: Array<string>;
+}
 export interface WlClassesPeriodModifyModifyGetParams {
     /** The end date, returned in MySQL format and the local time. */
     dt_end: string;
@@ -32803,6 +33104,23 @@ export interface WlAppointmentBookConflictConflict56Response {
     a_conflict: Array<{
         /** Titles of assets that cause the conflict. Not empty only if the conflict is caused by assets. */
         a_resource?: Array<string>;
+        /** The appointment session that makes the staff member busy: an appointment of the same service, staff */
+        a_session?: {
+            /** The clients who hold the session, one for each booked, attended or pending visit, in the order of... */
+            a_client: Record<string, unknown>;
+            /** The clients of the request who are already on the wait list of the session, in the order of the r... */
+            a_uid_wait: Array<string>;
+            /** Number of the clients on the wait list of the session, including the clients awaiting */
+            i_wait: number;
+            /** Number of the clients on the wait list of the session who are awaiting confirmation, and only */
+            i_wait_confirm: number;
+            /** `true` if the wait list of the service is on, so clients may be added to the wait list of the ses... */
+            is_wait_enabled: boolean;
+            /** `true` if no client may join the session, also not by the wait list: the wait list is full, or th... */
+            is_wait_full: boolean;
+            /** Key of the appointment of the session, the lowest key among its appointments with a booked, attended */
+            k_appointment: string;
+        };
         /** Date and time of the conflict in UTC, in MySQL format. */
         dt_date_global?: string;
         /** Date and time of the conflict in the location timezone, in MySQL format. */
@@ -32888,6 +33206,23 @@ export interface WlAppointmentBookConflictConflictResponse {
     a_conflict: Array<{
         /** Titles of assets that cause the conflict. Not empty only if the conflict is caused by assets. */
         a_resource?: Array<string>;
+        /** The appointment session that makes the staff member busy: an appointment of the same service, staff */
+        a_session?: {
+            /** The clients who hold the session, one for each booked, attended or pending visit, in the order of... */
+            a_client: Record<string, unknown>;
+            /** The clients of the request who are already on the wait list of the session, in the order of the r... */
+            a_uid_wait: Array<string>;
+            /** Number of the clients on the wait list of the session, including the clients awaiting */
+            i_wait: number;
+            /** Number of the clients on the wait list of the session who are awaiting confirmation, and only */
+            i_wait_confirm: number;
+            /** `true` if the wait list of the service is on, so clients may be added to the wait list of the ses... */
+            is_wait_enabled: boolean;
+            /** `true` if no client may join the session, also not by the wait list: the wait list is full, or th... */
+            is_wait_full: boolean;
+            /** Key of the appointment of the session, the lowest key among its appointments with a booked, attended */
+            k_appointment: string;
+        };
         /** Date and time of the conflict in UTC, in MySQL format. */
         dt_date_global?: string;
         /** Date and time of the conflict in the location timezone, in MySQL format. */
@@ -32977,6 +33312,23 @@ export interface WlAppointmentBookConflictConflict78Response {
     a_conflict: Array<{
         /** Titles of assets that cause the conflict. Not empty only if the conflict is caused by assets. */
         a_resource?: Array<string>;
+        /** The appointment session that makes the staff member busy: an appointment of the same service, staff */
+        a_session?: {
+            /** The clients who hold the session, one for each booked, attended or pending visit, in the order of... */
+            a_client: Record<string, unknown>;
+            /** The clients of the request who are already on the wait list of the session, in the order of the r... */
+            a_uid_wait: Array<string>;
+            /** Number of the clients on the wait list of the session, including the clients awaiting */
+            i_wait: number;
+            /** Number of the clients on the wait list of the session who are awaiting confirmation, and only */
+            i_wait_confirm: number;
+            /** `true` if the wait list of the service is on, so clients may be added to the wait list of the ses... */
+            is_wait_enabled: boolean;
+            /** `true` if no client may join the session, also not by the wait list: the wait list is full, or th... */
+            is_wait_full: boolean;
+            /** Key of the appointment of the session, the lowest key among its appointments with a booked, attended */
+            k_appointment: string;
+        };
         /** Date and time of the conflict in UTC, in MySQL format. */
         dt_date_global?: string;
         /** Date and time of the conflict in the location timezone, in MySQL format. */
@@ -40465,9 +40817,16 @@ export declare class WlLoginSearchStaffAppNamespace {
     /** Performs access checks and returns a list of users, depending on the search query. */
     list(params?: WlLoginSearchStaffAppListParams): Promise<WlLoginSearchStaffAppListResponse>;
 }
+export declare class WlLoginSearchCreditCardSavedNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Lists the clients of the business without a saved credit card, or with one. */
+    list(params?: WlLoginSearchCreditCardSavedListParams): Promise<WlLoginSearchCreditCardSavedListResponse>;
+}
 export declare class WlLoginSearchNamespace {
     private readonly _client;
     readonly staffApp: WlLoginSearchStaffAppNamespace;
+    readonly creditCardSaved: WlLoginSearchCreditCardSavedNamespace;
     constructor(_client: WlClient);
     /** Finds a user by their email or phone within the specified business. */
     concerto(params?: WlLoginSearchConcertoParams): Promise<WlLoginSearchConcertoResponse>;
@@ -40910,6 +41269,10 @@ export declare class WlMailPatternEditNamespace {
     mailPatternChannel(params?: WlMailPatternEditMailPatternChannelParams): Promise<WlMailPatternEditMailPatternChannelResponse>;
     /** Lists the default notifications of a business on one page. */
     mailPatternChannelList(params?: WlMailPatternEditMailPatternChannelListParams): Promise<WlMailPatternEditMailPatternChannelListResponse>;
+    /** Reads the template of one notification of a business. */
+    mailPatternEditorGet(params?: WlMailPatternEditMailPatternEditorGetParams): Promise<WlMailPatternEditMailPatternEditorGetResponse>;
+    /** Changes the template of one notification of a business. */
+    mailPatternEditorPost(params?: WlMailPatternEditMailPatternEditorPostParams): Promise<WlMailPatternEditMailPatternEditorPostResponse>;
 }
 export declare class WlMailPatternAutomatedMarketingCustomTemplateNamespace {
     private readonly _client;
@@ -41421,9 +41784,18 @@ export declare class WlStaffScheduleAddNamespace {
     /** Saves new time interval. */
     add(params?: WlStaffScheduleAddAddParams): Promise<WlStaffScheduleAddAddResponse>;
 }
+export declare class WlStaffScheduleEditNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Deletes the working hours for a range of dates. */
+    editDelete(params?: WlStaffScheduleEditEditDeleteParams): Promise<WlStaffScheduleEditEditDeleteResponse>;
+    /** Changes the working hours for a range of dates. */
+    editPut(params?: WlStaffScheduleEditEditPutParams): Promise<WlStaffScheduleEditEditPutResponse>;
+}
 export declare class WlStaffScheduleNamespace {
     private readonly _client;
     readonly add: WlStaffScheduleAddNamespace;
+    readonly edit: WlStaffScheduleEditNamespace;
     constructor(_client: WlClient);
 }
 export declare class WlStaffNamespace {
@@ -42667,7 +43039,9 @@ export declare class WlCatalogCatalogListNamespace {
     /** Displays information about a certain item in the store. */
     elementPost(params?: WlCatalogCatalogListElementPostParams): Promise<WlCatalogCatalogListElementPostResponse>;
     /** Retrieves a list of all sale items. */
-    list(params?: WlCatalogCatalogListListParams): Promise<WlCatalogCatalogListListResponse>;
+    listGet(params?: WlCatalogCatalogListListGetParams): Promise<WlCatalogCatalogListListGetResponse>;
+    /** Retrieves a list of all sale items, with the filter and the items to look up sent in the body of the request. */
+    listPost(params?: WlCatalogCatalogListListPostParams): Promise<WlCatalogCatalogListListPostResponse>;
     /** Gets store products by shop category. */
     catalogProduct(params?: WlCatalogCatalogListCatalogProductParams): Promise<WlCatalogCatalogListCatalogProductResponse>;
 }

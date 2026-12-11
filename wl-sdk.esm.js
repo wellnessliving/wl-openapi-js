@@ -1,8 +1,8 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261210201947
-// Build date: 2026-12-10
-// Endpoints: 837
+// OpenAPI spec version: 1.1.20261211020138
+// Build date: 2026-12-11
+// Endpoints: 843
 // Enums: 288
 export class WlApiError extends Error {
     constructor(status, body) {
@@ -8068,10 +8068,20 @@ export class WlLoginSearchStaffAppNamespace {
         return this._client._request('/Wl/Login/Search/StaffApp/List.json', params, 'GET');
     }
 }
+export class WlLoginSearchCreditCardSavedNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Lists the clients of the business without a saved credit card, or with one. */
+    list(params) {
+        return this._client._request('/Wl/Login/Search/CreditCardSaved/List.json', params, 'GET');
+    }
+}
 export class WlLoginSearchNamespace {
     constructor(_client) {
         this._client = _client;
         this.staffApp = new WlLoginSearchStaffAppNamespace(this._client);
+        this.creditCardSaved = new WlLoginSearchCreditCardSavedNamespace(this._client);
     }
     /** Finds a user by their email or phone within the specified business. */
     concerto(params) {
@@ -8762,6 +8772,14 @@ export class WlMailPatternEditNamespace {
     /** Lists the default notifications of a business on one page. */
     mailPatternChannelList(params) {
         return this._client._request('/Wl/Mail/Pattern/Edit/MailPatternChannelList.json', params, 'GET');
+    }
+    /** Reads the template of one notification of a business. */
+    mailPatternEditorGet(params) {
+        return this._client._request('/Wl/Mail/Pattern/Edit/MailPatternEditor.json', params, 'GET');
+    }
+    /** Changes the template of one notification of a business. */
+    mailPatternEditorPost(params) {
+        return this._client._request('/Wl/Mail/Pattern/Edit/MailPatternEditor.json', params, 'POST');
     }
 }
 export class WlMailPatternAutomatedMarketingCustomTemplateNamespace {
@@ -9531,10 +9549,24 @@ export class WlStaffScheduleAddNamespace {
         return this._client._request('/Wl/Staff/Schedule/Add/Add.json', params, 'POST');
     }
 }
+export class WlStaffScheduleEditNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Deletes the working hours for a range of dates. */
+    editDelete(params) {
+        return this._client._request('/Wl/Staff/Schedule/Edit/Edit.json', params, 'DELETE');
+    }
+    /** Changes the working hours for a range of dates. */
+    editPut(params) {
+        return this._client._request('/Wl/Staff/Schedule/Edit/Edit.json', params, 'PUT');
+    }
+}
 export class WlStaffScheduleNamespace {
     constructor(_client) {
         this._client = _client;
         this.add = new WlStaffScheduleAddNamespace(this._client);
+        this.edit = new WlStaffScheduleEditNamespace(this._client);
     }
 }
 export class WlStaffNamespace {
@@ -11478,8 +11510,12 @@ export class WlCatalogCatalogListNamespace {
         return this._client._request('/Wl/Catalog/CatalogList/Element.json', params, 'POST');
     }
     /** Retrieves a list of all sale items. */
-    list(params) {
+    listGet(params) {
         return this._client._request('/Wl/Catalog/CatalogList/List.json', params, 'GET');
+    }
+    /** Retrieves a list of all sale items, with the filter and the items to look up sent in the body of the request. */
+    listPost(params) {
+        return this._client._request('/Wl/Catalog/CatalogList/List.json', params, 'POST');
     }
     /** Gets store products by shop category. */
     catalogProduct(params) {
