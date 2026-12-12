@@ -1,7 +1,7 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261211231250
-// Build date: 2026-12-11
+// OpenAPI spec version: 1.1.20261212011604
+// Build date: 2026-12-12
 // Endpoints: 845
 // Enums: 289
 export class WlApiError extends Error {
