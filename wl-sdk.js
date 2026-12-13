@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261212011604
+ * Spec version: 1.1.20261213123553
  * Build date:   2026-12-13
  * Endpoints:    845
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261212011604';
+  WlClient.SPEC_VERSION = '1.1.20261213123553';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (845 total)
@@ -583,6 +583,11 @@
    *
    * Validates the recipient address, business email, subject, and HTML content, then saves the email pattern
    * and dispatches the message to the specified recipient. Rate limiting is applied per hour and per minute.
+   * 
+   * The keys of the staff member in the data of a mail to a staff member are checked: the API returns
+   * `staff-uid-syntax` or `staff-key-syntax` for a value that is not a key, `staff-uid-nx` or `staff-key-nx` for a key
+   * that no staff member has, and `staff-key-mismatch` for `k_staff` and `uid_staff` (`k_staff_old` and
+   * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business The business key.
@@ -10144,8 +10149,8 @@
    * Removes task.
    *
    * Deletes the task record, removes any pending due-date reminder, reindexes search data for
-   *  the previously assigned client, logs the removal, and notifies the task channel so that
-   *  connected clients refresh their task list.
+   * the previously assigned client, logs the removal, and notifies the task channel so that
+   * connected clients refresh their task list.
    * 
    * If the task carries the rule of a repeat, the repeat ends with it.
    *
@@ -10163,7 +10168,7 @@
    * Returns data for task edit form.
    *
    * Loads the task and fills the response fields the edit form needs: assigned staff, due date
-   *  and time, status, location, title, client, and description.
+   * and time, status, location, title, client, and description.
    *
    * @param {Object} [params] Request parameters.
    * @param {?string} [params.k_business] Business key.
@@ -10200,11 +10205,11 @@
    * Adds or changes task.
    *
    * Validates the submitted task data, saves it in a transaction, reindexes search data for the
-   *  previously and newly assigned clients, logs the change, sends an assignment notification
-   *  email to newly assigned staff, and notifies the task channel.
+   * previously and newly assigned clients, logs the change, sends an assignment notification
+   * email to newly assigned staff, and notifies the task channel.
    * 
    * When a task is added, every staff member gets a task of their own, all of them saved in one transaction: either
-   *  all the tasks are created, or none. When a task is edited, exactly one staff member is given. Inactive staff
+   * all the tasks are created, or none. When a task is edited, exactly one staff member is given. Inactive staff
    * ...
    *
    * @param {Object} [params] Request parameters.
@@ -17099,6 +17104,10 @@
    * Updates one or more state flags (`is_active`, `is_public`, `is_require`, `is_require_staff`) for the specified
    * progress field and returns the new values. At least one flag must be provided; the field must be active to
    * change its required state.
+   * 
+   * The user must be able to enter the backend of the business (a staff member or a user of the system allowed
+   * there, from an allowed IP address, while the business is active and not removed) and have the privilege to
+   * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.
@@ -17122,8 +17131,10 @@
    * Returns every measurement of the business with its key, title, current and allowed units, current and allowed
    * types, and its flags, active and inactive alike, sorted by the default order of the measurements. A measurement
    * that the business has no row for yet gets its row created by this call, inactive and with the default unit
-   * and type, as the page of the measurements in the back office does. The user must be a staff member of the
-   * business with the privilege to manage the Progress Log.
+   * and type, as the page of the measurements in the back office does. The user must be able to enter the backend
+   * of the business (a staff member or a user of the system allowed there, from an allowed IP address, while the
+   * business is active and not removed) and have the privilege to manage the Progress Log there, or be an
+   * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business The key of the business to list the measurements of.
@@ -17138,8 +17149,8 @@
   /**
    * Returns the Progress Log settings of a business.
    *
-   * The caller must be a staff member of the business with the privilege to manage the Progress Log settings.
-   * A business that has never saved its settings gets the defaults: an update every day, nothing required.
+   * The caller must be a staff member of the business with the privilege to manage the Progress Log settings
+   * there, or an administrator of the system. A business that has never saved its settings gets the defaults: an update every day, nothing required.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Key of the business whose settings are read or saved.
@@ -17166,8 +17177,8 @@
    * setting that works only together with another one is cleared when that one is switched off or changed. So
    * {@link WlClient#wlMemberProgressConfigConfigGet} is cleared when {@link WlClient#wlMemberProgressConfigConfigGet} becomes `false`,
    * {@link WlClient#wlMemberProgressConfigConfigGet} when {@link WlClient#wlMemberProgressConfigConfigGet} becomes `false`, and the day of the week and
-   * of the month when {@link WlClient#wlMemberProgressConfigConfigGet} changes. Such a setting is not saved either when it is sent
-   * while the other one is off.
+   * of the month when {@link WlClient#wlMemberProgressConfigConfigGet} changes. Such a setting sent while the other one is off, or
+   * is switched off in the same call, is refused.
    * ...
    *
    * @param {Object} [params] Request parameters.
@@ -18580,6 +18591,10 @@
    *
    * Loads the configuration of the specified progress field for the given business, including its type,
    * measurement unit, visibility settings, and title, and populates the result properties accordingly.
+   * 
+   * The user must be able to enter the backend of the business (a staff member or a user of the system allowed
+   * there, from an allowed IP address, while the business is active and not removed) and have the privilege to
+   * manage the Progress Log there, or be an administrator of the system.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.
@@ -18609,6 +18624,8 @@
    * 
    * This is a partial update: only the values that are sent change. A value that is not sent keeps the saved one,
    * so a flag is switched off only by sending `false`.
+   * 
+   * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.
