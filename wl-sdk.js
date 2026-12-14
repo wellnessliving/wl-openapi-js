@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261214113321
+ * Spec version: 1.1.20261214155308
  * Build date:   2026-12-14
  * Endpoints:    845
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261214113321';
+  WlClient.SPEC_VERSION = '1.1.20261214155308';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (845 total)
@@ -7278,6 +7278,7 @@
    * @param {string} params.k_business The key of the business to show information for.
    * @returns {Promise<Object>} Response data.
    *  `a_staff` {Object[]} Information about staff members.
+   *  `a_staff_order` {string[]} The staff members in the order set in Setup > Staff > Staff Members.
    */
   WlClient.prototype.wlStaffStaffListStaffList = function(params)
   {
@@ -10269,7 +10270,9 @@
    * @param {?number} [params.id_column_sort] The column that sorts the list. One of {@link WlClient.WlTaskManagerTaskManagerColumnEnum} cases ...
    * @param {?number} [params.id_privilege_role] The system role of the view of a role, a system role that the business has not changed. One of See {@link WlClient.RsPrivilegeRoleSid}.
    * @param {?number} [params.id_view] The view of the list: whose tasks it shows. One of {@link WlClient.WlTaskManagerTaskManagerViewEn... See {@link WlClient.WlTaskManagerTaskManagerViewEnum}.
+   * @param {?boolean} [params.is_one_time] Whether to show the tasks that do not repeat now: the box "One-time tasks" of the group "Repeats"...
    * @param {?boolean} [params.is_overdue] Whether to show only the overdue tasks: the tab Overdue. They are the tasks that are not complete...
+   * @param {?boolean} [params.is_repeat] Whether to show the tasks that repeat now: the box "Repeating tasks" of the group "Repeats". It n...
    * @param {?boolean} [params.is_sort_desc] Whether the list is sorted in the reverse order: Z to A, newest first.
    * @param {string} params.k_business Key of the business of the page.
    * @param {?string} [params.k_business_role] Key of the role of the business of the view of a role.
@@ -11825,8 +11828,8 @@
   /**
    * Authenticates a user via Microsoft OAuth for the specified business.
    *
-   * Validates the business key, sets it as the current frontend business context, and then delegates to the
-   * parent Microsoft OAuth flow to complete sign-in.
+   * Validates the business key, sets it as the current frontend business context, takes the mode of the page where
+   * the client signs in, and then delegates to the parent Microsoft OAuth flow to complete sign-in.
    *
    * @param {Object} [params] Request parameters.
    * @param {boolean} params.is_external If authorization is performed in a third-party application, set this flag in case of authorizatio...
@@ -11841,8 +11844,8 @@
   /**
    * Performs Facebook authorization within the context of the specified business.
    *
-   * Validates that the given business is active, sets it as the current frontend context, and then
-   * delegates to the parent Facebook login flow to authenticate the user.
+   * Validates that the given business is active, sets it as the current frontend context, takes the mode of the page
+   * where the client signs in, and then delegates to the parent Facebook login flow to authenticate the user.
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
@@ -11855,8 +11858,8 @@
   /**
    * Performs Google authorization within the context of the specified business.
    *
-   * Validates that the given business is active, sets it as the current frontend context, and then
-   * delegates to the parent Google login flow to authenticate the user.
+   * Validates that the given business is active, sets it as the current frontend context, takes the mode of the page
+   * where the client signs in, and then delegates to the parent Google login flow to authenticate the user.
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
@@ -17437,12 +17440,12 @@
   /**
    * Verifies the submitted OTP code and establishes an authorized session for the user.
    *
-   * Validates the OTP code for the given user, signs in the session, fires the post-login event,
-   * completes business registration if applicable, and returns the redirect URL for the business frontend.
+   * Validates the OTP code for the given user, takes the mode of the page where the client signs in, signs in the
+   * session, fires the post-login event, completes business registration if applicable, and returns the redirect URL
+   * for the business frontend.
    * 
    * The user is given by {@link WlClient#wlPassportLoginEnterPassportOtpGet} or by {@link WlClient#wlPassportLoginEnterPassportOtpGet}. With the email, the
    * limit of the submits from the IP address is checked and spent first; only then the request is refused when no
-   * account uses the email (`mail-nx`), when the account is an admin (`user-admin`) or a staff member of the
    * ...
    *
    * @param {Object} [params] Request parameters.
@@ -25649,6 +25652,8 @@
     DATE_ADD: 7,
     /** The date and the time when the task is due */
     DUE: 4,
+    /** How the task repeats, and how the series ends. Empty for a task that does not repeat. It is not sortable */
+    REPEAT: 8,
     /** The staff member the task is assigned to */
     STAFF: 3,
     /** The status of the task */

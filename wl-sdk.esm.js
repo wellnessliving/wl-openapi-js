@@ -1,6 +1,6 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261214113321
+// OpenAPI spec version: 1.1.20261214155308
 // Build date: 2026-12-14
 // Endpoints: 845
 // Enums: 289
@@ -6001,6 +6001,8 @@ export var WlTaskManagerTaskManagerColumnEnum;
     WlTaskManagerTaskManagerColumnEnum[WlTaskManagerTaskManagerColumnEnum["DATE_ADD"] = 7] = "DATE_ADD";
     /** The date and the time when the task is due */
     WlTaskManagerTaskManagerColumnEnum[WlTaskManagerTaskManagerColumnEnum["DUE"] = 4] = "DUE";
+    /** How the task repeats, and how the series ends. Empty for a task that does not repeat. It is not sortable */
+    WlTaskManagerTaskManagerColumnEnum[WlTaskManagerTaskManagerColumnEnum["REPEAT"] = 8] = "REPEAT";
     /** The staff member the task is assigned to */
     WlTaskManagerTaskManagerColumnEnum[WlTaskManagerTaskManagerColumnEnum["STAFF"] = 3] = "STAFF";
     /** The status of the task */

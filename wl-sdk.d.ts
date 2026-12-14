@@ -5807,6 +5807,8 @@ export declare enum WlTaskManagerTaskManagerColumnEnum {
     DATE_ADD = 7,
     /** The date and the time when the task is due */
     DUE = 4,
+    /** How the task repeats, and how the series ends. Empty for a task that does not repeat. It is not sortable */
+    REPEAT = 8,
     /** The staff member the task is assigned to */
     STAFF = 3,
     /** The status of the task */
@@ -9882,6 +9884,8 @@ export interface WlTicketTicketListResponse {
         m_surcharge: string;
         /** Taxes of the tickets of the order, with the currency {@link WlTicketTicketListResponse.k_currency... */
         m_tax: string;
+        /** Tax part of the refunds of the tickets of the order: the refund tax of every refund, with the cur... */
+        m_tax_refund: string;
         /** Total paid for the tickets of the order after discounts and with taxes, net of refunds, with the ... */
         m_total: string;
         /** Full name of the staff member who skipped the contract, see `uid_contract_skip`. The name is read... */
@@ -20447,7 +20451,7 @@ export interface WlStaffStaffListStaffListResponse {
         };
         /** Staff name. */
         html_name: string;
-        /** Order for sorting. */
+        /** Custom order of the staff member. It is used only when the custom sort is set in Setup. */
         i_order: number;
         /** Whether this staff provides appointments service. */
         is_appointment: boolean;
@@ -20474,6 +20478,8 @@ export interface WlStaffStaffListStaffListResponse {
         /** Url link to user photo, or empty string, if photo is not loaded. */
         url_image: string;
     }>;
+    /** The staff members in the order set in Setup > Staff > Staff Members. */
+    a_staff_order: Array<string>;
 }
 export interface WlStaffPasskeyPasskeyListParams {
     /** Key of the business whose staff passkeys to list. */
@@ -26250,8 +26256,12 @@ export interface WlTaskManagerTaskManagerListParams {
     id_privilege_role?: RsPrivilegeRoleSid | null;
     /** The view of the list: whose tasks it shows. One of {@link WlTaskManagerTaskManagerViewEnum} cases. */
     id_view?: WlTaskManagerTaskManagerViewEnum | null;
+    /** Whether to show the tasks that do not repeat now: the box "One-time tasks" of the group "Repeats"... */
+    is_one_time?: boolean | null;
     /** Whether to show only the overdue tasks: the tab Overdue. They are the tasks that are not complete... */
     is_overdue?: boolean | null;
+    /** Whether to show the tasks that repeat now: the box "Repeating tasks" of the group "Repeats". It n... */
+    is_repeat?: boolean | null;
     /** Whether the list is sorted in the reverse order: Z to A, newest first. */
     is_sort_desc?: boolean | null;
     /** Key of the role of the business of the view of a role. */
@@ -26307,8 +26317,10 @@ export interface WlTaskManagerTaskManagerListResponse {
         text_due: string;
         /** How late the task is, as the page shows it under the due date: "2 days overdue" for whole days of... */
         text_overdue: string;
-        /** Text that tells how the task repeats, such as "Repeats every week on Friday". An empty string if ... */
+        /** Text that tells how the task repeats, for the column "Repeats", such as "Every week on Friday". A... */
         text_repeat: string;
+        /** Text that tells how the series of the task ends, such as "Ends Jun 11, 2027" or "Ends after 10 ta... */
+        text_repeat_end: string;
         /** The full name of the staff member the task is assigned to. An empty string when that user is no s... */
         text_staff: string;
         /** The name of the task. */
