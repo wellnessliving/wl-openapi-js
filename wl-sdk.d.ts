@@ -20220,6 +20220,8 @@ export interface WlSchedulePagePageElementResponse {
     url_virtual_join: string;
 }
 export interface WlSchedulePagePageListParams {
+    /** `true` to add the visits in Early Cancel (Make-up) to the list: to the upcoming visits while the ... */
+    is_cancel_makeup: boolean;
     /** If `true`, then all the client previous visits will be retrieved. */
     is_past: boolean;
     /** The business key. */

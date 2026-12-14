@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261214141225
+ * Spec version: 1.1.20261214143803
  * Build date:   2026-12-14
  * Endpoints:    720
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261214141225';
+  WlClient.SPEC_VERSION = '1.1.20261214143803';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (720 total)
@@ -7175,6 +7175,7 @@
    * @param {Object} [params] Request parameters.
    * @param {?string} [params.dtu_end] If the date is set, a list of services before this date will be returned.
    * @param {?string} [params.dtu_start] If the date is set, a list of services after this date will be returned.
+   * @param {boolean} params.is_cancel_makeup `true` to add the visits in Early Cancel (Make-up) to the list: to the upcoming visits while the ...
    * @param {boolean} params.is_past If `true`, then all the client previous visits will be retrieved.
    * @param {string} params.k_business The business key.
    * @param {?string} [params.uid] The user key.
