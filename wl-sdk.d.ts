@@ -34152,6 +34152,8 @@ export interface WlAppointmentBookScheduleCalendar78Params {
     is_back_to_back: boolean;
     /** If calendar should be displayed in month view mode. */
     is_month_view: boolean;
+    /** `true` to mark a day as available when at least one asset of the location that clients can book i... */
+    is_resource_any: boolean;
     /** `true` if the services of {@link WlAppointmentBookScheduleNamespace#dayTime} are booked at one ti... */
     is_same_time: boolean;
     /** `true` if the request is made by staff member; in this case booking policy restrictions are ignored. */
@@ -34170,6 +34172,8 @@ export interface WlAppointmentBookScheduleCalendar78Params {
     k_location: string;
     /** The resource key to show which days are available for booking. */
     k_resource: string;
+    /** Key of the asset category that limits {@link WlAppointmentBookScheduleNamespace#calendar78} to th... */
+    k_resource_category: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
     /** The service bundle whose services are booked by this request. Primary key of the service bundle. ... */
@@ -34293,6 +34297,8 @@ export interface WlAppointmentBookScheduleDayTime78Params {
     id_gender_staff: AGenderSid;
     /** Determines whether multiple appointments are booked in back-to-back mode. */
     is_back_to_back: boolean;
+    /** `true` to return the times when at least one asset of the location that clients can book is free,... */
+    is_resource_any: boolean;
     /** `true` if the services of {@link WlAppointmentBookScheduleNamespace#dayTime} are booked at one ti... */
     is_same_time: boolean;
     /** `true` if the request is made by staff member; in this case booking policy restrictions are ignored. */
@@ -34311,6 +34317,8 @@ export interface WlAppointmentBookScheduleDayTime78Params {
     k_location: string;
     /** The resource key to show which days are available for booking. */
     k_resource: string;
+    /** Key of the asset category that limits {@link WlAppointmentBookScheduleNamespace#dayTime78} to the... */
+    k_resource_category: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
     /** The service bundle whose services are booked by this request. Primary key of the service bundle. ... */
@@ -34444,6 +34452,8 @@ export interface WlAppointmentBookScheduleCalendar79Params {
     is_back_to_back: boolean;
     /** If calendar should be displayed in month view mode. */
     is_month_view: boolean;
+    /** `true` to mark a day as available when at least one asset of the location that clients can book i... */
+    is_resource_any: boolean;
     /** `true` if the services of {@link WlAppointmentBookScheduleNamespace#dayTime} are booked at one ti... */
     is_same_time: boolean;
     /** `true` if the request is made by staff member; in this case booking policy restrictions are ignored. */
@@ -34462,6 +34472,8 @@ export interface WlAppointmentBookScheduleCalendar79Params {
     k_location: string;
     /** The resource key to show which days are available for booking. */
     k_resource: string;
+    /** Key of the asset category that limits {@link WlAppointmentBookScheduleNamespace#calendar78} to th... */
+    k_resource_category: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
     /** The service bundle whose services are booked by this request. Primary key of the service bundle. ... */
@@ -34587,6 +34599,8 @@ export interface WlAppointmentBookScheduleDayTime79Params {
     id_gender_staff: AGenderSid;
     /** Determines whether multiple appointments are booked in back-to-back mode. */
     is_back_to_back: boolean;
+    /** `true` to return the times when at least one asset of the location that clients can book is free,... */
+    is_resource_any: boolean;
     /** `true` if the services of {@link WlAppointmentBookScheduleNamespace#dayTime} are booked at one ti... */
     is_same_time: boolean;
     /** `true` if the request is made by staff member; in this case booking policy restrictions are ignored. */
@@ -34605,6 +34619,8 @@ export interface WlAppointmentBookScheduleDayTime79Params {
     k_location: string;
     /** The resource key to show which days are available for booking. */
     k_resource: string;
+    /** Key of the asset category that limits {@link WlAppointmentBookScheduleNamespace#dayTime78} to the... */
+    k_resource_category: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
     /** The service bundle whose services are booked by this request. Primary key of the service bundle. ... */

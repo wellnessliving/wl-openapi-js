@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261214172438
+ * Spec version: 1.1.20261214181325
  * Build date:   2026-12-14
  * Endpoints:    845
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261214172438';
+  WlClient.SPEC_VERSION = '1.1.20261214181325';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (845 total)
@@ -15084,8 +15084,8 @@
    * Retrieves a list of available appointment booking schedule.
    *
    * Returns available time slots for the specified service, location, staff member, and date range.
-   *  Each slot includes the start time, duration, available capacity, and staff information. Supports
-   *  both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
+   * Each slot includes the start time, duration, available capacity, and staff information. Supports
+   * both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
    * own confirmed bookings of the same service are excluded.
@@ -15131,8 +15131,8 @@
    * Retrieves a list of available appointment booking schedule.
    *
    * Returns available time slots for the specified service, location, staff member, and date range.
-   *  Each slot includes the start time, duration, available capacity, and staff information. Supports
-   *  both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
+   * Each slot includes the start time, duration, available capacity, and staff information. Supports
+   * both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
    * own confirmed bookings of the same service are excluded.
@@ -15318,6 +15318,7 @@
    * @param {number} params.id_gender_staff The ID of the staff member's gender. See {@link WlClient.AGenderSid}.
    * @param {boolean} params.is_back_to_back Determines whether multiple appointments are booked in back-to-back mode.
    * @param {boolean} params.is_month_view If calendar should be displayed in month view mode.
+   * @param {boolean} params.is_resource_any `true` to mark a day as available when at least one asset of the location that clients can book i...
    * @param {boolean} params.is_same_time `true` if the services of {@link WlClient#wlAppointmentBookScheduleDayTime} are booked at one tim...
    * @param {boolean} params.is_staff `true` if the request is made by staff member; in this case booking policy restrictions are ignored.
    * @param {boolean} params.is_staff_same `true` if one staff member provides every service of {@link WlClient#wlAppointmentBookScheduleDay...
@@ -15328,6 +15329,7 @@
    * @param {?string} [params.k_class_tab] Current booking tab.
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource The resource key to show which days are available for booking.
+   * @param {string} params.k_resource_category Key of the asset category that limits {@link WlClient#wlAppointmentBookScheduleCalendar78} to the...
    * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
    * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key of the service bundle. ...
    * @param {?string} [params.k_timezone] Key of timezone.
@@ -15358,8 +15360,8 @@
    * Retrieves a list of available appointment booking schedule.
    *
    * Returns available time slots for the specified service, location, staff member, and date range.
-   *  Each slot includes the start time, duration, available capacity, and staff information. Supports
-   *  both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
+   * Each slot includes the start time, duration, available capacity, and staff information. Supports
+   * both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
    * own confirmed bookings of the same service are excluded.
@@ -15372,6 +15374,7 @@
    * @param {number} params.i_index An index of the selected asset. `0` for booking of service or if asset is not on layout.
    * @param {number} params.id_gender_staff The ID of the staff member's gender. See {@link WlClient.AGenderSid}.
    * @param {boolean} params.is_back_to_back Determines whether multiple appointments are booked in back-to-back mode.
+   * @param {boolean} params.is_resource_any `true` to return the times when at least one asset of the location that clients can book is free,...
    * @param {boolean} params.is_same_time `true` if the services of {@link WlClient#wlAppointmentBookScheduleDayTime} are booked at one tim...
    * @param {boolean} params.is_staff `true` if the request is made by staff member; in this case booking policy restrictions are ignored.
    * @param {boolean} params.is_staff_same `true` if one staff member provides every service of {@link WlClient#wlAppointmentBookScheduleDay...
@@ -15382,6 +15385,7 @@
    * @param {?string} [params.k_class_tab] Current booking tab.
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource The resource key to show which days are available for booking.
+   * @param {string} params.k_resource_category Key of the asset category that limits {@link WlClient#wlAppointmentBookScheduleDayTime78} to the ...
    * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
    * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key of the service bundle. ...
    * @param {?string} [params.k_timezone] Key of timezone.
@@ -15470,6 +15474,7 @@
    * @param {number} params.id_gender_staff The ID of the staff member's gender. See {@link WlClient.AGenderSid}.
    * @param {boolean} params.is_back_to_back Determines whether multiple appointments are booked in back-to-back mode.
    * @param {boolean} params.is_month_view If calendar should be displayed in month view mode.
+   * @param {boolean} params.is_resource_any `true` to mark a day as available when at least one asset of the location that clients can book i...
    * @param {boolean} params.is_same_time `true` if the services of {@link WlClient#wlAppointmentBookScheduleDayTime} are booked at one tim...
    * @param {boolean} params.is_staff `true` if the request is made by staff member; in this case booking policy restrictions are ignored.
    * @param {boolean} params.is_staff_same `true` if one staff member provides every service of {@link WlClient#wlAppointmentBookScheduleDay...
@@ -15480,6 +15485,7 @@
    * @param {?string} [params.k_class_tab] Current booking tab.
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource The resource key to show which days are available for booking.
+   * @param {string} params.k_resource_category Key of the asset category that limits {@link WlClient#wlAppointmentBookScheduleCalendar78} to the...
    * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
    * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key of the service bundle. ...
    * @param {?string} [params.k_timezone] Key of timezone.
@@ -15510,8 +15516,8 @@
    * Retrieves a list of available appointment booking schedule.
    *
    * Returns available time slots for the specified service, location, staff member, and date range.
-   *  Each slot includes the start time, duration, available capacity, and staff information. Supports
-   *  both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
+   * Each slot includes the start time, duration, available capacity, and staff information. Supports
+   * both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
    * own confirmed bookings of the same service are excluded.
@@ -15525,6 +15531,7 @@
    * @param {number} params.i_index An index of the selected asset. `0` for booking of service or if asset is not on layout.
    * @param {number} params.id_gender_staff The ID of the staff member's gender. See {@link WlClient.AGenderSid}.
    * @param {boolean} params.is_back_to_back Determines whether multiple appointments are booked in back-to-back mode.
+   * @param {boolean} params.is_resource_any `true` to return the times when at least one asset of the location that clients can book is free,...
    * @param {boolean} params.is_same_time `true` if the services of {@link WlClient#wlAppointmentBookScheduleDayTime} are booked at one tim...
    * @param {boolean} params.is_staff `true` if the request is made by staff member; in this case booking policy restrictions are ignored.
    * @param {boolean} params.is_staff_same `true` if one staff member provides every service of {@link WlClient#wlAppointmentBookScheduleDay...
@@ -15535,6 +15542,7 @@
    * @param {?string} [params.k_class_tab] Current booking tab.
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource The resource key to show which days are available for booking.
+   * @param {string} params.k_resource_category Key of the asset category that limits {@link WlClient#wlAppointmentBookScheduleDayTime78} to the ...
    * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
    * @param {string} params.k_service_bundle The service bundle whose services are booked by this request. Primary key of the service bundle. ...
    * @param {?string} [params.k_timezone] Key of timezone.
