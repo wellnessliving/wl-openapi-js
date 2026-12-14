@@ -7608,6 +7608,8 @@ export interface WlTicketTicketListResponse {
         is_refund: boolean;
         /** Order of the ticket, see {@link WlTicketTicketListResponse.a_order}. */
         k_purchase: string;
+        /** Purchase item the ticket was sold as: the line of the purchase that a refund shows for the ticket. */
+        k_purchase_item: string | null;
         /** Key of the ticket, the one {@link WlTicketNamespace#ticketScan} takes. */
         k_ticket_item: string;
         /** Key of the ticket type. */
