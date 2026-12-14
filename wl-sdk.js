@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261211141025
+ * Spec version: 1.1.20261214082815
  * Build date:   2026-12-14
  * Endpoints:    720
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261211141025';
+  WlClient.SPEC_VERSION = '1.1.20261214082815';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (720 total)
@@ -5901,7 +5901,8 @@
    *
    * Validates the gift card code against the specified business, enforces a per-IP rate limit, and checks that the
    * card is active, not already redeemed, not expired, and in the correct currency before returning its key and
-   * remaining balance.
+   * remaining balance. Product and Quick Gift Cards are refused because they hold items, not money, and must be
+   * redeemed from the client profile.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business The business key.
