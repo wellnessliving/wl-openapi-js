@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261214181325
+ * Spec version: 1.1.20261214184456
  * Build date:   2026-12-14
  * Endpoints:    845
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261214181325';
+  WlClient.SPEC_VERSION = '1.1.20261214184456';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (845 total)
@@ -1394,7 +1394,8 @@
    * the visit can still be cancelled. Handles class, appointment, and gym visit types. Used
    * to render the visit detail view and action buttons in the client portal. A visit of a class can also be read
    * without a login and without the access of the user by its temporary secret,
-   * {@link WlClient#wlVisitVisitStatusGet}. Such a visit has no link to join a virtual service.
+   * {@link WlClient#wlVisitVisitStatusGet}. Such a visit has no link to join a virtual service. The phone number of
+   * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business The business key.

@@ -9695,6 +9695,8 @@ export interface WlVisitVisitStatusGetResponse {
     text_abbr_timezone: string;
     /** The full address of the location for the visit (not the name of the location). */
     text_location: string;
+    /** The main phone number of a Phone Call appointment, in the international E.164 format. It is the s... */
+    text_phone: string | null;
     /** The full name of the staff member who conducts this visit. */
     text_staff: string;
     /** The service title. */
