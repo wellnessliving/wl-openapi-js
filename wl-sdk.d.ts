@@ -19363,6 +19363,8 @@ export interface WlCatalogCartCartParams {
             /** The part of the tuition cost that is not charged during purchase. Always `0.00` for a tuition */
             m_deferred?: string;
         };
+        /** Date of the service in the format `Y-m-d`, the date at the location of the service. */
+        dl_service?: string;
         /** Key of login prize used on item. */
         k_login_prize?: string;
         /** Note: */
@@ -19407,6 +19409,8 @@ export interface WlCatalogCartCartResponse {
             /** The part of the tuition cost that is not charged during purchase. Always `0.00` for a tuition */
             m_deferred?: string;
         };
+        /** Date of the service in the format `Y-m-d`, the date at the location of the service. */
+        dl_service?: string;
         /** Key of login prize used on item. */
         k_login_prize?: string;
         /** Note: */
@@ -20858,7 +20862,7 @@ export interface WlClassesStaffNoteStaffNoteDeleteParams {
 export interface WlClassesStaffNoteStaffNoteDeleteResponse {
     /** Whether the user can change the note. */
     can_edit: boolean;
-    /** HTML of the note the session shows. */
+    /** HTML of the note the session shows, cleaned. On POST it is the note that was saved. */
     html_note: string;
     /** Places a staff note shown for a class session can come from. @see WlClassesStaffNoteStaffNoteLayerEnum */
     id_layer: WlClassesStaffNoteStaffNoteLayerEnum;
@@ -20876,7 +20880,7 @@ export interface WlClassesStaffNoteStaffNoteGetParams {
 export interface WlClassesStaffNoteStaffNoteGetResponse {
     /** Whether the user can change the note. */
     can_edit: boolean;
-    /** HTML of the note the session shows. */
+    /** HTML of the note the session shows, cleaned. On POST it is the note that was saved. */
     html_note: string;
     /** Places a staff note shown for a class session can come from. @see WlClassesStaffNoteStaffNoteLayerEnum */
     id_layer: WlClassesStaffNoteStaffNoteLayerEnum;
@@ -20894,7 +20898,7 @@ export interface WlClassesStaffNoteStaffNotePostParams {
 export interface WlClassesStaffNoteStaffNotePostResponse {
     /** Whether the user can change the note. */
     can_edit: boolean;
-    /** HTML of the note the session shows. */
+    /** HTML of the note the session shows, cleaned. On POST it is the note that was saved. */
     html_note: string;
     /** Places a staff note shown for a class session can come from. @see WlClassesStaffNoteStaffNoteLayerEnum */
     id_layer: WlClassesStaffNoteStaffNoteLayerEnum;
@@ -30272,6 +30276,8 @@ export interface WlBookProcessPurchasePurchaseElementListParams {
             /** List of tuition events. */
             a_event_list?: Record<string, unknown>;
         };
+        /** Date of the service in the format `Y-m-d`, the date at the location of the service. Used to check... */
+        dl_service?: string;
         /** The number of sessions booked simultaneously. */
         i_session?: number;
         /** A list of purchase types. @see RsPurchaseItemSid */
@@ -32042,6 +32048,8 @@ export interface WlCatalogStaffAppCatalogCartCatalogCartParams {
         };
         /** The discount percentage, applied to the current item. */
         f_discount_percent?: number;
+        /** Date of the service in the format `Y-m-d`, the date at the location of the service. */
+        dl_service?: string;
         /** The quantity of sale items. */
         i_quantity: number;
         /** List of sale categories on the store page. @see RsSaleSid */
@@ -32142,6 +32150,8 @@ export interface WlCatalogStaffAppCatalogCartCatalogCartResponse {
         };
         /** The discount percentage, applied to the current item. */
         f_discount_percent?: number;
+        /** Date of the service in the format `Y-m-d`, the date at the location of the service. */
+        dl_service?: string;
         /** The quantity of sale items. */
         i_quantity: number;
         /** List of sale categories on the store page. @see RsSaleSid */
@@ -36461,6 +36471,8 @@ export interface WlAppointmentBookPaymentPaymentGetParams {
     a_book_data: {
         /** Add-on list. Keys are add-on option keys, values are quantities. */
         a_product: Array<number>;
+        /** Date and time of the appointment in the time zone of the location, in MySQL format. It is the dat... */
+        dt_date: string;
         /** Client prorate date. Used when the purchased promotion is prorated. */
         dl_client_prorate: string;
         /** List of class tab objects. @see WlClassesTabTabSid */
@@ -36575,6 +36587,8 @@ export interface WlAppointmentBookPaymentPaymentPostParams {
     a_book_data: {
         /** Add-on list. Keys are add-on option keys, values are quantities. */
         a_product: Array<number>;
+        /** Date and time of the appointment in the time zone of the location, in MySQL format. It is the dat... */
+        dt_date: string;
         /** Client prorate date. Used when the purchased promotion is prorated. */
         dl_client_prorate: string;
         /** List of class tab objects. @see WlClassesTabTabSid */
@@ -37284,6 +37298,10 @@ export interface WlDiscountCodeEditDiscountCodeEditGetResponse {
     dl_end: string | null;
     /** Activation date. */
     dl_start: string | null;
+    /** The first date of the service that the code applies to. Empty if it is not set. */
+    dl_take_place_from: string | null;
+    /** The last date of the service that the code applies to. Empty if it is not set. */
+    dl_take_place_to: string | null;
     /** Value of the percentage or fixed discount. */
     f_value: string | null;
     /** Class to process string identifiers for duration types @see RsDurationTypeSid */
@@ -37310,6 +37328,8 @@ export interface WlDiscountCodeEditDiscountCodeEditGetResponse {
     is_percent: boolean | null;
     /** `true` means discount can be applied to all products and purchase options. */
     is_purchase_all: boolean | null;
+    /** `true` means the code applies only to a class, an event, an appointment or an asset booking whose... */
+    is_take_place_limit: boolean | null;
     /** List of product and purchase options that are effected with this discount code. */
     s_component: string | null;
     /** Discount code that can be used during purchase. */

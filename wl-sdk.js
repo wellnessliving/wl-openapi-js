@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261213123553
+ * Spec version: 1.1.20261214113321
  * Build date:   2026-12-14
  * Endpoints:    845
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261213123553';
+  WlClient.SPEC_VERSION = '1.1.20261214113321';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (845 total)
@@ -7490,7 +7490,7 @@
    * @param {string} params.k_class_period Key of the session schedule.
    * @returns {Promise<Object>} Response data.
    *  `can_edit` {boolean} Whether the user can change the note.
-   *  `html_note` {string} HTML of the note the session shows.
+   *  `html_note` {string} HTML of the note the session shows, cleaned. On POST it is the note that was ...
    *  `id_layer` {number} Places a staff note shown for a class session can come from. See {@link WlClient.WlClassesStaffNoteStaffNoteLayerEnum}.
    *  `id_layer_fallback` {number} Places a staff note shown for a class session can come from. See {@link WlClient.WlClassesStaffNoteStaffNoteLayerEnum}.
    */
@@ -7511,7 +7511,7 @@
    * @param {string} params.k_class_period Key of the session schedule.
    * @returns {Promise<Object>} Response data.
    *  `can_edit` {boolean} Whether the user can change the note.
-   *  `html_note` {string} HTML of the note the session shows.
+   *  `html_note` {string} HTML of the note the session shows, cleaned. On POST it is the note that was ...
    *  `id_layer` {number} Places a staff note shown for a class session can come from. See {@link WlClient.WlClassesStaffNoteStaffNoteLayerEnum}.
    *  `id_layer_fallback` {number} Places a staff note shown for a class session can come from. See {@link WlClient.WlClassesStaffNoteStaffNoteLayerEnum}.
    */
@@ -7532,7 +7532,7 @@
    * @param {string} params.k_class_period Key of the session schedule.
    * @returns {Promise<Object>} Response data.
    *  `can_edit` {boolean} Whether the user can change the note.
-   *  `html_note` {string} HTML of the note the session shows.
+   *  `html_note` {string} HTML of the note the session shows, cleaned. On POST it is the note that was ...
    *  `id_layer` {number} Places a staff note shown for a class session can come from. See {@link WlClient.WlClassesStaffNoteStaffNoteLayerEnum}.
    *  `id_layer_fallback` {number} Places a staff note shown for a class session can come from. See {@link WlClient.WlClassesStaffNoteStaffNoteLayerEnum}.
    */
@@ -16538,6 +16538,8 @@
    *  `a_member_group` {?string[]} List of client groups.
    *  `dl_end` {?string} Expiration date. `null` if discount code is never expires.
    *  `dl_start` {?string} Activation date.
+   *  `dl_take_place_from` {?string} The first date of the service that the code applies to. Empty if it is not set.
+   *  `dl_take_place_to` {?string} The last date of the service that the code applies to. Empty if it is not set.
    *  `f_value` {?string} Value of the percentage or fixed discount.
    *  `i_duration` {number} Class to process string identifiers for duration types See {@link WlClient.RsDurationTypeSid}.
    *  `i_limit` {?number} Maximum count of usage. Zero means unlimited usage.
@@ -16551,8 +16553,6 @@
    *  `is_online` {?boolean} `true` if clients can use this discount code in online store,
    *  `is_percent` {?boolean} `true` means discount value is percent from the purchase amount.
    *  `is_purchase_all` {?boolean} `true` means discount can be applied to all products and purchase options.
-   *  `s_component` {?string} List of product and purchase options that are effected with this discount code.
-   *  `text_code` {?string} Discount code that can be used during purchase.
    *  `...` {*}
    */
   WlClient.prototype.wlDiscountCodeEditDiscountCodeEditGet = function(params)
