@@ -12790,6 +12790,25 @@ export interface WlAppointmentCancelConfirmGetResponse {
         /** Staff name. */
         text_staff: string;
     } | null;
+    /** The Make-up pass section of the cancellation: the make-up pass that an early or a late cancel of ... */
+    a_makeup: {
+        /** `true` if the current user may choose whether to issue the pass: the user has the privilege "Over... */
+        can_override: boolean;
+        /** The number of the active make-up passes that the policy issued to the client. */
+        i_active: number;
+        /** `true` if the client has reached the purchase limit of the pass: no pass can be issued. */
+        is_limit: boolean;
+        /** `true` if the client already holds the maximum number of active make-up passes of the policy: by ... */
+        is_maximum: boolean;
+        /** The sentence of the expiry of the pass, for example "It expires on Nov 5, 2026.". An empty string... */
+        text_expire: string;
+        /** The sentence of the client at the maximum, for example "Jane already has 2 active make-up passes,... */
+        text_maximum: string;
+        /** The first name of the client who receives the pass. */
+        text_name_first: string;
+        /** The title of the Purchase Option that is issued as the pass. */
+        text_promotion: string;
+    } | null;
     /** End date of period for appointments cancellation. */
     dl_end: string | null;
     /** Start date of period for appointments cancellation. */
@@ -14905,6 +14924,10 @@ export interface WlLoginAttendanceAttendanceListResponse {
             /** User key. */
             uid: string;
         };
+        /** `true` if the visit can be cancelled early with a make-up pass: it is booked and qualifies for a ... */
+        can_makeup_cancel: boolean;
+        /** `true` if the current user may choose whether to issue the make-up pass of an early cancel: the u... */
+        can_makeup_override: boolean;
         /** If `true`, the current user can access this client profile. */
         can_profile: boolean;
         /** The date the session was booked, in UTC. */
@@ -14957,6 +14980,12 @@ export interface WlLoginAttendanceAttendanceListResponse {
         is_guest: boolean;
         /** This will be `true` if details on this visit should be hidden from staff members. */
         is_hidden: boolean;
+        /** `true` if the client already holds the maximum number of active make-up passes of the policy: by ... */
+        is_makeup_at_maximum: boolean;
+        /** `true` if the visit is an Early Cancel (Make-up): the client cancelled early, and the visit is us... */
+        is_makeup_cancel: boolean;
+        /** `true` if the client has reached the purchase limit of the make-up pass, so no pass can be issued. */
+        is_makeup_limit: boolean;
         /** This will be `true` if this visit was cancelled late and a penalty is applied. */
         is_penalty: boolean;
         /** This will be `true` if this was the first visit for the Purchase Option used. */
@@ -15008,6 +15037,10 @@ export interface WlLoginAttendanceAttendanceListResponse {
         text_firstname: string;
         /** The client last name. */
         text_lastname: string;
+        /** The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Mak... */
+        text_makeup_pass: string;
+        /** The outcome of an Early Cancel (Make-up) (`is_makeup_cancel` is `true`): "Make-up Pass issued" or... */
+        text_makeup_status: string;
         /** Any notes tied to the client. */
         text_note: string;
         /** The phone number the staff calls for a Phone Call booking, in the international E.164 format, */
@@ -15182,6 +15215,10 @@ export interface WlLoginAttendanceAttendanceListResponse {
             /** User key. */
             uid: string;
         };
+        /** `true` if the visit can be cancelled early with a make-up pass: it is booked and qualifies for a ... */
+        can_makeup_cancel: boolean;
+        /** `true` if the current user may choose whether to issue the make-up pass of an early cancel: the u... */
+        can_makeup_override: boolean;
         /** If `true`, the current user can access this client profile. */
         can_profile: boolean;
         /** The date the session was booked, in UTC. */
@@ -15234,6 +15271,12 @@ export interface WlLoginAttendanceAttendanceListResponse {
         is_guest: boolean;
         /** This will be `true` if details on this visit should be hidden from staff members. */
         is_hidden: boolean;
+        /** `true` if the client already holds the maximum number of active make-up passes of the policy: by ... */
+        is_makeup_at_maximum: boolean;
+        /** `true` if the visit is an Early Cancel (Make-up): the client cancelled early, and the visit is us... */
+        is_makeup_cancel: boolean;
+        /** `true` if the client has reached the purchase limit of the make-up pass, so no pass can be issued. */
+        is_makeup_limit: boolean;
         /** This will be `true` if this visit was cancelled late and a penalty is applied. */
         is_penalty: boolean;
         /** This will be `true` if this was the first visit for the Purchase Option used. */
@@ -15285,6 +15328,10 @@ export interface WlLoginAttendanceAttendanceListResponse {
         text_firstname: string;
         /** The client last name. */
         text_lastname: string;
+        /** The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Mak... */
+        text_makeup_pass: string;
+        /** The outcome of an Early Cancel (Make-up) (`is_makeup_cancel` is `true`): "Make-up Pass issued" or... */
+        text_makeup_status: string;
         /** Any notes tied to the client. */
         text_note: string;
         /** The phone number the staff calls for a Phone Call booking, in the international E.164 format, */
@@ -15459,6 +15506,10 @@ export interface WlLoginAttendanceAttendanceListResponse {
             /** User key. */
             uid: string;
         };
+        /** `true` if the visit can be cancelled early with a make-up pass: it is booked and qualifies for a ... */
+        can_makeup_cancel: boolean;
+        /** `true` if the current user may choose whether to issue the make-up pass of an early cancel: the u... */
+        can_makeup_override: boolean;
         /** If `true`, the current user can access this client profile. */
         can_profile: boolean;
         /** The date the session was booked, in UTC. */
@@ -15511,6 +15562,12 @@ export interface WlLoginAttendanceAttendanceListResponse {
         is_guest: boolean;
         /** This will be `true` if details on this visit should be hidden from staff members. */
         is_hidden: boolean;
+        /** `true` if the client already holds the maximum number of active make-up passes of the policy: by ... */
+        is_makeup_at_maximum: boolean;
+        /** `true` if the visit is an Early Cancel (Make-up): the client cancelled early, and the visit is us... */
+        is_makeup_cancel: boolean;
+        /** `true` if the client has reached the purchase limit of the make-up pass, so no pass can be issued. */
+        is_makeup_limit: boolean;
         /** This will be `true` if this visit was cancelled late and a penalty is applied. */
         is_penalty: boolean;
         /** This will be `true` if this was the first visit for the Purchase Option used. */
@@ -15562,6 +15619,10 @@ export interface WlLoginAttendanceAttendanceListResponse {
         text_firstname: string;
         /** The client last name. */
         text_lastname: string;
+        /** The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Mak... */
+        text_makeup_pass: string;
+        /** The outcome of an Early Cancel (Make-up) (`is_makeup_cancel` is `true`): "Make-up Pass issued" or... */
+        text_makeup_status: string;
         /** Any notes tied to the client. */
         text_note: string;
         /** The phone number the staff calls for a Phone Call booking, in the international E.164 format, */
@@ -15762,6 +15823,10 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
             /** User key. */
             uid: string;
         };
+        /** `true` if the visit can be cancelled early with a make-up pass: it is booked and qualifies for a ... */
+        can_makeup_cancel: boolean;
+        /** `true` if the current user may choose whether to issue the make-up pass of an early cancel: the u... */
+        can_makeup_override: boolean;
         /** If `true`, the current user can access this client profile. */
         can_profile: boolean;
         /** The date the session was booked, in UTC. */
@@ -15814,6 +15879,12 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         is_guest: boolean;
         /** This will be `true` if details on this visit should be hidden from staff members. */
         is_hidden: boolean;
+        /** `true` if the client already holds the maximum number of active make-up passes of the policy: by ... */
+        is_makeup_at_maximum: boolean;
+        /** `true` if the visit is an Early Cancel (Make-up): the client cancelled early, and the visit is us... */
+        is_makeup_cancel: boolean;
+        /** `true` if the client has reached the purchase limit of the make-up pass, so no pass can be issued. */
+        is_makeup_limit: boolean;
         /** This will be `true` if this visit was cancelled late and a penalty is applied. */
         is_penalty: boolean;
         /** This will be `true` if this was the first visit for the Purchase Option used. */
@@ -15865,6 +15936,10 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         text_firstname: string;
         /** The client last name. */
         text_lastname: string;
+        /** The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Mak... */
+        text_makeup_pass: string;
+        /** The outcome of an Early Cancel (Make-up) (`is_makeup_cancel` is `true`): "Make-up Pass issued" or... */
+        text_makeup_status: string;
         /** Any notes tied to the client. */
         text_note: string;
         /** The phone number the staff calls for a Phone Call booking, in the international E.164 format, */
@@ -16039,6 +16114,10 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
             /** User key. */
             uid: string;
         };
+        /** `true` if the visit can be cancelled early with a make-up pass: it is booked and qualifies for a ... */
+        can_makeup_cancel: boolean;
+        /** `true` if the current user may choose whether to issue the make-up pass of an early cancel: the u... */
+        can_makeup_override: boolean;
         /** If `true`, the current user can access this client profile. */
         can_profile: boolean;
         /** The date the session was booked, in UTC. */
@@ -16091,6 +16170,12 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         is_guest: boolean;
         /** This will be `true` if details on this visit should be hidden from staff members. */
         is_hidden: boolean;
+        /** `true` if the client already holds the maximum number of active make-up passes of the policy: by ... */
+        is_makeup_at_maximum: boolean;
+        /** `true` if the visit is an Early Cancel (Make-up): the client cancelled early, and the visit is us... */
+        is_makeup_cancel: boolean;
+        /** `true` if the client has reached the purchase limit of the make-up pass, so no pass can be issued. */
+        is_makeup_limit: boolean;
         /** This will be `true` if this visit was cancelled late and a penalty is applied. */
         is_penalty: boolean;
         /** This will be `true` if this was the first visit for the Purchase Option used. */
@@ -16142,6 +16227,10 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         text_firstname: string;
         /** The client last name. */
         text_lastname: string;
+        /** The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Mak... */
+        text_makeup_pass: string;
+        /** The outcome of an Early Cancel (Make-up) (`is_makeup_cancel` is `true`): "Make-up Pass issued" or... */
+        text_makeup_status: string;
         /** Any notes tied to the client. */
         text_note: string;
         /** The phone number the staff calls for a Phone Call booking, in the international E.164 format, */
@@ -16316,6 +16405,10 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
             /** User key. */
             uid: string;
         };
+        /** `true` if the visit can be cancelled early with a make-up pass: it is booked and qualifies for a ... */
+        can_makeup_cancel: boolean;
+        /** `true` if the current user may choose whether to issue the make-up pass of an early cancel: the u... */
+        can_makeup_override: boolean;
         /** If `true`, the current user can access this client profile. */
         can_profile: boolean;
         /** The date the session was booked, in UTC. */
@@ -16368,6 +16461,12 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         is_guest: boolean;
         /** This will be `true` if details on this visit should be hidden from staff members. */
         is_hidden: boolean;
+        /** `true` if the client already holds the maximum number of active make-up passes of the policy: by ... */
+        is_makeup_at_maximum: boolean;
+        /** `true` if the visit is an Early Cancel (Make-up): the client cancelled early, and the visit is us... */
+        is_makeup_cancel: boolean;
+        /** `true` if the client has reached the purchase limit of the make-up pass, so no pass can be issued. */
+        is_makeup_limit: boolean;
         /** This will be `true` if this visit was cancelled late and a penalty is applied. */
         is_penalty: boolean;
         /** This will be `true` if this was the first visit for the Purchase Option used. */
@@ -16419,6 +16518,10 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         text_firstname: string;
         /** The client last name. */
         text_lastname: string;
+        /** The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Mak... */
+        text_makeup_pass: string;
+        /** The outcome of an Early Cancel (Make-up) (`is_makeup_cancel` is `true`): "Make-up Pass issued" or... */
+        text_makeup_status: string;
         /** Any notes tied to the client. */
         text_note: string;
         /** The phone number the staff calls for a Phone Call booking, in the international E.164 format, */

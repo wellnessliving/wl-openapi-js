@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261214105514
+ * Spec version: 1.1.20261214114440
  * Build date:   2026-12-14
  * Endpoints:    720
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261214105514';
+  WlClient.SPEC_VERSION = '1.1.20261214114440';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (720 total)
@@ -4383,9 +4383,9 @@
    * Returns data for appointment cancellation confirm.
    *
    * Validates access to the appointment and business, then loads the notification pattern,
-   *  cancellation status, and blame or fee information for the appointment being cancelled. For
-   *  recurring appointments, also loads the date range and the list of individual appointments
-   *  available for cancellation.
+   * cancellation status, and blame or fee information for the appointment being cancelled. For
+   * recurring appointments, also loads the date range and the list of individual appointments
+   * available for cancellation.
    *
    * @param {Object} [params] Request parameters.
    * @param {?string} [params.dl_end] End date of period for appointments cancellation.
@@ -4398,6 +4398,7 @@
    * @param {string} params.k_visit Key of the visit to cancel.
    * @returns {Promise<Object>} Response data.
    *  `a_appointment_list` {?Object} Information about the appointment.
+   *  `a_makeup` {?Object} The Make-up pass section of the cancellation: the make-up pass that an early ...
    *  `dl_end` {?string} End date of period for appointments cancellation.
    *  `dl_start` {?string} Start date of period for appointments cancellation.
    *  `dtl_max` {?string} Max date of period for appointments cancellation.
@@ -4426,10 +4427,10 @@
    * Cancels appointment.
    *
    * Validates access to the appointment and business, then saves the notification pattern for the
-   *  cancellation. For recurring appointments, cancels every appointment in the selected date
-   *  range through an asynchronous visit change, optionally records the cancellation reason, and
-   *  removes the repeat-generation task when an entire endless series is cancelled. For a single
-   *  appointment, delegates the cancellation to `post()`.
+   * cancellation. For recurring appointments, cancels every appointment in the selected date
+   * range through an asynchronous visit change, optionally records the cancellation reason, and
+   * removes the repeat-generation task when an entire endless series is cancelled. For a single
+   * appointment, delegates the cancellation to `post()`.
    *
    * @param {Object} [params] Request parameters.
    * @param {?Object} [params.a_appointment_list] Information about the appointment.
