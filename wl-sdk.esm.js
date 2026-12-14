@@ -1,6 +1,6 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261214160838
+// OpenAPI spec version: 1.1.20261214172438
 // Build date: 2026-12-14
 // Endpoints: 845
 // Enums: 289
@@ -5626,6 +5626,14 @@ export var RsAppointmentPaySid;
     /** Nothing was paid */
     RsAppointmentPaySid[RsAppointmentPaySid["NONE"] = 1] = "NONE";
 })(RsAppointmentPaySid || (RsAppointmentPaySid = {}));
+/** Different types of range to apply rescheduling. Important for recurring appointments that */
+export var WlAppointmentEditEditRangeSid;
+(function (WlAppointmentEditEditRangeSid) {
+    /** Change all appointment from current one until the end of the recurring appointments */
+    WlAppointmentEditEditRangeSid[WlAppointmentEditEditRangeSid["FORWARD"] = 2] = "FORWARD";
+    /** Change only one appointment */
+    WlAppointmentEditEditRangeSid[WlAppointmentEditEditRangeSid["ONCE"] = 1] = "ONCE";
+})(WlAppointmentEditEditRangeSid || (WlAppointmentEditEditRangeSid = {}));
 /** Different user flows that can be tracked. */
 export var WlUserTrackingFlowSid;
 (function (WlUserTrackingFlowSid) {
@@ -7026,16 +7034,6 @@ export var WlPageBackendFeatureFeatureSid;
     /** Virtual sessions with FitLIVE */
     WlPageBackendFeatureFeatureSid[WlPageBackendFeatureFeatureSid["VIRTUAL"] = 27] = "VIRTUAL";
 })(WlPageBackendFeatureFeatureSid || (WlPageBackendFeatureFeatureSid = {}));
-/** Different types of range to apply rescheduling. Important for recurring appointments that */
-export var WlAppointmentEditEditRangeSid;
-(function (WlAppointmentEditEditRangeSid) {
-    /** Change all appointment from current one until the end of the recurring appointments */
-    WlAppointmentEditEditRangeSid[WlAppointmentEditEditRangeSid["FORWARD"] = 2] = "FORWARD";
-    /** Change only one appointment */
-    WlAppointmentEditEditRangeSid[WlAppointmentEditEditRangeSid["ONCE"] = 1] = "ONCE";
-    /** Change all appointments withing the given date range */
-    WlAppointmentEditEditRangeSid[WlAppointmentEditEditRangeSid["RANGE"] = 3] = "RANGE";
-})(WlAppointmentEditEditRangeSid || (WlAppointmentEditEditRangeSid = {}));
 /** A list of client booking flow types. */
 export var WlServiceServiceBookFlowSid;
 (function (WlServiceServiceBookFlowSid) {

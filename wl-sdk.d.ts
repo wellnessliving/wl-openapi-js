@@ -5458,6 +5458,13 @@ export declare enum RsAppointmentPaySid {
     /** Nothing was paid */
     NONE = 1
 }
+/** Different types of range to apply rescheduling. Important for recurring appointments that */
+export declare enum WlAppointmentEditEditRangeSid {
+    /** Change all appointment from current one until the end of the recurring appointments */
+    FORWARD = 2,
+    /** Change only one appointment */
+    ONCE = 1
+}
 /** Different user flows that can be tracked. */
 export declare enum WlUserTrackingFlowSid {
     /** Appointment booking flow */
@@ -6764,15 +6771,6 @@ export declare enum WlPageBackendFeatureFeatureSid {
     VIDEO = 26,
     /** Virtual sessions with FitLIVE */
     VIRTUAL = 27
-}
-/** Different types of range to apply rescheduling. Important for recurring appointments that */
-export declare enum WlAppointmentEditEditRangeSid {
-    /** Change all appointment from current one until the end of the recurring appointments */
-    FORWARD = 2,
-    /** Change only one appointment */
-    ONCE = 1,
-    /** Change all appointments withing the given date range */
-    RANGE = 3
 }
 /** A list of client booking flow types. */
 export declare enum WlServiceServiceBookFlowSid {
@@ -9900,6 +9898,8 @@ export interface WlTicketTicketListResponse {
         uid_contract_skip: string | null;
         /** Link to the PDF file with the tickets of the order for the event of the list, not for its other i... */
         url_pdf: string;
+        /** Full link to the page for staff with the details of the transaction of the sale of the order: the... */
+        url_transaction: string;
         /** Link to the page with the tickets of the order for the event of the list, not for its other insta... */
         url_viewer: string;
     }>;
@@ -23422,6 +23422,14 @@ export interface WlAppointmentPhonePhoneGetParams {
     uid: string;
 }
 export interface WlAppointmentPhonePhoneGetResponse {
+    /** The local date of the last visit that a change of the number for this and all following sessions ... */
+    dl_forward_last: string;
+    /** How many visits a change of the number for this and all following sessions would change, the visi... */
+    i_forward: number;
+    /** How many visits of `i_forward` have a number different from the number of the visit. */
+    i_forward_different: number;
+    /** `true` if the visit is in a recurring series that has no end. */
+    is_forward_endless: boolean;
     /** The phone number. */
     text_phone: string | null;
 }
@@ -23432,6 +23440,10 @@ export interface WlAppointmentPhonePhonePutParams {
     k_visit: string;
 }
 export interface WlAppointmentPhonePhonePutResponse {
+    /** Keys of the visits whose number the change covered, in the order of their date. The visit itself ... */
+    a_visit_change: Array<WlAppointmentEditEditRangeSid>;
+    /** How many visits the change of the number covered, the visit itself included. */
+    i_visit_change: number;
     /** The phone number. */
     text_phone: string | null;
 }

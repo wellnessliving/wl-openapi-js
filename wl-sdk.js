@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261214160838
+ * Spec version: 1.1.20261214172438
  * Build date:   2026-12-14
  * Endpoints:    845
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261214160838';
+  WlClient.SPEC_VERSION = '1.1.20261214172438';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (845 total)
@@ -4363,7 +4363,8 @@
    *
    * Validates the gift card code against the specified business, enforces a per-IP rate limit, and checks that the
    * card is active, not already redeemed, not expired, and in the correct currency before returning its key and
-   * remaining balance.
+   * remaining balance. Product and Quick Gift Cards are refused because they hold items, not money, and must be
+   * redeemed from the client profile.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business The business key.
@@ -8332,9 +8333,9 @@
    * Returns data for appointment cancellation confirm.
    *
    * Validates access to the appointment and business, then loads the notification pattern,
-   *  cancellation status, and blame or fee information for the appointment being cancelled. For
-   *  recurring appointments, also loads the date range and the list of individual appointments
-   *  available for cancellation.
+   * cancellation status, and blame or fee information for the appointment being cancelled. For
+   * recurring appointments, also loads the date range and the list of individual appointments
+   * available for cancellation.
    *
    * @param {Object} [params] Request parameters.
    * @param {?string} [params.dl_end] End date of period for appointments cancellation.
@@ -8376,10 +8377,10 @@
    * Cancels appointment.
    *
    * Validates access to the appointment and business, then saves the notification pattern for the
-   *  cancellation. For recurring appointments, cancels every appointment in the selected date
-   *  range through an asynchronous visit change, optionally records the cancellation reason, and
-   *  removes the repeat-generation task when an entire endless series is cancelled. For a single
-   *  appointment, delegates the cancellation to `post()`.
+   * cancellation. For recurring appointments, cancels every appointment in the selected date
+   * range through an asynchronous visit change, optionally records the cancellation reason, and
+   * removes the repeat-generation task when an entire endless series is cancelled. For a single
+   * appointment, delegates the cancellation to `post()`.
    *
    * @param {Object} [params] Request parameters.
    * @param {?Object} [params.a_appointment_list] Information about the appointment.
@@ -8546,12 +8547,18 @@
    * `rs.appointment.edit` and to active staff of the business.
    * The default number for a future booking is available to a user with the {@link WlClient.WlPrivilegePrivilegeSid}
    * privilege for the client. The number is returned in the international E.164 format.
+   * 
+   * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.
    * @param {string} params.k_visit Visit key.
    * @param {string} params.uid Key of the client of a future booking. Used only when `k_visit` is empty.
    * @returns {Promise<Object>} Response data.
+   *  `dl_forward_last` {string} The local date of the last visit that a change of the number for this and all...
+   *  `i_forward` {number} How many visits a change of the number for this and all following sessions wo...
+   *  `i_forward_different` {number} How many visits of `i_forward` have a number different from the number of the...
+   *  `is_forward_endless` {boolean} `true` if the visit is in a recurring series that has no end.
    *  `text_phone` {?string} The phone number.
    */
   WlClient.prototype.wlAppointmentPhonePhoneGet = function(params)
@@ -8574,6 +8581,8 @@
    * @param {string} params.k_business Business key.
    * @param {string} params.k_visit Visit key.
    * @returns {Promise<Object>} Response data.
+   *  `a_visit_change` {number[]} Keys of the visits whose number the change covered, in the order of their dat...
+   *  `i_visit_change` {number} How many visits the change of the number covered, the visit itself included.
    *  `text_phone` {?string} The phone number.
    */
   WlClient.prototype.wlAppointmentPhonePhonePut = function(params)
@@ -25175,6 +25184,18 @@
   });
 
   /**
+   * Different types of range to apply rescheduling. Important for recurring appointments that
+   *
+   * @enum {number}
+   */
+  WlClient.WlAppointmentEditEditRangeSid = Object.freeze({
+    /** Change all appointment from current one until the end of the recurring appointments */
+    FORWARD: 2,
+    /** Change only one appointment */
+    ONCE: 1,
+  });
+
+  /**
    * Different user flows that can be tracked.
    *
    * @enum {number}
@@ -26944,20 +26965,6 @@
     VIDEO: 26,
     /** Virtual sessions with FitLIVE */
     VIRTUAL: 27,
-  });
-
-  /**
-   * Different types of range to apply rescheduling. Important for recurring appointments that
-   *
-   * @enum {number}
-   */
-  WlClient.WlAppointmentEditEditRangeSid = Object.freeze({
-    /** Change all appointment from current one until the end of the recurring appointments */
-    FORWARD: 2,
-    /** Change only one appointment */
-    ONCE: 1,
-    /** Change all appointments withing the given date range */
-    RANGE: 3,
   });
 
   /**
