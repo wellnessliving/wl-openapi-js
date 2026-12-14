@@ -3660,6 +3660,13 @@ export declare enum RsRepeatEndSid {
     /** Eternal appointments. Such appointments are scheduled for one year */
     ETERNAL = 1
 }
+/** A list of types of visit note. */
+export declare enum WlVisitNoteSidNoteSid {
+    /** The usual quick accompanying note for the customer visit */
+    QUICK = 2,
+    /** Accompanying medical note for the customer visit */
+    SOAP = 1
+}
 /** The possible payment types an appointment can have. */
 export declare enum RsAppointmentPaySid {
     /** A deposit was paid */
@@ -3681,13 +3688,6 @@ export declare enum WlVirtualVirtualProviderSid {
     PHONE_CALL = 3,
     /** Virtual Zoom service integration */
     ZOOM = 1
-}
-/** A list of types of visit note. */
-export declare enum WlVisitNoteSidNoteSid {
-    /** The usual quick accompanying note for the customer visit */
-    QUICK = 2,
-    /** Accompanying medical note for the customer visit */
-    SOAP = 1
 }
 /** Different types of range to apply rescheduling. Important for recurring appointments that */
 export declare enum WlAppointmentEditEditRangeSid {
@@ -12611,6 +12611,13 @@ export interface WlAppointmentInfoInfoResponse {
         /** Price that it adds to an appointment. */
         m_amount: string;
     }>;
+    /** Preview of the note of the visit of this appointment, as the staff see it when they hover over th... */
+    a_visit_note: {
+        /** A list of types of visit note. @see WlVisitNoteSidNoteSid */
+        id_note: WlVisitNoteSidNoteSid;
+        /** Text of a quick note without HTML tags, shortened to 100 characters with three dots at the end */
+        text_preview: string;
+    } | null;
     /** Date/time of appointment in location timezone. */
     dt_date_local: string;
     /** Background color of the appointment on the schedule (RGB). */
@@ -30421,6 +30428,8 @@ export interface WlProfileContractContractAllContractAllResponse {
 export interface WlProfileAttendanceSchedulePaymentMultipleGetParams {
     /** List of appointment keys for which to load unpaid data. */
     a_appointment: Array<string>;
+    /** `true` to also list the early-cancelled appointments, `false` to leave them out. */
+    is_cancel: boolean;
     /** `true` to all appointments are related to the same user, `false` if appointments can be related t... */
     is_relationship: boolean;
     /** When set to `true` it's mean that need load full information about unpaid visits: */
@@ -30448,7 +30457,7 @@ export interface WlProfileAttendanceSchedulePaymentMultipleGetResponse {
             /** Payer UID. */
             uid_payer: string;
         } | null;
-        /** Unpaid appointments data. */
+        /** Appointments data: the unpaid appointments, or all the appointments when */
         a_service: {
             /** List of add-ons: */
             a_addon: {
@@ -30493,9 +30502,9 @@ export interface WlProfileAttendanceSchedulePaymentMultipleGetResponse {
                 /** Promotion title with number of remaining sessions. */
                 text_title_remain: string;
             };
-            /** `true` if appointment has unpaid add-ons, otherwise `false`. */
+            /** `true` if appointment has unpaid add-ons, otherwise `false`. Always `false` for an early-cancelled */
             has_unpaid_addon: boolean;
-            /** `true` if the appointment is not free and not paid, otherwise `false`. */
+            /** `true` if the appointment is not free and not paid, otherwise `false`. Always `false` for an */
             is_pay_need: boolean;
             /** `true` if the payment is required, otherwise `false`. */
             is_required: boolean;

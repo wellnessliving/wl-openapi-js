@@ -1,6 +1,6 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — stable channel
-// OpenAPI spec version: 1.1.20261214082815
+// OpenAPI spec version: 1.1.20261214105514
 // Build date: 2026-12-14
 // Endpoints: 720
 // Enums: 231
@@ -3754,6 +3754,14 @@ export var RsRepeatEndSid;
     /** Eternal appointments. Such appointments are scheduled for one year */
     RsRepeatEndSid[RsRepeatEndSid["ETERNAL"] = 1] = "ETERNAL";
 })(RsRepeatEndSid || (RsRepeatEndSid = {}));
+/** A list of types of visit note. */
+export var WlVisitNoteSidNoteSid;
+(function (WlVisitNoteSidNoteSid) {
+    /** The usual quick accompanying note for the customer visit */
+    WlVisitNoteSidNoteSid[WlVisitNoteSidNoteSid["QUICK"] = 2] = "QUICK";
+    /** Accompanying medical note for the customer visit */
+    WlVisitNoteSidNoteSid[WlVisitNoteSidNoteSid["SOAP"] = 1] = "SOAP";
+})(WlVisitNoteSidNoteSid || (WlVisitNoteSidNoteSid = {}));
 /** The possible payment types an appointment can have. */
 export var RsAppointmentPaySid;
 (function (RsAppointmentPaySid) {
@@ -3778,14 +3786,6 @@ export var WlVirtualVirtualProviderSid;
     /** Virtual Zoom service integration */
     WlVirtualVirtualProviderSid[WlVirtualVirtualProviderSid["ZOOM"] = 1] = "ZOOM";
 })(WlVirtualVirtualProviderSid || (WlVirtualVirtualProviderSid = {}));
-/** A list of types of visit note. */
-export var WlVisitNoteSidNoteSid;
-(function (WlVisitNoteSidNoteSid) {
-    /** The usual quick accompanying note for the customer visit */
-    WlVisitNoteSidNoteSid[WlVisitNoteSidNoteSid["QUICK"] = 2] = "QUICK";
-    /** Accompanying medical note for the customer visit */
-    WlVisitNoteSidNoteSid[WlVisitNoteSidNoteSid["SOAP"] = 1] = "SOAP";
-})(WlVisitNoteSidNoteSid || (WlVisitNoteSidNoteSid = {}));
 /** Different types of range to apply rescheduling. Important for recurring appointments that */
 export var WlAppointmentEditEditRangeSid;
 (function (WlAppointmentEditEditRangeSid) {

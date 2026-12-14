@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261214082815
+ * Spec version: 1.1.20261214105514
  * Build date:   2026-12-14
  * Endpoints:    720
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261214082815';
+  WlClient.SPEC_VERSION = '1.1.20261214105514';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (720 total)
@@ -4324,8 +4324,8 @@
    * Gets information about appointment.
    *
    * Returns detailed information about the specified appointment, including service details, staff member,
-   *  date and time in the location's timezone, booking status, client information, and any associated
-   *  assets or add-ons. Access is validated against the current user's permissions.
+   * date and time in the location's timezone, booking status, client information, and any associated
+   * assets or add-ons. Access is validated against the current user's permissions.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_appointment Appointment key to get information for.
@@ -4336,6 +4336,7 @@
    *  `a_repeat` {Object} Repeat settings for appointment reschedule.
    *  `a_resource` {Object[]} List of assets used by this appointment. Each element contains:
    *  `a_shop_product_option` {Object[]} List of appointment add-ons. Every element has next keys:
+   *  `a_visit_note` {?Object} Preview of the note of the visit of this appointment, as the staff see it whe...
    *  `dt_date_local` {string} Date/time of appointment in location timezone.
    *  `i_color_background` {number} Background color of the appointment on the schedule (RGB).
    *  `i_color_border` {number} Border color of the appointment on the schedule (RGB).
@@ -4349,7 +4350,6 @@
    *  `k_location` {string} Location key.
    *  `k_login_promotion` {?string} Purchased promotion which provides this appointment.
    *  `k_resource` {?string} Asset key.
-   *  `k_resource_type` {?string} Asset category key.
    *  `...` {*}
    */
   WlClient.prototype.wlAppointmentInfoInfo = function(params)
@@ -13192,13 +13192,14 @@
    * Loads unpaid appointments data for the multiple payment panel.
    *
    * Loads unpaid appointments together with their addons, applicable purchase options, and
-   *  purchase options already owned by the client. Appointments are loaded either for a client
-   *  and their relatives on a specific day, or for an explicit list of appointments specified in
-   *  {@link WlClient#wlProfileAttendanceSchedulePaymentMultipleGet}.
+   * purchase options already owned by the client. Appointments are loaded either for a client
+   * and their relatives on a specific day, or for an explicit list of appointments specified in
+   * {@link WlClient#wlProfileAttendanceSchedulePaymentMultipleGet}.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_appointment List of appointment keys for which to load unpaid data.
    * @param {?string} [params.dtl_date] Local date and time for which visit is booked in MySQL format.
+   * @param {boolean} params.is_cancel `true` to also list the early-cancelled appointments, `false` to leave them out.
    * @param {boolean} params.is_relationship `true` to all appointments are related to the same user, `false` if appointments can be related t...
    * @param {boolean} params.is_simple When set to `true` it's mean that need load full information about unpaid visits:
    * @param {boolean} params.is_unpaid `true` to get only unpaid appointments, `false` to get all appointments.
@@ -13221,8 +13222,8 @@
    * Applies existing purchase options for appointments pay and generates a link for payment in the store.
    *
    * Applies purchase options and session passes already owned by the client to the selected
-   *  visits. Redirects to the store cart or checkout page so the client can complete payment for
-   *  any remaining unpaid addons or newly purchased purchase options.
+   * visits. Redirects to the store cart or checkout page so the client can complete payment for
+   * any remaining unpaid addons or newly purchased purchase options.
    *
    * @param {Object} [params] Request parameters.
    * @param {Object[]} params.a_visit_pay Visits payment data.
@@ -19931,6 +19932,18 @@
   });
 
   /**
+   * A list of types of visit note.
+   *
+   * @enum {number}
+   */
+  WlClient.WlVisitNoteSidNoteSid = Object.freeze({
+    /** The usual quick accompanying note for the customer visit */
+    QUICK: 2,
+    /** Accompanying medical note for the customer visit */
+    SOAP: 1,
+  });
+
+  /**
    * The possible payment types an appointment can have.
    *
    * @enum {number}
@@ -19960,18 +19973,6 @@
     PHONE_CALL: 3,
     /** Virtual Zoom service integration */
     ZOOM: 1,
-  });
-
-  /**
-   * A list of types of visit note.
-   *
-   * @enum {number}
-   */
-  WlClient.WlVisitNoteSidNoteSid = Object.freeze({
-    /** The usual quick accompanying note for the customer visit */
-    QUICK: 2,
-    /** Accompanying medical note for the customer visit */
-    SOAP: 1,
   });
 
   /**
