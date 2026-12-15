@@ -9977,10 +9977,14 @@ export interface WlTicketTicketListResponse {
         /** Name of the ticket type. */
         text_title: string;
     }>;
+    /** Whether the current user may cancel this session, by the same check as the form that modifies the... */
+    can_cancel: boolean;
     /** Whether the current user may refund a purchase in the business, by the same check as the refund p... */
     can_refund: boolean;
     /** Whether the current user may sell in the store of the business for staff, where tickets of the se... */
     can_sell: boolean;
+    /** Whether the current user may substitute the instructor of this session, by the same check as the ... */
+    can_substitute: boolean;
     /** End of the session, in the local time of the location, MySQL format. */
     dtl_end: string;
     /** Start of the session, in the local time of the location, MySQL format. */

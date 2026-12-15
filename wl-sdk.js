@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261215110051
+ * Spec version: 1.1.20261215113753
  * Build date:   2026-12-15
  * Endpoints:    845
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261215110051';
+  WlClient.SPEC_VERSION = '1.1.20261215113753';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (845 total)
@@ -1570,8 +1570,10 @@
    *  `a_staff` {Object[]} Staff members of the session, who lead it. Every item has the next structure:
    *  `a_ticket` {Object[]} Tickets of the session, cancelled ones included. Every item has the next stru...
    *  `a_ticket_option` {Object[]} Ticket types of the event, including the ones with nothing sold. Hidden types...
+   *  `can_cancel` {boolean} Whether the current user may cancel this session, by the same check as the fo...
    *  `can_refund` {boolean} Whether the current user may refund a purchase in the business, by the same c...
    *  `can_sell` {boolean} Whether the current user may sell in the store of the business for staff, whe...
+   *  `can_substitute` {boolean} Whether the current user may substitute the instructor of this session, by th...
    *  `dtl_end` {string} End of the session, in the local time of the location, MySQL format.
    *  `dtl_start` {string} Start of the session, in the local time of the location, MySQL format.
    *  `i_attend` {number} Number of tickets of the session that are checked in.
@@ -1582,8 +1584,6 @@
    *  `is_sell` {boolean} Whether tickets of the session can still be sold: there are free seats, and t...
    *  `k_currency` {string} Key of the currency of all amounts of the answer.
    *  `m_total` {string} Total paid for the tickets of the session, net of refunds. Decimal string, in...
-   *  `text_title` {string} Name of the event, with no date in it.
-   *  `url_booking` {string} Link to book the event of the session directly. Empty: the event is not shown...
    *  `...` {*}
    */
   WlClient.prototype.wlTicketTicketList = function(params)
