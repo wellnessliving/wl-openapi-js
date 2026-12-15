@@ -1,7 +1,7 @@
 "use strict";
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — stable channel
-// OpenAPI spec version: 1.1.20261214155953
+// OpenAPI spec version: 1.1.20261215031552
 // Build date: 2026-12-15
 // Endpoints: 720
 // Enums: 231
@@ -3620,6 +3620,8 @@ var CoreDriveDriveTypeSid;
     CoreDriveDriveTypeSid[CoreDriveDriveTypeSid["JPEG"] = 2] = "JPEG";
     /** Png image */
     CoreDriveDriveTypeSid[CoreDriveDriveTypeSid["PNG"] = 3] = "PNG";
+    /** Svg image */
+    CoreDriveDriveTypeSid[CoreDriveDriveTypeSid["SVG"] = 5] = "SVG";
 })(CoreDriveDriveTypeSid || (exports.CoreDriveDriveTypeSid = CoreDriveDriveTypeSid = {}));
 /** List of responses for Google Captcha token. */
 var CoreGoogleCaptchaCaptchaResponseSid;

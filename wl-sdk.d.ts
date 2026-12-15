@@ -3519,7 +3519,9 @@ export declare enum CoreDriveDriveTypeSid {
     /** Jpeg image */
     JPEG = 2,
     /** Png image */
-    PNG = 3
+    PNG = 3,
+    /** Svg image */
+    SVG = 5
 }
 /** List of responses for Google Captcha token. */
 export declare enum CoreGoogleCaptchaCaptchaResponseSid {
