@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261215142149
+ * Spec version: 1.1.20261215182559
  * Build date:   2026-12-15
  * Endpoints:    846
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261215142149';
+  WlClient.SPEC_VERSION = '1.1.20261215182559';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (846 total)
@@ -18465,8 +18465,11 @@
    * Saves the payment settings of the store of a business.
    *
    * Saves only the fields that are sent: a field that is not sent keeps the value of the row that is locked for the
-   * saving. Nothing is saved if any of the sent fields is invalid. A sent list replaces the saved one. The change is
-   * written to the log of the store settings. Returns the saved settings, as the GET request does.
+   * saving. Nothing is saved if any of the sent fields is invalid. A sent list replaces the saved one, except the list
+   * of the taxes that is sent as changes ({@link WlClient#wlBusinessConfigEditStoreSettingStoreSettingGet}): it holds only the taxes to create
+   * or to change, the keys of the taxes to remove are in {@link WlClient#wlBusinessConfigEditStoreSettingStoreSettingGet}, and every other saved
+   * tax is kept. The change is written to the log of the store settings. Returns the saved settings, as the GET request
+   * does.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Key of the business.

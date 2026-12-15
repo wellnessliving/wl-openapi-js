@@ -23328,6 +23328,8 @@ export interface WlAppointmentInfoInfoResponse {
         dl_edit_to: string;
         /** Date when the repeat cycle stops, in location timezone. */
         dl_end: string;
+        /** Planned end date of the series, in location timezone. */
+        dl_end_plan: string;
         /** Number of occurrences after that the repeat cycle stops. */
         i_occurrence: number;
         /** Frequency of the repeats. For example, `2` for every second week. */
@@ -23338,6 +23340,8 @@ export interface WlAppointmentInfoInfoResponse {
         id_period: ADurationSid;
         /** `true` if the appointment repeats monthly at the same date. */
         is_month: boolean;
+        /** `true` if the series does not stop, is not cancelled by staff, and no longer books new occurrence... */
+        is_stopped: boolean;
         /** Current appointment local start time in MySQL time format (`HH:MM:SS`). */
         s_time: string;
     };
