@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261215062828
+ * Spec version: 1.1.20261215110051
  * Build date:   2026-12-15
  * Endpoints:    845
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261215062828';
+  WlClient.SPEC_VERSION = '1.1.20261215110051';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (845 total)
@@ -3089,7 +3089,7 @@
    * Called before rendering a payment form to determine which payment methods and card types are available
    * for a given business and location, what surcharges apply, and how the form should behave (tip prompt,
    * optional card save). This endpoint is deprecated; use EnvironmentUserApi
-   *  for new integrations.
+   * for new integrations.
    * @deprecated Use {@link \Thoth\WlPay\Form\EnvironmentUserApi} instead.
    *
    * @param {Object} [params] Request parameters.
@@ -3127,7 +3127,7 @@
    * Called before rendering a payment form to determine which payment methods and card types are available
    * for a given business and location, what surcharges apply, and how the form should behave (tip prompt,
    * optional card save). This endpoint is deprecated; use EnvironmentUserApi
-   *  for new integrations.
+   * for new integrations.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business The key of the business to retrieve payment information for.
@@ -5181,7 +5181,11 @@
    * Retrieves a list of notices to show in user's profile.
    *
    * Returns `a_alert` (system alerts including unconfirmed contracts) and `a_warning` (login notes
-   *  and flags with author and editor information) for the specified user in the given business.
+   * and flags with author and editor information) for the specified user in the given business.
+   * 
+   * A staff member of the business who has no access to the profile of the user gets no error: `a_warning` holds
+   * the notes that the privileges of the staff member allow to see, the same notes that the appointment panel of
+   * the backend shows, and `a_alert` is empty. Any other user without access to the profile gets an error.
    *
    * @param {Object} [params] Request parameters.
    * @param {boolean} params.is_backend If `true`, the API is being used from backend. Otherwise, this will be `false`.
@@ -6956,11 +6960,11 @@
    * Gets information about purchase and it's items.
    *
    * Validates the purchase and checks that the current user has access to it: either being the
-   *  purchase owner, or a staff member with the `rs.purchase.item.list` privilege, or location
-   *  access when the purchase belongs to a location. Depending on
-   *  {@link WlClient#wlPurchaseItemPurchaseItemList}, returns either a compact list of purchase items with
-   *  plain amounts, or a fully formatted set of items and totals (discount, subtotal, surcharge,
-   *  tax, tip, total) with `HTML`-formatted money values and additional business and client
+   * purchase owner, or a staff member with the `rs.purchase.item.list` privilege, or location
+   * access when the purchase belongs to a location. Depending on
+   * {@link WlClient#wlPurchaseItemPurchaseItemList}, returns either a compact list of purchase items with
+   * plain amounts, or a fully formatted set of items and totals (discount, subtotal, surcharge,
+   * tax, tip, total) with `HTML`-formatted money values and additional business and client
    * ...
    *
    * @param {Object} [params] Request parameters.
@@ -8502,6 +8506,7 @@
    *  `a_resource` {Object[]} List of assets used by this appointment. Each element contains:
    *  `a_shop_product_option` {Object[]} List of appointment add-ons. Every element has next keys:
    *  `a_uid_staff_list` {string[]} Staff members who conduct this appointment: the main staff member first (the ...
+   *  `a_visit_note` {?Object} Preview of the note of the visit of this appointment, as the staff see it whe...
    *  `dt_date_local` {string} Date/time of appointment in location timezone.
    *  `dtu_book` {?string} Date and time when the booking was made, in UTC, in MySQL format.
    *  `dtu_cancel` {string} The date and time when the appointment was cancelled, in UTC in MySQL format,...
@@ -8513,7 +8518,6 @@
    *  `id_virtual_provider` {?number} List of possible value of virtual integrations. See {@link WlClient.WlVirtualVirtualProviderSid}.
    *  `is_cancel_staff` {boolean} Whether a user marked the appointment as cancelled or as a no-show.
    *  `is_phone_call` {boolean} Whether the booking was made as a Phone Call.
-   *  `is_virtual` {boolean} Whether the service is virtual.
    *  `...` {*}
    */
   WlClient.prototype.wlAppointmentInfoInfo = function(params)
@@ -12831,6 +12835,7 @@
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_appointment List of appointment keys for which to load unpaid data.
    * @param {?string} [params.dtl_date] Local date and time for which visit is booked in MySQL format.
+   * @param {boolean} params.is_cancel `true` to also list the early-cancelled appointments, `false` to leave them out.
    * @param {boolean} params.is_relationship `true` to all appointments are related to the same user, `false` if appointments can be related t...
    * @param {boolean} params.is_simple When set to `true` it's mean that need load full information about unpaid visits:
    * @param {boolean} params.is_unpaid `true` to get only unpaid appointments, `false` to get all appointments.
@@ -21431,6 +21436,10 @@
     CLASSES_VIDEO_PUBLISH: 161,
     /** Automated marketing email sent on the client's birthday */
     CLIENT_BIRTHDAY: 221,
+    /** Sent to a client who referred another client (used in automations: the trigger "Client made a referral") */
+    CLIENT_MADE_REFERRAL: 238,
+    /** Sent to a client who was referred by another client (used in automations: the trigger "Client was referred") */
+    CLIENT_REFERRED: 237,
     /** Send a copy of contract */
     CONTRACT_COPY: 98,
     /** Sent after purchase of coupon */
@@ -26293,6 +26302,8 @@
     PURCHASE_CAMPAIGN: 19,
     /** Purchases for staff */
     PURCHASES_STAFF: 29,
+    /** The mails of the automations started by the triggers "Client was referred" and "Client made a referral" */
+    REFERRAL: 49,
     /** Group of mails that been used in registration */
     REGISTRATION: 16,
     /** Retention mails */

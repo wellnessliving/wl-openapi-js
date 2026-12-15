@@ -2402,6 +2402,10 @@ export declare enum RsMailSid {
     CLASSES_VIDEO_PUBLISH = 161,
     /** Automated marketing email sent on the client's birthday */
     CLIENT_BIRTHDAY = 221,
+    /** Sent to a client who referred another client (used in automations: the trigger "Client made a referral") */
+    CLIENT_MADE_REFERRAL = 238,
+    /** Sent to a client who was referred by another client (used in automations: the trigger "Client was referred") */
+    CLIENT_REFERRED = 237,
     /** Send a copy of contract */
     CONTRACT_COPY = 98,
     /** Sent after purchase of coupon */
@@ -6269,6 +6273,8 @@ export declare enum RsMailGroupSid {
     PURCHASE_CAMPAIGN = 19,
     /** Purchases for staff */
     PURCHASES_STAFF = 29,
+    /** The mails of the automations started by the triggers "Client was referred" and "Client made a referral" */
+    REFERRAL = 49,
     /** Group of mails that been used in registration */
     REGISTRATION = 16,
     /** Retention mails */
@@ -9872,6 +9878,8 @@ export interface WlTicketTicketListResponse {
         is_email: boolean;
         /** `true` if the order was bought by a guest, who has no profile. In this case `text_name` is the na... */
         is_guest: boolean;
+        /** `true` while the refund panel of the purchase lists a line with an amount left to refund: the ite... */
+        is_refundable: boolean;
         /** Number of the order: key of the purchase the tickets were bought with. Key of the purchase. */
         k_purchase: string;
         /** Discounts applied to the tickets of the order, with the currency {@link WlTicketTicketListRespons... */
@@ -9880,7 +9888,7 @@ export interface WlTicketTicketListResponse {
         m_refund: string;
         /** Amount of the tickets of the order before discounts, with the currency */
         m_subtotal: string;
-        /** Surcharge taken for the purchase of the order. `0` if there is none. Decimal string. */
+        /** Surcharge taken for the purchase of the order. `0` if there is none. Decimal string. It is the su... */
         m_surcharge: string;
         /** Taxes of the tickets of the order, with the currency {@link WlTicketTicketListResponse.k_currency... */
         m_tax: string;
@@ -13386,6 +13394,8 @@ export interface WlLoginAttendanceAttendanceListResponse {
         k_location: string;
         /** The key of the client's Purchase Option. */
         k_login_promotion: string;
+        /** The key of the Purchase Option whose visit was spent when the visit was cancelled early and a mak... */
+        k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
@@ -13429,6 +13439,8 @@ export interface WlLoginAttendanceAttendanceListResponse {
         text_promotion_return?: string;
         /** The description of the type of Purchase Option. */
         text_promotion: string;
+        /** The title of the Purchase Option whose visit was spent when the visit was cancelled early and a m... */
+        text_promotion_spend: string;
         /** The Purchase Option restriction description. It can be empty string when the Purchase Option has ... */
         text_restrict_title: string;
         /** The class visit status. */
@@ -13681,6 +13693,8 @@ export interface WlLoginAttendanceAttendanceListResponse {
         k_location: string;
         /** The key of the client's Purchase Option. */
         k_login_promotion: string;
+        /** The key of the Purchase Option whose visit was spent when the visit was cancelled early and a mak... */
+        k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
@@ -13724,6 +13738,8 @@ export interface WlLoginAttendanceAttendanceListResponse {
         text_promotion_return?: string;
         /** The description of the type of Purchase Option. */
         text_promotion: string;
+        /** The title of the Purchase Option whose visit was spent when the visit was cancelled early and a m... */
+        text_promotion_spend: string;
         /** The Purchase Option restriction description. It can be empty string when the Purchase Option has ... */
         text_restrict_title: string;
         /** The class visit status. */
@@ -13976,6 +13992,8 @@ export interface WlLoginAttendanceAttendanceListResponse {
         k_location: string;
         /** The key of the client's Purchase Option. */
         k_login_promotion: string;
+        /** The key of the Purchase Option whose visit was spent when the visit was cancelled early and a mak... */
+        k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
@@ -14019,6 +14037,8 @@ export interface WlLoginAttendanceAttendanceListResponse {
         text_promotion_return?: string;
         /** The description of the type of Purchase Option. */
         text_promotion: string;
+        /** The title of the Purchase Option whose visit was spent when the visit was cancelled early and a m... */
+        text_promotion_spend: string;
         /** The Purchase Option restriction description. It can be empty string when the Purchase Option has ... */
         text_restrict_title: string;
         /** The class visit status. */
@@ -14297,6 +14317,8 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         k_location: string;
         /** The key of the client's Purchase Option. */
         k_login_promotion: string;
+        /** The key of the Purchase Option whose visit was spent when the visit was cancelled early and a mak... */
+        k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
@@ -14340,6 +14362,8 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         text_promotion_return?: string;
         /** The description of the type of Purchase Option. */
         text_promotion: string;
+        /** The title of the Purchase Option whose visit was spent when the visit was cancelled early and a m... */
+        text_promotion_spend: string;
         /** The Purchase Option restriction description. It can be empty string when the Purchase Option has ... */
         text_restrict_title: string;
         /** The class visit status. */
@@ -14592,6 +14616,8 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         k_location: string;
         /** The key of the client's Purchase Option. */
         k_login_promotion: string;
+        /** The key of the Purchase Option whose visit was spent when the visit was cancelled early and a mak... */
+        k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
@@ -14635,6 +14661,8 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         text_promotion_return?: string;
         /** The description of the type of Purchase Option. */
         text_promotion: string;
+        /** The title of the Purchase Option whose visit was spent when the visit was cancelled early and a m... */
+        text_promotion_spend: string;
         /** The Purchase Option restriction description. It can be empty string when the Purchase Option has ... */
         text_restrict_title: string;
         /** The class visit status. */
@@ -14887,6 +14915,8 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         k_location: string;
         /** The key of the client's Purchase Option. */
         k_login_promotion: string;
+        /** The key of the Purchase Option whose visit was spent when the visit was cancelled early and a mak... */
+        k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
@@ -14930,6 +14960,8 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         text_promotion_return?: string;
         /** The description of the type of Purchase Option. */
         text_promotion: string;
+        /** The title of the Purchase Option whose visit was spent when the visit was cancelled early and a m... */
+        text_promotion_spend: string;
         /** The Purchase Option restriction description. It can be empty string when the Purchase Option has ... */
         text_restrict_title: string;
         /** The class visit status. */
@@ -19567,6 +19599,8 @@ export interface WlPurchaseItemPurchaseItemListResponse {
         html_business_title: string;
         /** Text which will be in footer of receipt check. */
         html_receipt: string;
+        /** Disclosure of the card surcharge, an empty string if there is nothing to disclose. */
+        html_surcharge_disclosure: string;
         /** Customer address. */
         html_user_address: string;
         /** Customer mail. */
@@ -23351,6 +23385,13 @@ export interface WlAppointmentInfoInfoResponse {
     }>;
     /** Staff members who conduct this appointment: the main staff member first (the one of `uid_staff`),... */
     a_uid_staff_list: Array<string>;
+    /** Preview of the note of the visit of this appointment, as the staff see it when they hover over th... */
+    a_visit_note: {
+        /** A list of types of visit note. @see WlVisitNoteSidNoteSid */
+        id_note: WlVisitNoteSidNoteSid;
+        /** Text of a quick note without HTML tags, shortened to 100 characters with three dots at the end */
+        text_preview: string;
+    } | null;
     /** Date/time of appointment in location timezone. */
     dt_date_local: string;
     /** Date and time when the booking was made, in UTC, in MySQL format. */
@@ -26342,7 +26383,7 @@ export interface WlTaskManagerTaskManagerListResponse {
         text_overdue: string;
         /** Text that tells how the task repeats, for the column "Repeats", such as "Every week on Friday". A... */
         text_repeat: string;
-        /** Text that tells how the series of the task ends, such as "Ends Jun 11, 2027" or "Ends after 10 ta... */
+        /** Text that tells how the series of the task ends, such as "Ends Jun 11, 2027" or "Ends after 4 mor... */
         text_repeat_end: string;
         /** The full name of the staff member the task is assigned to. An empty string when that user is no s... */
         text_staff: string;
@@ -29273,6 +29314,8 @@ export interface WlProfileContractContractAllContractAllResponse {
 export interface WlProfileAttendanceSchedulePaymentMultipleGetParams {
     /** List of appointment keys for which to load unpaid data. */
     a_appointment: Array<string>;
+    /** `true` to also list the early-cancelled appointments, `false` to leave them out. */
+    is_cancel: boolean;
     /** `true` to all appointments are related to the same user, `false` if appointments can be related t... */
     is_relationship: boolean;
     /** When set to `true` it's mean that need load full information about unpaid visits: */
@@ -29300,7 +29343,7 @@ export interface WlProfileAttendanceSchedulePaymentMultipleGetResponse {
             /** Payer UID. */
             uid_payer: string;
         } | null;
-        /** Unpaid appointments data. */
+        /** Appointments data: the unpaid appointments, or all the appointments when */
         a_service: {
             /** List of add-ons: */
             a_addon: {
@@ -29347,9 +29390,9 @@ export interface WlProfileAttendanceSchedulePaymentMultipleGetResponse {
             };
             /** The staff members of the appointment, the main one first, for the tip rows of a shared appointment */
             a_uid_staff_list: Array<string>;
-            /** `true` if appointment has unpaid add-ons, otherwise `false`. */
+            /** `true` if appointment has unpaid add-ons, otherwise `false`. Always `false` for an early-cancelled */
             has_unpaid_addon: boolean;
-            /** `true` if the appointment is not free and not paid, otherwise `false`. */
+            /** `true` if the appointment is not free and not paid, otherwise `false`. Always `false` for an */
             is_pay_need: boolean;
             /** `true` if the payment is required, otherwise `false`. */
             is_required: boolean;

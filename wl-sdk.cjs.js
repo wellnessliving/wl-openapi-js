@@ -1,7 +1,7 @@
 "use strict";
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261215062828
+// OpenAPI spec version: 1.1.20261215110051
 // Build date: 2026-12-15
 // Endpoints: 845
 // Enums: 289
@@ -2448,6 +2448,10 @@ var RsMailSid;
     RsMailSid[RsMailSid["CLASSES_VIDEO_PUBLISH"] = 161] = "CLASSES_VIDEO_PUBLISH";
     /** Automated marketing email sent on the client's birthday */
     RsMailSid[RsMailSid["CLIENT_BIRTHDAY"] = 221] = "CLIENT_BIRTHDAY";
+    /** Sent to a client who referred another client (used in automations: the trigger "Client made a referral") */
+    RsMailSid[RsMailSid["CLIENT_MADE_REFERRAL"] = 238] = "CLIENT_MADE_REFERRAL";
+    /** Sent to a client who was referred by another client (used in automations: the trigger "Client was referred") */
+    RsMailSid[RsMailSid["CLIENT_REFERRED"] = 237] = "CLIENT_REFERRED";
     /** Send a copy of contract */
     RsMailSid[RsMailSid["CONTRACT_COPY"] = 98] = "CONTRACT_COPY";
     /** Sent after purchase of coupon */
@@ -6514,6 +6518,8 @@ var RsMailGroupSid;
     RsMailGroupSid[RsMailGroupSid["PURCHASE_CAMPAIGN"] = 19] = "PURCHASE_CAMPAIGN";
     /** Purchases for staff */
     RsMailGroupSid[RsMailGroupSid["PURCHASES_STAFF"] = 29] = "PURCHASES_STAFF";
+    /** The mails of the automations started by the triggers "Client was referred" and "Client made a referral" */
+    RsMailGroupSid[RsMailGroupSid["REFERRAL"] = 49] = "REFERRAL";
     /** Group of mails that been used in registration */
     RsMailGroupSid[RsMailGroupSid["REGISTRATION"] = 16] = "REGISTRATION";
     /** Retention mails */
