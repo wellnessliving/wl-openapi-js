@@ -30629,7 +30629,7 @@ export interface WlProfileAttendanceSchedulePaymentMultipleGetResponse {
             has_unpaid_addon: boolean;
             /** `true` if the appointment is not free and not paid, otherwise `false`. Always `false` for an */
             is_pay_need: boolean;
-            /** `true` if the payment is required, otherwise `false`. */
+            /** `true` if the payment is required, otherwise `false`. Always `false` for an early-cancelled appoi... */
             is_required: boolean;
             /** Appointment key. */
             k_appointment: string;
@@ -30661,7 +30661,7 @@ export interface WlProfileAttendanceSchedulePaymentMultipleGetResponse {
         /** Staff user key. */
         uid_staff: string;
     };
-    /** Total number of unpaid appointments. */
+    /** Total number of the listed appointments. */
     i_unpaid_number: number;
     /** Whether tips are accepted. */
     is_tip: boolean;

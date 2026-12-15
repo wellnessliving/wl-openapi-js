@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261215081217
+ * Spec version: 1.1.20261215082825
  * Build date:   2026-12-15
  * Endpoints:    721
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261215081217';
+  WlClient.SPEC_VERSION = '1.1.20261215082825';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (721 total)
@@ -13241,7 +13241,7 @@
    * @returns {Promise<Object>} Response data.
    *  `a_client` {Object} Clients' data.
    *  `a_staff_list` {Object|Object} List of available staff members for tips.
-   *  `i_unpaid_number` {number} Total number of unpaid appointments.
+   *  `i_unpaid_number` {number} Total number of the listed appointments.
    *  `is_tip` {boolean} Whether tips are accepted.
    */
   WlClient.prototype.wlProfileAttendanceSchedulePaymentMultipleGet = function(params)
