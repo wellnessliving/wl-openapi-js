@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261215082825
+ * Spec version: 1.1.20261215144953
  * Build date:   2026-12-15
  * Endpoints:    721
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261215082825';
+  WlClient.SPEC_VERSION = '1.1.20261215144953';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (721 total)
@@ -957,8 +957,10 @@
    *  `a_staff` {Object[]} Staff members of the session, who lead it. Every item has the next structure:
    *  `a_ticket` {Object[]} Tickets of the session, cancelled ones included. Every item has the next stru...
    *  `a_ticket_option` {Object[]} Ticket types of the event, including the ones with nothing sold. Hidden types...
+   *  `can_cancel` {boolean} Whether the current user may cancel this session, by the same check as the fo...
    *  `can_refund` {boolean} Whether the current user may refund a purchase in the business, by the same c...
    *  `can_sell` {boolean} Whether the current user may sell in the store of the business for staff, whe...
+   *  `can_substitute` {boolean} Whether the current user may substitute the instructor of this session, by th...
    *  `dtl_end` {string} End of the session, in the local time of the location, MySQL format.
    *  `dtl_start` {string} Start of the session, in the local time of the location, MySQL format.
    *  `i_attend` {number} Number of tickets of the session that are checked in.
@@ -969,8 +971,6 @@
    *  `is_sell` {boolean} Whether tickets of the session can still be sold: there are free seats, and t...
    *  `k_currency` {string} Key of the currency of all amounts of the answer.
    *  `m_total` {string} Total paid for the tickets of the session, net of refunds. Decimal string, in...
-   *  `text_title` {string} Name of the event, with no date in it.
-   *  `url_booking` {string} Link to book the event of the session directly. Empty: the event is not shown...
    *  `...` {*}
    */
   WlClient.prototype.wlTicketTicketList = function(params)
@@ -1063,10 +1063,10 @@
    *
    * Returns the status of the contract, the time of the decision, the staff member who skipped the contract, and
    * the text of the contract: the copy saved at the sale, not the current terms of the event. The access is the same
-   * as for the check-in list: a staff member with access to the business and the attendance privilege for the
-   * session; the access to the sales report is not needed. Errors (`UserException`): `access-backend` if the user
-   * has no staff session or no access to the business; `class-period-nx` if the session does not exist in the
-   * business; `access` if the staff member has no attendance privilege for the session; `ticket-nx` if the session
+   * as for the check-in list: a staff member with access to the business, access to the location of the session and
+   * the attendance privilege for the session; the access to the sales report is not needed. Errors
+   * (`UserException`): `access-backend` if the user has no staff session or no access to the business;
+   * `class-period-nx` if the session does not exist in the business; `access-location` if the staff member has no
    * ...
    *
    * @param {Object} [params] Request parameters.
@@ -4234,7 +4234,7 @@
    * Return data about appointment's add-ons.
    *
    * Returns the current list of add-ons attached to the specified appointment along with the full
-   *  catalog of available add-ons for the service. The caller must have view access to the appointment.
+   * catalog of available add-ons for the service. The caller must have view access to the appointment.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_uid List of user keys to get add-ons for. Not empty only when getting add-ons for new appointment
@@ -4254,8 +4254,8 @@
    * Replaces the add-ons for the appointment with the provided list, optionally updating the appointment duration.
    *
    * Removes all existing add-ons from the appointment and attaches the provided set in their place.
-   *  When add-ons with a duration are included, the appointment end time is recalculated accordingly.
-   *  The operation runs inside a database transaction to ensure consistency.
+   * When add-ons with a duration are included, the appointment end time is recalculated accordingly.
+   * The operation runs inside a database transaction to ensure consistency.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_appointment The appointment key.
@@ -4271,10 +4271,10 @@
    * Loads information about amounts that must be paid for an appointment.
    *
    * Checks that the caller may view the appointment - either the client who booked it, or a staff member
-   *  with the corresponding privilege - and that the appointment belongs to the specified business. Fills
-   *  `a_item` with the price of the service or resource (or its default promotion, if one applies),
-   *  a deposit item when only a deposit is charged, and a paid and an unpaid item for every add-on product
-   *  of the appointment.
+   * with the corresponding privilege - and that the appointment belongs to the specified business. Fills
+   * `a_item` with the price of the service or resource (or its default promotion, if one applies),
+   * a deposit item when only a deposit is charged, and a paid and an unpaid item for every add-on product
+   * of the appointment.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_appointment Appointment key.

@@ -7549,6 +7549,8 @@ export interface WlTicketTicketListResponse {
         is_email: boolean;
         /** `true` if the order was bought by a guest, who has no profile. In this case `text_name` is the na... */
         is_guest: boolean;
+        /** `true` while the refund panel of the purchase lists a line with an amount left to refund: the ite... */
+        is_refundable: boolean;
         /** Number of the order: key of the purchase the tickets were bought with. Key of the purchase. */
         k_purchase: string;
         /** Discounts applied to the tickets of the order, with the currency {@link WlTicketTicketListRespons... */
@@ -7557,10 +7559,12 @@ export interface WlTicketTicketListResponse {
         m_refund: string;
         /** Amount of the tickets of the order before discounts, with the currency */
         m_subtotal: string;
-        /** Surcharge taken for the purchase of the order. `0` if there is none. Decimal string. */
+        /** Surcharge taken for the purchase of the order. `0` if there is none. Decimal string. It is the su... */
         m_surcharge: string;
         /** Taxes of the tickets of the order, with the currency {@link WlTicketTicketListResponse.k_currency... */
         m_tax: string;
+        /** Tax part of the refunds of the tickets of the order: the refund tax of every refund, with the cur... */
+        m_tax_refund: string;
         /** Total paid for the tickets of the order after discounts and with taxes, net of refunds, with the ... */
         m_total: string;
         /** Full name of the staff member who skipped the contract, see `uid_contract_skip`. The name is read... */
@@ -7642,10 +7646,14 @@ export interface WlTicketTicketListResponse {
         /** Name of the ticket type. */
         text_title: string;
     }>;
+    /** Whether the current user may cancel this session, by the same check as the form that modifies the... */
+    can_cancel: boolean;
     /** Whether the current user may refund a purchase in the business, by the same check as the refund p... */
     can_refund: boolean;
     /** Whether the current user may sell in the store of the business for staff, where tickets of the se... */
     can_sell: boolean;
+    /** Whether the current user may substitute the instructor of this session, by the same check as the ... */
+    can_substitute: boolean;
     /** End of the session, in the local time of the location, MySQL format. */
     dtl_end: string;
     /** Start of the session, in the local time of the location, MySQL format. */
