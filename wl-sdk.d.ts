@@ -7565,6 +7565,8 @@ export interface WlTicketTicketListResponse {
         m_total: string;
         /** Full name of the staff member who skipped the contract, see `uid_contract_skip`. The name is read... */
         text_contract_skip_staff: string | null;
+        /** Email that the confirmation of the order goes to when it is sent again without an address, the one */
+        text_mail: string | null;
         /** Full name of the buyer. For a guest, the name given at the time of the order. Empty if a guest gave */
         text_name: string;
         /** Key of the buyer, for the link to the profile. `null` for a guest. */
@@ -12958,6 +12960,18 @@ export interface WlAppointmentPhonePhonePutResponse {
     i_visit_change: number;
     /** The phone number. */
     text_phone: string | null;
+}
+export interface WlAppointmentPhonePhoneValidateParams {
+    /** Business key. */
+    k_business: string;
+    /** The phone number to call the client at. */
+    text_phone: string;
+    /** Key of the client of the future booking. */
+    uid: string;
+}
+export interface WlAppointmentPhonePhoneValidateResponse {
+    /** The phone number to call the client at. */
+    text_phone: string;
 }
 export interface WlVisitReceiptReceiptMailParams {
     /** Key of the business in which the visit is located. */
@@ -37044,6 +37058,8 @@ export declare class WlAppointmentPhoneNamespace {
     phoneGet(params?: WlAppointmentPhonePhoneGetParams): Promise<WlAppointmentPhonePhoneGetResponse>;
     /** Changes the number of the visit. */
     phonePut(params?: WlAppointmentPhonePhonePutParams): Promise<WlAppointmentPhonePhonePutResponse>;
+    /** Checks a phone number for a Phone Call booking and returns it in the form that the booking stores. */
+    phoneValidate(params?: WlAppointmentPhonePhoneValidateParams): Promise<WlAppointmentPhonePhoneValidateResponse>;
 }
 export declare class WlAppointmentBookServiceNamespace {
     private readonly _client;

@@ -1,8 +1,8 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — stable channel
-// OpenAPI spec version: 1.1.20261215062435
+// OpenAPI spec version: 1.1.20261215081217
 // Build date: 2026-12-15
-// Endpoints: 720
+// Endpoints: 721
 // Enums: 231
 export class WlApiError extends Error {
     constructor(status, body) {
@@ -9981,6 +9981,10 @@ export class WlAppointmentPhoneNamespace {
     /** Changes the number of the visit. */
     phonePut(params) {
         return this._client._request('/Wl/Appointment/Phone/Phone.json', params, 'PUT');
+    }
+    /** Checks a phone number for a Phone Call booking and returns it in the form that the booking stores. */
+    phoneValidate(params) {
+        return this._client._request('/Wl/Appointment/Phone/PhoneValidate.json', params, 'GET');
     }
 }
 export class WlAppointmentBookServiceNamespace {

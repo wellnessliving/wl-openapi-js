@@ -1,9 +1,9 @@
 "use strict";
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — stable channel
-// OpenAPI spec version: 1.1.20261215062435
+// OpenAPI spec version: 1.1.20261215081217
 // Build date: 2026-12-15
-// Endpoints: 720
+// Endpoints: 721
 // Enums: 231
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WlTicketTicketContractStatusEnum = exports.WlLoginMemberVaccinationStatusVaccinationStatusSid = exports.WlLoginMemberIntentsMemberIntentsSid = exports.CoreSidYesNoSid = exports.RsScheduleTimeSid = exports.ADateWeekSid = exports.WlEventDenyReasonSid = exports.RsMailSid = exports.WlBusinessAccountSubscriptionFitvidFitvidSubscriptionSid = exports.WlBusinessAccountWebsiteSid = exports.WlAiAgentPhoneCallOutcomeEnum = exports.ThothWlPayPayExceptionSid = exports.ThothWlPayDisputeFinanceMailFailEnum = exports.RsMailCopySid = exports.RsPurchaseItemSid = exports.RsServiceSid = exports.AGenderSid = exports.RsFieldTypeSid = exports.RsFieldGeneralSid = exports.RsProgramTypeSid = exports.WlPromotionPurchaseRestrictionSid = exports.RsProgramSid = exports.RsDurationTypeSid = exports.ADurationSid = exports.AFlagSid = exports.RsRankTypeSid = exports.CoreLocaleLanguageLocaleLanguageSid = exports.CoreLocaleCurrencySid = exports.WlBusinessClaimBusinessClaimStatusSid = exports.RsBusinessCategorySid = exports.WlServiceServiceSid = exports.CoreAmazonRegionAmazonRegionSid = exports.CoreGoogleCaptchaCaptchaVersionSid = exports.CoreLocaleLocaleSid = exports.WlImportCustomCustomSid = exports.ThothPayProcessorNuveiCodeCSResponseSid = exports.ThothWlPayBankCardCardTypeEnum = exports.ThothPayProcessorDirectConnectTicketDirectConnectTicketStatusSid = exports.RsPayException = exports.ACardSystemSid = exports.RsReportSid = exports.WlMailVerifyMailVerifyStatusSid = exports.WlMailDomainDomainVerifyStatusSid = exports.WlModeModeSid = exports.WlVisitVisitDenyReasonSid = exports.ThothReportCoreGeneratorReportGeneratorStatusSid = exports.WlTaskTaskStatusSid = exports.WlGenderGenderSid = exports.WlVisitVisitSid = exports.WlApiError = void 0;
@@ -10269,6 +10269,10 @@ class WlAppointmentPhoneNamespace {
     /** Changes the number of the visit. */
     phonePut(params) {
         return this._client._request('/Wl/Appointment/Phone/Phone.json', params, 'PUT');
+    }
+    /** Checks a phone number for a Phone Call booking and returns it in the form that the booking stores. */
+    phoneValidate(params) {
+        return this._client._request('/Wl/Appointment/Phone/PhoneValidate.json', params, 'GET');
     }
 }
 exports.WlAppointmentPhoneNamespace = WlAppointmentPhoneNamespace;

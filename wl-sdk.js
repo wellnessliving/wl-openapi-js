@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261215062435
+ * Spec version: 1.1.20261215081217
  * Build date:   2026-12-15
- * Endpoints:    720
+ * Endpoints:    721
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/stable/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261215062435';
+  WlClient.SPEC_VERSION = '1.1.20261215081217';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (720 total)
+  // Generated API methods (721 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -4563,6 +4563,29 @@
   WlClient.prototype.wlAppointmentPhonePhonePut = function(params)
   {
     return this.request('/Wl/Appointment/Phone/Phone.json', params || {}, 'PUT');
+  };
+
+  /**
+   * Checks a phone number for a Phone Call booking and returns it in the form that the booking stores.
+   *
+   * The number is checked by the same rule and refused with the same error as `text_phone` of an entry of
+   * `a_provider` of {@link WlClient#wlAppointmentBookFinishFinishMultiple}: the code `phone-invalid`, the field `text_phone` and the
+   * same message. `put()` accepts a number by the same rule as well, and refuses it with another
+   * message. An empty number is refused too. Nothing is saved.
+   * The number may be checked by a user with the {@link WlClient.WlPrivilegePrivilegeSid} privilege for the client, as
+   * the default number of a future booking is read by `get()`: the client, a relative who manages
+   * ...
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Business key.
+   * @param {string} params.text_phone The phone number to call the client at.
+   * @param {string} params.uid Key of the client of the future booking.
+   * @returns {Promise<Object>} Response data.
+   *  `text_phone` {string} The phone number to call the client at.
+   */
+  WlClient.prototype.wlAppointmentPhonePhoneValidate = function(params)
+  {
+    return this.request('/Wl/Appointment/Phone/PhoneValidate.json', params || {}, 'GET');
   };
 
   /**
@@ -11376,6 +11399,8 @@
    * processes payment using the selected Purchase Option, creates appointment records, and sends
    * booking confirmation notifications. A new client account can be created by supplying user
    * details in {@link WlClient#wlAppointmentBookFinishFinishMultiple} when no UID is provided.
+   * When the phone number of an entry is refused with the `phone-invalid` error,
+   * {@link WlClient#wlAppointmentBookFinishFinishMultiple} gives the position of that entry with the error.
    *
    * @param {Object} [params] Request parameters.
    * @param {number[]} params.a_pay The payment type ID for each provider.
