@@ -23503,6 +23503,18 @@ export interface WlAppointmentPhonePhonePutResponse {
     /** The phone number. */
     text_phone: string | null;
 }
+export interface WlAppointmentPhonePhoneValidateParams {
+    /** Business key. */
+    k_business: string;
+    /** The phone number to call the client at. */
+    text_phone: string;
+    /** Key of the client of the future booking. */
+    uid: string;
+}
+export interface WlAppointmentPhonePhoneValidateResponse {
+    /** The phone number to call the client at. */
+    text_phone: string;
+}
 export interface WlCalendarCordovaCordovaCalendarStaffParams {
     /** Date of last sync. */
     dtu_synced_last: string;
@@ -29398,7 +29410,7 @@ export interface WlProfileAttendanceSchedulePaymentMultipleGetResponse {
             has_unpaid_addon: boolean;
             /** `true` if the appointment is not free and not paid, otherwise `false`. Always `false` for an */
             is_pay_need: boolean;
-            /** `true` if the payment is required, otherwise `false`. */
+            /** `true` if the payment is required, otherwise `false`. Always `false` for an early-cancelled appoi... */
             is_required: boolean;
             /** Appointment key. */
             k_appointment: string;
@@ -29425,7 +29437,7 @@ export interface WlProfileAttendanceSchedulePaymentMultipleGetResponse {
         /** Staff user key. */
         uid_staff: string;
     };
-    /** Total number of unpaid appointments. */
+    /** Total number of the listed appointments. */
     i_unpaid_number: number;
     /** Whether tips are accepted. */
     is_tip: boolean;
@@ -37055,6 +37067,8 @@ export interface WlAppointmentBookQuizQuizParams {
 export interface WlAppointmentBookQuizQuizResponse {
     /** List of required quizzes. */
     a_quiz: Array<{
+        /** `true` if the service is booked in a bundle that asks its own forms, and is not the first service... */
+        is_repeat: boolean;
         /** Whether the quiz is required. */
         is_require: boolean;
         /** Quiz key. */
@@ -43666,6 +43680,8 @@ export declare class WlAppointmentPhoneNamespace {
     phoneGet(params?: WlAppointmentPhonePhoneGetParams): Promise<WlAppointmentPhonePhoneGetResponse>;
     /** Changes the number of the visit. */
     phonePut(params?: WlAppointmentPhonePhonePutParams): Promise<WlAppointmentPhonePhonePutResponse>;
+    /** Checks a phone number for a Phone Call booking and returns it in the form that the booking stores. */
+    phoneValidate(params?: WlAppointmentPhonePhoneValidateParams): Promise<WlAppointmentPhonePhoneValidateResponse>;
 }
 export declare class WlAppointmentBookConflictNamespace {
     private readonly _client;
