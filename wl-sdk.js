@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261215031552
+ * Spec version: 1.1.20261215062435
  * Build date:   2026-12-15
  * Endpoints:    720
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261215031552';
+  WlClient.SPEC_VERSION = '1.1.20261215062435';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (720 total)
@@ -6713,7 +6713,11 @@
    * Retrieves a list of notices to show in user's profile.
    *
    * Returns `a_alert` (system alerts including unconfirmed contracts) and `a_warning` (login notes
-   *  and flags with author and editor information) for the specified user in the given business.
+   * and flags with author and editor information) for the specified user in the given business.
+   * 
+   * A staff member of the business who has no access to the profile of the user gets no error: `a_warning` holds
+   * the notes that the privileges of the staff member allow to see, the same notes that the appointment panel of
+   * the backend shows, and `a_alert` is empty. Any other user without access to the profile gets an error.
    *
    * @param {Object} [params] Request parameters.
    * @param {boolean} params.is_backend If `true`, the API is being used from backend. Otherwise, this will be `false`.
