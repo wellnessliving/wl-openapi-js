@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261216072506
+ * Spec version: 1.1.20261216075732
  * Build date:   2026-12-16
  * Endpoints:    725
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261216072506';
+  WlClient.SPEC_VERSION = '1.1.20261216075732';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (725 total)
@@ -639,6 +639,7 @@
    * @param {string} params.k_visit The visit key.
    * @param {string} params.text_reason The reason the visit was canceled.
    * @returns {Promise<Object>} Response data.
+   *  `id_visit_from` {number} Possible states of the visit: book, attended, cancelled, etc. See {@link WlClient.WlVisitVisitSid}.
    */
   WlClient.prototype.wlVisitVisitStatusPost = function(params)
   {
@@ -993,6 +994,7 @@
    *  `i_attend` {number} Number of the tickets already checked in for the session, including this one.
    *  `i_sold` {number} Number of the tickets sold for the session: not cancelled ones, including tho...
    *  `is_paid` {boolean} Whether the ticket is paid.
+   *  `k_class_period` {string} Key of the class period the session being checked in belongs to.
    *  `k_class_period_ticket` {string} Key of the class period the session of the ticket belongs to.
    *  `k_ticket_item` {string} Key of the ticket.
    *  `k_visit` {string} Key of the visit booked with the ticket.
@@ -10445,6 +10447,7 @@
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
+   *  `url_captcha` {string} Optional URL to get captcha image.
    *  `url_redirect` {string} An optional URL for redirection after the user has signed in to the web appli...
    */
   WlClient.prototype.corePassportLoginEnterEnter = function(params)
@@ -11517,6 +11520,7 @@
    *  `a_login_activity_visit` {string[]} The activity IDs of bookings that have been made.
    *  `a_visit` {string[]} The visit IDs.
    *  `a_visit_provider` {string[][]} Keys of booked visits.
+   *  `i_provider_error` {?number} The position of the entry of `a_provider` of `a_book_data` whose phone number...
    */
   WlClient.prototype.wlAppointmentBookFinishFinishMultiple = function(params)
   {
