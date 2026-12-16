@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261215182559
+ * Spec version: 1.1.20261216111831
  * Build date:   2026-12-16
  * Endpoints:    846
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261215182559';
+  WlClient.SPEC_VERSION = '1.1.20261216111831';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (846 total)
@@ -4916,8 +4916,8 @@
    * Retrieves information about 1 purchase item.
    *
    * Loads the full details of a single purchase item for display on the client profile, including
-   * pricing, discounts, taxes, refunds, and current status. The item can be identified by
-   * purchase item key, redemption code, or login promotion key.
+   *  pricing, discounts, taxes, refunds, and current status. The item can be identified by
+   *  purchase item key, redemption code, or login promotion key.
    *
    * @param {Object} [params] Request parameters.
    * @param {number} params.i_image_height Image Height in pixels. Please specify this value if you need purchase image to be returned in sp...
@@ -8286,10 +8286,10 @@
    * Loads information about amounts that must be paid for an appointment.
    *
    * Checks that the caller may view the appointment - either the client who booked it, or a staff member
-   *  with the corresponding privilege - and that the appointment belongs to the specified business. Fills
-   *  `a_item` with the price of the service or resource (or its default promotion, if one applies),
-   *  a deposit item when only a deposit is charged, and a paid and an unpaid item for every add-on product
-   *  of the appointment.
+   * with the corresponding privilege - and that the appointment belongs to the specified business. Fills
+   * `a_item` with the price of the service or resource (or its default promotion, if one applies),
+   * a deposit item when only a deposit is charged, and a paid and an unpaid item for every add-on product
+   * of the appointment.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_appointment Appointment key.
@@ -8454,7 +8454,7 @@
    * Return data about appointment's add-ons.
    *
    * Returns the current list of add-ons attached to the specified appointment along with the full
-   *  catalog of available add-ons for the service. The caller must have view access to the appointment.
+   * catalog of available add-ons for the service. The caller must have view access to the appointment.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_uid List of user keys to get add-ons for. Not empty only when getting add-ons for new appointment
@@ -8564,7 +8564,7 @@
    *  `dl_forward_last` {string} The local date of the last visit that a change of the number for this and all...
    *  `i_forward` {number} How many visits a change of the number for this and all following sessions wo...
    *  `i_forward_different` {number} How many visits of `i_forward` have a number different from the number of the...
-   *  `is_forward_endless` {boolean} `true` if the visit is in a recurring series that has no end.
+   *  `is_forward_endless` {boolean} `true` if the visit is in a recurring series that has no end and still adds s...
    *  `text_phone` {?string} The phone number.
    */
   WlClient.prototype.wlAppointmentPhonePhoneGet = function(params)
@@ -8602,9 +8602,9 @@
    * The number is checked by the same rule and refused with the same error as `text_phone` of an entry of
    * `a_provider` of {@link WlClient#wlAppointmentBookFinishFinishMultiple}: the code `phone-invalid`, the field `text_phone` and the
    * same message. `put()` accepts a number by the same rule as well, and refuses it with another
-   * message. An empty number is refused too. Nothing is saved.
-   * The number may be checked by a user with the {@link WlClient.WlPrivilegePrivilegeSid} privilege for the client, as
-   * the default number of a future booking is read by `get()`: the client, a relative who manages
+   * message. An empty number is refused too.
+   * The number is also checked by Twilio Lookup, exactly as the booking checks it, and is refused with the message of
+   * the reason that Twilio gives; it is accepted when Twilio does not answer. Nothing is saved.
    * ...
    *
    * @param {Object} [params] Request parameters.
@@ -12071,8 +12071,9 @@
    * @param {string} params.k_pay_account The ID of the user account to refill.
    * @param {string} params.uid The ID of the user whose account is being refilled.
    * @returns {Promise<Object>} Response data.
-   *  `is_wait_bank` {boolean} Whether the refill waits for a payment by a Stripe bank account (EFT) that th...
+   *  `is_wait_bank` {boolean} Whether the refill waits for a payment by a Stripe bank account (EFT in Canad...
    *  `k_purchase` {string} The ID of the purchase that was created during payment.
+   *  `text_wait_bank` {string} The text that the refill waits for a payment by a Stripe bank account, with t...
    */
   WlClient.prototype.wlPayAccountChargeCharge = function(params)
   {
@@ -15995,8 +15996,9 @@
    * processes payment using the selected Purchase Option, creates appointment records, and sends
    * booking confirmation notifications. A new client account can be created by supplying user
    * details in {@link WlClient#wlAppointmentBookFinishFinishMultiple} when no UID is provided.
-   * When the phone number of an entry is refused with the `phone-invalid` error,
-   * {@link WlClient#wlAppointmentBookFinishFinishMultiple} gives the position of that entry with the error.
+   * When the phone number of an entry is refused with the `phone-invalid` error, by the check of its format or by
+   * the check of Twilio Lookup, {@link WlClient#wlAppointmentBookFinishFinishMultiple} gives the position of that entry with
+   * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {number[]} params.a_pay The payment type ID for each provider.

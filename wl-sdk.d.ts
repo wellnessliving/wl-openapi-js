@@ -23488,7 +23488,7 @@ export interface WlAppointmentPhonePhoneGetResponse {
     i_forward: number;
     /** How many visits of `i_forward` have a number different from the number of the visit. */
     i_forward_different: number;
-    /** `true` if the visit is in a recurring series that has no end. */
+    /** `true` if the visit is in a recurring series that has no end and still adds sessions. */
     is_forward_endless: boolean;
     /** The phone number. */
     text_phone: string | null;
@@ -28283,10 +28283,12 @@ export interface WlPayAccountChargeChargeParams {
     uid: string;
 }
 export interface WlPayAccountChargeChargeResponse {
-    /** Whether the refill waits for a payment by a Stripe bank account (EFT) that the bank has not confi... */
+    /** Whether the refill waits for a payment by a Stripe bank account (EFT in Canada, ACH in the US) th... */
     is_wait_bank: boolean;
     /** The ID of the purchase that was created during payment. */
     k_purchase: string;
+    /** The text that the refill waits for a payment by a Stripe bank account, with the clearing time of ... */
+    text_wait_bank: string;
 }
 export interface WlPayTransactionReportTransactionAllPaymentParams {
     /** The end date in local time to retrieve transactions for. */
