@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261216170855
+ * Spec version: 1.1.20261216173806
  * Build date:   2026-12-16
  * Endpoints:    847
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261216170855';
+  WlClient.SPEC_VERSION = '1.1.20261216173806';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (847 total)
@@ -8638,7 +8638,6 @@
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.
    * @param {string} params.text_phone The phone number to call the client at.
-   * @param {string} params.uid Key of the client of the future booking.
    * @returns {Promise<Object>} Response data.
    *  `text_phone` {string} The phone number to call the client at.
    */

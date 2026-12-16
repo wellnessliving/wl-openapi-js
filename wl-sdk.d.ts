@@ -23615,8 +23615,6 @@ export interface WlAppointmentPhonePhoneValidateParams {
     k_business: string;
     /** The phone number to call the client at. */
     text_phone: string;
-    /** Key of the client of the future booking. */
-    uid: string;
 }
 export interface WlAppointmentPhonePhoneValidateResponse {
     /** The phone number to call the client at. */
