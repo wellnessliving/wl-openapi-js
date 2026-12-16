@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261216130732
+// OpenAPI spec version: 1.1.20261216170855
 // Build date: 2026-12-16
-// Endpoints: 846
-// Enums: 289
+// Endpoints: 847
+// Enums: 291
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (289 total) ---
+// --- Enum types (291 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -3058,6 +3058,32 @@ export var WlQuizQuizFrequencySid;
     /** Client will be asked to complete the quiz only one time when they book a service or purchase item */
     WlQuizQuizFrequencySid[WlQuizQuizFrequencySid["ONCE"] = 3] = "ONCE";
 })(WlQuizQuizFrequencySid || (WlQuizQuizFrequencySid = {}));
+/** The quick filters of the list of the closed days of a business. */
+export var WlHolidayHolidayListFilterEnum;
+(function (WlHolidayHolidayListFilterEnum) {
+    /** Every closed day of the business */
+    WlHolidayHolidayListFilterEnum[WlHolidayHolidayListFilterEnum["ALL"] = 1] = "ALL";
+    /** The closed days that ended before today in the time zone of the business */
+    WlHolidayHolidayListFilterEnum[WlHolidayHolidayListFilterEnum["PAST"] = 3] = "PAST";
+    /** The closed days that end today or later in the time zone of the business, those that are running now included */
+    WlHolidayHolidayListFilterEnum[WlHolidayHolidayListFilterEnum["UPCOMING"] = 2] = "UPCOMING";
+})(WlHolidayHolidayListFilterEnum || (WlHolidayHolidayListFilterEnum = {}));
+/** The sorts of the list of the closed days of a business, one a column of the list. */
+export var WlHolidayHolidayListSortEnum;
+(function (WlHolidayHolidayListSortEnum) {
+    /** By the name of the staff member who added the closed day, then by the date when it was added */
+    WlHolidayHolidayListSortEnum[WlHolidayHolidayListSortEnum["CREATE"] = 5] = "CREATE";
+    /** By the name of the staff member who saved the closed day last, then by the date of that save. The closed days */
+    WlHolidayHolidayListSortEnum[WlHolidayHolidayListSortEnum["EDIT"] = 6] = "EDIT";
+    /** By the last date of the closed day */
+    WlHolidayHolidayListSortEnum[WlHolidayHolidayListSortEnum["END"] = 3] = "END";
+    /** By the locations of the closed day: the closed days of all the locations first, then by the names of the */
+    WlHolidayHolidayListSortEnum[WlHolidayHolidayListSortEnum["LOCATION"] = 4] = "LOCATION";
+    /** By the first date of the closed day */
+    WlHolidayHolidayListSortEnum[WlHolidayHolidayListSortEnum["START"] = 2] = "START";
+    /** By the message of the closed day, the case of the letters ignored */
+    WlHolidayHolidayListSortEnum[WlHolidayHolidayListSortEnum["TITLE"] = 1] = "TITLE";
+})(WlHolidayHolidayListSortEnum || (WlHolidayHolidayListSortEnum = {}));
 /** Status of the contract of a ticket order: the decision on the terms and conditions of the event that the order was */
 export var WlTicketTicketContractStatusEnum;
 (function (WlTicketTicketContractStatusEnum) {
@@ -10334,6 +10360,10 @@ export class WlHolidayNamespace {
     /** Returns information about holiday day of business/locations. */
     holiday(params) {
         return this._client._request('/Wl/Holiday/Holiday.json', params, 'GET');
+    }
+    /** Lists the closed days of the business. */
+    holidayList(params) {
+        return this._client._request('/Wl/Holiday/HolidayList.json', params, 'GET');
     }
 }
 export class WlTicketPurchaseNamespace {

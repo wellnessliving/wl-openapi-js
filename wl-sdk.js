@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261216130732
+ * Spec version: 1.1.20261216170855
  * Build date:   2026-12-16
- * Endpoints:    846
+ * Endpoints:    847
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261216130732';
+  WlClient.SPEC_VERSION = '1.1.20261216170855';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (846 total)
+  // Generated API methods (847 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -1525,6 +1525,32 @@
   WlClient.prototype.wlHolidayHoliday = function(params)
   {
     return this.request('/Wl/Holiday/Holiday.json', params || {}, 'GET');
+  };
+
+  /**
+   * Lists the closed days of the business.
+   *
+   * Returns a page of the closed days of the business that were not removed: those of the chosen quick filter that
+   * match the search, in the chosen order. Also returns the numbers of the closed days of each quick filter that
+   * match the search, for the counters of the filters. A closed day is listed whatever the access of the user to
+   * its locations, and its field `can_edit` tells whether the user may edit and remove it.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {number} params.i_page The number of the page to read, the first page is 1. A page after the last one is empty.
+   * @param {number} params.i_page_size The number of the closed days on a page.
+   * @param {number} params.id_filter The quick filter of the list. One of the {@link WlClient.WlHolidayHolidayListFilterEnum} cases.
+   * @param {?number} [params.id_sort] The sort of the list. One of the {@link WlClient.WlHolidayHolidayListSortEnum} cases.
+   * @param {boolean} params.is_sort_desc Whether the list is sorted from the last to the first. Taken into account only when
+   * @param {string} params.k_business The key of the business whose closed days are listed.
+   * @param {?string} [params.text_search] The text to search in the messages of the closed days and in the names of their locations, the ca...
+   * @returns {Promise<Object>} Response data.
+   *  `a_count` {Object} The numbers of the closed days of each quick filter that match the search
+   *  `a_holiday` {Object[]} The closed days of the requested page, in the requested order.
+   *  `i_total` {number} The number of the closed days of the chosen filter that match the search, on ...
+   */
+  WlClient.prototype.wlHolidayHolidayList = function(params)
+  {
+    return this.request('/Wl/Holiday/HolidayList.json', params || {}, 'GET');
   };
 
   /**
@@ -10036,20 +10062,21 @@
    * Returns the clients whose visits a closed day would cancel.
    *
    * Lists the clients who have booked or wait-listed visits on the dates of the closed day, to the classes, the
-   * events and the services that it cancels, in its location or, for the whole business, in all the locations of
+   * events and the services that it cancels, in its locations or, for the whole business, in all the locations of
    * the business. Nothing is saved.
    *
    * @param {Object} [params] Request parameters.
    * @param {?string[]} [params.a_class] The classes that the closed day cancels, a list of keys. Taken into account only when
    * @param {?string[]} [params.a_event] The events that the closed day cancels, a list of keys. Taken into account only when
+   * @param {?string[]} [params.a_location] The locations that the closed day closes, a list of keys. Each location is closed on the dates of...
    * @param {?string[]} [params.a_service] The services that the closed day cancels, a list of keys. Taken into account only when
-   * @param {?string} [params.dl_end] The last date of the closed day, in the time zone of its location or, for the whole business, of ...
-   * @param {?string} [params.dl_start] The first date of the closed day, in the time zone of its location or, for the whole business, of...
+   * @param {?string} [params.dl_end] The last date of the closed day, in the time zone of each of its locations or, for the whole busi...
+   * @param {?string} [params.dl_start] The first date of the closed day, in the time zone of each of its locations or, for the whole bus...
    * @param {?boolean} [params.is_all_class] Whether the closed day cancels all the classes.
    * @param {?boolean} [params.is_all_event] Whether the closed day cancels all the events.
    * @param {?boolean} [params.is_all_service] Whether the closed day cancels all the services.
    * @param {string} params.k_business The key of the business of the closed day.
-   * @param {?string} [params.k_location] The key of the location that the closed day closes. `null` or an empty string for a closed day of...
+   * @param {?string} [params.k_location] The key of the one location that the closed day closes: the same as {@link WlClient#wlHolidayEdit...
    * @returns {Promise<Object>} Response data.
    *  `a_client` {Object[]} The clients whose visits the closed day would cancel, a list. Each element is...
    */
@@ -10076,7 +10103,7 @@
   /**
    * Returns a closed day.
    *
-   * Returns the dates, the title, the scale and the classes, the events and the services of the closed day, and
+   * Returns the dates, the title, the locations and the classes, the events and the services of the closed day, and
    * the default texts that inform the clients about the cancellation of their visits. Without the key of a closed
    * day returns the values of a new closed day: today, for the whole business, cancelling all the classes, the
    * events and the services.
@@ -10088,23 +10115,23 @@
    *  `a_class` {?string[]} The classes that the closed day cancels, a list of keys. Taken into account o...
    *  `a_event` {?string[]} The events that the closed day cancels, a list of keys. Taken into account on...
    *  `a_inform_client` {?string[]} The clients to inform about the cancellation of their visits, a list of keys ...
+   *  `a_location` {?string[]} The locations that the closed day closes, a list of keys. Taken into account ...
    *  `a_service` {?string[]} The services that the closed day cancels, a list of keys. Taken into account ...
-   *  `dl_end` {?string} The last date of the closed day, in the time zone of its location or, for the...
-   *  `dl_start` {?string} The first date of the closed day, in the time zone of its location or, for th...
+   *  `dl_end` {?string} The last date of the closed day, in the time zone of each of its locations or...
+   *  `dl_start` {?string} The first date of the closed day, in the time zone of each of its locations o...
    *  `html_mail` {?string} The HTML of the email that informs the clients, at most 1048576 bytes.
    *  `id_mail_copy_business` {number} A list of types of mail copies. See {@link WlClient.RsMailCopySid}.
    *  `is_all_class` {?boolean} Whether the closed day cancels all the classes.
    *  `is_all_event` {?boolean} Whether the closed day cancels all the events.
    *  `is_all_service` {?boolean} Whether the closed day cancels all the services.
-   *  `is_business_scale` {?boolean} Whether the closed day closes the whole business, all of its locations.
+   *  `is_business_scale` {?boolean} Whether the closed day closes the whole business: all of its locations, the o...
    *  `is_inform_mail` {?boolean} Whether the clients of {@link WlClient#wlHolidayEditHolidayEditGet} are infor...
    *  `is_inform_push` {?boolean} Whether the clients of {@link WlClient#wlHolidayEditHolidayEditGet} are infor...
    *  `is_inform_sms` {?boolean} Whether the clients of {@link WlClient#wlHolidayEditHolidayEditGet} are infor...
-   *  `k_location` {?string} The key of the location that the closed day closes.
+   *  `k_location` {?string} The key of the one location that the closed day closes.
    *  `text_business_mail` {?string} The addresses that receive the copy of the email that informs the clients, se...
    *  `text_business_name` {?string} The name of the sender of the email that informs the clients, at most 65535 b...
    *  `text_business_reply` {?string} The address for the replies to the email that informs the clients, at most 65...
-   *  `text_campaign` {?string} The name of the campaign that tracks the email that informs the clients, at m...
    *  `...` {*}
    */
   WlClient.prototype.wlHolidayEditHolidayEditGet = function(params)
@@ -18925,7 +18952,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (315 total)
+  // Enum constants (317 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -22186,6 +22213,40 @@
     FIRST: 2,
     /** Client will be asked to complete the quiz only one time when they book a service or purchase item */
     ONCE: 3,
+  });
+
+  /**
+   * The quick filters of the list of the closed days of a business.
+   *
+   * @enum {number}
+   */
+  WlClient.WlHolidayHolidayListFilterEnum = Object.freeze({
+    /** Every closed day of the business */
+    ALL: 1,
+    /** The closed days that ended before today in the time zone of the business */
+    PAST: 3,
+    /** The closed days that end today or later in the time zone of the business, those that are running now included */
+    UPCOMING: 2,
+  });
+
+  /**
+   * The sorts of the list of the closed days of a business, one a column of the list.
+   *
+   * @enum {number}
+   */
+  WlClient.WlHolidayHolidayListSortEnum = Object.freeze({
+    /** By the name of the staff member who added the closed day, then by the date when it was added */
+    CREATE: 5,
+    /** By the name of the staff member who saved the closed day last, then by the date of that save. The closed days */
+    EDIT: 6,
+    /** By the last date of the closed day */
+    END: 3,
+    /** By the locations of the closed day: the closed days of all the locations first, then by the names of the */
+    LOCATION: 4,
+    /** By the first date of the closed day */
+    START: 2,
+    /** By the message of the closed day, the case of the letters ignored */
+    TITLE: 1,
   });
 
   /**

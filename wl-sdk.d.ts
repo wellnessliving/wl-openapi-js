@@ -3009,6 +3009,30 @@ export declare enum WlQuizQuizFrequencySid {
     /** Client will be asked to complete the quiz only one time when they book a service or purchase item */
     ONCE = 3
 }
+/** The quick filters of the list of the closed days of a business. */
+export declare enum WlHolidayHolidayListFilterEnum {
+    /** Every closed day of the business */
+    ALL = 1,
+    /** The closed days that ended before today in the time zone of the business */
+    PAST = 3,
+    /** The closed days that end today or later in the time zone of the business, those that are running now included */
+    UPCOMING = 2
+}
+/** The sorts of the list of the closed days of a business, one a column of the list. */
+export declare enum WlHolidayHolidayListSortEnum {
+    /** By the name of the staff member who added the closed day, then by the date when it was added */
+    CREATE = 5,
+    /** By the name of the staff member who saved the closed day last, then by the date of that save. The closed days */
+    EDIT = 6,
+    /** By the last date of the closed day */
+    END = 3,
+    /** By the locations of the closed day: the closed days of all the locations first, then by the names of the */
+    LOCATION = 4,
+    /** By the first date of the closed day */
+    START = 2,
+    /** By the message of the closed day, the case of the letters ignored */
+    TITLE = 1
+}
 /** Status of the contract of a ticket order: the decision on the terms and conditions of the event that the order was */
 export declare enum WlTicketTicketContractStatusEnum {
     /** The buyer agreed to the terms and conditions of the event */
@@ -9810,6 +9834,71 @@ export interface WlHolidayHolidayResponse {
     is_business_holiday: boolean;
     /** The message used for the business's closed day on the date {@link WlHolidayNamespace#holiday}. */
     text_business_title: string;
+}
+export interface WlHolidayHolidayListParams {
+    /** The number of the page to read, the first page is 1. A page after the last one is empty. */
+    i_page: number;
+    /** The number of the closed days on a page. */
+    i_page_size: number;
+    /** The quick filter of the list. One of the {@link WlHolidayHolidayListFilterEnum} cases. */
+    id_filter: WlHolidayHolidayListFilterEnum;
+    /** Whether the list is sorted from the last to the first. Taken into account only when */
+    is_sort_desc: boolean;
+    /** The key of the business whose closed days are listed. */
+    k_business: string;
+    /** The sort of the list. One of the {@link WlHolidayHolidayListSortEnum} cases. */
+    id_sort?: WlHolidayHolidayListSortEnum | null;
+    /** The text to search in the messages of the closed days and in the names of their locations, the ca... */
+    text_search?: string | null;
+}
+export interface WlHolidayHolidayListResponse {
+    /** The numbers of the closed days of each quick filter that match the search */
+    a_count: {
+        /** The number of every closed day that matches the search. */
+        i_all: number;
+        /** The number of the closed days that match the search and ended before today in the time zone of the */
+        i_past: number;
+        /** The number of the closed days that match the search and end today or later in the time zone of the */
+        i_upcoming: number;
+    };
+    /** The closed days of the requested page, in the requested order. */
+    a_holiday: Array<{
+        /** Who added the closed day and when. */
+        a_create: {
+            /** The date and the time when the closed day was added, in UTC. `null` if it is not known, as for some */
+            dtu_create: string | null;
+            /** The name of the staff member who added the closed day, the word "Admin" for an administrator of */
+            text_name: string;
+        };
+        /** Who saved the closed day last and when. `null` if the closed day was never saved again after it was */
+        a_edit: {
+            /** The date and the time of the last save, in UTC. */
+            dtu_edit: string;
+            /** The name of the staff member who saved the closed day last, the word "Admin" for an administrator of */
+            text_name: string;
+        } | null;
+        /** The locations that the closed day closes, in alphabetical order. Empty for a closed day of all the */
+        a_location: {
+            /** The key of the location. */
+            k_location: string;
+            /** The name of the location. */
+            text_title: string;
+        };
+        /** Whether the user may edit and remove the closed day: the user has the access to every location of... */
+        can_edit: boolean;
+        /** The last date of the closed day, in the time zone of its locations. For example `2026-12-31`. */
+        dl_end: string;
+        /** The first date of the closed day, in the time zone of its locations. For example `2026-12-24`. */
+        dl_start: string;
+        /** Whether the closed day closes all the locations of the business, the ones added later included. */
+        is_location_all: boolean;
+        /** The key of the closed day. */
+        k_holiday: string;
+        /** The message of the closed day that the clients see on the schedule. */
+        text_title: string;
+    }>;
+    /** The number of the closed days of the chosen filter that match the search, on all the pages. */
+    i_total: number;
 }
 export type WlTicketTicketScanParams = Record<string, unknown>;
 export interface WlTicketTicketScanResponse {
@@ -18276,7 +18365,7 @@ export interface WlCatalogPaymentPaymentParams {
             k_staff?: string;
             /** The payment schema key of the second staff member: a commission schema of this staff member. */
             k_staff_pay?: string;
-            /** The user ID of the second staff member. `0` or an empty string if there is no second staff member. */
+            /** User key of the second staff member. `0` or an empty string if there is no second staff member. */
             uid_staff?: string;
         };
         /** The staff user ID. */
@@ -25864,11 +25953,13 @@ export interface WlHolidayEditHolidayAffectParams {
     a_class?: Array<string> | null;
     /** The events that the closed day cancels, a list of keys. Taken into account only when */
     a_event?: Array<string> | null;
+    /** The locations that the closed day closes, a list of keys. Each location is closed on the dates of... */
+    a_location?: Array<string> | null;
     /** The services that the closed day cancels, a list of keys. Taken into account only when */
     a_service?: Array<string> | null;
-    /** The last date of the closed day, in the time zone of its location or, for the whole business, of ... */
+    /** The last date of the closed day, in the time zone of each of its locations or, for the whole busi... */
     dl_end?: string | null;
-    /** The first date of the closed day, in the time zone of its location or, for the whole business, of... */
+    /** The first date of the closed day, in the time zone of each of its locations or, for the whole bus... */
     dl_start?: string | null;
     /** Whether the closed day cancels all the classes. */
     is_all_class?: boolean | null;
@@ -25876,12 +25967,23 @@ export interface WlHolidayEditHolidayAffectParams {
     is_all_event?: boolean | null;
     /** Whether the closed day cancels all the services. */
     is_all_service?: boolean | null;
-    /** The key of the location that the closed day closes. `null` or an empty string for a closed day of... */
+    /** The key of the one location that the closed day closes: the same as {@link WlHolidayEditNamespace... */
     k_location?: string | null;
 }
 export interface WlHolidayEditHolidayAffectResponse {
     /** The clients whose visits the closed day would cancel, a list. Each element is an array: */
     a_client: Array<{
+        /** The visits of the client that the closed day would cancel, by their start. Each element is an array: */
+        a_visit: {
+            /** The end of the visit, the date and the time in the time zone of its location. For example */
+            dtl_end: string;
+            /** The start of the visit, the date and the time in the time zone of its location. For example */
+            dtl_start: string;
+            /** The key of the visit. */
+            k_visit: string;
+            /** The title of the class, the event or the service of the visit. */
+            text_title: string;
+        };
         /** The number of the visits of the client that the closed day would cancel. */
         i_affect: number;
         /** The email address that the client is reached by. `null` if the client has no email address. */
@@ -25914,11 +26016,13 @@ export interface WlHolidayEditHolidayEditGetResponse {
     a_event: Array<string> | null;
     /** The clients to inform about the cancellation of their visits, a list of keys of users. */
     a_inform_client: Array<string> | null;
+    /** The locations that the closed day closes, a list of keys. Taken into account only when */
+    a_location: Array<string> | null;
     /** The services that the closed day cancels, a list of keys. Taken into account only when */
     a_service: Array<string> | null;
-    /** The last date of the closed day, in the time zone of its location or, for the whole business, of ... */
+    /** The last date of the closed day, in the time zone of each of its locations or, for the whole busi... */
     dl_end: string | null;
-    /** The first date of the closed day, in the time zone of its location or, for the whole business, of... */
+    /** The first date of the closed day, in the time zone of each of its locations or, for the whole bus... */
     dl_start: string | null;
     /** The HTML of the email that informs the clients, at most 1048576 bytes. */
     html_mail: string | null;
@@ -25930,7 +26034,7 @@ export interface WlHolidayEditHolidayEditGetResponse {
     is_all_event: boolean | null;
     /** Whether the closed day cancels all the services. */
     is_all_service: boolean | null;
-    /** Whether the closed day closes the whole business, all of its locations. */
+    /** Whether the closed day closes the whole business: all of its locations, the ones added later incl... */
     is_business_scale: boolean | null;
     /** Whether the clients of {@link WlHolidayEditHolidayEditGetResponse.a_inform_client} are informed b... */
     is_inform_mail: boolean | null;
@@ -25938,7 +26042,7 @@ export interface WlHolidayEditHolidayEditGetResponse {
     is_inform_push: boolean | null;
     /** Whether the clients of {@link WlHolidayEditHolidayEditGetResponse.a_inform_client} are informed b... */
     is_inform_sms: boolean | null;
-    /** The key of the location that the closed day closes. */
+    /** The key of the one location that the closed day closes. */
     k_location: string | null;
     /** The addresses that receive the copy of the email that informs the clients, separated by commas, a... */
     text_business_mail: string | null;
@@ -42627,6 +42731,8 @@ export declare class WlHolidayNamespace {
     bulkBusinessHoliday(params?: WlHolidayBulkBusinessHolidayParams): Promise<WlHolidayBulkBusinessHolidayResponse>;
     /** Returns information about holiday day of business/locations. */
     holiday(params?: WlHolidayHolidayParams): Promise<WlHolidayHolidayResponse>;
+    /** Lists the closed days of the business. */
+    holidayList(params?: WlHolidayHolidayListParams): Promise<WlHolidayHolidayListResponse>;
 }
 export declare class WlTicketPurchaseNamespace {
     private readonly _client;
