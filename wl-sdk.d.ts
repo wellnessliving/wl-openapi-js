@@ -9730,7 +9730,10 @@ export interface WlVisitVisitStatusPostParams {
     /** The email pattern key. */
     k_mail_pattern_live?: string | null;
 }
-export type WlVisitVisitStatusPostResponse = Record<string, unknown>;
+export interface WlVisitVisitStatusPostResponse {
+    /** Possible states of the visit: book, attended, cancelled, etc. @see WlVisitVisitSid */
+    id_visit_from: WlVisitVisitSid;
+}
 export interface WlVisitVisitTotalCountParams {
     /** Business key. */
     k_business: string;
@@ -9824,6 +9827,8 @@ export interface WlTicketTicketScanResponse {
     i_sold: number;
     /** Whether the ticket is paid. */
     is_paid: boolean;
+    /** Key of the class period the session being checked in belongs to. */
+    k_class_period: string;
     /** Key of the class period the session of the ticket belongs to. */
     k_class_period_ticket: string;
     /** Key of the ticket. */
@@ -18265,6 +18270,15 @@ export type WlNotificationOtpPhoneOtpPostResponse = Record<string, unknown>;
 export interface WlCatalogPaymentPaymentParams {
     /** The staff commission earned for this purchase. If this isn't empty, it has the next fields: */
     a_commission: {
+        /** The second staff member who shares the commission. Empty if the commission is not shared. */
+        a_split?: {
+            /** <b>Deprecated!</b> Use `uid_staff` instead. */
+            k_staff?: string;
+            /** The payment schema key of the second staff member: a commission schema of this staff member. */
+            k_staff_pay?: string;
+            /** The user ID of the second staff member. `0` or an empty string if there is no second staff member. */
+            uid_staff?: string;
+        };
         /** The staff user ID. */
         uid_staff: string;
         /** <b>Deprecated!</b> */
@@ -28554,6 +28568,8 @@ export type CoreRequestApiApplicationOriginPutParams = Record<string, unknown>;
 export type CoreRequestApiApplicationOriginPutResponse = Record<string, unknown>;
 export type CorePassportLoginEnterEnterParams = Record<string, unknown>;
 export interface CorePassportLoginEnterEnterResponse {
+    /** Optional URL to get captcha image. */
+    url_captcha: string;
     /** An optional URL for redirection after the user has signed in to the web application. */
     url_redirect: string;
 }
@@ -29599,6 +29615,8 @@ export interface WlProfileSettingDeleteDeleteGetResponse {
     a_error_info: Record<string, unknown>;
     /** The keys of the users from {@link WlProfileSettingDeleteNamespace#deleteGet} that can be deleted. */
     a_uid_valid: Array<string>;
+    /** The reason why the account cannot be deleted, returned with the error. */
+    text_reason: string;
 }
 export interface WlProfileSettingDeleteDeletePostParams {
     /** The keys of the businesses to delete the account from. */
@@ -29617,6 +29635,8 @@ export interface WlProfileSettingDeleteDeletePostResponse {
     a_error_info: Record<string, unknown>;
     /** The keys of the users from {@link WlProfileSettingDeleteNamespace#deleteGet} that can be deleted. */
     a_uid_valid: Array<string>;
+    /** The reason why the account cannot be deleted, returned with the error. */
+    text_reason: string;
     /** The address to which the whole window must be redirected to sign the deleted user out of `FusionA... */
     url_sign_out: string;
 }
@@ -33360,8 +33380,6 @@ export interface WlAppointmentBookConflictConflict56Params {
     is_walk_in: boolean;
     /** Appointment key. Empty for a new appointment. */
     k_appointment: string;
-    /** A session of a recurring series to extend. Empty for a booking that does not extend a series. */
-    k_appointment_extend: string;
     /** Location to show available appointment booking schedule. */
     k_location: string;
     /** Asset key. Empty for service booking. */
@@ -33464,8 +33482,6 @@ export interface WlAppointmentBookConflictConflictParams {
     is_walk_in: boolean;
     /** Appointment key. Empty for a new appointment. */
     k_appointment: string;
-    /** A session of a recurring series to extend. Empty for a booking that does not extend a series. */
-    k_appointment_extend: string;
     /** Location to show available appointment booking schedule. */
     k_location: string;
     /** Asset key. Empty for service booking. */
@@ -36247,6 +36263,8 @@ export interface WlAppointmentBookFinishFinishMultipleResponse {
     a_visit: Array<string>;
     /** Keys of booked visits. */
     a_visit_provider: Array<Array<string>>;
+    /** The position of the entry of `a_provider` of `a_book_data` whose phone number `text_phone` is ref... */
+    i_provider_error: number | null;
 }
 export interface WlAppointmentBookFinishFinish47GetParams {
     /** List of user keys to book appointments. */

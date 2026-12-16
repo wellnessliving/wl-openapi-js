@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261216111831
+ * Spec version: 1.1.20261216130732
  * Build date:   2026-12-16
  * Endpoints:    846
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261216111831';
+  WlClient.SPEC_VERSION = '1.1.20261216130732';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (846 total)
@@ -1445,6 +1445,7 @@
    * @param {string} params.k_visit The visit key.
    * @param {string} params.text_reason The reason the visit was canceled.
    * @returns {Promise<Object>} Response data.
+   *  `id_visit_from` {number} Possible states of the visit: book, attended, cancelled, etc. See {@link WlClient.WlVisitVisitSid}.
    */
   WlClient.prototype.wlVisitVisitStatusPost = function(params)
   {
@@ -1541,6 +1542,7 @@
    *  `i_attend` {number} Number of the tickets already checked in for the session, including this one.
    *  `i_sold` {number} Number of the tickets sold for the session: not cancelled ones, including tho...
    *  `is_paid` {boolean} Whether the ticket is paid.
+   *  `k_class_period` {string} Key of the class period the session being checked in belongs to.
    *  `k_class_period_ticket` {string} Key of the class period the session of the ticket belongs to.
    *  `k_ticket_item` {string} Key of the ticket.
    *  `k_visit` {string} Key of the visit booked with the ticket.
@@ -12255,6 +12257,7 @@
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
+   *  `url_captcha` {string} Optional URL to get captcha image.
    *  `url_redirect` {string} An optional URL for redirection after the user has signed in to the web appli...
    */
   WlClient.prototype.corePassportLoginEnterEnter = function(params)
@@ -12996,6 +12999,7 @@
    * @returns {Promise<Object>} Response data.
    *  `a_error_info` {Object} The reasons why the account cannot be deleted, for every user.
    *  `a_uid_valid` {string[]} The keys of the users from {@link WlClient#wlProfileSettingDeleteDeleteGet} t...
+   *  `text_reason` {string} The reason why the account cannot be deleted, returned with the error.
    */
   WlClient.prototype.wlProfileSettingDeleteDeleteGet = function(params)
   {
@@ -13018,6 +13022,7 @@
    *  `a_delete_result` {Object} The result of the deletion for every user.
    *  `a_error_info` {Object} The reasons why the account cannot be deleted, for every user.
    *  `a_uid_valid` {string[]} The keys of the users from {@link WlClient#wlProfileSettingDeleteDeleteGet} t...
+   *  `text_reason` {string} The reason why the account cannot be deleted, returned with the error.
    *  `url_sign_out` {string} The address to which the whole window must be redirected to sign the deleted ...
    */
   WlClient.prototype.wlProfileSettingDeleteDeletePost = function(params)
@@ -14931,7 +14936,6 @@
    * @param {number} params.id_edit_range Scope of a staff reschedule of a recurring appointment. See {@link WlClient.WlAppointmentEditEditRangeSid}.
    * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
    * @param {string} params.k_appointment Appointment key. Empty for a new appointment.
-   * @param {string} params.k_appointment_extend A session of a recurring series to extend. Empty for a booking that does not extend a series.
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource Asset key. Empty for service booking.
    * @param {string} params.k_service Service key. Empty for asset booking.
@@ -14969,7 +14973,6 @@
    * @param {number} params.id_edit_range Scope of a staff reschedule of a recurring appointment. See {@link WlClient.WlAppointmentEditEditRangeSid}.
    * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
    * @param {string} params.k_appointment Appointment key. Empty for a new appointment.
-   * @param {string} params.k_appointment_extend A session of a recurring series to extend. Empty for a booking that does not extend a series.
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource Asset key. Empty for service booking.
    * @param {string} params.k_service Service key. Empty for asset booking.
@@ -16014,6 +16017,7 @@
    *  `a_login_activity_visit` {string[]} The activity IDs of bookings that have been made.
    *  `a_visit` {string[]} The visit IDs.
    *  `a_visit_provider` {string[][]} Keys of booked visits.
+   *  `i_provider_error` {?number} The position of the entry of `a_provider` of `a_book_data` whose phone number...
    */
   WlClient.prototype.wlAppointmentBookFinishFinishMultiple = function(params)
   {
