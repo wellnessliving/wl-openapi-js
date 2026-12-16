@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (production)
- * Spec version: 1.1.20261215061813
+ * Spec version: 1.1.20261216064704
  * Build date:   2026-12-16
- * Endpoints:    720
+ * Endpoints:    724
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/production/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261215061813';
+  WlClient.SPEC_VERSION = '1.1.20261216064704';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (720 total)
+  // Generated API methods (724 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -2454,7 +2454,7 @@
    * Updates a `Stripe` Payment Intent.
    *
    * Adjusts the amount and surcharge of the Payment Intent created for the Stripe Payment Element
-   *  form when the cart contents change, keeping the underlying payment transaction in sync.
+   * form when the cart contents change, keeping the underlying payment transaction in sync.
    *
    * @param {Object} [params] Request parameters.
    * @param {number} params.id_pay_actor ID of the actor. One of {@link WlClient.RsPayActorSid} constants.
@@ -2465,6 +2465,8 @@
    * @param {string} params.s_payment_intent Payment intent ID to update.
    * @param {?string} [params.uid_purchase] Payment owner user key.
    * @returns {Promise<Object>} Response data.
+   *  `m_amount` {string} Payment amount to set.
+   *  `m_surcharge` {string} Surcharge amount to set.
    */
   WlClient.prototype.wlPayProcessorStripeComPaymentIntentUpdate = function(params)
   {
@@ -2475,11 +2477,12 @@
    * Initializes a `Stripe` payment.
    *
    * Starts a payment transaction and creates a not-captured Payment Intent at `stripe.com`, returning
-   *  its status and client secret to continue the payment flow on the frontend.
+   * its status and client secret to continue the payment flow on the frontend.
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
    *  `id_status` {number} Statuses of payment intents. See {@link WlClient.ThothPayProcessorStripeComPaymentIntentStatusSid}.
+   *  `is_surcharge_raised` {boolean} `true` if the server did not confirm the payment of a saved card, because the...
    *  `k_pay_transaction` {?string} Key of payment transaction that was created.
    *  `m_amount` {?string} Payment amount.
    *  `m_surcharge` {?string} Surcharge amount.
@@ -2876,6 +2879,7 @@
    *  `is_tip` {boolean} Whether tips are accepted.
    *  `m_surcharge` {?string} Surcharge amount for payment with card represented as a fixed amount.
    *  `m_surcharge_ach` {?string} Surcharge amount for payment with ACH represented as a fixed amount.
+   *  `text_surcharge_disclosure` {string} The disclosure that the payer sees at the checkout next to the surcharge line .
    */
   WlClient.prototype.wlPayFormEnvironment = function(params)
   {
@@ -2912,6 +2916,7 @@
    *  `is_tip` {boolean} Whether tips are accepted.
    *  `m_surcharge` {?string} Surcharge amount for payment with card represented as a fixed amount.
    *  `m_surcharge_ach` {?string} Surcharge amount for payment with ACH represented as a fixed amount.
+   *  `text_surcharge_disclosure` {string} The disclosure that the payer sees at the checkout next to the surcharge line .
    */
   WlClient.prototype.wlPayFormEnvironmentUser = function(params)
   {
@@ -10135,6 +10140,7 @@
    * @param {string} params.k_pay_account The ID of the user account to refill.
    * @param {string} params.uid The ID of the user whose account is being refilled.
    * @returns {Promise<Object>} Response data.
+   *  `is_wait_bank` {boolean} Whether the refill waits for a payment by a Stripe bank account (EFT) that th...
    *  `k_purchase` {string} The ID of the purchase that was created during payment.
    */
   WlClient.prototype.wlPayAccountChargeCharge = function(params)
@@ -10202,6 +10208,44 @@
   };
 
   /**
+   * Returns the details of a payment transaction.
+   *
+   * The current user must be a staff member of the business of the transaction with the privilege to view the
+   * details of transactions. Gives the transaction, its references at the payment processor, its events, the other
+   * transactions of the same purchase, and the disputes at `stripe.com`.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business of the transaction.
+   * @param {string} params.k_pay_transaction Key of the transaction.
+   * @returns {Promise<Object>} Response data.
+   *  `a_dispute` {Object[]} The disputes of the transaction at `stripe.com` (chargebacks and inquiries), ...
+   *  `a_linked` {Object[]} The other transactions of the same purchase, the oldest first. Empty if the t...
+   *  `a_process` {Object[]} The events of the transaction (the payment, the refunds, the voids), the olde...
+   *  `a_reference` {Object} The references of the transaction at the payment processor, to look it up in ...
+   *  `dtl_date` {string} Date and time of the transaction in the time zone of the business.
+   *  `dtu_date` {string} Date and time of the transaction in UTC.
+   *  `id_pay_method` {?number} A list of payment methods. See {@link WlClient.RsPayMethodSid}.
+   *  `id_pay_processor` {number} A list of payment gateways or processors. See {@link WlClient.ThothPayProcessorPayProcessorSid}.
+   *  `id_pay_transaction_status` {number} Transaction statuses. See {@link WlClient.RsPayTransactionStatusSid}.
+   *  `k_currency` {string} Key of the currency of the transaction.
+   *  `k_pay_transaction` {string} Key of the transaction.
+   *  `k_purchase` {?string} Key of the purchase of the transaction. `null` if the transaction belongs to ...
+   *  `m_amount` {string} Amount of the transaction, the surcharge included.
+   *  `m_surcharge` {string} The surcharge included in DetailApi::$m_amount. `0.00` if the transaction has...
+   *  `text_card` {string} The partial number of the card, as it is shown to the staff. Empty if the tra...
+   *  `text_decline_reason` {string} Why the transaction was declined, or another hint about its status. Empty if ...
+   *  `text_info` {string} The note of the transaction. Empty if the transaction has no note.
+   *  `text_owner_name` {string} Name of the owner of the money: the title of the business, or the full name o...
+   *  `text_pay_method` {string} Title of the payment method of the transaction.
+   *  `text_pay_method_custom` {string} The name of the payment method that the business gave it. Empty if the method...
+   *  `...` {*}
+   */
+  WlClient.prototype.wlPayTransactionDetail = function(params)
+  {
+    return this.request('/Wl/Pay/Transaction/Detail.json', params || {}, 'GET');
+  };
+
+  /**
    * Returns All Transactions Report data for the specified date range.
    *
    * Provides access to the All Transactions Report used for revenue reconciliation and export. The report
@@ -10243,13 +10287,70 @@
    * @param {string} params.k_currency Currency key.
    * @param {string} params.k_location Location key.
    * @param {?string} [params.k_pay_bank] Key of a saved card to preview.
+   * @param {?string} [params.m_amount] Amount of the payment without the surcharge, to calculate SurchargeTenderApi::$m_surcharge for.
    * @param {?string} [params.s_bin] First digits of a newly-typed card number (at least 6).
    * @returns {Promise<Object>} Response data.
    *  `is_allowed` {boolean} Whether a surcharge is allowed for the card identified by
+   *  `m_surcharge` {?string} The surcharge of the payment of SurchargeTenderApi::$m_amount with this card,...
    */
   WlClient.prototype.wlPayFormSurchargeSurchargeTender = function(params)
   {
     return this.request('/Wl/Pay/Form/Surcharge/SurchargeTender.json', params || {}, 'GET');
+  };
+
+  /**
+   * Deletes a custom payment method of the business.
+   *
+   * The method is deleted at once, and the deletion is written to the log of the store settings. A method that any
+   * payment was ever recorded with can not be deleted: it can be turned off instead.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business.
+   * @param {string} params.k_pay_method The key of the custom payment method to change or to delete.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.thothWlPayMethodEditMethodEditDelete = function(params)
+  {
+    return this.request('/Thoth/WlPay/Method/Edit/MethodEdit.json', params || {}, 'DELETE');
+  };
+
+  /**
+   * Returns the custom payment methods of the business and the options of the payment from the account balance.
+   *
+   * Returns each custom method with its name, the standard method that it works like, whether it is turned on,
+   * whether clients may pay with it online and go into a negative balance with it, and whether it may be deleted.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business.
+   * @returns {Promise<Object>} Response data.
+   *  `a_account` {Object} The options of the payment from the account balance.
+   *  `a_method` {Object[]} The custom payment methods of the business, in the order of their creation.
+   */
+  WlClient.prototype.thothWlPayMethodEditMethodEditGet = function(params)
+  {
+    return this.request('/Thoth/WlPay/Method/Edit/MethodEdit.json', params || {}, 'GET');
+  };
+
+  /**
+   * Adds a custom payment method, or changes one, or changes the options of the payment from the account balance.
+   *
+   * A new method is added when {@link WlClient#thothWlPayMethodEditMethodEditGet} is `''`: then its name and the standard method
+   * that it works like are required, and it is turned on. For an existing method every field that is not sent keeps
+   * its saved value; the standard method that it works like can not be changed. With
+   * {@link WlClient#thothWlPayMethodEditMethodEditGet} the options of the account balance are changed. With
+   * {@link WlClient#thothWlPayMethodEditMethodEditGet} and {@link WlClient#thothWlPayMethodEditMethodEditGet} the methods of the
+   * lists are turned on and off, which the button Save changes of the page does. The change applies at once and is
+   * ...
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business.
+   * @param {string} params.k_pay_method The key of the custom payment method to change or to delete.
+   * @returns {Promise<Object>} Response data.
+   *  `k_pay_method_save` {string} The key of the saved custom payment method: the key of the new method when a ...
+   */
+  WlClient.prototype.thothWlPayMethodEditMethodEditPost = function(params)
+  {
+    return this.request('/Thoth/WlPay/Method/Edit/MethodEdit.json', params || {}, 'POST');
   };
 
   /**
@@ -14899,6 +15000,7 @@
    * @param {string} params.k_id Payment owner.
    * @param {string} params.k_location Location key.
    * @returns {Promise<Object>} Response data.
+   *  `a_pay_bank_challenge` {string[]} Keys of the saved bank cards of WidgetSelectApi::$a_pay_card for which the pa...
    *  `a_pay_card` {Object} List of saved bank cards.
    */
   WlClient.prototype.wlPayBankCardWidgetWidgetSelect = function(params)
@@ -15776,7 +15878,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (249 total)
+  // Enum constants (253 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -16883,6 +16985,8 @@
     CARD_SELECT: 44,
     /** Card unsupported */
     CARD_UNSUPPORTED: 190,
+    /** The bank has declined the payment and asks for a challenge of 3-D Secure */
+    CHALLENGE_REQUIRED: 10,
     /** Comment for payment method too long */
     COMMENT_LONG: 99,
     /** Can't connect to payment gateway */
@@ -17031,6 +17135,8 @@
     PASSIVE: 165,
     /** Error during authentication of the payer */
     PAYER_AUTHENTICATION: 167,
+    /** The payment of a pre-authorized debit that waits for the bank was not stopped */
+    PAYMENT_NOT_STOPPED: 11,
     /** There is other process currently running to update payment. Failed to wait until it ends */
     PAYMENT_UPDATE_LOCK: 174,
     /** Phone number is not specified on user account */
@@ -18143,6 +18249,8 @@
     CARD_SELECT: 44,
     /** Card unsupported */
     CARD_UNSUPPORTED: 190,
+    /** The bank has declined the payment and asks for a challenge of 3-D Secure */
+    CHALLENGE_REQUIRED: 10,
     /** Comment for payment method too long */
     COMMENT_LONG: 99,
     /** Can't connect to payment gateway */
@@ -18291,6 +18399,8 @@
     PASSIVE: 165,
     /** Error during authentication of the payer */
     PAYER_AUTHENTICATION: 167,
+    /** The payment of a pre-authorized debit that waits for the bank was not stopped */
+    PAYMENT_NOT_STOPPED: 11,
     /** There is other process currently running to update payment. Failed to wait until it ends */
     PAYMENT_UPDATE_LOCK: 174,
     /** Phone number is not specified on user account */
@@ -22031,6 +22141,94 @@
     CHECKING: 1,
     /** Savings account */
     SAVINGS: 2,
+  });
+
+  /**
+   * Transaction statuses.
+   *
+   * @enum {number}
+   */
+  WlClient.RsPayTransactionStatusSid = Object.freeze({
+    /** The authorization or store transaction is being performed now */
+    AUTHORIZE_ACTIVE: 8,
+    /** Authorization or store transaction is completed with errors */
+    AUTHORIZE_ERROR: 10,
+    /** Authorization or store transaction is completed successfully */
+    AUTHORIZE_OK: 9,
+    /** The transaction is being performed now */
+    PURCHASE_ACTIVE: 1,
+    /** Transaction is completed with errors */
+    PURCHASE_ERROR: 3,
+    /** Transaction is completed successfully, but the purchase wasn't finished (failed by a temporary error) */
+    PURCHASE_FAILED: 15,
+    /** Transaction is completed successfully */
+    PURCHASE_OK: 2,
+    /** Transaction is completed successfully, but should be hidden from reports */
+    PURCHASE_OK_HIDDEN: 14,
+    /** We are waiting when financial institution (e.g. bank) will process our transaction. For example, cheques or bank */
+    PURCHASE_WAIT: 11,
+    /** Transaction is being refunded now, and previous status was successful payment */
+    REFUND_ACTIVE: 5,
+    /** Transaction is being refunded now */
+    REFUND_ACTIVE_WAIT: 13,
+    /** Refund operation has failed */
+    REFUND_ERROR: 6,
+    /** Transaction was refunded fully */
+    REFUND_FULL: 4,
+    /** Transaction was refunded partially */
+    REFUND_PARTIAL: 7,
+    /** Transaction was refunded fully and purchase has been cancelled */
+    VOID: 12,
+  });
+
+  /**
+   * A list of refund destinations.
+   *
+   * @enum {number}
+   */
+  WlClient.RsPayRefundMethodSid = Object.freeze({
+    /** Money should be returned to user's account */
+    ACCOUNT: 2,
+    /** Money should be returned as cash */
+    CASH: 3,
+    /** Payment source should be used as refund destination */
+    SELF: 1,
+    /** Same as {@link WlClient.RsPayRefundMethodSid}, but for payment methods that does not support automatic refund */
+    VOID: 4,
+  });
+
+  /**
+   * Transactions types that payment gateways can perform.
+   *
+   * @enum {number}
+   */
+  WlClient.RsPayTransactionProcessSid = Object.freeze({
+    /** Payer authentication - checking of authentication enrollment */
+    AUTH_ENROLLMENT: 11,
+    /** Payer authentication - setup of authentication process */
+    AUTH_SETUP: 10,
+    /** Payer authentication - validate of authentication results */
+    AUTH_VALIDATE: 12,
+    /** Money http://en.wikipedia.org/wiki/Authorization_hold authorization */
+    AUTHORIZE: 6,
+    /** This transaction process is used whenever we need add any transaction information, but this should not affect transaction state/status */
+    INFO: 13,
+    /** Purchase using full Credit Card data */
+    PURCHASE: 2,
+    /** Purchase using magnet stripe data */
+    PURCHASE_POS: 5,
+    /** Purchase repeating using reference to previous transaction or card */
+    PURCHASE_REPEAT: 4,
+    /** Money refund */
+    REFUND: 3,
+    /** Transaction became settled */
+    SETTLE: 7,
+    /** Credit card or bank account data is stored to merchant vault */
+    STORE: 8,
+    /** Card data (including address) verification */
+    VERIFY: 1,
+    /** VOID operation was applied */
+    VOID: 9,
   });
 
   /**

@@ -1064,6 +1064,8 @@ export declare enum RsPayException {
     CARD_SELECT = 44,
     /** Card unsupported */
     CARD_UNSUPPORTED = 190,
+    /** The bank has declined the payment and asks for a challenge of 3-D Secure */
+    CHALLENGE_REQUIRED = 10,
     /** Comment for payment method too long */
     COMMENT_LONG = 99,
     /** Can't connect to payment gateway */
@@ -1212,6 +1214,8 @@ export declare enum RsPayException {
     PASSIVE = 165,
     /** Error during authentication of the payer */
     PAYER_AUTHENTICATION = 167,
+    /** The payment of a pre-authorized debit that waits for the bank was not stopped */
+    PAYMENT_NOT_STOPPED = 11,
     /** There is other process currently running to update payment. Failed to wait until it ends */
     PAYMENT_UPDATE_LOCK = 174,
     /** Phone number is not specified on user account */
@@ -2164,6 +2168,8 @@ export declare enum ThothWlPayPayExceptionSid {
     CARD_SELECT = 44,
     /** Card unsupported */
     CARD_UNSUPPORTED = 190,
+    /** The bank has declined the payment and asks for a challenge of 3-D Secure */
+    CHALLENGE_REQUIRED = 10,
     /** Comment for payment method too long */
     COMMENT_LONG = 99,
     /** Can't connect to payment gateway */
@@ -2312,6 +2318,8 @@ export declare enum ThothWlPayPayExceptionSid {
     PASSIVE = 165,
     /** Error during authentication of the payer */
     PAYER_AUTHENTICATION = 167,
+    /** The payment of a pre-authorized debit that waits for the bank was not stopped */
+    PAYMENT_NOT_STOPPED = 11,
     /** There is other process currently running to update payment. Failed to wait until it ends */
     PAYMENT_UPDATE_LOCK = 174,
     /** Phone number is not specified on user account */
@@ -5412,6 +5420,79 @@ export declare enum RsPayBankAchTypeSid {
     CHECKING = 1,
     /** Savings account */
     SAVINGS = 2
+}
+/** Transaction statuses. */
+export declare enum RsPayTransactionStatusSid {
+    /** The authorization or store transaction is being performed now */
+    AUTHORIZE_ACTIVE = 8,
+    /** Authorization or store transaction is completed with errors */
+    AUTHORIZE_ERROR = 10,
+    /** Authorization or store transaction is completed successfully */
+    AUTHORIZE_OK = 9,
+    /** The transaction is being performed now */
+    PURCHASE_ACTIVE = 1,
+    /** Transaction is completed with errors */
+    PURCHASE_ERROR = 3,
+    /** Transaction is completed successfully, but the purchase wasn't finished (failed by a temporary error) */
+    PURCHASE_FAILED = 15,
+    /** Transaction is completed successfully */
+    PURCHASE_OK = 2,
+    /** Transaction is completed successfully, but should be hidden from reports */
+    PURCHASE_OK_HIDDEN = 14,
+    /** We are waiting when financial institution (e.g. bank) will process our transaction. For example, cheques or bank */
+    PURCHASE_WAIT = 11,
+    /** Transaction is being refunded now, and previous status was successful payment */
+    REFUND_ACTIVE = 5,
+    /** Transaction is being refunded now */
+    REFUND_ACTIVE_WAIT = 13,
+    /** Refund operation has failed */
+    REFUND_ERROR = 6,
+    /** Transaction was refunded fully */
+    REFUND_FULL = 4,
+    /** Transaction was refunded partially */
+    REFUND_PARTIAL = 7,
+    /** Transaction was refunded fully and purchase has been cancelled */
+    VOID = 12
+}
+/** A list of refund destinations. */
+export declare enum RsPayRefundMethodSid {
+    /** Money should be returned to user's account */
+    ACCOUNT = 2,
+    /** Money should be returned as cash */
+    CASH = 3,
+    /** Payment source should be used as refund destination */
+    SELF = 1,
+    /** Same as {@link RsPayRefundMethodSid}, but for payment methods that does not support automatic refund */
+    VOID = 4
+}
+/** Transactions types that payment gateways can perform. */
+export declare enum RsPayTransactionProcessSid {
+    /** Payer authentication - checking of authentication enrollment */
+    AUTH_ENROLLMENT = 11,
+    /** Payer authentication - setup of authentication process */
+    AUTH_SETUP = 10,
+    /** Payer authentication - validate of authentication results */
+    AUTH_VALIDATE = 12,
+    /** Money http://en.wikipedia.org/wiki/Authorization_hold authorization */
+    AUTHORIZE = 6,
+    /** This transaction process is used whenever we need add any transaction information, but this should not affect transaction state/status */
+    INFO = 13,
+    /** Purchase using full Credit Card data */
+    PURCHASE = 2,
+    /** Purchase using magnet stripe data */
+    PURCHASE_POS = 5,
+    /** Purchase repeating using reference to previous transaction or card */
+    PURCHASE_REPEAT = 4,
+    /** Money refund */
+    REFUND = 3,
+    /** Transaction became settled */
+    SETTLE = 7,
+    /** Credit card or bank account data is stored to merchant vault */
+    STORE = 8,
+    /** Card data (including address) verification */
+    VERIFY = 1,
+    /** VOID operation was applied */
+    VOID = 9
 }
 /** List of render modes. */
 export declare enum CoreQuizRenderModeSid {
@@ -10205,11 +10286,18 @@ export interface WlPayProcessorStripeComPaymentIntentUpdateParams {
     /** Payment owner user key. */
     uid_purchase?: string | null;
 }
-export type WlPayProcessorStripeComPaymentIntentUpdateResponse = Record<string, unknown>;
+export interface WlPayProcessorStripeComPaymentIntentUpdateResponse {
+    /** Payment amount to set. */
+    m_amount: string;
+    /** Surcharge amount to set. */
+    m_surcharge: string;
+}
 export type WlPayProcessorStripeComStripeComPayInitParams = Record<string, unknown>;
 export interface WlPayProcessorStripeComStripeComPayInitResponse {
     /** Statuses of payment intents. @see ThothPayProcessorStripeComPaymentIntentStatusSid */
     id_status: ThothPayProcessorStripeComPaymentIntentStatusSid;
+    /** `true` if the server did not confirm the payment of a saved card, because the surcharge that it d... */
+    is_surcharge_raised: boolean;
     /** Key of payment transaction that was created. */
     k_pay_transaction: string | null;
     /** Payment amount. */
@@ -10675,6 +10763,8 @@ export interface WlPayFormEnvironmentResponse {
     m_surcharge: string | null;
     /** Surcharge amount for payment with ACH represented as a fixed amount. */
     m_surcharge_ach: string | null;
+    /** The disclosure that the payer sees at the checkout next to the surcharge line . */
+    text_surcharge_disclosure: string;
 }
 export interface WlPayFormEnvironmentUserParams {
     /** The key of the business to retrieve payment information for. */
@@ -10806,6 +10896,8 @@ export interface WlPayFormEnvironmentUserResponse {
     m_surcharge: string | null;
     /** Surcharge amount for payment with ACH represented as a fixed amount. */
     m_surcharge_ach: string | null;
+    /** The disclosure that the payer sees at the checkout next to the surcharge line . */
+    text_surcharge_disclosure: string;
 }
 export interface WlPayMethodListParams {
     /** Whether only active payment methods should be returned. */
@@ -24314,6 +24406,8 @@ export interface WlPayAccountChargeChargeParams {
     uid: string;
 }
 export interface WlPayAccountChargeChargeResponse {
+    /** Whether the refill waits for a payment by a Stripe bank account (EFT) that the bank has not confi... */
+    is_wait_bank: boolean;
     /** The ID of the purchase that was created during payment. */
     k_purchase: string;
 }
@@ -24440,6 +24534,130 @@ export interface WlPayBankAchListResponse {
     /** Whether new ACH account can be added. */
     can_add: boolean;
 }
+export interface WlPayTransactionDetailParams {
+    /** Key of the business of the transaction. */
+    k_business: string;
+    /** Key of the transaction. */
+    k_pay_transaction: string;
+}
+export interface WlPayTransactionDetailResponse {
+    /** The disputes of the transaction at `stripe.com` (chargebacks and inquiries), the oldest first. Em... */
+    a_dispute: Array<{
+        /** Date and time in UTC by which the evidence must be submitted. `null` if the dispute has no deadline. */
+        dtu_due: string | null;
+        /** `true` if the dispute is an inquiry, which moves no money, `false` if it is a chargeback. */
+        is_inquiry: boolean;
+        /** The disputed amount. */
+        m_amount: string;
+        /** The fee of the dispute. */
+        m_fee: string;
+        /** Identifier of the dispute at `stripe.com`. Example: `du_1MtJUT2eZvKYlo2CNaw2HvEv`. */
+        text_dispute: string;
+        /** Reason of the dispute as `stripe.com` gives it. Example: `fraudulent`. */
+        text_reason: string;
+        /** Status of the dispute as `stripe.com` gives it. Example: `needs_response`. */
+        text_status: string;
+        /** Who submits the evidence, as `stripe.com` gives it. Example: `smart_disputes`. Empty if `stripe.c... */
+        text_submission: string;
+    }>;
+    /** The other transactions of the same purchase, the oldest first. Empty if the transaction has no pu... */
+    a_linked: Array<{
+        /** Date and time of the transaction in the time zone of the business. */
+        dtl_date: string;
+        /** Date and time of the transaction in UTC. */
+        dtu_date: string;
+        /** Transaction statuses. @see RsPayTransactionStatusSid */
+        id_pay_transaction_status: RsPayTransactionStatusSid;
+        /** Key of the transaction. */
+        k_pay_transaction: string;
+        /** Amount of the transaction. */
+        m_amount: string;
+        /** The refunded amount. `0.00` if nothing was refunded. */
+        m_amount_refunded: string;
+        /** The amount that remains after the refunds. `null` if the transaction is refunded in full or voide... */
+        m_amount_rest: string | null;
+        /** The partial number of the card, as it is shown to the staff. Empty if the transaction has no card. */
+        text_card: string;
+        /** Name of the payment method: the custom name of the business, or the title of the method. */
+        text_pay_method: string;
+        /** Title of the status of the transaction. */
+        text_status: string;
+    }>;
+    /** The events of the transaction (the payment, the refunds, the voids), the oldest first. */
+    a_process: Array<{
+        /** Date and time of the event in the time zone of the business. */
+        dtl_process: string;
+        /** Date and time of the event in UTC. */
+        dtu_process: string;
+        /** List of pay exceptions. @see ThothWlPayPayExceptionSid */
+        id_pay_exception: ThothWlPayPayExceptionSid;
+        /** A list of refund destinations. @see RsPayRefundMethodSid */
+        id_pay_refund_method: RsPayRefundMethodSid | null;
+        /** Transactions types that payment gateways can perform. @see RsPayTransactionProcessSid */
+        id_pay_transaction_process: RsPayTransactionProcessSid;
+        /** Key of the event. */
+        k_pay_transaction_process: string;
+        /** Amount of the event. */
+        m_amount: string;
+        /** The text of the error: the text the payment processor gave, or the general text of the error. `nu... */
+        text_pay_exception: string | null;
+        /** Title of the type of the event. */
+        text_process: string;
+        /** Title of the way the money was refunded. `null` if the event is not a refund. */
+        text_refund_method: string | null;
+        /** Key of the user who made the event. `null` if it is not known. */
+        uid_actor: string | null;
+    }>;
+    /** The references of the transaction at the payment processor, to look it up in the dashboard of the... */
+    a_reference: {
+        /** Identifier of the payment intent at `stripe.com`. Not set if the processor is not `stripe.com`, o... */
+        s_payment_intent?: string;
+        /** Identifier of the transaction at the processor (Direct Connect or Cyber Source). Not set for othe... */
+        s_transaction?: string;
+        /** Identifier of the transaction at Nuvei. Not set for other processors. */
+        s_transaction_id?: string;
+    };
+    /** Date and time of the transaction in the time zone of the business. */
+    dtl_date: string;
+    /** Date and time of the transaction in UTC. */
+    dtu_date: string;
+    /** A list of payment methods. @see RsPayMethodSid */
+    id_pay_method: RsPayMethodSid | null;
+    /** A list of payment gateways or processors. @see ThothPayProcessorPayProcessorSid */
+    id_pay_processor: ThothPayProcessorPayProcessorSid;
+    /** Transaction statuses. @see RsPayTransactionStatusSid */
+    id_pay_transaction_status: RsPayTransactionStatusSid;
+    /** Key of the currency of the transaction. */
+    k_currency: string;
+    /** Key of the transaction. */
+    k_pay_transaction: string;
+    /** Key of the purchase of the transaction. `null` if the transaction belongs to no purchase. */
+    k_purchase: string | null;
+    /** Amount of the transaction, the surcharge included. */
+    m_amount: string;
+    /** The surcharge included in DetailApi::$m_amount. `0.00` if the transaction has no surcharge. */
+    m_surcharge: string;
+    /** The partial number of the card, as it is shown to the staff. Empty if the transaction has no card. */
+    text_card: string;
+    /** Why the transaction was declined, or another hint about its status. Empty if there is nothing to ... */
+    text_decline_reason: string;
+    /** The note of the transaction. Empty if the transaction has no note. */
+    text_info: string;
+    /** Name of the owner of the money: the title of the business, or the full name of the client. */
+    text_owner_name: string;
+    /** Title of the payment method of the transaction. */
+    text_pay_method: string;
+    /** The name of the payment method that the business gave it. Empty if the method has no such name. */
+    text_pay_method_custom: string;
+    /** Title of the payment processor of the transaction. `null` if the transaction was not made through... */
+    text_pay_processor: string | null;
+    /** Title of the status of the transaction. */
+    text_status: string;
+    /** Why a surcharge was not applied to the transaction. Empty if a surcharge was applied, or the tran... */
+    text_surcharge_suppress_reason: string;
+    /** Key of the user who owns the money of the transaction. `null` if the money is not of a user. */
+    uid_money: string | null;
+}
 export interface WlPayTransactionReportTransactionAllPaymentParams {
     /** The end date in local time to retrieve transactions for. */
     dl_date_end: string;
@@ -24533,12 +24751,63 @@ export interface WlPayFormSurchargeSurchargeTenderParams {
     k_location: string;
     /** Key of a saved card to preview. */
     k_pay_bank?: string | null;
+    /** Amount of the payment without the surcharge, to calculate SurchargeTenderApi::$m_surcharge for. */
+    m_amount?: string | null;
     /** First digits of a newly-typed card number (at least 6). */
     s_bin?: string | null;
 }
 export interface WlPayFormSurchargeSurchargeTenderResponse {
     /** Whether a surcharge is allowed for the card identified by */
     is_allowed: boolean;
+    /** The surcharge of the payment of SurchargeTenderApi::$m_amount with this card, calculated by the s... */
+    m_surcharge: string | null;
+}
+export interface ThothWlPayMethodEditMethodEditDeleteParams {
+    /** The key of the business. */
+    k_business: string;
+    /** The key of the custom payment method to change or to delete. */
+    k_pay_method: string;
+}
+export type ThothWlPayMethodEditMethodEditDeleteResponse = Record<string, unknown>;
+export interface ThothWlPayMethodEditMethodEditGetParams {
+    /** The key of the business. */
+    k_business: string;
+}
+export interface ThothWlPayMethodEditMethodEditGetResponse {
+    /** The options of the payment from the account balance. */
+    a_account: {
+        /** Whether clients may go into a negative account balance when they pay online. Always `false` while */
+        is_account_negative: boolean;
+        /** Whether clients may pay from their account balance in the online store. */
+        is_client: boolean;
+    };
+    /** The custom payment methods of the business, in the order of their creation. */
+    a_method: Array<{
+        /** Whether the method may be deleted: `false` if any payment was ever recorded with it. */
+        can_remove: boolean;
+        /** A list of payment methods. @see RsPayMethodSid */
+        id_pay_method: RsPayMethodSid | null;
+        /** Whether clients may go into a negative account balance with this method. Always `false` while `is... */
+        is_account_negative: boolean;
+        /** Whether the method is turned on. */
+        is_active: boolean;
+        /** Whether clients may pay with this method in the online store. */
+        is_client: boolean;
+        /** The key of the method. */
+        k_pay_method: string;
+        /** The name of the method. */
+        text_title: string;
+    }>;
+}
+export interface ThothWlPayMethodEditMethodEditPostParams {
+    /** The key of the business. */
+    k_business: string;
+    /** The key of the custom payment method to change or to delete. */
+    k_pay_method: string;
+}
+export interface ThothWlPayMethodEditMethodEditPostResponse {
+    /** The key of the saved custom payment method: the key of the new method when a method is added. */
+    k_pay_method_save: string;
 }
 export type CorePassportLoginEnterEnterParams = Record<string, unknown>;
 export interface CorePassportLoginEnterEnterResponse {
@@ -33500,6 +33769,8 @@ export interface WlPayBankCardWidgetWidgetSelectParams {
     k_location: string;
 }
 export interface WlPayBankCardWidgetWidgetSelectResponse {
+    /** Keys of the saved bank cards of WidgetSelectApi::$a_pay_card for which the payment form has to re... */
+    a_pay_bank_challenge: Array<string>;
     /** List of saved bank cards. */
     a_pay_card: {
         /** An enum of credit card types. @see ThothWlPayBankCardCardTypeEnum */
@@ -36751,6 +37022,8 @@ export declare class WlPayTransactionNamespace {
     private readonly _client;
     readonly report: WlPayTransactionReportNamespace;
     constructor(_client: WlClient);
+    /** Returns the details of a payment transaction. */
+    detail(params?: WlPayTransactionDetailParams): Promise<WlPayTransactionDetailResponse>;
 }
 export declare class WlPayNamespace {
     private readonly _client;
@@ -38284,6 +38557,26 @@ export declare class ThothPayProcessorNamespace {
     readonly nuvei: ThothPayProcessorNuveiNamespace;
     constructor(_client: WlClient);
 }
+export declare class ThothWlPayMethodEditNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Deletes a custom payment method of the business. */
+    methodEditDelete(params?: ThothWlPayMethodEditMethodEditDeleteParams): Promise<ThothWlPayMethodEditMethodEditDeleteResponse>;
+    /** Returns the custom payment methods of the business and the options of the payment from the account balance. */
+    methodEditGet(params?: ThothWlPayMethodEditMethodEditGetParams): Promise<ThothWlPayMethodEditMethodEditGetResponse>;
+    /** Adds a custom payment method, or changes one, or changes the options of the payment from the account balance. */
+    methodEditPost(params?: ThothWlPayMethodEditMethodEditPostParams): Promise<ThothWlPayMethodEditMethodEditPostResponse>;
+}
+export declare class ThothWlPayMethodNamespace {
+    private readonly _client;
+    readonly edit: ThothWlPayMethodEditNamespace;
+    constructor(_client: WlClient);
+}
+export declare class ThothWlPayNamespace {
+    private readonly _client;
+    readonly method: ThothWlPayMethodNamespace;
+    constructor(_client: WlClient);
+}
 export declare class ThothReportCoreQueryEngineReportCustomizationNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -38342,6 +38635,7 @@ export declare class ThothNamespace {
     readonly explorerSearch: ThothExplorerSearchNamespace;
     readonly layoutBe: ThothLayoutBeNamespace;
     readonly payProcessor: ThothPayProcessorNamespace;
+    readonly wlPay: ThothWlPayNamespace;
     readonly reportCore: ThothReportCoreNamespace;
     readonly report: ThothReportNamespace;
     constructor(_client: WlClient);
