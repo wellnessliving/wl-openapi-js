@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261216173806
+ * Spec version: 1.1.20261216190710
  * Build date:   2026-12-16
  * Endpoints:    847
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261216173806';
+  WlClient.SPEC_VERSION = '1.1.20261216190710';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (847 total)
@@ -1904,9 +1904,9 @@
    * Returns the list of currently active virtual meetings.
    *
    * Loads the Zoom users configured for the business and matches them against in-progress
-   *  appointment or class virtual sessions, returning staff, client, and timing details for
-   *  each active meeting. Also reports the business's FitLIVE subscription status, licensed
-   *  seat count, and whether additional licenses can be purchased.
+   * appointment or class virtual sessions, returning staff, client, and timing details for
+   * each active meeting. Also reports the business's FitLIVE subscription status, licensed
+   * seat count, and whether additional licenses can be purchased.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.
@@ -17378,8 +17378,8 @@
    * Ends a virtual meeting.
    *
    * Validates the business and, for requests made over http, checks that the current user has
-   *  access to it. Requires a meeting id, then delegates to the provider-specific `meetingEnd()`
-   *  implementation for the cleanup that actually ends the meeting.
+   * access to it. Requires a meeting id, then delegates to the provider-specific `meetingEnd()`
+   * implementation for the cleanup that actually ends the meeting.
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
