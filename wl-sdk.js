@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261216104045
+ * Spec version: 1.1.20261216150513
  * Build date:   2026-12-16
  * Endpoints:    725
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261216104045';
+  WlClient.SPEC_VERSION = '1.1.20261216150513';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (725 total)
@@ -4579,14 +4579,12 @@
    * `a_provider` of {@link WlClient#wlAppointmentBookFinishFinishMultiple}: the code `phone-invalid`, the field `text_phone` and the
    * same message. `put()` accepts a number by the same rule as well, and refuses it with another
    * message. An empty number is refused too. Nothing is saved.
-   * The number may be checked by a user with the {@link WlClient.WlPrivilegePrivilegeSid} privilege for the client, as
-   * the default number of a future booking is read by `get()`: the client, a relative who manages
-   * ...
+   * The number is checked for the current user, who must have the {@link WlClient.WlPrivilegePrivilegeSid} privilege
+   * for themselves in the business.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.
    * @param {string} params.text_phone The phone number to call the client at.
-   * @param {string} params.uid Key of the client of the future booking.
    * @returns {Promise<Object>} Response data.
    *  `text_phone` {string} The phone number to call the client at.
    */
@@ -8945,6 +8943,11 @@
    *
    * Validates the Attendance Kiosk secret and updates the specified visit record to reflect that the client did
    * not attend the session.
+   * 
+   * If `is_cancel_skip` is `true`, the checked-in visit returns to the booked status and the booking is never
+   * cancelled, whether or not the session has started .
+   * 
+   * ...
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
@@ -11201,14 +11204,15 @@
    * Finds and returns the next available date for appointment booking starting from the given date.
    *
    * Searches forward from the specified start date until it finds a day with at least one available
-   *  time slot for the given service, location, and optional staff member. Returns the first available
-   *  date so the client side can pre-select it in the booking calendar. This request may take longer
-   *  than usual on production and uses an extended execution time limit.
+   * time slot for the given service, location, and optional staff member. Returns the first available
+   * date so the client side can pre-select it in the booking calendar. This request may take longer
+   * than usual on production and uses an extended execution time limit.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
    * ...
    *
    * @param {Object} [params] Request parameters.
+   * @param {string[]} params.a_resource Keys of the assets to find the next available date of. Empty for no list.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
    * @param {string[]} params.a_uid List of user keys to book appointments.
    * @param {string} params.dt_date Start date to search next available date in MySQL format. If empty, the search will start from th...
@@ -11252,6 +11256,7 @@
    * own confirmed bookings of the same service are excluded.
    *
    * @param {Object} [params] Request parameters.
+   * @param {string[]} params.a_resource Keys of the assets to mark the days of. Empty for no list.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
    * @param {string[]} params.a_uid List of user keys to book appointments.
    * @param {string} params.dt_date The date to show the available appointment booking schedule.
@@ -11306,6 +11311,7 @@
    * own confirmed bookings of the same service are excluded.
    *
    * @param {Object} [params] Request parameters.
+   * @param {string[]} params.a_resource Keys of the assets to return the times of. Empty for no list.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
    * @param {string[]} params.a_uid List of user keys to book appointments.
    * @param {string} params.dt_date The date to show the available appointment booking schedule.
@@ -11346,14 +11352,15 @@
    * Finds and returns the next available date for appointment booking starting from the given date.
    *
    * Searches forward from the specified start date until it finds a day with at least one available
-   *  time slot for the given service, location, and optional staff member. Returns the first available
-   *  date so the client side can pre-select it in the booking calendar. This request may take longer
-   *  than usual on production and uses an extended execution time limit.
+   * time slot for the given service, location, and optional staff member. Returns the first available
+   * date so the client side can pre-select it in the booking calendar. This request may take longer
+   * than usual on production and uses an extended execution time limit.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
    * ...
    *
    * @param {Object} [params] Request parameters.
+   * @param {string[]} params.a_resource Keys of the assets to find the next available date of. Empty for no list.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
    * @param {string[]} params.a_uid List of user keys to book appointments.
    * @param {string} params.dt_date Start date to search next available date in MySQL format. If empty, the search will start from th...

@@ -13071,8 +13071,6 @@ export interface WlAppointmentPhonePhoneValidateParams {
     k_business: string;
     /** The phone number to call the client at. */
     text_phone: string;
-    /** Key of the client of the future booking. */
-    uid: string;
 }
 export interface WlAppointmentPhonePhoneValidateResponse {
     /** The phone number to call the client at. */
@@ -26088,6 +26086,8 @@ export interface WlAppointmentBookScheduleCalendarResponse {
     k_location: string;
 }
 export interface WlAppointmentBookScheduleNextAvailableDayParams {
+    /** Keys of the assets to find the next available date of. Empty for no list. */
+    a_resource: Array<string>;
     /** The list of staff members to limit the availability to. Empty means no limit. */
     a_staff: Array<string>;
     /** List of user keys to book appointments. */
@@ -26142,6 +26142,8 @@ export interface WlAppointmentBookScheduleNextAvailableDayResponse {
     k_location: string;
 }
 export interface WlAppointmentBookScheduleCalendar78Params {
+    /** Keys of the assets to mark the days of. Empty for no list. */
+    a_resource: Array<string>;
     /** The list of staff members to limit the availability to. Empty means no limit. */
     a_staff: Array<string>;
     /** List of user keys to book appointments. */
@@ -26283,6 +26285,8 @@ export interface WlAppointmentBookScheduleCalendar78Response {
     k_location: string;
 }
 export interface WlAppointmentBookScheduleDayTime78Params {
+    /** Keys of the assets to return the times of. Empty for no list. */
+    a_resource: Array<string>;
     /** The list of staff members to limit the availability to. Empty means no limit. */
     a_staff: Array<string>;
     /** List of user keys to book appointments. */
@@ -26366,6 +26370,8 @@ export interface WlAppointmentBookScheduleDayTime78Response {
     k_location: string;
 }
 export interface WlAppointmentBookScheduleNextAvailableDay78Params {
+    /** Keys of the assets to find the next available date of. Empty for no list. */
+    a_resource: Array<string>;
     /** The list of staff members to limit the availability to. Empty means no limit. */
     a_staff: Array<string>;
     /** List of user keys to book appointments. */
