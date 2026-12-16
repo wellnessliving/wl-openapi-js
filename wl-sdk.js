@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261216195043
+ * Spec version: 1.1.20261216201727
  * Build date:   2026-12-16
  * Endpoints:    847
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261216195043';
+  WlClient.SPEC_VERSION = '1.1.20261216201727';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (847 total)
@@ -11029,6 +11029,11 @@
    *
    * Validates the Attendance Kiosk secret and updates the specified visit record to reflect that the client did
    * not attend the session. The session must be one that the staff member who set up the Attendance Kiosk may view.
+   * 
+   * If `is_cancel_skip` is `true`, the checked-in visit returns to the booked status and the booking is never
+   * cancelled, whether or not the session has started .
+   * 
+   * ...
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
