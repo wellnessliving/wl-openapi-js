@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — stable channel
-// OpenAPI spec version: 1.1.20261216032255
+// OpenAPI spec version: 1.1.20261216061329
 // Build date: 2026-12-16
-// Endpoints: 721
-// Enums: 231
+// Endpoints: 725
+// Enums: 234
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (231 total) ---
+// --- Enum types (234 total) ---
 /** Possible states of the visit: book, attended, cancelled, etc. */
 export var WlVisitVisitSid;
 (function (WlVisitVisitSid) {
@@ -1063,6 +1063,8 @@ export var RsPayException;
     RsPayException[RsPayException["CARD_SELECT"] = 44] = "CARD_SELECT";
     /** Card unsupported */
     RsPayException[RsPayException["CARD_UNSUPPORTED"] = 190] = "CARD_UNSUPPORTED";
+    /** The bank has declined the payment and asks for a challenge of 3-D Secure */
+    RsPayException[RsPayException["CHALLENGE_REQUIRED"] = 10] = "CHALLENGE_REQUIRED";
     /** Comment for payment method too long */
     RsPayException[RsPayException["COMMENT_LONG"] = 99] = "COMMENT_LONG";
     /** Can't connect to payment gateway */
@@ -1211,6 +1213,8 @@ export var RsPayException;
     RsPayException[RsPayException["PASSIVE"] = 165] = "PASSIVE";
     /** Error during authentication of the payer */
     RsPayException[RsPayException["PAYER_AUTHENTICATION"] = 167] = "PAYER_AUTHENTICATION";
+    /** The payment of a pre-authorized debit that waits for the bank was not stopped */
+    RsPayException[RsPayException["PAYMENT_NOT_STOPPED"] = 11] = "PAYMENT_NOT_STOPPED";
     /** There is other process currently running to update payment. Failed to wait until it ends */
     RsPayException[RsPayException["PAYMENT_UPDATE_LOCK"] = 174] = "PAYMENT_UPDATE_LOCK";
     /** Phone number is not specified on user account */
@@ -2123,6 +2127,8 @@ export var ThothWlPayPayExceptionSid;
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["CARD_SELECT"] = 44] = "CARD_SELECT";
     /** Card unsupported */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["CARD_UNSUPPORTED"] = 190] = "CARD_UNSUPPORTED";
+    /** The bank has declined the payment and asks for a challenge of 3-D Secure */
+    ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["CHALLENGE_REQUIRED"] = 10] = "CHALLENGE_REQUIRED";
     /** Comment for payment method too long */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["COMMENT_LONG"] = 99] = "COMMENT_LONG";
     /** Can't connect to payment gateway */
@@ -2271,6 +2277,8 @@ export var ThothWlPayPayExceptionSid;
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["PASSIVE"] = 165] = "PASSIVE";
     /** Error during authentication of the payer */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["PAYER_AUTHENTICATION"] = 167] = "PAYER_AUTHENTICATION";
+    /** The payment of a pre-authorized debit that waits for the bank was not stopped */
+    ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["PAYMENT_NOT_STOPPED"] = 11] = "PAYMENT_NOT_STOPPED";
     /** There is other process currently running to update payment. Failed to wait until it ends */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["PAYMENT_UPDATE_LOCK"] = 174] = "PAYMENT_UPDATE_LOCK";
     /** Phone number is not specified on user account */
@@ -5590,6 +5598,82 @@ export var RsPayAccountChargeSid;
     /** Manual account withdrawal by admin */
     RsPayAccountChargeSid[RsPayAccountChargeSid["DEBIT"] = 2] = "DEBIT";
 })(RsPayAccountChargeSid || (RsPayAccountChargeSid = {}));
+/** Transaction statuses. */
+export var RsPayTransactionStatusSid;
+(function (RsPayTransactionStatusSid) {
+    /** The authorization or store transaction is being performed now */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["AUTHORIZE_ACTIVE"] = 8] = "AUTHORIZE_ACTIVE";
+    /** Authorization or store transaction is completed with errors */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["AUTHORIZE_ERROR"] = 10] = "AUTHORIZE_ERROR";
+    /** Authorization or store transaction is completed successfully */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["AUTHORIZE_OK"] = 9] = "AUTHORIZE_OK";
+    /** The transaction is being performed now */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["PURCHASE_ACTIVE"] = 1] = "PURCHASE_ACTIVE";
+    /** Transaction is completed with errors */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["PURCHASE_ERROR"] = 3] = "PURCHASE_ERROR";
+    /** Transaction is completed successfully, but the purchase wasn't finished (failed by a temporary error) */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["PURCHASE_FAILED"] = 15] = "PURCHASE_FAILED";
+    /** Transaction is completed successfully */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["PURCHASE_OK"] = 2] = "PURCHASE_OK";
+    /** Transaction is completed successfully, but should be hidden from reports */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["PURCHASE_OK_HIDDEN"] = 14] = "PURCHASE_OK_HIDDEN";
+    /** We are waiting when financial institution (e.g. bank) will process our transaction. For example, cheques or bank */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["PURCHASE_WAIT"] = 11] = "PURCHASE_WAIT";
+    /** Transaction is being refunded now, and previous status was successful payment */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["REFUND_ACTIVE"] = 5] = "REFUND_ACTIVE";
+    /** Transaction is being refunded now */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["REFUND_ACTIVE_WAIT"] = 13] = "REFUND_ACTIVE_WAIT";
+    /** Refund operation has failed */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["REFUND_ERROR"] = 6] = "REFUND_ERROR";
+    /** Transaction was refunded fully */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["REFUND_FULL"] = 4] = "REFUND_FULL";
+    /** Transaction was refunded partially */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["REFUND_PARTIAL"] = 7] = "REFUND_PARTIAL";
+    /** Transaction was refunded fully and purchase has been cancelled */
+    RsPayTransactionStatusSid[RsPayTransactionStatusSid["VOID"] = 12] = "VOID";
+})(RsPayTransactionStatusSid || (RsPayTransactionStatusSid = {}));
+/** A list of refund destinations. */
+export var RsPayRefundMethodSid;
+(function (RsPayRefundMethodSid) {
+    /** Money should be returned to user's account */
+    RsPayRefundMethodSid[RsPayRefundMethodSid["ACCOUNT"] = 2] = "ACCOUNT";
+    /** Money should be returned as cash */
+    RsPayRefundMethodSid[RsPayRefundMethodSid["CASH"] = 3] = "CASH";
+    /** Payment source should be used as refund destination */
+    RsPayRefundMethodSid[RsPayRefundMethodSid["SELF"] = 1] = "SELF";
+    /** Same as {@link RsPayRefundMethodSid}, but for payment methods that does not support automatic refund */
+    RsPayRefundMethodSid[RsPayRefundMethodSid["VOID"] = 4] = "VOID";
+})(RsPayRefundMethodSid || (RsPayRefundMethodSid = {}));
+/** Transactions types that payment gateways can perform. */
+export var RsPayTransactionProcessSid;
+(function (RsPayTransactionProcessSid) {
+    /** Payer authentication - checking of authentication enrollment */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["AUTH_ENROLLMENT"] = 11] = "AUTH_ENROLLMENT";
+    /** Payer authentication - setup of authentication process */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["AUTH_SETUP"] = 10] = "AUTH_SETUP";
+    /** Payer authentication - validate of authentication results */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["AUTH_VALIDATE"] = 12] = "AUTH_VALIDATE";
+    /** Money authorization, see http://en.wikipedia.org/wiki/Authorization_hold */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["AUTHORIZE"] = 6] = "AUTHORIZE";
+    /** This transaction process is used whenever we need add any transaction information, but this should not affect transaction state/status */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["INFO"] = 13] = "INFO";
+    /** Purchase using full Credit Card data */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["PURCHASE"] = 2] = "PURCHASE";
+    /** Purchase using magnet stripe data */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["PURCHASE_POS"] = 5] = "PURCHASE_POS";
+    /** Purchase repeating using reference to previous transaction or card */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["PURCHASE_REPEAT"] = 4] = "PURCHASE_REPEAT";
+    /** Money refund */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["REFUND"] = 3] = "REFUND";
+    /** Transaction became settled */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["SETTLE"] = 7] = "SETTLE";
+    /** Credit card or bank account data is stored to merchant vault */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["STORE"] = 8] = "STORE";
+    /** Card data (including address) verification */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["VERIFY"] = 1] = "VERIFY";
+    /** VOID operation was applied */
+    RsPayTransactionProcessSid[RsPayTransactionProcessSid["VOID"] = 9] = "VOID";
+})(RsPayTransactionProcessSid || (RsPayTransactionProcessSid = {}));
 /** Term slots available on the Custom Terms settings page. */
 export var WlBusinessCustomTermsCustomTermSid;
 (function (WlBusinessCustomTermsCustomTermSid) {
@@ -9757,6 +9841,10 @@ export class WlPayTransactionNamespace {
         this._client = _client;
         this.report = new WlPayTransactionReportNamespace(this._client);
     }
+    /** Returns the details of a payment transaction. */
+    detail(params) {
+        return this._client._request('/Wl/Pay/Transaction/Detail.json', params, 'GET');
+    }
 }
 export class WlPayNamespace {
     constructor(_client) {
@@ -12015,6 +12103,35 @@ export class ThothPayProcessorNamespace {
         this.nuvei = new ThothPayProcessorNuveiNamespace(this._client);
     }
 }
+export class ThothWlPayMethodEditNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Deletes a custom payment method of the business. */
+    methodEditDelete(params) {
+        return this._client._request('/Thoth/WlPay/Method/Edit/MethodEdit.json', params, 'DELETE');
+    }
+    /** Returns the custom payment methods of the business and the options of the payment from the account balance. */
+    methodEditGet(params) {
+        return this._client._request('/Thoth/WlPay/Method/Edit/MethodEdit.json', params, 'GET');
+    }
+    /** Adds a custom payment method, or changes one, or changes the options of the payment from the account balance. */
+    methodEditPost(params) {
+        return this._client._request('/Thoth/WlPay/Method/Edit/MethodEdit.json', params, 'POST');
+    }
+}
+export class ThothWlPayMethodNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.edit = new ThothWlPayMethodEditNamespace(this._client);
+    }
+}
+export class ThothWlPayNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.method = new ThothWlPayMethodNamespace(this._client);
+    }
+}
 export class ThothReportSalesReportClientAccountReportNamespace {
     constructor(_client) {
         this._client = _client;
@@ -12093,6 +12210,7 @@ export class ThothNamespace {
         this.explorerSearch = new ThothExplorerSearchNamespace(this._client);
         this.layoutBe = new ThothLayoutBeNamespace(this._client);
         this.payProcessor = new ThothPayProcessorNamespace(this._client);
+        this.wlPay = new ThothWlPayNamespace(this._client);
         this.report = new ThothReportNamespace(this._client);
         this.reportCore = new ThothReportCoreNamespace(this._client);
     }
