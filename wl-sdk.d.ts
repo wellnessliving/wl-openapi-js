@@ -24948,11 +24948,11 @@ export interface WlResourceEditResourceEditGetResponse {
         i_interval_hour?: number;
         /** Minutes of the custom booking interval. */
         i_interval_minute?: number;
-        /** Hours of the time the asset is blocked after each booking, while `is_padding` is set. From 0 to */
+        /** Hours of the time the asset is blocked after each booking, while `is_padding` is set. From 0 to 8. */
         i_padding_after_hour?: number;
         /** Minutes of the time the asset is blocked after each booking, while `is_padding` is set. From 0 to... */
         i_padding_after_minute?: number;
-        /** Hours of the time the asset is blocked before each booking, while `is_padding` is set. From 0 to */
+        /** Hours of the time the asset is blocked before each booking, while `is_padding` is set. From 0 to 8. */
         i_padding_before_hour?: number;
         /** Minutes of the time the asset is blocked before each booking, while `is_padding` is set. From 0 t... */
         i_padding_before_minute?: number;
@@ -29762,6 +29762,8 @@ export interface WlProfileOverviewQuickContactQuickContactOptionResponse {
     is_brivo: boolean;
     /** Whether the Password Reset email action is available for this client. */
     is_password_reset: boolean;
+    /** Whether an SMS can be sent to this client. */
+    is_sms: boolean;
     /** Whether the Welcome email action is available for this client. */
     is_welcome: boolean;
     /** Whether the Welcome email has already been sent to this client. */

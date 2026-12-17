@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261217152837
+ * Spec version: 1.1.20261217193748
  * Build date:   2026-12-17
  * Endpoints:    850
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261217152837';
+  WlClient.SPEC_VERSION = '1.1.20261217193748';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (850 total)
@@ -12976,7 +12976,8 @@
    *
    * Checks whether the Welcome email, Password Reset email and Brivo mobile pass invitation
    * actions are available for the client identified by {@link WlClient#wlProfileOverviewQuickContactQuickContactOption}
-   * and {@link WlClient#wlProfileOverviewQuickContactQuickContactOption}.
+   * and {@link WlClient#wlProfileOverviewQuickContactQuickContactOption}, and whether an SMS can be sent to the client: the client has a cell
+   * phone number in this business.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.
@@ -12984,6 +12985,7 @@
    * @returns {Promise<Object>} Response data.
    *  `is_brivo` {boolean} Whether the Brivo mobile pass invitation action is available for this client.
    *  `is_password_reset` {boolean} Whether the Password Reset email action is available for this client.
+   *  `is_sms` {boolean} Whether an SMS can be sent to this client.
    *  `is_welcome` {boolean} Whether the Welcome email action is available for this client.
    *  `is_welcome_sent` {boolean} Whether the Welcome email has already been sent to this client.
    */
