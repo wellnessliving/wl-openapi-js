@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261217140203
+ * Spec version: 1.1.20261217152837
  * Build date:   2026-12-17
  * Endpoints:    850
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261217140203';
+  WlClient.SPEC_VERSION = '1.1.20261217152837';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (850 total)
@@ -3158,6 +3158,7 @@
    * for new integrations.
    *
    * @param {Object} [params] Request parameters.
+   * @param {boolean} params.is_reader_s700 `true` if the mobile application can use the Stripe readers S700 and S710: then they are listed i...
    * @param {string} params.k_business The key of the business to retrieve payment information for.
    * @param {string} params.k_currency The key of the currency to retrieve payment information for.
    * @param {string} params.k_location The key of the location to retrieve payment information for.

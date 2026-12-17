@@ -12047,6 +12047,8 @@ export interface WlPayFormEnvironmentResponse {
     text_surcharge_disclosure: string;
 }
 export interface WlPayFormEnvironmentUserParams {
+    /** `true` if the mobile application can use the Stripe readers S700 and S710: then they are listed i... */
+    is_reader_s700: boolean;
     /** The key of the business to retrieve payment information for. */
     k_business: string;
     /** The key of the currency to retrieve payment information for. */
@@ -24901,28 +24903,15 @@ export interface WlResourceEditResourceEditGetResponse {
         /** Keys of the Book Now tabs of the assets in which the asset is shown. `'0'` is the default tab of ... */
         a_class_tab?: Array<string>;
         /** Booking windows of the member groups, while `is_member_group_book_window` is set. The keys are th... */
-        a_member_group_book_window?: {
-            /** Clients of the group may book at most this time before the start of a session. */
-            i_book_future: number;
-            /** A class for managing time intervals. @see ADurationSid */
-            id_book_future: ADurationSid;
-        };
+        a_member_group_book_window?: Record<string, unknown>;
         /** Booking durations and their prices. The keys are the durations in minutes; each value: */
-        a_period?: {
-            /** A list of service price types. @see RsServicePriceSid */
-            id_price: RsServicePriceSid;
-            /** Price of the duration. `0.00` for a free duration. */
-            m_price: string;
-        };
+        a_period?: Record<string, unknown>;
         /** Keys of the search tags of the asset. */
         a_search_tag?: Array<string>;
         /** Keys of the QUICK buy products of the asset, while `is_quick_buy` is set. */
         a_shop_product?: Array<string>;
         /** Revenue categories of the asset, while the booking is on. The keys are the keys of the categories */
-        a_tag?: {
-            /** `true` if the category is the primary one, `false` otherwise. */
-            is_primary: boolean;
-        };
+        a_tag?: Record<string, unknown>;
         /** Keys of the taxes of the booking, while `is_tax_enable` is set. */
         a_tax?: Array<string>;
         /** Deposit of the booking, while `id_service_require` is {@link RsServiceRequireSid}. A percent of */
@@ -24959,13 +24948,13 @@ export interface WlResourceEditResourceEditGetResponse {
         i_interval_hour?: number;
         /** Minutes of the custom booking interval. */
         i_interval_minute?: number;
-        /** Hours of the time the asset is blocked after each booking, while `is_padding` is set. */
+        /** Hours of the time the asset is blocked after each booking, while `is_padding` is set. From 0 to */
         i_padding_after_hour?: number;
-        /** Minutes of the time the asset is blocked after each booking, while `is_padding` is set. */
+        /** Minutes of the time the asset is blocked after each booking, while `is_padding` is set. From 0 to... */
         i_padding_after_minute?: number;
-        /** Hours of the time the asset is blocked before each booking, while `is_padding` is set. */
+        /** Hours of the time the asset is blocked before each booking, while `is_padding` is set. From 0 to */
         i_padding_before_hour?: number;
-        /** Minutes of the time the asset is blocked before each booking, while `is_padding` is set. */
+        /** Minutes of the time the asset is blocked before each booking, while `is_padding` is set. From 0 t... */
         i_padding_before_minute?: number;
         /** Time before a session when a client is moved from the wait list to the active list. */
         i_promote?: number;
@@ -24974,7 +24963,7 @@ export interface WlResourceEditResourceEditGetResponse {
         /** Time in which a client must confirm the move from the wait list to the active list. */
         i_promote_require_confirm?: number;
         /** Count of the units of the asset, from 1 to 1024. */
-        i_quantity: number;
+        i_quantity?: number;
         /** Minutes before a virtual session when it starts automatically. */
         i_service_virtual_auto_start?: number;
         /** Count of the visits of a purchase option that a booking takes, while `is_visit_multiple` is set. */
@@ -25018,7 +25007,7 @@ export interface WlResourceEditResourceEditGetResponse {
         /** Wait List promotion setting. @see WlBusinessPolicyBusinessPolicyWaitListPromotionEnum */
         id_wait_list_promotion?: WlBusinessPolicyBusinessPolicyWaitListPromotionEnum | null;
         /** `true` if the asset is active, `false` otherwise. */
-        is_active: boolean;
+        is_active?: boolean;
         /** `true` if the age restriction is shown to the clients, `false` otherwise. */
         is_age_public?: boolean;
         /** `true` if the age restriction is on, `false` otherwise. `null` for a new asset. */
@@ -25094,11 +25083,11 @@ export interface WlResourceEditResourceEditGetResponse {
         /** `true` if a client of the wait list does not pay, `false` otherwise. */
         is_wait_list_unpaid?: boolean;
         /** City of an off-site venue. `'0'` if not set. */
-        k_city: string;
+        k_city?: string;
         /** Key of the Book Now tab of the asset, while the booking is on. `null` if not set. */
         k_class_tab?: string | null;
         /** Key of the location of the asset. The only location of the business when it has one. */
-        k_location: string;
+        k_location?: string;
         /** Key of the default purchase option. `null` if not set. */
         k_promotion_default?: string | null;
         /** Colors of the background and of the border in the calendar, separated by a space. */
@@ -25106,17 +25095,17 @@ export interface WlResourceEditResourceEditGetResponse {
         /** Color of the background in the calendar, used when `s_color` is empty. Not saved: */
         s_color_custom?: string;
         /** Description of the asset. */
-        s_description: string;
+        s_description?: string;
         /** Prompt of the selection of a unit, while `is_select` is set. 256 characters at most. */
         s_select_prompt?: string;
         /** Title of the asset. From 1 to 256 characters. */
-        s_title: string;
+        s_title?: string;
         /** Address of an off-site venue. 1024 characters at most. */
-        text_address: string;
+        text_address?: string;
         /** Second line of the address of an off-site venue. 1024 characters at most. */
-        text_guide: string;
+        text_guide?: string;
         /** Postal code of an off-site venue. 32 characters at most. */
-        text_postal: string;
+        text_postal?: string;
     };
 }
 export interface WlResourceEditResourceEditPostParams {
