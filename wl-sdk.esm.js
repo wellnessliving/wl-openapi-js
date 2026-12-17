@@ -1,6 +1,6 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261217090236
+// OpenAPI spec version: 1.1.20261217140203
 // Build date: 2026-12-17
 // Endpoints: 850
 // Enums: 292
@@ -3063,9 +3063,9 @@ export var WlHolidayHolidayListFilterEnum;
 (function (WlHolidayHolidayListFilterEnum) {
     /** Every closed day of the business */
     WlHolidayHolidayListFilterEnum[WlHolidayHolidayListFilterEnum["ALL"] = 1] = "ALL";
-    /** The closed days that ended before today in the time zone of the business */
+    /** The closed days that ended before today in the time zones of all their locations */
     WlHolidayHolidayListFilterEnum[WlHolidayHolidayListFilterEnum["PAST"] = 3] = "PAST";
-    /** The closed days that end today or later in the time zone of the business, those that are running now included */
+    /** The closed days that end today or later in the time zone of at least one of their locations, those that are */
     WlHolidayHolidayListFilterEnum[WlHolidayHolidayListFilterEnum["UPCOMING"] = 2] = "UPCOMING";
 })(WlHolidayHolidayListFilterEnum || (WlHolidayHolidayListFilterEnum = {}));
 /** The sorts of the list of the closed days of a business, one a column of the list. */
@@ -3493,10 +3493,18 @@ export var ThothPayProcessorStripeComTerminalStripeReaderModelSid;
     ThothPayProcessorStripeComTerminalStripeReaderModelSid[ThothPayProcessorStripeComTerminalStripeReaderModelSid["BBPOS_WISEPAD3"] = 1] = "BBPOS_WISEPAD3";
     /** The BBPOS Wise POS E is a countertop reader for Stripe Terminal apps */
     ThothPayProcessorStripeComTerminalStripeReaderModelSid[ThothPayProcessorStripeComTerminalStripeReaderModelSid["BBPOS_WISEPOS_E"] = 4] = "BBPOS_WISEPOS_E";
+    /** Simulated Stripe Reader S700, for tests without a device */
+    ThothPayProcessorStripeComTerminalStripeReaderModelSid[ThothPayProcessorStripeComTerminalStripeReaderModelSid["SIMULATED_STRIPE_S700"] = 9] = "SIMULATED_STRIPE_S700";
+    /** Simulated Stripe Reader S710, for tests without a device */
+    ThothPayProcessorStripeComTerminalStripeReaderModelSid[ThothPayProcessorStripeComTerminalStripeReaderModelSid["SIMULATED_STRIPE_S710"] = 10] = "SIMULATED_STRIPE_S710";
     /** SIMULATED Wise POS E */
     ThothPayProcessorStripeComTerminalStripeReaderModelSid[ThothPayProcessorStripeComTerminalStripeReaderModelSid["SIMULATED_WISEPOS_E"] = 6] = "SIMULATED_WISEPOS_E";
     /** Stripe Reader M2 is a small, robust reader for use with mobile applications */
     ThothPayProcessorStripeComTerminalStripeReaderModelSid[ThothPayProcessorStripeComTerminalStripeReaderModelSid["STRIPE_M2"] = 2] = "STRIPE_M2";
+    /** Stripe Reader S700 is a countertop smart reader for Stripe Terminal apps */
+    ThothPayProcessorStripeComTerminalStripeReaderModelSid[ThothPayProcessorStripeComTerminalStripeReaderModelSid["STRIPE_S700"] = 7] = "STRIPE_S700";
+    /** Stripe Reader S710 is the Stripe Reader S700 with a cellular connection as well */
+    ThothPayProcessorStripeComTerminalStripeReaderModelSid[ThothPayProcessorStripeComTerminalStripeReaderModelSid["STRIPE_S710"] = 8] = "STRIPE_S710";
 })(ThothPayProcessorStripeComTerminalStripeReaderModelSid || (ThothPayProcessorStripeComTerminalStripeReaderModelSid = {}));
 /** List of possible status of readers. */
 export var ThothPayProcessorTerminalTerminalStatusSid;
@@ -4840,6 +4848,14 @@ export var WlCouponEditDurationTypeSid;
     /** Examples: 12 days, 2 months, 2 hours etc */
     WlCouponEditDurationTypeSid[WlCouponEditDurationTypeSid["PERIOD"] = 1] = "PERIOD";
 })(WlCouponEditDurationTypeSid || (WlCouponEditDurationTypeSid = {}));
+/** Attendance Restriction cycle type. */
+export var WlPromotionEditLimitCycleSid;
+(function (WlPromotionEditLimitCycleSid) {
+    /** Attendance Restriction is applied at the start of the calendar cycle */
+    WlPromotionEditLimitCycleSid[WlPromotionEditLimitCycleSid["CALENDAR"] = 1] = "CALENDAR";
+    /** Attendance Restriction is applied at the start of the payment cycle */
+    WlPromotionEditLimitCycleSid[WlPromotionEditLimitCycleSid["PAYMENT"] = 2] = "PAYMENT";
+})(WlPromotionEditLimitCycleSid || (WlPromotionEditLimitCycleSid = {}));
 /** Guest Pass reset type. */
 export var WlPromotionGuestPassGuestPassResetTypeSid;
 (function (WlPromotionGuestPassGuestPassResetTypeSid) {
@@ -5496,14 +5512,6 @@ export var WlShopProductPurchaseRestrictionSid;
     /** Purchase option available for clients with special login type or member group */
     WlShopProductPurchaseRestrictionSid[WlShopProductPurchaseRestrictionSid["TYPE"] = 3] = "TYPE";
 })(WlShopProductPurchaseRestrictionSid || (WlShopProductPurchaseRestrictionSid = {}));
-/** Attendance Restriction cycle type. */
-export var WlPromotionEditLimitCycleSid;
-(function (WlPromotionEditLimitCycleSid) {
-    /** Attendance Restriction is applied at the start of the calendar cycle */
-    WlPromotionEditLimitCycleSid[WlPromotionEditLimitCycleSid["CALENDAR"] = 1] = "CALENDAR";
-    /** Attendance Restriction is applied at the start of the payment cycle */
-    WlPromotionEditLimitCycleSid[WlPromotionEditLimitCycleSid["PAYMENT"] = 2] = "PAYMENT";
-})(WlPromotionEditLimitCycleSid || (WlPromotionEditLimitCycleSid = {}));
 /** Program type categories. */
 export var RsProgramCategorySid;
 (function (RsProgramCategorySid) {
@@ -9242,11 +9250,11 @@ export class WlBusinessCustomTermsNamespace {
     constructor(_client) {
         this._client = _client;
     }
-    /** Returns the current value of every term slot of {@link WlBusinessCustomTermsNamespace#customTermsGet}. */
+    /** Returns the current words of every term slot of {@link WlBusinessCustomTermsNamespace#customTermsGet}. */
     customTermsGet(params) {
         return this._client._request('/Wl/Business/Custom/Terms/CustomTerms.json', params, 'GET');
     }
-    /** Saves {@link WlBusinessCustomTermsCustomTermsGetResponse.a_term_option} as the custom terms of {@link WlBusinessCustomTermsNamespace#customTermsGet}. */
+    /** Saves {@link WlBusinessCustomTermsCustomTermsGetResponse.a_term_option} and {@link WlBusinessCustomTermsCustomTermsGetResponse.a_term_word} as the custom terms of {@link WlBusinessCustomTermsNamespace#customTermsGet}, and puts the words in use. */
     customTermsPost(params) {
         return this._client._request('/Wl/Business/Custom/Terms/CustomTerms.json', params, 'POST');
     }

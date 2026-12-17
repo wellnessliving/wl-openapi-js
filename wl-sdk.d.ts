@@ -3013,9 +3013,9 @@ export declare enum WlQuizQuizFrequencySid {
 export declare enum WlHolidayHolidayListFilterEnum {
     /** Every closed day of the business */
     ALL = 1,
-    /** The closed days that ended before today in the time zone of the business */
+    /** The closed days that ended before today in the time zones of all their locations */
     PAST = 3,
-    /** The closed days that end today or later in the time zone of the business, those that are running now included */
+    /** The closed days that end today or later in the time zone of at least one of their locations, those that are */
     UPCOMING = 2
 }
 /** The sorts of the list of the closed days of a business, one a column of the list. */
@@ -3419,10 +3419,18 @@ export declare enum ThothPayProcessorStripeComTerminalStripeReaderModelSid {
     BBPOS_WISEPAD3 = 1,
     /** The BBPOS Wise POS E is a countertop reader for Stripe Terminal apps */
     BBPOS_WISEPOS_E = 4,
+    /** Simulated Stripe Reader S700, for tests without a device */
+    SIMULATED_STRIPE_S700 = 9,
+    /** Simulated Stripe Reader S710, for tests without a device */
+    SIMULATED_STRIPE_S710 = 10,
     /** SIMULATED Wise POS E */
     SIMULATED_WISEPOS_E = 6,
     /** Stripe Reader M2 is a small, robust reader for use with mobile applications */
-    STRIPE_M2 = 2
+    STRIPE_M2 = 2,
+    /** Stripe Reader S700 is a countertop smart reader for Stripe Terminal apps */
+    STRIPE_S700 = 7,
+    /** Stripe Reader S710 is the Stripe Reader S700 with a cellular connection as well */
+    STRIPE_S710 = 8
 }
 /** List of possible status of readers. */
 export declare enum ThothPayProcessorTerminalTerminalStatusSid {
@@ -4694,6 +4702,13 @@ export declare enum WlCouponEditDurationTypeSid {
     /** Examples: 12 days, 2 months, 2 hours etc */
     PERIOD = 1
 }
+/** Attendance Restriction cycle type. */
+export declare enum WlPromotionEditLimitCycleSid {
+    /** Attendance Restriction is applied at the start of the calendar cycle */
+    CALENDAR = 1,
+    /** Attendance Restriction is applied at the start of the payment cycle */
+    PAYMENT = 2
+}
 /** Guest Pass reset type. */
 export declare enum WlPromotionGuestPassGuestPassResetTypeSid {
     /** Limits reset on promotion billing day */
@@ -5335,13 +5350,6 @@ export declare enum WlShopProductPurchaseRestrictionSid {
     INTRODUCTORY = 2,
     /** Purchase option available for clients with special login type or member group */
     TYPE = 3
-}
-/** Attendance Restriction cycle type. */
-export declare enum WlPromotionEditLimitCycleSid {
-    /** Attendance Restriction is applied at the start of the calendar cycle */
-    CALENDAR = 1,
-    /** Attendance Restriction is applied at the start of the payment cycle */
-    PAYMENT = 2
 }
 /** Program type categories. */
 export declare enum RsProgramCategorySid {
@@ -9865,9 +9873,9 @@ export interface WlHolidayHolidayListResponse {
     a_count: {
         /** The number of every closed day that matches the search. */
         i_all: number;
-        /** The number of the closed days that match the search and ended before today in the time zone of the */
+        /** The number of the closed days that match the search and ended before today in the time zones of all */
         i_past: number;
-        /** The number of the closed days that match the search and end today or later in the time zone of the */
+        /** The number of the closed days that match the search and end today or later in the time zone of at... */
         i_upcoming: number;
     };
     /** The closed days of the requested page, in the requested order. */
@@ -9893,8 +9901,10 @@ export interface WlHolidayHolidayListResponse {
             /** The name of the location. */
             text_title: string;
         };
-        /** Whether the user may edit and remove the closed day: the user has the access to every location of... */
+        /** Whether the user may edit the closed day: the user has the access to every location of it, and to... */
         can_edit: boolean;
+        /** Whether the user may remove the closed day, by the same rule as the removal itself: the user has the */
+        can_remove: boolean;
         /** The last date of the closed day, in the time zone of its locations. For example `2026-12-31`. */
         dl_end: string;
         /** The first date of the closed day, in the time zone of its locations. For example `2026-12-24`. */
@@ -13443,11 +13453,11 @@ export interface WlLoginAttendanceAttendanceListResponse {
         html_tooltip_book_by: string;
         /** The default place in the list to show this client. This is a deprecated copy of the `i_order` field. */
         i: number;
-        /** The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. */
+        /** The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. Minut... */
         i_left: number;
         /** The default place in the list to show this client. */
         i_order: number;
-        /** The total visits available from this Purchase Option. */
+        /** The total visits available from this Purchase Option. The limit in minutes where the attendance r... */
         i_total: number;
         /** Number of purchase option usages that was returned to user. */
         i_visit_return?: number;
@@ -13505,6 +13515,8 @@ export interface WlLoginAttendanceAttendanceListResponse {
         k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
+        /** The unit of `i_left` and `i_total` (WL-97026): `sessions` where they count visits; `minutes` or `... */
+        sid_limit_unit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
         o_purchase_item: string | null;
         /** The expiry information for the Purchase Option. This field is deprecated, use the text_ version i... */
@@ -13532,7 +13544,7 @@ export interface WlLoginAttendanceAttendanceListResponse {
         text_firstname: string;
         /** The client last name. */
         text_lastname: string;
-        /** The time left on the Purchase Option, in hours and minutes, for example `2 h 25 min`. */
+        /** The time left on the Purchase Option, or of its attendance restriction counting time, in hours an... */
         text_left: string;
         /** The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Mak... */
         text_makeup_pass: string;
@@ -13742,11 +13754,11 @@ export interface WlLoginAttendanceAttendanceListResponse {
         html_tooltip_book_by: string;
         /** The default place in the list to show this client. This is a deprecated copy of the `i_order` field. */
         i: number;
-        /** The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. */
+        /** The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. Minut... */
         i_left: number;
         /** The default place in the list to show this client. */
         i_order: number;
-        /** The total visits available from this Purchase Option. */
+        /** The total visits available from this Purchase Option. The limit in minutes where the attendance r... */
         i_total: number;
         /** Number of purchase option usages that was returned to user. */
         i_visit_return?: number;
@@ -13804,6 +13816,8 @@ export interface WlLoginAttendanceAttendanceListResponse {
         k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
+        /** The unit of `i_left` and `i_total` (WL-97026): `sessions` where they count visits; `minutes` or `... */
+        sid_limit_unit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
         o_purchase_item: string | null;
         /** The expiry information for the Purchase Option. This field is deprecated, use the text_ version i... */
@@ -13831,7 +13845,7 @@ export interface WlLoginAttendanceAttendanceListResponse {
         text_firstname: string;
         /** The client last name. */
         text_lastname: string;
-        /** The time left on the Purchase Option, in hours and minutes, for example `2 h 25 min`. */
+        /** The time left on the Purchase Option, or of its attendance restriction counting time, in hours an... */
         text_left: string;
         /** The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Mak... */
         text_makeup_pass: string;
@@ -14041,11 +14055,11 @@ export interface WlLoginAttendanceAttendanceListResponse {
         html_tooltip_book_by: string;
         /** The default place in the list to show this client. This is a deprecated copy of the `i_order` field. */
         i: number;
-        /** The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. */
+        /** The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. Minut... */
         i_left: number;
         /** The default place in the list to show this client. */
         i_order: number;
-        /** The total visits available from this Purchase Option. */
+        /** The total visits available from this Purchase Option. The limit in minutes where the attendance r... */
         i_total: number;
         /** Number of purchase option usages that was returned to user. */
         i_visit_return?: number;
@@ -14103,6 +14117,8 @@ export interface WlLoginAttendanceAttendanceListResponse {
         k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
+        /** The unit of `i_left` and `i_total` (WL-97026): `sessions` where they count visits; `minutes` or `... */
+        sid_limit_unit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
         o_purchase_item: string | null;
         /** The expiry information for the Purchase Option. This field is deprecated, use the text_ version i... */
@@ -14130,7 +14146,7 @@ export interface WlLoginAttendanceAttendanceListResponse {
         text_firstname: string;
         /** The client last name. */
         text_lastname: string;
-        /** The time left on the Purchase Option, in hours and minutes, for example `2 h 25 min`. */
+        /** The time left on the Purchase Option, or of its attendance restriction counting time, in hours an... */
         text_left: string;
         /** The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Mak... */
         text_makeup_pass: string;
@@ -14366,11 +14382,11 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         html_tooltip_book_by: string;
         /** The default place in the list to show this client. This is a deprecated copy of the `i_order` field. */
         i: number;
-        /** The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. */
+        /** The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. Minut... */
         i_left: number;
         /** The default place in the list to show this client. */
         i_order: number;
-        /** The total visits available from this Purchase Option. */
+        /** The total visits available from this Purchase Option. The limit in minutes where the attendance r... */
         i_total: number;
         /** Number of purchase option usages that was returned to user. */
         i_visit_return?: number;
@@ -14428,6 +14444,8 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
+        /** The unit of `i_left` and `i_total` (WL-97026): `sessions` where they count visits; `minutes` or `... */
+        sid_limit_unit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
         o_purchase_item: string | null;
         /** The expiry information for the Purchase Option. This field is deprecated, use the text_ version i... */
@@ -14455,7 +14473,7 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         text_firstname: string;
         /** The client last name. */
         text_lastname: string;
-        /** The time left on the Purchase Option, in hours and minutes, for example `2 h 25 min`. */
+        /** The time left on the Purchase Option, or of its attendance restriction counting time, in hours an... */
         text_left: string;
         /** The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Mak... */
         text_makeup_pass: string;
@@ -14665,11 +14683,11 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         html_tooltip_book_by: string;
         /** The default place in the list to show this client. This is a deprecated copy of the `i_order` field. */
         i: number;
-        /** The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. */
+        /** The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. Minut... */
         i_left: number;
         /** The default place in the list to show this client. */
         i_order: number;
-        /** The total visits available from this Purchase Option. */
+        /** The total visits available from this Purchase Option. The limit in minutes where the attendance r... */
         i_total: number;
         /** Number of purchase option usages that was returned to user. */
         i_visit_return?: number;
@@ -14727,6 +14745,8 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
+        /** The unit of `i_left` and `i_total` (WL-97026): `sessions` where they count visits; `minutes` or `... */
+        sid_limit_unit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
         o_purchase_item: string | null;
         /** The expiry information for the Purchase Option. This field is deprecated, use the text_ version i... */
@@ -14754,7 +14774,7 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         text_firstname: string;
         /** The client last name. */
         text_lastname: string;
-        /** The time left on the Purchase Option, in hours and minutes, for example `2 h 25 min`. */
+        /** The time left on the Purchase Option, or of its attendance restriction counting time, in hours an... */
         text_left: string;
         /** The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Mak... */
         text_makeup_pass: string;
@@ -14964,11 +14984,11 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         html_tooltip_book_by: string;
         /** The default place in the list to show this client. This is a deprecated copy of the `i_order` field. */
         i: number;
-        /** The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. */
+        /** The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. Minut... */
         i_left: number;
         /** The default place in the list to show this client. */
         i_order: number;
-        /** The total visits available from this Purchase Option. */
+        /** The total visits available from this Purchase Option. The limit in minutes where the attendance r... */
         i_total: number;
         /** Number of purchase option usages that was returned to user. */
         i_visit_return?: number;
@@ -15026,6 +15046,8 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
+        /** The unit of `i_left` and `i_total` (WL-97026): `sessions` where they count visits; `minutes` or `... */
+        sid_limit_unit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
         o_purchase_item: string | null;
         /** The expiry information for the Purchase Option. This field is deprecated, use the text_ version i... */
@@ -15053,7 +15075,7 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         text_firstname: string;
         /** The client last name. */
         text_lastname: string;
-        /** The time left on the Purchase Option, in hours and minutes, for example `2 h 25 min`. */
+        /** The time left on the Purchase Option, or of its attendance restriction counting time, in hours an... */
         text_left: string;
         /** The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Mak... */
         text_makeup_pass: string;
@@ -15621,10 +15643,14 @@ export interface WlProfilePurchasePurchaseElementResponse {
     };
     /** This field is used only for promotions. It contains restrictions that will */
     a_restrict: Array<{
-        /** The number of sessions that may be booked during this period. */
+        /** The number of sessions that may be booked during this period. Minutes when `sid_limit_unit` count... */
         i_limit: number;
-        /** The number of sessions that remain available. */
+        /** The number of sessions that remain available, never more than the sessions left on the purchase. ... */
         i_remain: number;
+        /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` o... */
+        sid_limit_unit: string;
+        /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed.... */
+        i_remain_minute: number | null;
         /** The name of the period type. */
         s_date: string;
     }>;
@@ -16080,10 +16106,14 @@ export interface WlProfilePurchaseListPurchaseListElementResponse {
     } | null;
     /** This field is used only for promotions. It contains restrictions that will apply to bookings made... */
     a_restrict: Array<{
-        /** The number of sessions that may be booked during this period. */
+        /** The number of sessions that may be booked during this period. Minutes when `sid_limit_unit` count... */
         i_limit: number;
-        /** The number of sessions that remain available. */
+        /** The number of sessions that remain available, never more than the sessions left on the purchase. ... */
         i_remain: number;
+        /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` o... */
+        sid_limit_unit: string;
+        /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed.... */
+        i_remain_minute: number | null;
         /** The name of the period type. */
         text_date: string;
     }>;
@@ -16095,7 +16125,7 @@ export interface WlProfilePurchaseListPurchaseListElementResponse {
             dl_end: string;
             /** The first day of the period, a local date in MySQL format, for example `2026-12-01`. */
             dl_start: string;
-            /** The number of visits added for the period according to the number of its active days. */
+            /** The number of visits added for the period according to the number of its active days. Minutes where */
             i_add: number;
             /** The number of active days of the period: the days of the period that are not on hold. */
             i_day_active: number;
@@ -16112,7 +16142,7 @@ export interface WlProfilePurchaseListPurchaseListElementResponse {
             /** `true` if today's date is within the period. `false` otherwise. */
             is_today: boolean;
         };
-        /** The number of visits that the client can use in a period. */
+        /** The number of visits that the client can use in a period. Minutes where `sid_limit_unit` counts t... */
         i_limit: number;
         /** The length of a period in the units of `id_duration`: "every n" units. */
         i_period: number;
@@ -16128,6 +16158,8 @@ export interface WlProfilePurchaseListPurchaseListElementResponse {
         is_roll_over_hold: boolean;
         /** `true` if the visits can be used after the purchase option expires. `false` otherwise. */
         is_visit_conversion: boolean;
+        /** The unit of the visit limit (WL-97026): `sessions` where it counts visits, `minutes` or `hours` w... */
+        sid_limit_unit: string;
         /** The title of `id_calculate`. */
         text_calculate: string;
         /** The title of `id_duration`. */
@@ -18523,6 +18555,37 @@ export interface WlCatalogCatalogListElementGetResponse {
         is_price_breakdown: boolean;
         /** This applies to enrollment/event items. */
         is_ticket: boolean;
+        /** This applies to purchase options. The attendance restrictions of the purchase option, an empty ar... */
+        a_visit_limit: {
+            /** The local date from which the restriction is counted, in MySQL format. Empty if it is not set. */
+            dt_from: string;
+            /** The number of visits every `i_period`. Minutes where `sid_limit_unit` counts time. */
+            i_limit: number;
+            /** The number of periods of `id_period` in one period of the restriction. */
+            i_period: number;
+            /** The limit of the rolled-over visits. Minutes where `sid_limit_unit` counts time. */
+            i_roll_over_cap: number;
+            /** The number of periods of `id_roll_over_expire` after which the rolled-over visits expire. */
+            i_roll_over_expire: number;
+            /** Attendance Restriction cycle type. @see WlPromotionEditLimitCycleSid */
+            id_limit_cycle: WlPromotionEditLimitCycleSid;
+            /** A class for managing time intervals. @see ADurationSid */
+            id_period: ADurationSid;
+            /** A class for managing time intervals. @see ADurationSid */
+            id_roll_over_expire: ADurationSid;
+            /** `true` if the unpaid visits are paid off when the restriction resets, `false` otherwise. */
+            is_reconcile_visit: boolean;
+            /** `true` if the rolled-over visits expire, `false` otherwise. */
+            is_roll_over_expire: boolean;
+            /** `true` if the visits are rolled over upon auto-renew, `false` otherwise. */
+            is_roll_over_renew: boolean;
+            /** `true` if the visits left are rolled over to the next period, `false` otherwise. */
+            is_rollup: boolean;
+            /** `true` if the visits left can be used after the purchase option expires, `false` otherwise. */
+            is_visit_conversion: boolean;
+            /** The unit of the restriction (WL-97026): `sessions` where it counts visits, `minutes` or `hours` w... */
+            sid_limit_unit: string;
+        };
         /** List of ticket options available for booking the event. Empty if the item is not a */
         a_tickets: {
             /** Globally unique identifier of the ticket option. */
@@ -18621,6 +18684,8 @@ export interface WlCatalogCatalogListElementGetResponse {
             is_price_breakdown: boolean;
             /** This applies to enrollment/event items. */
             is_ticket: boolean;
+            /** This applies to purchase options. The attendance restrictions of the purchase option, an empty ar... */
+            a_visit_limit: Record<string, unknown>;
             /** List of ticket options available for booking the event. Empty if the item is not a */
             a_tickets: Record<string, unknown>;
         };
@@ -18864,6 +18929,37 @@ export interface WlCatalogCatalogListElementPostResponse {
         is_price_breakdown: boolean;
         /** This applies to enrollment/event items. */
         is_ticket: boolean;
+        /** This applies to purchase options. The attendance restrictions of the purchase option, an empty ar... */
+        a_visit_limit: {
+            /** The local date from which the restriction is counted, in MySQL format. Empty if it is not set. */
+            dt_from: string;
+            /** The number of visits every `i_period`. Minutes where `sid_limit_unit` counts time. */
+            i_limit: number;
+            /** The number of periods of `id_period` in one period of the restriction. */
+            i_period: number;
+            /** The limit of the rolled-over visits. Minutes where `sid_limit_unit` counts time. */
+            i_roll_over_cap: number;
+            /** The number of periods of `id_roll_over_expire` after which the rolled-over visits expire. */
+            i_roll_over_expire: number;
+            /** Attendance Restriction cycle type. @see WlPromotionEditLimitCycleSid */
+            id_limit_cycle: WlPromotionEditLimitCycleSid;
+            /** A class for managing time intervals. @see ADurationSid */
+            id_period: ADurationSid;
+            /** A class for managing time intervals. @see ADurationSid */
+            id_roll_over_expire: ADurationSid;
+            /** `true` if the unpaid visits are paid off when the restriction resets, `false` otherwise. */
+            is_reconcile_visit: boolean;
+            /** `true` if the rolled-over visits expire, `false` otherwise. */
+            is_roll_over_expire: boolean;
+            /** `true` if the visits are rolled over upon auto-renew, `false` otherwise. */
+            is_roll_over_renew: boolean;
+            /** `true` if the visits left are rolled over to the next period, `false` otherwise. */
+            is_rollup: boolean;
+            /** `true` if the visits left can be used after the purchase option expires, `false` otherwise. */
+            is_visit_conversion: boolean;
+            /** The unit of the restriction (WL-97026): `sessions` where it counts visits, `minutes` or `hours` w... */
+            sid_limit_unit: string;
+        };
         /** List of ticket options available for booking the event. Empty if the item is not a */
         a_tickets: {
             /** Globally unique identifier of the ticket option. */
@@ -18962,6 +19058,8 @@ export interface WlCatalogCatalogListElementPostResponse {
             is_price_breakdown: boolean;
             /** This applies to enrollment/event items. */
             is_ticket: boolean;
+            /** This applies to purchase options. The attendance restrictions of the purchase option, an empty ar... */
+            a_visit_limit: Record<string, unknown>;
             /** List of ticket options available for booking the event. Empty if the item is not a */
             a_tickets: Record<string, unknown>;
         };
@@ -21311,11 +21409,11 @@ export interface WlPromotionIndexPromotionIndexResponse {
         };
         /** Attendance restrictions, if available. If unavailable, this will be an empty array. Every element... */
         a_visit_limit: {
-            /** The quantity of sessions every `i_period`. */
+            /** The quantity of sessions every `i_period`. Minutes where `sid_limit_unit` counts time. */
             i_limit: number;
             /** The duration of the time period. This depends on a key of `a_visit_limit` array. */
             i_period: number;
-            /** The limit number of rollover sessions. */
+            /** The limit number of rollover sessions. Minutes where `sid_limit_unit` counts time. */
             i_roll_over_cap: number;
             /** The duration of the time period after which rolled over session will expire. */
             i_roll_over_expire: number;
@@ -21333,6 +21431,8 @@ export interface WlPromotionIndexPromotionIndexResponse {
             is_rollup: boolean;
             /** Determines whether to convert remaining visits. */
             is_visit_conversion: boolean;
+            /** The unit of the restriction (WL-97026): `sessions` where it counts visits, `minutes` or `hours` w... */
+            sid_limit_unit: string;
         };
         /** The local expiration date. This is the last day of the Purchase Option's active status. */
         dl_expire: string;
@@ -26072,6 +26172,8 @@ export interface WlHolidayEditHolidayEditGetResponse {
     a_location: Array<string> | null;
     /** The services that the closed day cancels, a list of keys. Taken into account only when */
     a_service: Array<string> | null;
+    /** Whether the current user may close the whole business, all of its locations. */
+    can_business_scale: boolean | null;
     /** The last date of the closed day, in the time zone of each of its locations or, for the whole busi... */
     dl_end: string | null;
     /** The first date of the closed day, in the time zone of each of its locations or, for the whole bus... */
@@ -27118,10 +27220,14 @@ export interface WlReceptionApplicationReceptionSchedulePostResponse {
         a_payment: {
             /** Calendar restrictions. A duration pass will only have elements if a restriction has been met. Thi... */
             a_restrict: {
-                /** The count of possible visits. */
+                /** The count of possible visits. Minutes where `sid_limit_unit` counts time. */
                 i_limit: number;
-                /** The count of remaining visits. */
+                /** The count of remaining visits. Minutes where `sid_limit_unit` counts time. */
                 i_remain: number;
+                /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or */
+                sid_limit_unit: string;
+                /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed. */
+                i_remain_minute: number | null;
                 /** The calendar period name. */
                 s_date: string;
             };
@@ -27149,10 +27255,16 @@ export interface WlReceptionApplicationReceptionSchedulePostResponse {
             id_program_type: RsProgramTypeSid;
             /** If `true`, the promotion has a usage limit and no remaining visits. Otherwise, this will be `false`. */
             is_last_use: boolean;
+            /** If `true`, a calendar restriction of the promotion counts time (WL-97026). Otherwise, this will b... */
+            is_limit_time: boolean;
             /** If `true`, the promotion is a package. Otherwise, this will be `false`. */
             is_package: boolean;
+            /** If `true`, the promotion is a session pass with a limit of visits whose calendar restrictions cou... */
+            is_remain_pass: boolean;
             /** If `true`, there's more than one calendar restriction on the pass. Otherwise, this will be `false`. */
             is_restrict_multiply: boolean;
+            /** If `true`, the promotion is a membership whose calendar restrictions count time (WL-97026): its b... */
+            is_usage_time: boolean;
             /** The login promotion key. */
             k_login_promotion: string;
             /** The formatted remaining duration on the promotion. */
@@ -29984,13 +30096,28 @@ export interface WlBusinessCustomTermsCustomTermsGetResponse {
         /** Replacement for the word found with a capital letter ("Patient"). For a word found in capitals us... */
         text_title: string;
     }>;
-    /** Current value of every term slot. Returned by `get()`, posted to */
+    /** Current value of every term slot whose word is a word of the list of the term. Returned by */
     a_term_option: Array<{
         /** Term slots available on the Custom Terms settings page. @see WlBusinessCustomTermsCustomTermSid */
         id_term: WlBusinessCustomTermsCustomTermSid;
         /** Preset options for the {@link WlBusinessCustomTermsCustomTermSid} custom term. @see WlBusinessCustomTermsClientTermOptionSid */
         id_term_option?: WlBusinessCustomTermsClientTermOptionSid | null;
     }>;
+    /** The words of the terms with their forms: one entry per term and language whose word differs from ... */
+    a_term_word: Array<{
+        /** Term slots available on the Custom Terms settings page. @see WlBusinessCustomTermsCustomTermSid */
+        id_term: WlBusinessCustomTermsCustomTermSid;
+        /** The indefinite article of the word: `a` or `an`. */
+        s_article?: string | null;
+        /** The language of the word: `en`. Only English words are accepted now. */
+        s_language: string;
+        /** The plural of the word ("Athletes"). */
+        s_many?: string | null;
+        /** The singular of the word ("Athlete"). 1 to 50 characters: letters, spaces, hyphens and apostrophe... */
+        s_one: string;
+    }>;
+    /** The version of the words in use. It changes whenever a word in use changes, so a client can tell ... */
+    s_version: string;
 }
 export interface WlBusinessCustomTermsCustomTermsPostParams {
     /** Business key. */
@@ -30885,6 +31012,18 @@ export interface WlBookProcessPurchasePurchaseResponse {
             i_limit: number;
             /** The number of remaining visits for the shortest restriction period. */
             i_remain: number;
+            /** `true` if the restriction counts time. */
+            is_limit_time: boolean;
+            /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or */
+            sid_limit_unit: string;
+            /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed. */
+            i_remain_minute: number | null;
+            /** The limit in hours and minutes, for example `6 h`. Empty if the restriction counts visits. */
+            text_limit: string;
+            /** The remaining in hours and minutes, for example `2 h 25 min`. Empty if the restriction counts vis... */
+            text_remain: string;
+            /** The same as `text_remain`, in words for screen readers, for example `2 hours 25 minutes`. Empty i... */
+            text_remain_aria: string;
             /** The description of the shortest restriction period (for example "this week" or "for a 4 day perio... */
             text_restriction: string;
         };
@@ -30900,6 +31039,18 @@ export interface WlBookProcessPurchasePurchaseResponse {
             i_use: number;
             /** The number of attended sessions before the last renewal. */
             i_visit_past: number;
+            /** `true` if the restriction counts time. */
+            is_limit_time: boolean;
+            /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or */
+            sid_limit_unit: string;
+            /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed. */
+            i_remain_minute: number | null;
+            /** The limit in hours and minutes, for example `6 h`. Empty if the restriction counts visits. */
+            text_limit: string;
+            /** The remaining in hours and minutes, for example `2 h 25 min`. Empty if the restriction counts vis... */
+            text_remain: string;
+            /** The same as `text_remain`, in words for screen readers, for example `2 hours 25 minutes`. Empty i... */
+            text_remain_aria: string;
             /** The description of restriction period (for example "this week" or "for a 4 day period"). */
             text_restriction: string;
         };
@@ -31129,6 +31280,18 @@ export interface WlBookProcessPurchasePurchase56Response {
             i_limit: number;
             /** The number of remaining visits for the shortest restriction period. */
             i_remain: number;
+            /** `true` if the restriction counts time. */
+            is_limit_time: boolean;
+            /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or */
+            sid_limit_unit: string;
+            /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed. */
+            i_remain_minute: number | null;
+            /** The limit in hours and minutes, for example `6 h`. Empty if the restriction counts visits. */
+            text_limit: string;
+            /** The remaining in hours and minutes, for example `2 h 25 min`. Empty if the restriction counts vis... */
+            text_remain: string;
+            /** The same as `text_remain`, in words for screen readers, for example `2 hours 25 minutes`. Empty i... */
+            text_remain_aria: string;
             /** The description of the shortest restriction period (for example "this week" or "for a 4 day perio... */
             text_restriction: string;
         };
@@ -31144,6 +31307,18 @@ export interface WlBookProcessPurchasePurchase56Response {
             i_use: number;
             /** The number of attended sessions before the last renewal. */
             i_visit_past: number;
+            /** `true` if the restriction counts time. */
+            is_limit_time: boolean;
+            /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or */
+            sid_limit_unit: string;
+            /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed. */
+            i_remain_minute: number | null;
+            /** The limit in hours and minutes, for example `6 h`. Empty if the restriction counts visits. */
+            text_limit: string;
+            /** The remaining in hours and minutes, for example `2 h 25 min`. Empty if the restriction counts vis... */
+            text_remain: string;
+            /** The same as `text_remain`, in words for screen readers, for example `2 hours 25 minutes`. Empty i... */
+            text_remain_aria: string;
             /** The description of restriction period (for example "this week" or "for a 4 day period"). */
             text_restriction: string;
         };
@@ -34374,6 +34549,8 @@ export interface WlAppointmentBookScheduleCalendarResponse {
     k_location: string;
 }
 export interface WlAppointmentBookScheduleNextAvailableDayParams {
+    /** Keys of the assets to find the next available date of. Empty for no list. */
+    a_resource: Array<string>;
     /** The list of staff members to limit the availability to. Empty means no limit. */
     a_staff: Array<string>;
     /** List of user keys to book appointments. */
@@ -34434,6 +34611,8 @@ export interface WlAppointmentBookScheduleNextAvailableDayResponse {
     k_location: string;
 }
 export interface WlAppointmentBookScheduleCalendar78Params {
+    /** Keys of the assets to mark the days of. Empty for no list. */
+    a_resource: Array<string>;
     /** The list of staff members to limit the availability to. Empty means no limit. */
     a_staff: Array<string>;
     /** List of user keys to book appointments. */
@@ -34581,6 +34760,8 @@ export interface WlAppointmentBookScheduleCalendar78Response {
     k_location: string;
 }
 export interface WlAppointmentBookScheduleDayTime78Params {
+    /** Keys of the assets to return the times of. Empty for no list. */
+    a_resource: Array<string>;
     /** The list of staff members to limit the availability to. Empty means no limit. */
     a_staff: Array<string>;
     /** List of user keys to book appointments. */
@@ -34670,6 +34851,8 @@ export interface WlAppointmentBookScheduleDayTime78Response {
     k_location: string;
 }
 export interface WlAppointmentBookScheduleNextAvailableDay78Params {
+    /** Keys of the assets to find the next available date of. Empty for no list. */
+    a_resource: Array<string>;
     /** The list of staff members to limit the availability to. Empty means no limit. */
     a_staff: Array<string>;
     /** List of user keys to book appointments. */
@@ -34732,6 +34915,8 @@ export interface WlAppointmentBookScheduleNextAvailableDay78Response {
     k_location: string;
 }
 export interface WlAppointmentBookScheduleCalendar79Params {
+    /** Keys of the assets to mark the days of. Empty for no list. */
+    a_resource: Array<string>;
     /** The list of staff members to limit the availability to. Empty means no limit. */
     a_staff: Array<string>;
     /** List of user keys to book appointments. */
@@ -34881,6 +35066,8 @@ export interface WlAppointmentBookScheduleCalendar79Response {
     k_location: string;
 }
 export interface WlAppointmentBookScheduleDayTime79Params {
+    /** Keys of the assets to return the times of. Empty for no list. */
+    a_resource: Array<string>;
     /** The list of staff members to limit the availability to. Empty means no limit. */
     a_staff: Array<string>;
     /** List of user keys to book appointments. */
@@ -34972,6 +35159,8 @@ export interface WlAppointmentBookScheduleDayTime79Response {
     k_location: string;
 }
 export interface WlAppointmentBookScheduleNextAvailableDay79Params {
+    /** Keys of the assets to find the next available date of. Empty for no list. */
+    a_resource: Array<string>;
     /** The list of staff members to limit the availability to. Empty means no limit. */
     a_staff: Array<string>;
     /** List of user keys to book appointments. */
@@ -35148,8 +35337,20 @@ export interface WlAppointmentBookPurchasePurchaseResponse {
             i_limit: number;
             /** The number of remaining visits for the shortest restriction period. */
             i_remain: number;
+            /** `true` if the restriction counts time. */
+            is_limit_time: boolean;
+            /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or */
+            sid_limit_unit: string;
+            /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed. */
+            i_remain_minute: number | null;
             /** The description of the shortest restriction period. For example "this week" or "for a four-day pe... */
             text_restriction: string;
+            /** The limit in hours and minutes, for example `6 h`. Empty if the restriction counts visits. */
+            text_limit: string;
+            /** The remaining in hours and minutes, for example `2 h 25 min`. Empty if the restriction counts vis... */
+            text_remain: string;
+            /** The same as `text_remain`, in words for screen readers, for example `2 hours 25 minutes`. Empty i... */
+            text_remain_aria: string;
         };
         /** Data about all restriction periods. Given as an array, where each record has the following struct... */
         a_restrict_data: {
@@ -35163,8 +35364,20 @@ export interface WlAppointmentBookPurchasePurchaseResponse {
             i_use: number;
             /** The count of attended sessions before the last renewal. */
             i_visit_past: number;
+            /** `true` if the restriction counts time. */
+            is_limit_time: boolean;
+            /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or */
+            sid_limit_unit: string;
+            /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed. */
+            i_remain_minute: number | null;
             /** The description of restriction period. For example, "this week" or "for a four-day period". */
             text_restriction: string;
+            /** The limit in hours and minutes, for example `6 h`. Empty if the restriction counts visits. */
+            text_limit: string;
+            /** The remaining in hours and minutes, for example `2 h 25 min`. Empty if the restriction counts vis... */
+            text_remain: string;
+            /** The same as `text_remain`, in words for screen readers, for example `2 hours 25 minutes`. Empty i... */
+            text_remain_aria: string;
         };
         /** The count of visits that the Purchase Option allows the client to make. */
         i_limit: number;
@@ -35398,8 +35611,20 @@ export interface WlAppointmentBookPurchasePurchase72Response {
             i_limit: number;
             /** The number of remaining visits for the shortest restriction period. */
             i_remain: number;
+            /** `true` if the restriction counts time. */
+            is_limit_time: boolean;
+            /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or */
+            sid_limit_unit: string;
+            /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed. */
+            i_remain_minute: number | null;
             /** The description of the shortest restriction period. For example "this week" or "for a four-day pe... */
             text_restriction: string;
+            /** The limit in hours and minutes, for example `6 h`. Empty if the restriction counts visits. */
+            text_limit: string;
+            /** The remaining in hours and minutes, for example `2 h 25 min`. Empty if the restriction counts vis... */
+            text_remain: string;
+            /** The same as `text_remain`, in words for screen readers, for example `2 hours 25 minutes`. Empty i... */
+            text_remain_aria: string;
         };
         /** Data about all restriction periods. Given as an array, where each record has the following struct... */
         a_restrict_data: {
@@ -35413,8 +35638,20 @@ export interface WlAppointmentBookPurchasePurchase72Response {
             i_use: number;
             /** The count of attended sessions before the last renewal. */
             i_visit_past: number;
+            /** `true` if the restriction counts time. */
+            is_limit_time: boolean;
+            /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or */
+            sid_limit_unit: string;
+            /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed. */
+            i_remain_minute: number | null;
             /** The description of restriction period. For example, "this week" or "for a four-day period". */
             text_restriction: string;
+            /** The limit in hours and minutes, for example `6 h`. Empty if the restriction counts visits. */
+            text_limit: string;
+            /** The remaining in hours and minutes, for example `2 h 25 min`. Empty if the restriction counts vis... */
+            text_remain: string;
+            /** The same as `text_remain`, in words for screen readers, for example `2 hours 25 minutes`. Empty i... */
+            text_remain_aria: string;
         };
         /** The count of visits that the Purchase Option allows the client to make. */
         i_limit: number;
@@ -35650,8 +35887,20 @@ export interface WlAppointmentBookPurchasePurchase78Response {
             i_limit: number;
             /** The number of remaining visits for the shortest restriction period. */
             i_remain: number;
+            /** `true` if the restriction counts time. */
+            is_limit_time: boolean;
+            /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or */
+            sid_limit_unit: string;
+            /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed. */
+            i_remain_minute: number | null;
             /** The description of the shortest restriction period. For example "this week" or "for a four-day pe... */
             text_restriction: string;
+            /** The limit in hours and minutes, for example `6 h`. Empty if the restriction counts visits. */
+            text_limit: string;
+            /** The remaining in hours and minutes, for example `2 h 25 min`. Empty if the restriction counts vis... */
+            text_remain: string;
+            /** The same as `text_remain`, in words for screen readers, for example `2 hours 25 minutes`. Empty i... */
+            text_remain_aria: string;
         };
         /** Data about all restriction periods. Given as an array, where each record has the following struct... */
         a_restrict_data: {
@@ -35665,8 +35914,20 @@ export interface WlAppointmentBookPurchasePurchase78Response {
             i_use: number;
             /** The count of attended sessions before the last renewal. */
             i_visit_past: number;
+            /** `true` if the restriction counts time. */
+            is_limit_time: boolean;
+            /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or */
+            sid_limit_unit: string;
+            /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed. */
+            i_remain_minute: number | null;
             /** The description of restriction period. For example, "this week" or "for a four-day period". */
             text_restriction: string;
+            /** The limit in hours and minutes, for example `6 h`. Empty if the restriction counts visits. */
+            text_limit: string;
+            /** The remaining in hours and minutes, for example `2 h 25 min`. Empty if the restriction counts vis... */
+            text_remain: string;
+            /** The same as `text_remain`, in words for screen readers, for example `2 hours 25 minutes`. Empty i... */
+            text_remain_aria: string;
         };
         /** The count of visits that the Purchase Option allows the client to make. */
         i_limit: number;
@@ -36812,7 +37073,7 @@ export interface WlAppointmentBookPaymentPaymentGetParams {
         /** Add-on list. Keys are add-on option keys, values are quantities. */
         a_product: Array<number>;
         /** Date and time of the appointment in the time zone of the location, in MySQL format. It is the dat... */
-        dt_date: string;
+        dt_date?: string;
         /** Client prorate date. Used when the purchased promotion is prorated. */
         dl_client_prorate: string;
         /** List of class tab objects. @see WlClassesTabTabSid */
@@ -36928,7 +37189,7 @@ export interface WlAppointmentBookPaymentPaymentPostParams {
         /** Add-on list. Keys are add-on option keys, values are quantities. */
         a_product: Array<number>;
         /** Date and time of the appointment in the time zone of the location, in MySQL format. It is the dat... */
-        dt_date: string;
+        dt_date?: string;
         /** Client prorate date. Used when the purchased promotion is prorated. */
         dl_client_prorate: string;
         /** List of class tab objects. @see WlClassesTabTabSid */
@@ -42089,9 +42350,9 @@ export declare class WlBusinessIntegrationNamespace {
 export declare class WlBusinessCustomTermsNamespace {
     private readonly _client;
     constructor(_client: WlClient);
-    /** Returns the current value of every term slot of {@link WlBusinessCustomTermsNamespace#customTermsGet}. */
+    /** Returns the current words of every term slot of {@link WlBusinessCustomTermsNamespace#customTermsGet}. */
     customTermsGet(params?: WlBusinessCustomTermsCustomTermsGetParams): Promise<WlBusinessCustomTermsCustomTermsGetResponse>;
-    /** Saves {@link WlBusinessCustomTermsCustomTermsGetResponse.a_term_option} as the custom terms of {@link WlBusinessCustomTermsNamespace#customTermsGet}. */
+    /** Saves {@link WlBusinessCustomTermsCustomTermsGetResponse.a_term_option} and {@link WlBusinessCustomTermsCustomTermsGetResponse.a_term_word} as the custom terms of {@link WlBusinessCustomTermsNamespace#customTermsGet}, and puts the words in use. */
     customTermsPost(params?: WlBusinessCustomTermsCustomTermsPostParams): Promise<WlBusinessCustomTermsCustomTermsPostResponse>;
 }
 export declare class WlBusinessCustomNamespace {

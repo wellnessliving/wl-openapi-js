@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261217090236
+ * Spec version: 1.1.20261217140203
  * Build date:   2026-12-17
  * Endpoints:    850
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261217090236';
+  WlClient.SPEC_VERSION = '1.1.20261217140203';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (850 total)
@@ -1533,7 +1533,7 @@
    * Returns a page of the closed days of the business that were not removed: those of the chosen quick filter that
    * match the search, in the chosen order. Also returns the numbers of the closed days of each quick filter that
    * match the search, for the counters of the filters. A closed day is listed whatever the access of the user to
-   * its locations, and its field `can_edit` tells whether the user may edit and remove it.
+   * its locations, and its fields `can_edit` and `can_remove` tell whether the user may edit and remove it.
    *
    * @param {Object} [params] Request parameters.
    * @param {number} params.i_page The number of the page to read, the first page is 1. A page after the last one is empty.
@@ -4735,8 +4735,8 @@
    * Retrieves information about 1 purchase item.
    *
    * Loads the full details of a single purchase item for display on the client profile, including
-   *  pricing, discounts, taxes, refunds, and current status. The item can be identified by
-   *  purchase item key, redemption code, or login promotion key.
+   * pricing, discounts, taxes, refunds, and current status. The item can be identified by
+   * purchase item key, redemption code, or login promotion key.
    * @deprecated Use {@link \Wl\Profile\PurchaseList\PurchaseListElementApi} instead. It provides the same functionality and more.
    *
    * @param {Object} [params] Request parameters.
@@ -4944,8 +4944,8 @@
    * Retrieves information about 1 purchase item.
    *
    * Loads the full details of a single purchase item for display on the client profile, including
-   *  pricing, discounts, taxes, refunds, and current status. The item can be identified by
-   *  purchase item key, redemption code, or login promotion key.
+   * pricing, discounts, taxes, refunds, and current status. The item can be identified by
+   * purchase item key, redemption code, or login promotion key.
    *
    * @param {Object} [params] Request parameters.
    * @param {number} params.i_image_height Image Height in pixels. Please specify this value if you need purchase image to be returned in sp...
@@ -10123,7 +10123,9 @@
   /**
    * Removes a closed day.
    *
-   * Removes the closed day of the business. The visits that the closed day canceled stay canceled.
+   * Removes the closed day of the business. The visits that the closed day canceled stay canceled. The user must have
+   * the access to every location of the closed day, and for a closed day of all the locations also the access to
+   * all the locations and the privilege to edit the business.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business The key of the business of the closed day.
@@ -10139,9 +10141,9 @@
    * Returns a closed day.
    *
    * Returns the dates, the title, the locations and the classes, the events and the services of the closed day, and
-   * the default texts that inform the clients about the cancellation of their visits. Without the key of a closed
-   * day returns the values of a new closed day: today, for the whole business, cancelling all the classes, the
-   * events and the services.
+   * the default texts that inform the clients about the cancellation of their visits, and whether the user may close
+   * the whole business. Without the key of a closed day returns the values of a new closed day: today, for the whole
+   * business, cancelling all the classes, the events and the services.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business The key of the business of the closed day.
@@ -10152,6 +10154,7 @@
    *  `a_inform_client` {?string[]} The clients to inform about the cancellation of their visits, a list of keys ...
    *  `a_location` {?string[]} The locations that the closed day closes, a list of keys. Taken into account ...
    *  `a_service` {?string[]} The services that the closed day cancels, a list of keys. Taken into account ...
+   *  `can_business_scale` {?boolean} Whether the current user may close the whole business, all of its locations.
    *  `dl_end` {?string} The last date of the closed day, in the time zone of each of its locations or...
    *  `dl_start` {?string} The first date of the closed day, in the time zone of each of its locations o...
    *  `html_mail` {?string} The HTML of the email that informs the clients, at most 1048576 bytes.
@@ -10166,7 +10169,6 @@
    *  `k_location` {?string} The key of the one location that the closed day closes.
    *  `text_business_mail` {?string} The addresses that receive the copy of the email that informs the clients, se...
    *  `text_business_name` {?string} The name of the sender of the email that informs the clients, at most 65535 b...
-   *  `text_business_reply` {?string} The address for the replies to the email that informs the clients, at most 65...
    *  `...` {*}
    */
   WlClient.prototype.wlHolidayEditHolidayEditGet = function(params)
@@ -13189,21 +13191,23 @@
   };
 
   /**
-   * Returns the current value of every term slot of {@link WlClient#wlBusinessCustomTermsCustomTermsGet}.
+   * Returns the current words of every term slot of {@link WlClient#wlBusinessCustomTermsCustomTermsGet}.
    *
    * No access check - the terms a business picked (e.g. "Session" instead of "Class") are not sensitive, and
    * public-facing pages (the booking widget, for example) need them to render their own wording for a client
    * who is not signed in.
    * 
    * Also returns {@link WlClient#wlBusinessCustomTermsCustomTermsGet}, the ready rules that apply the terms to the English texts of a
-   * client of the API. The rules are as public as the terms they are built from.
+   * client of the API, and {@link WlClient#wlBusinessCustomTermsCustomTermsGet}, the version of the words. The rules are as public as
    * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.
    * @returns {Promise<Object>} Response data.
    *  `a_rule` {Object[]} Replacement rules that turn the default words of the system into the terms th...
-   *  `a_term_option` {Object[]} Current value of every term slot. Returned by `get()`, posted to
+   *  `a_term_option` {Object[]} Current value of every term slot whose word is a word of the list of the term...
+   *  `a_term_word` {Object[]} The words of the terms with their forms: one entry per term and language whos...
+   *  `s_version` {string} The version of the words in use. It changes whenever a word in use changes, s...
    */
   WlClient.prototype.wlBusinessCustomTermsCustomTermsGet = function(params)
   {
@@ -13211,13 +13215,16 @@
   };
 
   /**
-   * Saves {@link WlClient#wlBusinessCustomTermsCustomTermsGet} as the custom terms of {@link WlClient#wlBusinessCustomTermsCustomTermsGet}.
+   * Saves {@link WlClient#wlBusinessCustomTermsCustomTermsGet} and {@link WlClient#wlBusinessCustomTermsCustomTermsGet} as the custom terms of
+  {@link WlClient#wlBusinessCustomTermsCustomTermsGet}, and puts the words in use.
    *
-   * Validates every posted term slot and its selected option, then writes. A save may post only some of the slots:
-   * the slots that are not posted keep their current words. Each posted slot is checked against the other posted
-   * slots and against the current terms of the business (the saved words, and the platform words of the slots
-   * that were never saved): two terms may not share a word, except {@link WlClient.WlBusinessCustomTermsCustomTermSid} and
-   * {@link WlClient.WlBusinessCustomTermsCustomTermSid}.
+   * A save may post only some of the slots: the slots that are not posted keep their current words. A slot is posted
+   * once, in one of the two fields; a slot posted in both is accepted only with the same word. A new word typed by a
+   * person needs its plural; its article, if not given, is suggested by the first letter. A posted word that is
+   * the word saved before keeps the plural and the article that are not posted. A word of the list of a term, posted
+   * in {@link WlClient#wlBusinessCustomTermsCustomTermsGet}, is that word of the list, with its own plural and article.
+   * 
+   * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.
@@ -15391,14 +15398,15 @@
    * Finds and returns the next available date for appointment booking starting from the given date.
    *
    * Searches forward from the specified start date until it finds a day with at least one available
-   *  time slot for the given service, location, and optional staff member. Returns the first available
-   *  date so the client side can pre-select it in the booking calendar. This request may take longer
-   *  than usual on production and uses an extended execution time limit.
+   * time slot for the given service, location, and optional staff member. Returns the first available
+   * date so the client side can pre-select it in the booking calendar. This request may take longer
+   * than usual on production and uses an extended execution time limit.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
    * ...
    *
    * @param {Object} [params] Request parameters.
+   * @param {string[]} params.a_resource Keys of the assets to find the next available date of. Empty for no list.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
    * @param {string[]} params.a_uid List of user keys to book appointments.
    * @param {string} params.dt_date Start date to search next available date in MySQL format. If empty, the search will start from th...
@@ -15445,6 +15453,7 @@
    * own confirmed bookings of the same service are excluded.
    *
    * @param {Object} [params] Request parameters.
+   * @param {string[]} params.a_resource Keys of the assets to mark the days of. Empty for no list.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
    * @param {string[]} params.a_uid List of user keys to book appointments.
    * @param {string} params.dt_date The date to show the available appointment booking schedule.
@@ -15502,6 +15511,7 @@
    * own confirmed bookings of the same service are excluded.
    *
    * @param {Object} [params] Request parameters.
+   * @param {string[]} params.a_resource Keys of the assets to return the times of. Empty for no list.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
    * @param {string[]} params.a_uid List of user keys to book appointments.
    * @param {string} params.dt_date The date to show the available appointment booking schedule.
@@ -15545,14 +15555,15 @@
    * Finds and returns the next available date for appointment booking starting from the given date.
    *
    * Searches forward from the specified start date until it finds a day with at least one available
-   *  time slot for the given service, location, and optional staff member. Returns the first available
-   *  date so the client side can pre-select it in the booking calendar. This request may take longer
-   *  than usual on production and uses an extended execution time limit.
+   * time slot for the given service, location, and optional staff member. Returns the first available
+   * date so the client side can pre-select it in the booking calendar. This request may take longer
+   * than usual on production and uses an extended execution time limit.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
    * ...
    *
    * @param {Object} [params] Request parameters.
+   * @param {string[]} params.a_resource Keys of the assets to find the next available date of. Empty for no list.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
    * @param {string[]} params.a_uid List of user keys to book appointments.
    * @param {string} params.dt_date Start date to search next available date in MySQL format. If empty, the search will start from th...
@@ -15600,6 +15611,7 @@
    * own confirmed bookings of the same service are excluded.
    *
    * @param {Object} [params] Request parameters.
+   * @param {string[]} params.a_resource Keys of the assets to mark the days of. Empty for no list.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
    * @param {string[]} params.a_uid List of user keys to book appointments.
    * @param {string[]} params.a_uid_staff_list The staff members who conduct the appointment together, in their order, the main one first.
@@ -15658,6 +15670,7 @@
    * own confirmed bookings of the same service are excluded.
    *
    * @param {Object} [params] Request parameters.
+   * @param {string[]} params.a_resource Keys of the assets to return the times of. Empty for no list.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
    * @param {string[]} params.a_uid List of user keys to book appointments.
    * @param {string[]} params.a_uid_staff_list The staff members who conduct the appointment together, in their order, the main one first.
@@ -15702,14 +15715,15 @@
    * Finds and returns the next available date for appointment booking starting from the given date.
    *
    * Searches forward from the specified start date until it finds a day with at least one available
-   *  time slot for the given service, location, and optional staff member. Returns the first available
-   *  date so the client side can pre-select it in the booking calendar. This request may take longer
-   *  than usual on production and uses an extended execution time limit.
+   * time slot for the given service, location, and optional staff member. Returns the first available
+   * date so the client side can pre-select it in the booking calendar. This request may take longer
+   * than usual on production and uses an extended execution time limit.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
    * ...
    *
    * @param {Object} [params] Request parameters.
+   * @param {string[]} params.a_resource Keys of the assets to find the next available date of. Empty for no list.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
    * @param {string[]} params.a_uid List of user keys to book appointments.
    * @param {string[]} params.a_uid_staff_list The staff members who conduct the appointment together, in their order, the main one first.
@@ -15791,8 +15805,8 @@
    * Retrieves a list of information about available purchase options.
    *
    * Returns all Purchase Options (memberships, packages, passes) the given client can use to pay for
-   *  the specified appointment at the given location, including pricing details and eligibility status.
-   *  Also returns options that can be purchased on the spot during booking.
+   * the specified appointment at the given location, including pricing details and eligibility status.
+   * Also returns options that can be purchased on the spot during booking.
    * @deprecated Use {@link \Wl\Appointment\Book\Purchase\Purchase72Api} instead.
    *
    * @param {Object} [params] Request parameters.
@@ -22297,9 +22311,9 @@
   WlClient.WlHolidayHolidayListFilterEnum = Object.freeze({
     /** Every closed day of the business */
     ALL: 1,
-    /** The closed days that ended before today in the time zone of the business */
+    /** The closed days that ended before today in the time zones of all their locations */
     PAST: 3,
-    /** The closed days that end today or later in the time zone of the business, those that are running now included */
+    /** The closed days that end today or later in the time zone of at least one of their locations, those that are */
     UPCOMING: 2,
   });
 
@@ -22823,10 +22837,18 @@
     BBPOS_WISEPAD3: 1,
     /** The BBPOS Wise POS E is a countertop reader for Stripe Terminal apps */
     BBPOS_WISEPOS_E: 4,
+    /** Simulated Stripe Reader S700, for tests without a device */
+    SIMULATED_STRIPE_S700: 9,
+    /** Simulated Stripe Reader S710, for tests without a device */
+    SIMULATED_STRIPE_S710: 10,
     /** SIMULATED Wise POS E */
     SIMULATED_WISEPOS_E: 6,
     /** Stripe Reader M2 is a small, robust reader for use with mobile applications */
     STRIPE_M2: 2,
+    /** Stripe Reader S700 is a countertop smart reader for Stripe Terminal apps */
+    STRIPE_S700: 7,
+    /** Stripe Reader S710 is the Stripe Reader S700 with a cellular connection as well */
+    STRIPE_S710: 8,
   });
 
   /**
@@ -24460,6 +24482,18 @@
   });
 
   /**
+   * Attendance Restriction cycle type.
+   *
+   * @enum {number}
+   */
+  WlClient.WlPromotionEditLimitCycleSid = Object.freeze({
+    /** Attendance Restriction is applied at the start of the calendar cycle */
+    CALENDAR: 1,
+    /** Attendance Restriction is applied at the start of the payment cycle */
+    PAYMENT: 2,
+  });
+
+  /**
    * Guest Pass reset type.
    *
    * @enum {number}
@@ -25169,18 +25203,6 @@
     INTRODUCTORY: 2,
     /** Purchase option available for clients with special login type or member group */
     TYPE: 3,
-  });
-
-  /**
-   * Attendance Restriction cycle type.
-   *
-   * @enum {number}
-   */
-  WlClient.WlPromotionEditLimitCycleSid = Object.freeze({
-    /** Attendance Restriction is applied at the start of the calendar cycle */
-    CALENDAR: 1,
-    /** Attendance Restriction is applied at the start of the payment cycle */
-    PAYMENT: 2,
   });
 
   /**
