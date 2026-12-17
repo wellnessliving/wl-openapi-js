@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261217015856
+ * Spec version: 1.1.20261217090236
  * Build date:   2026-12-17
- * Endpoints:    847
+ * Endpoints:    850
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261217015856';
+  WlClient.SPEC_VERSION = '1.1.20261217090236';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (847 total)
+  // Generated API methods (850 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -7812,6 +7812,42 @@
   };
 
   /**
+   * Returns the suppliers of the business.
+   *
+   * Returns the suppliers of the business, each with all its contact people, narrowed by the status and by the text
+   * to search for.
+   * 
+   * The suppliers go in the stored order of the suppliers and then by the name. Nothing is changed by the call.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {number} params.id_status The status the suppliers must have. One of {@link WlClient.WlShopSupplierSupplierStatusEnum}.
+   * @param {string} params.k_business The key of the business whose suppliers are returned.
+   * @param {string} params.text_search The text to search for. An empty string for no search.
+   * @returns {Promise<Object>} Response data.
+   *  `a_supplier` {Object[]} The suppliers of the business that the status and the search let through. Eac...
+   */
+  WlClient.prototype.wlShopSupplierSupplierList = function(params)
+  {
+    return this.request('/Wl/Shop/Supplier/SupplierList.json', params || {}, 'GET');
+  };
+
+  /**
+   * Saves the order of the suppliers that the person sees.
+   *
+   * Moves the suppliers that are named in {@link WlClient#wlShopSupplierSupplierOrder} among the places that they hold,
+   * as the field describes, and keeps every other supplier of the business where it stands. Nothing is saved when any
+   * key is refused.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business that the suppliers belong to.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlShopSupplierSupplierOrder = function(params)
+  {
+    return this.request('/Wl/Shop/Supplier/SupplierOrder.json', params || {}, 'POST');
+  };
+
+  /**
    * Gets working hours for some staff.
    *
    * Returns the working and break periods, with time already occupied cut out, for the requested
@@ -8462,8 +8498,8 @@
    * Confirms or denies the appointment.
    *
    * When `is_repeat` is `true`, applies the same confirmation or denial to every not yet
-   *  answered instance of the recurring appointment, otherwise only the given appointment is
-   *  affected. When `id_place` is the backend, the current user must have access to the business.
+   * answered instance of the recurring appointment, otherwise only the given appointment is
+   * affected. When `id_place` is the backend, the current user must have access to the business.
    *
    * @param {Object} [params] Request parameters.
    * @param {number} params.id_place From where request comes. One of {@link WlClient.RsPlaceSid}.
@@ -14836,12 +14872,46 @@
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business The key of the business that the supplier belongs to.
-   * @param {?string} [params.k_shop_supplier] The key of the supplier to edit or to remove.
+   * @param {?string} [params.k_shop_supplier] The key of the supplier to read, to edit or to remove.
    * @returns {Promise<Object>} Response data.
    */
   WlClient.prototype.wlShopSupplierEditSupplierEditDelete = function(params)
   {
     return this.request('/Wl/Shop/Supplier/Edit/SupplierEdit.json', params || {}, 'DELETE');
+  };
+
+  /**
+   * Returns a supplier.
+   *
+   * Returns the stored fields of the supplier of the business, the title of its city, region and country, and all its
+   * contact people. The name and the note are returned in the language of the request, or in the nearest language
+   * that has them.
+   * 
+   * Also returns the products of the store that use the supplier: the ones the user may open in
+   * {@link WlClient#wlShopSupplierEditSupplierEditGet}, and the number of the others in {@link WlClient#wlShopSupplierEditSupplierEditGet}.
+   * ...
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business that the supplier belongs to.
+   * @param {?string} [params.k_shop_supplier] The key of the supplier to read, to edit or to remove.
+   * @returns {Promise<Object>} Response data.
+   *  `a_contact` {?Object[]} The contact people of the supplier, a list. Each element is an array with the...
+   *  `a_product` {Object[]} The products of the store that use the supplier and that the user may open, i...
+   *  `i_product_other` {number} The number of the products of the store that use the supplier and that the us...
+   *  `is_active` {?boolean} Whether the supplier is active.
+   *  `k_city` {?string} The key of the city of the supplier. The country and the region of the suppli...
+   *  `text_address` {?string} The address of the supplier, at most 512 characters.
+   *  `text_city` {string} The title of the city of the supplier, in the language of the request. An emp...
+   *  `text_country` {string} The title of the country of the city of the supplier, in the language of the ...
+   *  `text_note` {?string} The note about the supplier, in the language of the request, at most 10240 ch...
+   *  `text_postal` {?string} The postal code of the supplier, at most 128 characters.
+   *  `text_region` {string} The title of the region of the city of the supplier, in the language of the r...
+   *  `text_title` {?string} The name of the supplier, in the language of the request. The spaces at its s...
+   *  `url_site` {?string} The URL of the website of the supplier, at most 1024 characters, for example ...
+   */
+  WlClient.prototype.wlShopSupplierEditSupplierEditGet = function(params)
+  {
+    return this.request('/Wl/Shop/Supplier/Edit/SupplierEdit.json', params || {}, 'GET');
   };
 
   /**
@@ -14853,9 +14923,9 @@
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business The key of the business that the supplier belongs to.
-   * @param {?string} [params.k_shop_supplier] The key of the supplier to edit or to remove.
+   * @param {?string} [params.k_shop_supplier] The key of the supplier to read, to edit or to remove.
    * @returns {Promise<Object>} Response data.
-   *  `k_shop_supplier` {?string} The key of the supplier to edit or to remove.
+   *  `k_shop_supplier` {?string} The key of the supplier to read, to edit or to remove.
    */
   WlClient.prototype.wlShopSupplierEditSupplierEditPost = function(params)
   {
@@ -18956,7 +19026,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (317 total)
+  // Enum constants (318 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -25135,6 +25205,20 @@
     VIDEO: 9,
     /** Purchase options to pay for gym visits: */
     VISIT: 2,
+  });
+
+  /**
+   * The filter of the suppliers of a business by their status, as the list of suppliers takes it
+   *
+   * @enum {number}
+   */
+  WlClient.WlShopSupplierSupplierStatusEnum = Object.freeze({
+    /** Only the active suppliers */
+    ACTIVE: 2,
+    /** Every supplier, the active and the inactive ones. It is the value that a request which sends no status means */
+    ALL: 1,
+    /** Only the inactive suppliers */
+    INACTIVE: 3,
   });
 
   /**

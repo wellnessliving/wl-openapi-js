@@ -5362,6 +5362,15 @@ export declare enum RsProgramCategorySid {
     /** Purchase options to pay for gym visits: */
     VISIT = 2
 }
+/** The filter of the suppliers of a business by their status, as the list of suppliers takes it */
+export declare enum WlShopSupplierSupplierStatusEnum {
+    /** Only the active suppliers */
+    ACTIVE = 2,
+    /** Every supplier, the active and the inactive ones. It is the value that a request which sends no status means */
+    ALL = 1,
+    /** Only the inactive suppliers */
+    INACTIVE = 3
+}
 /** Time intervals on schedule for cells. */
 export declare enum WlScheduleDesignIntervalSid {
     /** 10 minutes */
@@ -21454,6 +21463,51 @@ export interface WlShopCategoryCategoryOrderParams {
     k_business: string;
 }
 export type WlShopCategoryCategoryOrderResponse = Record<string, unknown>;
+export interface WlShopSupplierSupplierListParams {
+    /** The status the suppliers must have. One of {@link WlShopSupplierSupplierStatusEnum}. */
+    id_status: WlShopSupplierSupplierStatusEnum;
+    /** The key of the business whose suppliers are returned. */
+    k_business: string;
+    /** The text to search for. An empty string for no search. */
+    text_search: string;
+}
+export interface WlShopSupplierSupplierListResponse {
+    /** The suppliers of the business that the status and the search let through. Each element is an arra... */
+    a_supplier: Array<{
+        /** All the contact people of the supplier, a list. Each element is an array with the following fields: */
+        a_contact: {
+            /** The fax number. An empty string when there is none. */
+            s_fax: string;
+            /** The email address. An empty string when there is none. */
+            s_mail: string;
+            /** The name of the contact person. An empty string when there is none. */
+            s_name: string;
+            /** The phone number. An empty string when there is none. */
+            s_phone: string;
+        };
+        /** Whether the supplier is active. */
+        is_active: boolean;
+        /** The key of the supplier. */
+        k_shop_supplier: string;
+        /** The address of the supplier. An empty string when there is none. */
+        text_address: string;
+        /** The title of the city of the supplier, in the language of the request. An empty string for no city. */
+        text_city: string;
+        /** The note about the supplier, in the language of the request. An empty string when there is none. */
+        text_note: string;
+        /** The postal code of the supplier. An empty string when there is none. */
+        text_postal: string;
+        /** The name of the supplier, in the language of the request or in the nearest language that has it. */
+        text_title: string;
+        /** The URL of the website of the supplier. An empty string when there is none. */
+        url_site: string;
+    }>;
+}
+export interface WlShopSupplierSupplierOrderParams {
+    /** The key of the business that the suppliers belong to. */
+    k_business: string;
+}
+export type WlShopSupplierSupplierOrderResponse = Record<string, unknown>;
 export interface WlScheduleWorkingTimeStaffWorkingParams {
     /** End date of the staff working. */
     dl_end: string;
@@ -33086,18 +33140,68 @@ export interface WlShopCategoryStaffAppCategoryResponse {
 export interface WlShopSupplierEditSupplierEditDeleteParams {
     /** The key of the business that the supplier belongs to. */
     k_business: string;
-    /** The key of the supplier to edit or to remove. */
+    /** The key of the supplier to read, to edit or to remove. */
     k_shop_supplier?: string | null;
 }
 export type WlShopSupplierEditSupplierEditDeleteResponse = Record<string, unknown>;
+export interface WlShopSupplierEditSupplierEditGetParams {
+    /** The key of the business that the supplier belongs to. */
+    k_business: string;
+    /** The key of the supplier to read, to edit or to remove. */
+    k_shop_supplier?: string | null;
+}
+export interface WlShopSupplierEditSupplierEditGetResponse {
+    /** The contact people of the supplier, a list. Each element is an array with the following fields: */
+    a_contact: Array<{
+        /** The fax number, a valid phone number of at most 1024 bytes. An empty string when it is not sent. */
+        s_fax?: string;
+        /** The email address, a valid one. An empty string when it is not sent. */
+        s_mail?: string;
+        /** The name of the contact person, at most 1024 bytes. An empty string when it is not sent. */
+        s_name?: string;
+        /** The phone number, a valid one. An empty string when it is not sent. */
+        s_phone?: string;
+    }> | null;
+    /** The products of the store that use the supplier and that the user may open, in alphabetical order... */
+    a_product: Array<{
+        /** The key of the product. */
+        k_shop_product: string;
+        /** The title of the product, in the language of the request. */
+        text_title: string;
+        /** The URL of the page of the product. */
+        url_view: string;
+    }>;
+    /** The number of the products of the store that use the supplier and that the user may not open. The... */
+    i_product_other: number;
+    /** Whether the supplier is active. */
+    is_active: boolean | null;
+    /** The key of the city of the supplier. The country and the region of the supplier are the ones of t... */
+    k_city: string | null;
+    /** The address of the supplier, at most 512 characters. */
+    text_address: string | null;
+    /** The title of the city of the supplier, in the language of the request. An empty string when the s... */
+    text_city: string;
+    /** The title of the country of the city of the supplier, in the language of the request. An empty st... */
+    text_country: string;
+    /** The note about the supplier, in the language of the request, at most 10240 characters. */
+    text_note: string | null;
+    /** The postal code of the supplier, at most 128 characters. */
+    text_postal: string | null;
+    /** The title of the region of the city of the supplier, in the language of the request. An empty str... */
+    text_region: string;
+    /** The name of the supplier, in the language of the request. The spaces at its start and at its end ... */
+    text_title: string | null;
+    /** The URL of the website of the supplier, at most 1024 characters, for example `https://example.com/`. */
+    url_site: string | null;
+}
 export interface WlShopSupplierEditSupplierEditPostParams {
     /** The key of the business that the supplier belongs to. */
     k_business: string;
-    /** The key of the supplier to edit or to remove. */
+    /** The key of the supplier to read, to edit or to remove. */
     k_shop_supplier?: string | null;
 }
 export interface WlShopSupplierEditSupplierEditPostResponse {
-    /** The key of the supplier to edit or to remove. */
+    /** The key of the supplier to read, to edit or to remove. */
     k_shop_supplier: string | null;
 }
 export interface WlPageBackendFeatureFeatureParams {
@@ -43651,6 +43755,25 @@ export declare class WlShopCategoryNamespace {
     /** Sets the order of the store categories. */
     categoryOrder(params?: WlShopCategoryCategoryOrderParams): Promise<WlShopCategoryCategoryOrderResponse>;
 }
+export declare class WlShopSupplierEditNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Removes a supplier. */
+    supplierEditDelete(params?: WlShopSupplierEditSupplierEditDeleteParams): Promise<WlShopSupplierEditSupplierEditDeleteResponse>;
+    /** Returns a supplier. */
+    supplierEditGet(params?: WlShopSupplierEditSupplierEditGetParams): Promise<WlShopSupplierEditSupplierEditGetResponse>;
+    /** Creates or edits a supplier. */
+    supplierEditPost(params?: WlShopSupplierEditSupplierEditPostParams): Promise<WlShopSupplierEditSupplierEditPostResponse>;
+}
+export declare class WlShopSupplierNamespace {
+    private readonly _client;
+    readonly edit: WlShopSupplierEditNamespace;
+    constructor(_client: WlClient);
+    /** Returns the suppliers of the business. */
+    supplierList(params?: WlShopSupplierSupplierListParams): Promise<WlShopSupplierSupplierListResponse>;
+    /** Saves the order of the suppliers that the person sees. */
+    supplierOrder(params?: WlShopSupplierSupplierOrderParams): Promise<WlShopSupplierSupplierOrderResponse>;
+}
 export declare class WlShopProductEditNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -43685,24 +43808,11 @@ export declare class WlShopProductNamespace {
     readonly option: WlShopProductOptionNamespace;
     constructor(_client: WlClient);
 }
-export declare class WlShopSupplierEditNamespace {
-    private readonly _client;
-    constructor(_client: WlClient);
-    /** Removes a supplier. */
-    supplierEditDelete(params?: WlShopSupplierEditSupplierEditDeleteParams): Promise<WlShopSupplierEditSupplierEditDeleteResponse>;
-    /** Creates or edits a supplier. */
-    supplierEditPost(params?: WlShopSupplierEditSupplierEditPostParams): Promise<WlShopSupplierEditSupplierEditPostResponse>;
-}
-export declare class WlShopSupplierNamespace {
-    private readonly _client;
-    readonly edit: WlShopSupplierEditNamespace;
-    constructor(_client: WlClient);
-}
 export declare class WlShopNamespace {
     private readonly _client;
     readonly category: WlShopCategoryNamespace;
-    readonly product: WlShopProductNamespace;
     readonly supplier: WlShopSupplierNamespace;
+    readonly product: WlShopProductNamespace;
     constructor(_client: WlClient);
 }
 export declare class WlBillingBulkNamespace {

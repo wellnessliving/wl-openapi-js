@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261217015856
+// OpenAPI spec version: 1.1.20261217090236
 // Build date: 2026-12-17
-// Endpoints: 847
-// Enums: 291
+// Endpoints: 850
+// Enums: 292
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (291 total) ---
+// --- Enum types (292 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -5524,6 +5524,16 @@ export var RsProgramCategorySid;
     /** Purchase options to pay for gym visits: */
     RsProgramCategorySid[RsProgramCategorySid["VISIT"] = 2] = "VISIT";
 })(RsProgramCategorySid || (RsProgramCategorySid = {}));
+/** The filter of the suppliers of a business by their status, as the list of suppliers takes it */
+export var WlShopSupplierSupplierStatusEnum;
+(function (WlShopSupplierSupplierStatusEnum) {
+    /** Only the active suppliers */
+    WlShopSupplierSupplierStatusEnum[WlShopSupplierSupplierStatusEnum["ACTIVE"] = 2] = "ACTIVE";
+    /** Every supplier, the active and the inactive ones. It is the value that a request which sends no status means */
+    WlShopSupplierSupplierStatusEnum[WlShopSupplierSupplierStatusEnum["ALL"] = 1] = "ALL";
+    /** Only the inactive suppliers */
+    WlShopSupplierSupplierStatusEnum[WlShopSupplierSupplierStatusEnum["INACTIVE"] = 3] = "INACTIVE";
+})(WlShopSupplierSupplierStatusEnum || (WlShopSupplierSupplierStatusEnum = {}));
 /** Time intervals on schedule for cells. */
 export var WlScheduleDesignIntervalSid;
 (function (WlScheduleDesignIntervalSid) {
@@ -11798,6 +11808,37 @@ export class WlShopCategoryNamespace {
         return this._client._request('/Wl/Shop/Category/CategoryOrder.json', params, 'POST');
     }
 }
+export class WlShopSupplierEditNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Removes a supplier. */
+    supplierEditDelete(params) {
+        return this._client._request('/Wl/Shop/Supplier/Edit/SupplierEdit.json', params, 'DELETE');
+    }
+    /** Returns a supplier. */
+    supplierEditGet(params) {
+        return this._client._request('/Wl/Shop/Supplier/Edit/SupplierEdit.json', params, 'GET');
+    }
+    /** Creates or edits a supplier. */
+    supplierEditPost(params) {
+        return this._client._request('/Wl/Shop/Supplier/Edit/SupplierEdit.json', params, 'POST');
+    }
+}
+export class WlShopSupplierNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.edit = new WlShopSupplierEditNamespace(this._client);
+    }
+    /** Returns the suppliers of the business. */
+    supplierList(params) {
+        return this._client._request('/Wl/Shop/Supplier/SupplierList.json', params, 'GET');
+    }
+    /** Saves the order of the suppliers that the person sees. */
+    supplierOrder(params) {
+        return this._client._request('/Wl/Shop/Supplier/SupplierOrder.json', params, 'POST');
+    }
+}
 export class WlShopProductEditNamespace {
     constructor(_client) {
         this._client = _client;
@@ -11847,31 +11888,12 @@ export class WlShopProductNamespace {
         this.option = new WlShopProductOptionNamespace(this._client);
     }
 }
-export class WlShopSupplierEditNamespace {
-    constructor(_client) {
-        this._client = _client;
-    }
-    /** Removes a supplier. */
-    supplierEditDelete(params) {
-        return this._client._request('/Wl/Shop/Supplier/Edit/SupplierEdit.json', params, 'DELETE');
-    }
-    /** Creates or edits a supplier. */
-    supplierEditPost(params) {
-        return this._client._request('/Wl/Shop/Supplier/Edit/SupplierEdit.json', params, 'POST');
-    }
-}
-export class WlShopSupplierNamespace {
-    constructor(_client) {
-        this._client = _client;
-        this.edit = new WlShopSupplierEditNamespace(this._client);
-    }
-}
 export class WlShopNamespace {
     constructor(_client) {
         this._client = _client;
         this.category = new WlShopCategoryNamespace(this._client);
-        this.product = new WlShopProductNamespace(this._client);
         this.supplier = new WlShopSupplierNamespace(this._client);
+        this.product = new WlShopProductNamespace(this._client);
     }
 }
 export class WlBillingBulkNamespace {
