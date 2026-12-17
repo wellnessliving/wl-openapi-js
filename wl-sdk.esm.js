@@ -1,8 +1,8 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — production channel
-// OpenAPI spec version: 1.1.20261216064704
+// OpenAPI spec version: 1.1.20261217063943
 // Build date: 2026-12-17
-// Endpoints: 724
+// Endpoints: 725
 // Enums: 234
 export class WlApiError extends Error {
     constructor(status, body) {
@@ -3625,6 +3625,8 @@ export var CoreDriveDriveTypeSid;
     CoreDriveDriveTypeSid[CoreDriveDriveTypeSid["JPEG"] = 2] = "JPEG";
     /** Png image */
     CoreDriveDriveTypeSid[CoreDriveDriveTypeSid["PNG"] = 3] = "PNG";
+    /** Svg image */
+    CoreDriveDriveTypeSid[CoreDriveDriveTypeSid["SVG"] = 5] = "SVG";
 })(CoreDriveDriveTypeSid || (CoreDriveDriveTypeSid = {}));
 /** List of progress log fields. */
 export var WlMemberProgressFieldProgressFieldSid;
@@ -4854,6 +4856,14 @@ export var WlVirtualVirtualProviderSid;
     /** Virtual Zoom service integration */
     WlVirtualVirtualProviderSid[WlVirtualVirtualProviderSid["ZOOM"] = 1] = "ZOOM";
 })(WlVirtualVirtualProviderSid || (WlVirtualVirtualProviderSid = {}));
+/** Different types of range to apply rescheduling. Important for recurring appointments that */
+export var WlAppointmentEditEditRangeSid;
+(function (WlAppointmentEditEditRangeSid) {
+    /** Change all appointment from current one until the end of the recurring appointments */
+    WlAppointmentEditEditRangeSid[WlAppointmentEditEditRangeSid["FORWARD"] = 2] = "FORWARD";
+    /** Change only one appointment */
+    WlAppointmentEditEditRangeSid[WlAppointmentEditEditRangeSid["ONCE"] = 1] = "ONCE";
+})(WlAppointmentEditEditRangeSid || (WlAppointmentEditEditRangeSid = {}));
 /** List of Setup -> Store configuration -> Categories and Layout sort options. */
 export var WlShopCategoryShopCategorySortSid;
 (function (WlShopCategoryShopCategorySortSid) {
@@ -5643,7 +5653,7 @@ export var RsPayTransactionProcessSid;
     RsPayTransactionProcessSid[RsPayTransactionProcessSid["AUTH_SETUP"] = 10] = "AUTH_SETUP";
     /** Payer authentication - validate of authentication results */
     RsPayTransactionProcessSid[RsPayTransactionProcessSid["AUTH_VALIDATE"] = 12] = "AUTH_VALIDATE";
-    /** Money http://en.wikipedia.org/wiki/Authorization_hold authorization */
+    /** Money authorization, see http://en.wikipedia.org/wiki/Authorization_hold */
     RsPayTransactionProcessSid[RsPayTransactionProcessSid["AUTHORIZE"] = 6] = "AUTHORIZE";
     /** This transaction process is used whenever we need add any transaction information, but this should not affect transaction state/status */
     RsPayTransactionProcessSid[RsPayTransactionProcessSid["INFO"] = 13] = "INFO";
@@ -6328,16 +6338,6 @@ export var RsAppointmentEditConflictSid;
     /** Do not create conflicted event */
     RsAppointmentEditConflictSid[RsAppointmentEditConflictSid["SKIP"] = 2] = "SKIP";
 })(RsAppointmentEditConflictSid || (RsAppointmentEditConflictSid = {}));
-/** Different types of range to apply rescheduling. Important for recurring appointments that */
-export var WlAppointmentEditEditRangeSid;
-(function (WlAppointmentEditEditRangeSid) {
-    /** Change all appointment from current one until the end of the recurring appointments */
-    WlAppointmentEditEditRangeSid[WlAppointmentEditEditRangeSid["FORWARD"] = 2] = "FORWARD";
-    /** Change only one appointment */
-    WlAppointmentEditEditRangeSid[WlAppointmentEditEditRangeSid["ONCE"] = 1] = "ONCE";
-    /** Change all appointments withing the given date range */
-    WlAppointmentEditEditRangeSid[WlAppointmentEditEditRangeSid["RANGE"] = 3] = "RANGE";
-})(WlAppointmentEditEditRangeSid || (WlAppointmentEditEditRangeSid = {}));
 /** A list of service price types. */
 export var RsServicePriceSid;
 (function (RsServicePriceSid) {
@@ -10543,6 +10543,10 @@ export class WlAppointmentPhoneNamespace {
     /** Changes the number of the visit. */
     phonePut(params) {
         return this._client._request('/Wl/Appointment/Phone/Phone.json', params, 'PUT');
+    }
+    /** Checks a phone number for a Phone Call booking and returns it in the form that the booking stores. */
+    phoneValidate(params) {
+        return this._client._request('/Wl/Appointment/Phone/PhoneValidate.json', params, 'GET');
     }
 }
 export class WlAppointmentRepeatNamespace {

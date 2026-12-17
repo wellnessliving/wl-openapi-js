@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (production)
- * Spec version: 1.1.20261216064704
+ * Spec version: 1.1.20261217063943
  * Build date:   2026-12-17
- * Endpoints:    724
+ * Endpoints:    725
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/production/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261216064704';
+  WlClient.SPEC_VERSION = '1.1.20261217063943';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (724 total)
+  // Generated API methods (725 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -551,7 +551,8 @@
    * the visit can still be cancelled. Handles class, appointment, and gym visit types. Used
    * to render the visit detail view and action buttons in the client portal. A visit of a class can also be read
    * without a login and without the access of the user by its temporary secret,
-   * {@link WlClient#wlVisitVisitStatusGet}. Such a visit has no link to join a virtual service.
+   * {@link WlClient#wlVisitVisitStatusGet}. Such a visit has no link to join a virtual service. The phone number of
+   * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business The business key.
@@ -601,6 +602,7 @@
    * @param {string} params.k_visit The visit key.
    * @param {string} params.text_reason The reason the visit was canceled.
    * @returns {Promise<Object>} Response data.
+   *  `id_visit_from` {number} Possible states of the visit: book, attended, cancelled, etc. See {@link WlClient.WlVisitVisitSid}.
    */
   WlClient.prototype.wlVisitVisitStatusPost = function(params)
   {
@@ -1265,10 +1267,10 @@
    *
    * Returns the status of the contract, the time of the decision, the staff member who skipped the contract, and
    * the text of the contract: the copy saved at the sale, not the current terms of the event. The access is the same
-   * as for the check-in list: a staff member with access to the business and the attendance privilege for the
-   * session; the access to the sales report is not needed. Errors (`UserException`): `access-backend` if the user
-   * has no staff session or no access to the business; `class-period-nx` if the session does not exist in the
-   * business; `access` if the staff member has no attendance privilege for the session; `ticket-nx` if the session
+   * as for the check-in list: a staff member with access to the business, access to the location of the session and
+   * the attendance privilege for the session; the access to the sales report is not needed. Errors
+   * (`UserException`): `access-backend` if the user has no staff session or no access to the business;
+   * `class-period-nx` if the session does not exist in the business; `access-location` if the staff member has no
    * ...
    *
    * @param {Object} [params] Request parameters.
@@ -1292,7 +1294,7 @@
    * Returns tickets and orders of the session.
    *
    * Returns every ticket of the session, cancelled ones included, the orders they belong to, the counters of the
-   * session, and the data needed to show the session: its name, location, start and end.
+   * session, and the data needed to show the session: its name, location, off-site location, start and end.
    * Requires access of the current staff member to the business.
    *
    * @param {Object} [params] Request parameters.
@@ -1302,11 +1304,14 @@
    * @returns {Promise<Object>} Response data.
    *  `a_location` {Object} Location of the session. Has the next structure:
    *  `a_order` {Object[]} Orders of the session, from the most recent purchase to the oldest one. Every...
+   *  `a_resource_location` {?Object} Off-site location of the session: an asset of the Off-site Location category ...
    *  `a_staff` {Object[]} Staff members of the session, who lead it. Every item has the next structure:
    *  `a_ticket` {Object[]} Tickets of the session, cancelled ones included. Every item has the next stru...
    *  `a_ticket_option` {Object[]} Ticket types of the event, including the ones with nothing sold. Hidden types...
+   *  `can_cancel` {boolean} Whether the current user may cancel this session, by the same check as the fo...
    *  `can_refund` {boolean} Whether the current user may refund a purchase in the business, by the same c...
    *  `can_sell` {boolean} Whether the current user may sell in the store of the business for staff, whe...
+   *  `can_substitute` {boolean} Whether the current user may substitute the instructor of this session, by th...
    *  `dtl_end` {string} End of the session, in the local time of the location, MySQL format.
    *  `dtl_start` {string} Start of the session, in the local time of the location, MySQL format.
    *  `i_attend` {number} Number of tickets of the session that are checked in.
@@ -1317,9 +1322,7 @@
    *  `is_sell` {boolean} Whether tickets of the session can still be sold: there are free seats, and t...
    *  `k_currency` {string} Key of the currency of all amounts of the answer.
    *  `m_total` {string} Total paid for the tickets of the session, net of refunds. Decimal string, in...
-   *  `text_title` {string} Name of the event, with no date in it.
-   *  `url_booking` {string} Link to book the event of the session directly. Empty: the event is not shown...
-   *  `url_checkout` {string} Link to the checkout page of the event of the session.
+   *  `...` {*}
    */
   WlClient.prototype.wlTicketTicketList = function(params)
   {
@@ -1361,6 +1364,7 @@
    *  `i_attend` {number} Number of the tickets already checked in for the session, including this one.
    *  `i_sold` {number} Number of the tickets sold for the session: not cancelled ones, including tho...
    *  `is_paid` {boolean} Whether the ticket is paid.
+   *  `k_class_period` {string} Key of the class period the session being checked in belongs to.
    *  `k_class_period_ticket` {string} Key of the class period the session of the ticket belongs to.
    *  `k_ticket_item` {string} Key of the ticket.
    *  `k_visit` {string} Key of the visit booked with the ticket.
@@ -3978,7 +3982,8 @@
    *
    * Validates the gift card code against the specified business, enforces a per-IP rate limit, and checks that the
    * card is active, not already redeemed, not expired, and in the correct currency before returning its key and
-   * remaining balance.
+   * remaining balance. Product and Quick Gift Cards are refused because they hold items, not money, and must be
+   * redeemed from the client profile.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business The business key.
@@ -4149,8 +4154,8 @@
    * Returns current user profile information.
    *
    * Returns the profile field definitions and current values for the specified user, or an empty
-   *  structure when creating a new account. Used to populate the profile edit form with the
-   *  correct fields, validation rules, and inheritance options for the business.
+   * structure when creating a new account. Used to populate the profile edit form with the
+   * correct fields, validation rules, and inheritance options for the business.
    *
    * @param {Object} [params] Request parameters.
    * @param {?number} [params.id_family_relation] Family role for a new user. One of {@link WlClient.RsFamilyRelationSid} constants.
@@ -4183,8 +4188,8 @@
    * Creates a new user.
    *
    * Registers a new user in the business using the submitted profile field values, enforces
-   *  IP-based registration rate limiting, and handles family relations and phone or address
-   *  inheritance. Returns the identifier of the newly created account.
+   * IP-based registration rate limiting, and handles family relations and phone or address
+   * inheritance. Returns the identifier of the newly created account.
    *
    * @param {Object} [params] Request parameters.
    * @param {?number} [params.id_mode] ID of source mode. One of {@link WlClient.WlModeModeSid} constants.
@@ -4216,7 +4221,7 @@
    * Updates values of profile fields.
    *
    * Saves the updated profile field values for the existing user, propagates phone and address
-   *  inheritance changes, triggers relevant notifications, and re-indexes the user for search.
+   * inheritance changes, triggers relevant notifications, and re-indexes the user for search.
    *
    * @param {Object} [params] Request parameters.
    * @param {?number} [params.id_register_source] Registration source ID. See {@link WlClient.WlProfileRegisterSourceSid}.
@@ -4256,8 +4261,8 @@
    * Returns current user profile information.
    *
    * Returns the profile field definitions and current values for the specified user, or an empty
-   *  structure when creating a new account. Used to populate the profile edit form with the
-   *  correct fields, validation rules, and inheritance options for the business.
+   * structure when creating a new account. Used to populate the profile edit form with the
+   * correct fields, validation rules, and inheritance options for the business.
    *
    * @param {Object} [params] Request parameters.
    * @param {?number} [params.id_family_relation] Family role for a new user. One of {@link WlClient.RsFamilyRelationSid} constants.
@@ -4291,8 +4296,8 @@
    * Creates a new user.
    *
    * Registers a new user in the business using the submitted profile field values, enforces
-   *  IP-based registration rate limiting, and handles family relations and phone or address
-   *  inheritance. Returns the identifier of the newly created account.
+   * IP-based registration rate limiting, and handles family relations and phone or address
+   * inheritance. Returns the identifier of the newly created account.
    *
    * @param {Object} [params] Request parameters.
    * @param {?number} [params.id_mode] ID of source mode. One of {@link WlClient.WlModeModeSid} constants.
@@ -4324,7 +4329,7 @@
    * Updates values of profile fields.
    *
    * Saves the updated profile field values for the existing user, propagates phone and address
-   *  inheritance changes, triggers relevant notifications, and re-indexes the user for search.
+   * inheritance changes, triggers relevant notifications, and re-indexes the user for search.
    *
    * @param {Object} [params] Request parameters.
    * @param {?number} [params.id_register_source] Registration source ID. See {@link WlClient.WlProfileRegisterSourceSid}.
@@ -4838,7 +4843,11 @@
    * Retrieves a list of notices to show in user's profile.
    *
    * Returns `a_alert` (system alerts including unconfirmed contracts) and `a_warning` (login notes
-   *  and flags with author and editor information) for the specified user in the given business.
+   * and flags with author and editor information) for the specified user in the given business.
+   * 
+   * A staff member of the business who has no access to the profile of the user gets no error: `a_warning` holds
+   * the notes that the privileges of the staff member allow to see, the same notes that the appointment panel of
+   * the backend shows, and `a_alert` is empty. Any other user without access to the profile gets an error.
    *
    * @param {Object} [params] Request parameters.
    * @param {boolean} params.is_backend If `true`, the API is being used from backend. Otherwise, this will be `false`.
@@ -7290,7 +7299,7 @@
    * Return data about appointment's add-ons.
    *
    * Returns the current list of add-ons attached to the specified appointment along with the full
-   *  catalog of available add-ons for the service. The caller must have view access to the appointment.
+   * catalog of available add-ons for the service. The caller must have view access to the appointment.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_uid List of user keys to get add-ons for. Not empty only when getting add-ons for new appointment
@@ -7310,8 +7319,8 @@
    * Replaces the add-ons for the appointment with the provided list, optionally updating the appointment duration.
    *
    * Removes all existing add-ons from the appointment and attaches the provided set in their place.
-   *  When add-ons with a duration are included, the appointment end time is recalculated accordingly.
-   *  The operation runs inside a database transaction to ensure consistency.
+   * When add-ons with a duration are included, the appointment end time is recalculated accordingly.
+   * The operation runs inside a database transaction to ensure consistency.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_appointment The appointment key.
@@ -7327,8 +7336,8 @@
    * Gets information about appointment.
    *
    * Returns detailed information about the specified appointment, including service details, staff member,
-   *  date and time in the location's timezone, booking status, client information, and any associated
-   *  assets or add-ons. Access is validated against the current user's permissions.
+   * date and time in the location's timezone, booking status, client information, and any associated
+   * assets or add-ons. Access is validated against the current user's permissions.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_appointment Appointment key to get information for.
@@ -7339,6 +7348,7 @@
    *  `a_repeat` {Object} Repeat settings for appointment reschedule.
    *  `a_resource` {Object[]} List of assets used by this appointment. Each element contains:
    *  `a_shop_product_option` {Object[]} List of appointment add-ons. Every element has next keys:
+   *  `a_visit_note` {?Object} Preview of the note of the visit of this appointment, as the staff see it whe...
    *  `dt_date_local` {string} Date/time of appointment in location timezone.
    *  `i_color_background` {number} Background color of the appointment on the schedule (RGB).
    *  `i_color_border` {number} Border color of the appointment on the schedule (RGB).
@@ -7352,7 +7362,6 @@
    *  `k_location` {string} Location key.
    *  `k_login_promotion` {?string} Purchased promotion which provides this appointment.
    *  `k_resource` {?string} Asset key.
-   *  `k_resource_type` {?string} Asset category key.
    *  `...` {*}
    */
   WlClient.prototype.wlAppointmentInfoInfo = function(params)
@@ -7368,12 +7377,18 @@
    * `rs.appointment.edit` and to active staff of the business.
    * The default number for a future booking is available to a user with the {@link WlClient.WlPrivilegePrivilegeSid}
    * privilege for the client. The number is returned in the international E.164 format.
+   * 
+   * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.
    * @param {string} params.k_visit Visit key.
    * @param {string} params.uid Key of the client of a future booking. Used only when `k_visit` is empty.
    * @returns {Promise<Object>} Response data.
+   *  `dl_forward_last` {string} The local date of the last visit that a change of the number for this and all...
+   *  `i_forward` {number} How many visits a change of the number for this and all following sessions wo...
+   *  `i_forward_different` {number} How many visits of `i_forward` have a number different from the number of the...
+   *  `is_forward_endless` {boolean} `true` if the visit is in a recurring series that has no end and still adds s...
    *  `text_phone` {?string} The phone number.
    */
   WlClient.prototype.wlAppointmentPhonePhoneGet = function(params)
@@ -7396,11 +7411,34 @@
    * @param {string} params.k_business Business key.
    * @param {string} params.k_visit Visit key.
    * @returns {Promise<Object>} Response data.
+   *  `a_visit_change` {number[]} Keys of the visits whose number the change covered, in the order of their dat...
+   *  `i_visit_change` {number} How many visits the change of the number covered, the visit itself included.
    *  `text_phone` {?string} The phone number.
    */
   WlClient.prototype.wlAppointmentPhonePhonePut = function(params)
   {
     return this.request('/Wl/Appointment/Phone/Phone.json', params || {}, 'PUT');
+  };
+
+  /**
+   * Checks a phone number for a Phone Call booking and returns it in the form that the booking stores.
+   *
+   * The number is checked by the same rule and refused with the same error as `text_phone` of an entry of
+   * `a_provider` of {@link WlClient#wlAppointmentBookFinishFinishMultiple}: the code `phone-invalid`, the field `text_phone` and the
+   * same message. `put()` accepts a number by the same rule as well, and refuses it with another
+   * message. An empty number is refused too. Nothing is saved.
+   * The number is checked for the current user, who must have the {@link WlClient.WlPrivilegePrivilegeSid} privilege
+   * for themselves in the business.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Business key.
+   * @param {string} params.text_phone The phone number to call the client at.
+   * @returns {Promise<Object>} Response data.
+   *  `text_phone` {string} The phone number to call the client at.
+   */
+  WlClient.prototype.wlAppointmentPhonePhoneValidate = function(params)
+  {
+    return this.request('/Wl/Appointment/Phone/PhoneValidate.json', params || {}, 'GET');
   };
 
   /**
@@ -7422,9 +7460,9 @@
    * Returns data for appointment cancellation confirm.
    *
    * Validates access to the appointment and business, then loads the notification pattern,
-   *  cancellation status, and blame or fee information for the appointment being cancelled. For
-   *  recurring appointments, also loads the date range and the list of individual appointments
-   *  available for cancellation.
+   * cancellation status, and blame or fee information for the appointment being cancelled. For
+   * recurring appointments, also loads the date range and the list of individual appointments
+   * available for cancellation.
    *
    * @param {Object} [params] Request parameters.
    * @param {?string} [params.dl_end] End date of period for appointments cancellation.
@@ -7437,6 +7475,7 @@
    * @param {string} params.k_visit Key of the visit to cancel.
    * @returns {Promise<Object>} Response data.
    *  `a_appointment_list` {?Object} Information about the appointment.
+   *  `a_makeup` {?Object} The Make-up pass section of the cancellation: the make-up pass that an early ...
    *  `dl_end` {?string} End date of period for appointments cancellation.
    *  `dl_start` {?string} Start date of period for appointments cancellation.
    *  `dtl_max` {?string} Max date of period for appointments cancellation.
@@ -7465,10 +7504,10 @@
    * Cancels appointment.
    *
    * Validates access to the appointment and business, then saves the notification pattern for the
-   *  cancellation. For recurring appointments, cancels every appointment in the selected date
-   *  range through an asynchronous visit change, optionally records the cancellation reason, and
-   *  removes the repeat-generation task when an entire endless series is cancelled. For a single
-   *  appointment, delegates the cancellation to `post()`.
+   * cancellation. For recurring appointments, cancels every appointment in the selected date
+   * range through an asynchronous visit change, optionally records the cancellation reason, and
+   * removes the repeat-generation task when an entire endless series is cancelled. For a single
+   * appointment, delegates the cancellation to `post()`.
    *
    * @param {Object} [params] Request parameters.
    * @param {?Object} [params.a_appointment_list] Information about the appointment.
@@ -7500,10 +7539,10 @@
    * Loads information about amounts that must be paid for an appointment.
    *
    * Checks that the caller may view the appointment - either the client who booked it, or a staff member
-   *  with the corresponding privilege - and that the appointment belongs to the specified business. Fills
-   *  `a_item` with the price of the service or resource (or its default promotion, if one applies),
-   *  a deposit item when only a deposit is charged, and a paid and an unpaid item for every add-on product
-   *  of the appointment.
+   * with the corresponding privilege - and that the appointment belongs to the specified business. Fills
+   * `a_item` with the price of the service or resource (or its default promotion, if one applies),
+   * a deposit item when only a deposit is charged, and a paid and an unpaid item for every add-on product
+   * of the appointment.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_appointment Appointment key.
@@ -8911,6 +8950,11 @@
    *
    * Validates the Attendance Kiosk secret and updates the specified visit record to reflect that the client did
    * not attend the session.
+   * 
+   * If `is_cancel_skip` is `true`, the checked-in visit returns to the booked status and the booking is never
+   * cancelled, whether or not the session has started .
+   * 
+   * ...
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
@@ -9621,6 +9665,7 @@
    * @param {Object} [params] Request parameters.
    * @param {?string} [params.dtu_end] If the date is set, a list of services before this date will be returned.
    * @param {?string} [params.dtu_start] If the date is set, a list of services after this date will be returned.
+   * @param {boolean} params.is_cancel_makeup `true` to add the visits in Early Cancel (Make-up) to the list: to the upcoming visits while the ...
    * @param {boolean} params.is_past If `true`, then all the client previous visits will be retrieved.
    * @param {string} params.k_business The business key.
    * @param {?string} [params.uid] The user key.
@@ -10362,6 +10407,7 @@
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
+   *  `url_captcha` {string} Optional URL to get captcha image.
    *  `url_redirect` {string} An optional URL for redirection after the user has signed in to the web appli...
    */
   WlClient.prototype.corePassportLoginEnterEnter = function(params)
@@ -11024,13 +11070,14 @@
    * Loads unpaid appointments data for the multiple payment panel.
    *
    * Loads unpaid appointments together with their addons, applicable purchase options, and
-   *  purchase options already owned by the client. Appointments are loaded either for a client
-   *  and their relatives on a specific day, or for an explicit list of appointments specified in
-   *  {@link WlClient#wlProfileAttendanceSchedulePaymentMultipleGet}.
+   * purchase options already owned by the client. Appointments are loaded either for a client
+   * and their relatives on a specific day, or for an explicit list of appointments specified in
+   * {@link WlClient#wlProfileAttendanceSchedulePaymentMultipleGet}.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_appointment List of appointment keys for which to load unpaid data.
    * @param {?string} [params.dtl_date] Local date and time for which visit is booked in MySQL format.
+   * @param {boolean} params.is_cancel `true` to also list the early-cancelled appointments, `false` to leave them out.
    * @param {boolean} params.is_relationship `true` to all appointments are related to the same user, `false` if appointments can be related t...
    * @param {boolean} params.is_simple When set to `true` it's mean that need load full information about unpaid visits:
    * @param {boolean} params.is_unpaid `true` to get only unpaid appointments, `false` to get all appointments.
@@ -11041,7 +11088,7 @@
    * @returns {Promise<Object>} Response data.
    *  `a_client` {Object} Clients' data.
    *  `a_staff_list` {Object|Object} List of available staff members for tips.
-   *  `i_unpaid_number` {number} Total number of unpaid appointments.
+   *  `i_unpaid_number` {number} Total number of the listed appointments.
    *  `is_tip` {boolean} Whether tips are accepted.
    */
   WlClient.prototype.wlProfileAttendanceSchedulePaymentMultipleGet = function(params)
@@ -11053,8 +11100,8 @@
    * Applies existing purchase options for appointments pay and generates a link for payment in the store.
    *
    * Applies purchase options and session passes already owned by the client to the selected
-   *  visits. Redirects to the store cart or checkout page so the client can complete payment for
-   *  any remaining unpaid addons or newly purchased purchase options.
+   * visits. Redirects to the store cart or checkout page so the client can complete payment for
+   * any remaining unpaid addons or newly purchased purchase options.
    *
    * @param {Object} [params] Request parameters.
    * @param {Object[]} params.a_visit_pay Visits payment data.
@@ -12962,11 +13009,11 @@
    * Retrieves a list of available appointment booking schedule.
    *
    * Returns available time slots for the specified service, location, staff member, and date range.
-   *  Each slot includes the start time, duration, available capacity, and staff information. Supports
-   *  both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
+   * Each slot includes the start time, duration, available capacity, and staff information. Supports
+   * both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-   *  own confirmed bookings of the same service are excluded.
+   * own confirmed bookings of the same service are excluded.
    * @deprecated Use {@link \Wl\Appointment\Book\Schedule\DayTime73Api}
    *
    * @param {Object} [params] Request parameters.
@@ -13012,7 +13059,7 @@
    *  and staff availability for the selected date range.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-   *  own confirmed bookings of the same service are excluded.
+   * own confirmed bookings of the same service are excluded.
    * @deprecated Use {@link \Wl\Appointment\Book\Schedule\Calendar73Api}
    *
    * @param {Object} [params] Request parameters.
@@ -13061,14 +13108,15 @@
    * Finds and returns the next available date for appointment booking starting from the given date.
    *
    * Searches forward from the specified start date until it finds a day with at least one available
-   *  time slot for the given service, location, and optional staff member. Returns the first available
-   *  date so the client side can pre-select it in the booking calendar. This request may take longer
-   *  than usual on production and uses an extended execution time limit.
+   * time slot for the given service, location, and optional staff member. Returns the first available
+   * date so the client side can pre-select it in the booking calendar. This request may take longer
+   * than usual on production and uses an extended execution time limit.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
    * ...
    *
    * @param {Object} [params] Request parameters.
+   * @param {string[]} params.a_resource Keys of the assets to find the next available date of. Empty for no list.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
    * @param {string[]} params.a_uid List of user keys to book appointments.
    * @param {string} params.dt_date Start date to search next available date in MySQL format. If empty, the search will start from th...
@@ -13109,9 +13157,10 @@
    *  and staff availability for the selected date range.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-   *  own confirmed bookings of the same service are excluded.
+   * own confirmed bookings of the same service are excluded.
    *
    * @param {Object} [params] Request parameters.
+   * @param {string[]} params.a_resource Keys of the assets to mark the days of. Empty for no list.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
    * @param {string[]} params.a_uid List of user keys to book appointments.
    * @param {string} params.dt_date The date to show the available appointment booking schedule.
@@ -13120,6 +13169,7 @@
    * @param {number} params.id_gender_staff The ID of the staff member's gender. See {@link WlClient.AGenderSid}.
    * @param {boolean} params.is_back_to_back Determines whether multiple appointments are booked in back-to-back mode.
    * @param {boolean} params.is_month_view If calendar should be displayed in month view mode.
+   * @param {boolean} params.is_resource_any `true` to mark a day as available when at least one asset of the location that clients can book i...
    * @param {boolean} params.is_staff `true` if the request is made by staff member; in this case booking policy restrictions are ignored.
    * @param {boolean} params.is_tab_all `true` - search in all tabs.
    * @param {boolean} params.is_unavailable `true` - return service categories that have no staff members able to conduct them.
@@ -13128,6 +13178,7 @@
    * @param {?string} [params.k_class_tab] Current booking tab.
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource The resource key to show which days are available for booking.
+   * @param {string} params.k_resource_category Key of the asset category that limits {@link WlClient#wlAppointmentBookScheduleCalendar78} to the...
    * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
    * @param {?string} [params.k_timezone] Key of timezone.
    * @param {string} params.s_appointment The staff key to show what days are available for booking.
@@ -13157,13 +13208,14 @@
    * Retrieves a list of available appointment booking schedule.
    *
    * Returns available time slots for the specified service, location, staff member, and date range.
-   *  Each slot includes the start time, duration, available capacity, and staff information. Supports
-   *  both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
+   * Each slot includes the start time, duration, available capacity, and staff information. Supports
+   * both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-   *  own confirmed bookings of the same service are excluded.
+   * own confirmed bookings of the same service are excluded.
    *
    * @param {Object} [params] Request parameters.
+   * @param {string[]} params.a_resource Keys of the assets to return the times of. Empty for no list.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
    * @param {string[]} params.a_uid List of user keys to book appointments.
    * @param {string} params.dt_date The date to show the available appointment booking schedule.
@@ -13171,6 +13223,7 @@
    * @param {number} params.i_index An index of the selected asset. `0` for booking of service or if asset is not on layout.
    * @param {number} params.id_gender_staff The ID of the staff member's gender. See {@link WlClient.AGenderSid}.
    * @param {boolean} params.is_back_to_back Determines whether multiple appointments are booked in back-to-back mode.
+   * @param {boolean} params.is_resource_any `true` to return the times when at least one asset of the location that clients can book is free,...
    * @param {boolean} params.is_staff `true` if the request is made by staff member; in this case booking policy restrictions are ignored.
    * @param {boolean} params.is_tab_all `true` - search in all tabs.
    * @param {boolean} params.is_unavailable `true` - return service categories that have no staff members able to conduct them.
@@ -13179,6 +13232,7 @@
    * @param {?string} [params.k_class_tab] Current booking tab.
    * @param {string} params.k_location Location to show available appointment booking schedule.
    * @param {string} params.k_resource The resource key to show which days are available for booking.
+   * @param {string} params.k_resource_category Key of the asset category that limits {@link WlClient#wlAppointmentBookScheduleDayTime78} to the ...
    * @param {string} params.k_service The service key used for showing the available appointment booking schedule.
    * @param {?string} [params.k_timezone] Key of timezone.
    * @param {string} params.s_appointment The staff key to show what days are available for booking.
@@ -13202,14 +13256,15 @@
    * Finds and returns the next available date for appointment booking starting from the given date.
    *
    * Searches forward from the specified start date until it finds a day with at least one available
-   *  time slot for the given service, location, and optional staff member. Returns the first available
-   *  date so the client side can pre-select it in the booking calendar. This request may take longer
-   *  than usual on production and uses an extended execution time limit.
+   * time slot for the given service, location, and optional staff member. Returns the first available
+   * date so the client side can pre-select it in the booking calendar. This request may take longer
+   * than usual on production and uses an extended execution time limit.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
    * ...
    *
    * @param {Object} [params] Request parameters.
+   * @param {string[]} params.a_resource Keys of the assets to find the next available date of. Empty for no list.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
    * @param {string[]} params.a_uid List of user keys to book appointments.
    * @param {string} params.dt_date Start date to search next available date in MySQL format. If empty, the search will start from th...
@@ -13251,7 +13306,7 @@
    *  and staff availability for the selected date range.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-   *  own confirmed bookings of the same service are excluded.
+   * own confirmed bookings of the same service are excluded.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
@@ -13298,11 +13353,11 @@
    * Retrieves a list of available appointment booking schedule.
    *
    * Returns available time slots for the specified service, location, staff member, and date range.
-   *  Each slot includes the start time, duration, available capacity, and staff information. Supports
-   *  both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
+   * Each slot includes the start time, duration, available capacity, and staff information. Supports
+   * both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
    * 
    * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-   *  own confirmed bookings of the same service are excluded.
+   * own confirmed bookings of the same service are excluded.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_staff The list of staff members to limit the availability to. Empty means no limit.
@@ -13362,9 +13417,9 @@
    * Calculates pricing information for a batch of appointment bookings, including taxes, discounts, surcharges, and per-provider totals.
    *
    * Returns the full pricing breakdown for all providers specified in the booking data, including
-   *  available Purchase Options, applicable discount codes, surcharge amounts, and the final total
-   *  for each provider. Intended to be called before submitting payment so the client side can
-   *  display a pricing summary.
+   * available Purchase Options, applicable discount codes, surcharge amounts, and the final total
+   * for each provider. Intended to be called before submitting payment so the client side can
+   * display a pricing summary.
    *
    * @param {Object} [params] Request parameters.
    * @param {Object} params.a_book_data The booking process information:
@@ -13407,8 +13462,8 @@
    * Allows to pay an appointment or appointment purchase option for the client.
    *
    * Accepts payment method and multi-provider booking data, charges the client for all appointments
-   *  or selected Purchase Options in the batch, and records the transactions. Requires the client
-   *  to be authenticated and each provider entry to include a valid service or asset key with date.
+   * or selected Purchase Options in the batch, and records the transactions. Requires the client
+   * to be authenticated and each provider entry to include a valid service or asset key with date.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_uid List of user keys to book appointments.
@@ -13587,9 +13642,11 @@
    * Completes the appointment booking for one or more providers, optionally creating a new client.
    *
    * Accepts booking details for one or more providers in {@link WlClient#wlAppointmentBookFinishFinishMultiple},
-   *  processes payment using the selected Purchase Option, creates appointment records, and sends
-   *  booking confirmation notifications. A new client account can be created by supplying user
-   *  details in {@link WlClient#wlAppointmentBookFinishFinishMultiple} when no UID is provided.
+   * processes payment using the selected Purchase Option, creates appointment records, and sends
+   * booking confirmation notifications. A new client account can be created by supplying user
+   * details in {@link WlClient#wlAppointmentBookFinishFinishMultiple} when no UID is provided.
+   * When the phone number of an entry is refused with the `phone-invalid` error,
+   * {@link WlClient#wlAppointmentBookFinishFinishMultiple} gives the position of that entry with the error.
    *
    * @param {Object} [params] Request parameters.
    * @param {number[]} params.a_pay The payment type ID for each provider.
@@ -13605,6 +13662,7 @@
    *  `a_login_activity_visit` {string[]} The activity IDs of bookings that have been made.
    *  `a_visit` {string[]} The visit IDs.
    *  `a_visit_provider` {string[][]} Keys of booked visits.
+   *  `i_provider_error` {?number} The position of the entry of `a_provider` of `a_book_data` whose phone number...
    */
   WlClient.prototype.wlAppointmentBookFinishFinishMultiple = function(params)
   {
@@ -13678,14 +13736,14 @@
    * @param {boolean} params.is_walk_in `true` if the new client is a walk-in: a client without a profile, who has no key. {@link WlClien...
    * @param {string} params.k_appointment The appointment key of the original appointment whose client is being changed.
    * @param {string} params.k_business The business key.
-   * @param {string} params.k_location The location of the original appointment and of the new booking.
-   * @param {string} params.k_visit The visit key of the original visit being cancelled.
-   * @param {string} params.uid_new The user key of the new client to book.
-   * @param {string} params.uid_original The user key of the original client whose visit is being cancelled.
+   * @param {string} params.k_location The location of the new booking. It may differ from the location of the original appointment: the...
+   * @param {string} params.k_visit The visit key of the original visit being ended.
+   * @param {string} params.uid_new The user key of the new client to book. Empty for a walk-in.
+   * @param {string} params.uid_original The user key of the original client whose visit is being ended.
    * @returns {Promise<Object>} Response data.
-   *  `a_appointment` {Object[]} The booked appointments. Every element has the key:
-   *  `a_login_activity_visit` {string[]} The activity IDs of bookings that have been made.
-   *  `a_visit` {string[]} The visit IDs of the newly booked appointments.
+   *  `a_appointment` {Object[]} The booked appointments of the new client. Every element is described by
+   *  `a_login_activity_visit` {string[]} The activity keys of bookings that have been made.
+   *  `a_visit` {string[]} The visit keys of the newly booked appointments.
    *  `a_visit_provider` {string[][]} Keys of booked visits.
    */
   WlClient.prototype.wlAppointmentBookFinishClientChange = function(params)
@@ -19847,6 +19905,8 @@
     JPEG: 2,
     /** Png image */
     PNG: 3,
+    /** Svg image */
+    SVG: 5,
   });
 
   /**
@@ -21254,6 +21314,18 @@
   });
 
   /**
+   * Different types of range to apply rescheduling. Important for recurring appointments that
+   *
+   * @enum {number}
+   */
+  WlClient.WlAppointmentEditEditRangeSid = Object.freeze({
+    /** Change all appointment from current one until the end of the recurring appointments */
+    FORWARD: 2,
+    /** Change only one appointment */
+    ONCE: 1,
+  });
+
+  /**
    * List of Setup -> Store configuration -> Categories and Layout sort options.
    *
    * @enum {number}
@@ -22209,7 +22281,7 @@
     AUTH_SETUP: 10,
     /** Payer authentication - validate of authentication results */
     AUTH_VALIDATE: 12,
-    /** Money http://en.wikipedia.org/wiki/Authorization_hold authorization */
+    /** Money authorization, see http://en.wikipedia.org/wiki/Authorization_hold */
     AUTHORIZE: 6,
     /** This transaction process is used whenever we need add any transaction information, but this should not affect transaction state/status */
     INFO: 13,
@@ -23081,20 +23153,6 @@
     IGNORE: 1,
     /** Do not create conflicted event */
     SKIP: 2,
-  });
-
-  /**
-   * Different types of range to apply rescheduling. Important for recurring appointments that
-   *
-   * @enum {number}
-   */
-  WlClient.WlAppointmentEditEditRangeSid = Object.freeze({
-    /** Change all appointment from current one until the end of the recurring appointments */
-    FORWARD: 2,
-    /** Change only one appointment */
-    ONCE: 1,
-    /** Change all appointments withing the given date range */
-    RANGE: 3,
   });
 
   /**

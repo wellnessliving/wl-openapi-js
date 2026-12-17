@@ -3540,7 +3540,9 @@ export declare enum CoreDriveDriveTypeSid {
     /** Jpeg image */
     JPEG = 2,
     /** Png image */
-    PNG = 3
+    PNG = 3,
+    /** Svg image */
+    SVG = 5
 }
 /** List of progress log fields. */
 export declare enum WlMemberProgressFieldProgressFieldSid {
@@ -4726,6 +4728,13 @@ export declare enum WlVirtualVirtualProviderSid {
     /** Virtual Zoom service integration */
     ZOOM = 1
 }
+/** Different types of range to apply rescheduling. Important for recurring appointments that */
+export declare enum WlAppointmentEditEditRangeSid {
+    /** Change all appointment from current one until the end of the recurring appointments */
+    FORWARD = 2,
+    /** Change only one appointment */
+    ONCE = 1
+}
 /** List of Setup -> Store configuration -> Categories and Layout sort options. */
 export declare enum WlShopCategoryShopCategorySortSid {
     /** Custom sort */
@@ -5473,7 +5482,7 @@ export declare enum RsPayTransactionProcessSid {
     AUTH_SETUP = 10,
     /** Payer authentication - validate of authentication results */
     AUTH_VALIDATE = 12,
-    /** Money http://en.wikipedia.org/wiki/Authorization_hold authorization */
+    /** Money authorization, see http://en.wikipedia.org/wiki/Authorization_hold */
     AUTHORIZE = 6,
     /** This transaction process is used whenever we need add any transaction information, but this should not affect transaction state/status */
     INFO = 13,
@@ -6110,15 +6119,6 @@ export declare enum RsAppointmentEditConflictSid {
     IGNORE = 1,
     /** Do not create conflicted event */
     SKIP = 2
-}
-/** Different types of range to apply rescheduling. Important for recurring appointments that */
-export declare enum WlAppointmentEditEditRangeSid {
-    /** Change all appointment from current one until the end of the recurring appointments */
-    FORWARD = 2,
-    /** Change only one appointment */
-    ONCE = 1,
-    /** Change all appointments withing the given date range */
-    RANGE = 3
 }
 /** A list of service price types. */
 export declare enum RsServicePriceSid {
@@ -6933,6 +6933,8 @@ export interface WlVisitVisitStatusGetResponse {
     text_abbr_timezone: string;
     /** The full address of the location for the visit (not the name of the location). */
     text_location: string;
+    /** The main phone number of a Phone Call appointment, in the international E.164 format. It is the s... */
+    text_phone: string | null;
     /** The full name of the staff member who conducts this visit. */
     text_staff: string;
     /** The service title. */
@@ -6960,7 +6962,10 @@ export interface WlVisitVisitStatusPostParams {
     /** The email pattern key. */
     k_mail_pattern_live?: string | null;
 }
-export type WlVisitVisitStatusPostResponse = Record<string, unknown>;
+export interface WlVisitVisitStatusPostResponse {
+    /** Possible states of the visit: book, attended, cancelled, etc. @see WlVisitVisitSid */
+    id_visit_from: WlVisitVisitSid;
+}
 export interface WlVisitVisitRecentParams {
     /** Business key. */
     k_business: string;
@@ -8612,6 +8617,8 @@ export interface WlTicketTicketListResponse {
         is_email: boolean;
         /** `true` if the order was bought by a guest, who has no profile. In this case `text_name` is the na... */
         is_guest: boolean;
+        /** `true` while the refund panel of the purchase lists a line with an amount left to refund: the ite... */
+        is_refundable: boolean;
         /** Number of the order: key of the purchase the tickets were bought with. Key of the purchase. */
         k_purchase: string;
         /** Discounts applied to the tickets of the order, with the currency {@link WlTicketTicketListRespons... */
@@ -8620,14 +8627,18 @@ export interface WlTicketTicketListResponse {
         m_refund: string;
         /** Amount of the tickets of the order before discounts, with the currency */
         m_subtotal: string;
-        /** Surcharge taken for the purchase of the order. `0` if there is none. Decimal string. */
+        /** Surcharge taken for the purchase of the order. `0` if there is none. Decimal string. It is the su... */
         m_surcharge: string;
         /** Taxes of the tickets of the order, with the currency {@link WlTicketTicketListResponse.k_currency... */
         m_tax: string;
+        /** Tax part of the refunds of the tickets of the order: the refund tax of every refund, with the cur... */
+        m_tax_refund: string;
         /** Total paid for the tickets of the order after discounts and with taxes, net of refunds, with the ... */
         m_total: string;
         /** Full name of the staff member who skipped the contract, see `uid_contract_skip`. The name is read... */
         text_contract_skip_staff: string | null;
+        /** Email that the confirmation of the order goes to when it is sent again without an address, the one */
+        text_mail: string | null;
         /** Full name of the buyer. For a guest, the name given at the time of the order. Empty if a guest gave */
         text_name: string;
         /** Key of the buyer, for the link to the profile. `null` for a guest. */
@@ -8636,9 +8647,18 @@ export interface WlTicketTicketListResponse {
         uid_contract_skip: string | null;
         /** Link to the PDF file with the tickets of the order for the event of the list, not for its other i... */
         url_pdf: string;
+        /** Full link to the page for staff with the details of the transaction of the sale of the order: the... */
+        url_transaction: string;
         /** Link to the page with the tickets of the order for the event of the list, not for its other insta... */
         url_viewer: string;
     }>;
+    /** Off-site location of the session: an asset of the Off-site Location category assigned to the clas... */
+    a_resource_location: {
+        /** Key of the asset. The same value as `k_resource_location` of */
+        k_resource_location: string;
+        /** Name of the asset in the current language. */
+        text_title: string;
+    } | null;
     /** Staff members of the session, who lead it. Every item has the next structure: */
     a_staff: Array<{
         /** Full name of the staff member. */
@@ -8666,6 +8686,8 @@ export interface WlTicketTicketListResponse {
         is_refund: boolean;
         /** Order of the ticket, see {@link WlTicketTicketListResponse.a_order}. */
         k_purchase: string;
+        /** Purchase item the ticket was sold as: the line of the purchase that a refund shows for the ticket. */
+        k_purchase_item: string | null;
         /** Key of the ticket, the one {@link WlTicketNamespace#ticketScan} takes. */
         k_ticket_item: string;
         /** Key of the ticket type. */
@@ -8694,10 +8716,14 @@ export interface WlTicketTicketListResponse {
         /** Name of the ticket type. */
         text_title: string;
     }>;
+    /** Whether the current user may cancel this session, by the same check as the form that modifies the... */
+    can_cancel: boolean;
     /** Whether the current user may refund a purchase in the business, by the same check as the refund p... */
     can_refund: boolean;
     /** Whether the current user may sell in the store of the business for staff, where tickets of the se... */
     can_sell: boolean;
+    /** Whether the current user may substitute the instructor of this session, by the same check as the ... */
+    can_substitute: boolean;
     /** End of the session, in the local time of the location, MySQL format. */
     dtl_end: string;
     /** Start of the session, in the local time of the location, MySQL format. */
@@ -8746,6 +8772,8 @@ export interface WlTicketTicketScanResponse {
     i_sold: number;
     /** Whether the ticket is paid. */
     is_paid: boolean;
+    /** Key of the class period the session being checked in belongs to. */
+    k_class_period: string;
     /** Key of the class period the session of the ticket belongs to. */
     k_class_period_ticket: string;
     /** Key of the ticket. */
@@ -11510,6 +11538,10 @@ export interface WlLoginAttendanceAttendanceListResponse {
             /** User key. */
             uid: string;
         };
+        /** `true` if the visit can be cancelled early with a make-up pass: it is booked and qualifies for a ... */
+        can_makeup_cancel: boolean;
+        /** `true` if the current user may choose whether to issue the make-up pass of an early cancel: the u... */
+        can_makeup_override: boolean;
         /** If `true`, the current user can access this client profile. */
         can_profile: boolean;
         /** The date the session was booked, in UTC. */
@@ -11562,6 +11594,12 @@ export interface WlLoginAttendanceAttendanceListResponse {
         is_guest: boolean;
         /** This will be `true` if details on this visit should be hidden from staff members. */
         is_hidden: boolean;
+        /** `true` if the client already holds the maximum number of active make-up passes of the policy: by ... */
+        is_makeup_at_maximum: boolean;
+        /** `true` if the visit is an Early Cancel (Make-up): the client cancelled early, and the visit is us... */
+        is_makeup_cancel: boolean;
+        /** `true` if the client has reached the purchase limit of the make-up pass, so no pass can be issued. */
+        is_makeup_limit: boolean;
         /** This will be `true` if this visit was cancelled late and a penalty is applied. */
         is_penalty: boolean;
         /** This will be `true` if this was the first visit for the Purchase Option used. */
@@ -11613,6 +11651,10 @@ export interface WlLoginAttendanceAttendanceListResponse {
         text_firstname: string;
         /** The client last name. */
         text_lastname: string;
+        /** The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Mak... */
+        text_makeup_pass: string;
+        /** The outcome of an Early Cancel (Make-up) (`is_makeup_cancel` is `true`): "Make-up Pass issued" or... */
+        text_makeup_status: string;
         /** Any notes tied to the client. */
         text_note: string;
         /** The phone number the staff calls for a Phone Call booking, in the international E.164 format, */
@@ -11787,6 +11829,10 @@ export interface WlLoginAttendanceAttendanceListResponse {
             /** User key. */
             uid: string;
         };
+        /** `true` if the visit can be cancelled early with a make-up pass: it is booked and qualifies for a ... */
+        can_makeup_cancel: boolean;
+        /** `true` if the current user may choose whether to issue the make-up pass of an early cancel: the u... */
+        can_makeup_override: boolean;
         /** If `true`, the current user can access this client profile. */
         can_profile: boolean;
         /** The date the session was booked, in UTC. */
@@ -11839,6 +11885,12 @@ export interface WlLoginAttendanceAttendanceListResponse {
         is_guest: boolean;
         /** This will be `true` if details on this visit should be hidden from staff members. */
         is_hidden: boolean;
+        /** `true` if the client already holds the maximum number of active make-up passes of the policy: by ... */
+        is_makeup_at_maximum: boolean;
+        /** `true` if the visit is an Early Cancel (Make-up): the client cancelled early, and the visit is us... */
+        is_makeup_cancel: boolean;
+        /** `true` if the client has reached the purchase limit of the make-up pass, so no pass can be issued. */
+        is_makeup_limit: boolean;
         /** This will be `true` if this visit was cancelled late and a penalty is applied. */
         is_penalty: boolean;
         /** This will be `true` if this was the first visit for the Purchase Option used. */
@@ -11890,6 +11942,10 @@ export interface WlLoginAttendanceAttendanceListResponse {
         text_firstname: string;
         /** The client last name. */
         text_lastname: string;
+        /** The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Mak... */
+        text_makeup_pass: string;
+        /** The outcome of an Early Cancel (Make-up) (`is_makeup_cancel` is `true`): "Make-up Pass issued" or... */
+        text_makeup_status: string;
         /** Any notes tied to the client. */
         text_note: string;
         /** The phone number the staff calls for a Phone Call booking, in the international E.164 format, */
@@ -12064,6 +12120,10 @@ export interface WlLoginAttendanceAttendanceListResponse {
             /** User key. */
             uid: string;
         };
+        /** `true` if the visit can be cancelled early with a make-up pass: it is booked and qualifies for a ... */
+        can_makeup_cancel: boolean;
+        /** `true` if the current user may choose whether to issue the make-up pass of an early cancel: the u... */
+        can_makeup_override: boolean;
         /** If `true`, the current user can access this client profile. */
         can_profile: boolean;
         /** The date the session was booked, in UTC. */
@@ -12116,6 +12176,12 @@ export interface WlLoginAttendanceAttendanceListResponse {
         is_guest: boolean;
         /** This will be `true` if details on this visit should be hidden from staff members. */
         is_hidden: boolean;
+        /** `true` if the client already holds the maximum number of active make-up passes of the policy: by ... */
+        is_makeup_at_maximum: boolean;
+        /** `true` if the visit is an Early Cancel (Make-up): the client cancelled early, and the visit is us... */
+        is_makeup_cancel: boolean;
+        /** `true` if the client has reached the purchase limit of the make-up pass, so no pass can be issued. */
+        is_makeup_limit: boolean;
         /** This will be `true` if this visit was cancelled late and a penalty is applied. */
         is_penalty: boolean;
         /** This will be `true` if this was the first visit for the Purchase Option used. */
@@ -12167,6 +12233,10 @@ export interface WlLoginAttendanceAttendanceListResponse {
         text_firstname: string;
         /** The client last name. */
         text_lastname: string;
+        /** The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Mak... */
+        text_makeup_pass: string;
+        /** The outcome of an Early Cancel (Make-up) (`is_makeup_cancel` is `true`): "Make-up Pass issued" or... */
+        text_makeup_status: string;
         /** Any notes tied to the client. */
         text_note: string;
         /** The phone number the staff calls for a Phone Call booking, in the international E.164 format, */
@@ -12488,6 +12558,10 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
             /** User key. */
             uid: string;
         };
+        /** `true` if the visit can be cancelled early with a make-up pass: it is booked and qualifies for a ... */
+        can_makeup_cancel: boolean;
+        /** `true` if the current user may choose whether to issue the make-up pass of an early cancel: the u... */
+        can_makeup_override: boolean;
         /** If `true`, the current user can access this client profile. */
         can_profile: boolean;
         /** The date the session was booked, in UTC. */
@@ -12540,6 +12614,12 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         is_guest: boolean;
         /** This will be `true` if details on this visit should be hidden from staff members. */
         is_hidden: boolean;
+        /** `true` if the client already holds the maximum number of active make-up passes of the policy: by ... */
+        is_makeup_at_maximum: boolean;
+        /** `true` if the visit is an Early Cancel (Make-up): the client cancelled early, and the visit is us... */
+        is_makeup_cancel: boolean;
+        /** `true` if the client has reached the purchase limit of the make-up pass, so no pass can be issued. */
+        is_makeup_limit: boolean;
         /** This will be `true` if this visit was cancelled late and a penalty is applied. */
         is_penalty: boolean;
         /** This will be `true` if this was the first visit for the Purchase Option used. */
@@ -12591,6 +12671,10 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         text_firstname: string;
         /** The client last name. */
         text_lastname: string;
+        /** The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Mak... */
+        text_makeup_pass: string;
+        /** The outcome of an Early Cancel (Make-up) (`is_makeup_cancel` is `true`): "Make-up Pass issued" or... */
+        text_makeup_status: string;
         /** Any notes tied to the client. */
         text_note: string;
         /** The phone number the staff calls for a Phone Call booking, in the international E.164 format, */
@@ -12765,6 +12849,10 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
             /** User key. */
             uid: string;
         };
+        /** `true` if the visit can be cancelled early with a make-up pass: it is booked and qualifies for a ... */
+        can_makeup_cancel: boolean;
+        /** `true` if the current user may choose whether to issue the make-up pass of an early cancel: the u... */
+        can_makeup_override: boolean;
         /** If `true`, the current user can access this client profile. */
         can_profile: boolean;
         /** The date the session was booked, in UTC. */
@@ -12817,6 +12905,12 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         is_guest: boolean;
         /** This will be `true` if details on this visit should be hidden from staff members. */
         is_hidden: boolean;
+        /** `true` if the client already holds the maximum number of active make-up passes of the policy: by ... */
+        is_makeup_at_maximum: boolean;
+        /** `true` if the visit is an Early Cancel (Make-up): the client cancelled early, and the visit is us... */
+        is_makeup_cancel: boolean;
+        /** `true` if the client has reached the purchase limit of the make-up pass, so no pass can be issued. */
+        is_makeup_limit: boolean;
         /** This will be `true` if this visit was cancelled late and a penalty is applied. */
         is_penalty: boolean;
         /** This will be `true` if this was the first visit for the Purchase Option used. */
@@ -12868,6 +12962,10 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         text_firstname: string;
         /** The client last name. */
         text_lastname: string;
+        /** The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Mak... */
+        text_makeup_pass: string;
+        /** The outcome of an Early Cancel (Make-up) (`is_makeup_cancel` is `true`): "Make-up Pass issued" or... */
+        text_makeup_status: string;
         /** Any notes tied to the client. */
         text_note: string;
         /** The phone number the staff calls for a Phone Call booking, in the international E.164 format, */
@@ -13042,6 +13140,10 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
             /** User key. */
             uid: string;
         };
+        /** `true` if the visit can be cancelled early with a make-up pass: it is booked and qualifies for a ... */
+        can_makeup_cancel: boolean;
+        /** `true` if the current user may choose whether to issue the make-up pass of an early cancel: the u... */
+        can_makeup_override: boolean;
         /** If `true`, the current user can access this client profile. */
         can_profile: boolean;
         /** The date the session was booked, in UTC. */
@@ -13094,6 +13196,12 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         is_guest: boolean;
         /** This will be `true` if details on this visit should be hidden from staff members. */
         is_hidden: boolean;
+        /** `true` if the client already holds the maximum number of active make-up passes of the policy: by ... */
+        is_makeup_at_maximum: boolean;
+        /** `true` if the visit is an Early Cancel (Make-up): the client cancelled early, and the visit is us... */
+        is_makeup_cancel: boolean;
+        /** `true` if the client has reached the purchase limit of the make-up pass, so no pass can be issued. */
+        is_makeup_limit: boolean;
         /** This will be `true` if this visit was cancelled late and a penalty is applied. */
         is_penalty: boolean;
         /** This will be `true` if this was the first visit for the Purchase Option used. */
@@ -13145,6 +13253,10 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         text_firstname: string;
         /** The client last name. */
         text_lastname: string;
+        /** The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Mak... */
+        text_makeup_pass: string;
+        /** The outcome of an Early Cancel (Make-up) (`is_makeup_cancel` is `true`): "Make-up Pass issued" or... */
+        text_makeup_status: string;
         /** Any notes tied to the client. */
         text_note: string;
         /** The phone number the staff calls for a Phone Call booking, in the international E.164 format, */
@@ -18956,6 +19068,13 @@ export interface WlAppointmentInfoInfoResponse {
         /** Price that it adds to an appointment. */
         m_amount: string;
     }>;
+    /** Preview of the note of the visit of this appointment, as the staff see it when they hover over th... */
+    a_visit_note: {
+        /** A list of types of visit note. @see WlVisitNoteSidNoteSid */
+        id_note: WlVisitNoteSidNoteSid;
+        /** Text of a quick note without HTML tags, shortened to 100 characters with three dots at the end */
+        text_preview: string;
+    } | null;
     /** Date/time of appointment in location timezone. */
     dt_date_local: string;
     /** Background color of the appointment on the schedule (RGB). */
@@ -19016,6 +19135,14 @@ export interface WlAppointmentPhonePhoneGetParams {
     uid: string;
 }
 export interface WlAppointmentPhonePhoneGetResponse {
+    /** The local date of the last visit that a change of the number for this and all following sessions ... */
+    dl_forward_last: string;
+    /** How many visits a change of the number for this and all following sessions would change, the visi... */
+    i_forward: number;
+    /** How many visits of `i_forward` have a number different from the number of the visit. */
+    i_forward_different: number;
+    /** `true` if the visit is in a recurring series that has no end and still adds sessions. */
+    is_forward_endless: boolean;
     /** The phone number. */
     text_phone: string | null;
 }
@@ -19026,8 +19153,22 @@ export interface WlAppointmentPhonePhonePutParams {
     k_visit: string;
 }
 export interface WlAppointmentPhonePhonePutResponse {
+    /** Keys of the visits whose number the change covered, in the order of their date. The visit itself ... */
+    a_visit_change: Array<WlAppointmentEditEditRangeSid>;
+    /** How many visits the change of the number covered, the visit itself included. */
+    i_visit_change: number;
     /** The phone number. */
     text_phone: string | null;
+}
+export interface WlAppointmentPhonePhoneValidateParams {
+    /** Business key. */
+    k_business: string;
+    /** The phone number to call the client at. */
+    text_phone: string;
+}
+export interface WlAppointmentPhonePhoneValidateResponse {
+    /** The phone number to call the client at. */
+    text_phone: string;
 }
 export type WlAppointmentRepeatRepeatParams = Record<string, unknown>;
 export type WlAppointmentRepeatRepeatResponse = Record<string, unknown>;
@@ -19058,6 +19199,25 @@ export interface WlAppointmentCancelConfirmGetResponse {
         k_appointment: string;
         /** Staff name. */
         text_staff: string;
+    } | null;
+    /** The Make-up pass section of the cancellation: the make-up pass that an early or a late cancel of ... */
+    a_makeup: {
+        /** `true` if the current user may choose whether to issue the pass: the user has the privilege "Over... */
+        can_override: boolean;
+        /** The number of the active make-up passes that the policy issued to the client. */
+        i_active: number;
+        /** `true` if the client has reached the purchase limit of the pass: no pass can be issued. */
+        is_limit: boolean;
+        /** `true` if the client already holds the maximum number of active make-up passes of the policy: by ... */
+        is_maximum: boolean;
+        /** The sentence of the expiry of the pass, for example "It expires on Nov 5, 2026.". An empty string... */
+        text_expire: string;
+        /** The sentence of the client at the maximum, for example "Jane already has 2 active make-up passes,... */
+        text_maximum: string;
+        /** The first name of the client who receives the pass. */
+        text_name_first: string;
+        /** The title of the Purchase Option that is issued as the pass. */
+        text_promotion: string;
     } | null;
     /** End date of period for appointments cancellation. */
     dl_end: string | null;
@@ -23025,6 +23185,8 @@ export interface WlSchedulePagePageElementResponse {
     url_virtual_join: string;
 }
 export interface WlSchedulePagePageListParams {
+    /** `true` to add the visits in Early Cancel (Make-up) to the list: to the upcoming visits while the ... */
+    is_cancel_makeup: boolean;
     /** If `true`, then all the client previous visits will be retrieved. */
     is_past: boolean;
     /** The business key. */
@@ -24811,6 +24973,8 @@ export interface ThothWlPayMethodEditMethodEditPostResponse {
 }
 export type CorePassportLoginEnterEnterParams = Record<string, unknown>;
 export interface CorePassportLoginEnterEnterResponse {
+    /** Optional URL to get captcha image. */
+    url_captcha: string;
     /** An optional URL for redirection after the user has signed in to the web application. */
     url_redirect: string;
 }
@@ -25592,6 +25756,8 @@ export type WlProfileAccountSelectSelectPostResponse = Record<string, unknown>;
 export interface WlProfileAttendanceSchedulePaymentMultipleGetParams {
     /** List of appointment keys for which to load unpaid data. */
     a_appointment: Array<string>;
+    /** `true` to also list the early-cancelled appointments, `false` to leave them out. */
+    is_cancel: boolean;
     /** `true` to all appointments are related to the same user, `false` if appointments can be related t... */
     is_relationship: boolean;
     /** When set to `true` it's mean that need load full information about unpaid visits: */
@@ -25619,7 +25785,7 @@ export interface WlProfileAttendanceSchedulePaymentMultipleGetResponse {
             /** Payer UID. */
             uid_payer: string;
         } | null;
-        /** Unpaid appointments data. */
+        /** Appointments data: the unpaid appointments, or all the appointments when */
         a_service: {
             /** List of add-ons: */
             a_addon: {
@@ -25664,11 +25830,11 @@ export interface WlProfileAttendanceSchedulePaymentMultipleGetResponse {
                 /** Promotion title with number of remaining sessions. */
                 text_title_remain: string;
             };
-            /** `true` if appointment has unpaid add-ons, otherwise `false`. */
+            /** `true` if appointment has unpaid add-ons, otherwise `false`. Always `false` for an early-cancelled */
             has_unpaid_addon: boolean;
-            /** `true` if the appointment is not free and not paid, otherwise `false`. */
+            /** `true` if the appointment is not free and not paid, otherwise `false`. Always `false` for an */
             is_pay_need: boolean;
-            /** `true` if the payment is required, otherwise `false`. */
+            /** `true` if the payment is required, otherwise `false`. Always `false` for an early-cancelled appoi... */
             is_required: boolean;
             /** Appointment key. */
             k_appointment: string;
@@ -25700,7 +25866,7 @@ export interface WlProfileAttendanceSchedulePaymentMultipleGetResponse {
         /** Staff user key. */
         uid_staff: string;
     };
-    /** Total number of unpaid appointments. */
+    /** Total number of the listed appointments. */
     i_unpaid_number: number;
     /** Whether tips are accepted. */
     is_tip: boolean;
@@ -29216,6 +29382,8 @@ export interface WlAppointmentBookScheduleCalendarResponse {
     k_location: string;
 }
 export interface WlAppointmentBookScheduleNextAvailableDayParams {
+    /** Keys of the assets to find the next available date of. Empty for no list. */
+    a_resource: Array<string>;
     /** The list of staff members to limit the availability to. Empty means no limit. */
     a_staff: Array<string>;
     /** List of user keys to book appointments. */
@@ -29270,6 +29438,8 @@ export interface WlAppointmentBookScheduleNextAvailableDayResponse {
     k_location: string;
 }
 export interface WlAppointmentBookScheduleCalendar78Params {
+    /** Keys of the assets to mark the days of. Empty for no list. */
+    a_resource: Array<string>;
     /** The list of staff members to limit the availability to. Empty means no limit. */
     a_staff: Array<string>;
     /** List of user keys to book appointments. */
@@ -29286,6 +29456,8 @@ export interface WlAppointmentBookScheduleCalendar78Params {
     is_back_to_back: boolean;
     /** If calendar should be displayed in month view mode. */
     is_month_view: boolean;
+    /** `true` to mark a day as available when at least one asset of the location that clients can book i... */
+    is_resource_any: boolean;
     /** `true` if the request is made by staff member; in this case booking policy restrictions are ignored. */
     is_staff: boolean;
     /** `true` - search in all tabs. */
@@ -29300,6 +29472,8 @@ export interface WlAppointmentBookScheduleCalendar78Params {
     k_location: string;
     /** The resource key to show which days are available for booking. */
     k_resource: string;
+    /** Key of the asset category that limits {@link WlAppointmentBookScheduleNamespace#calendar78} to th... */
+    k_resource_category: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
     /** The staff key to show what days are available for booking. */
@@ -29407,6 +29581,8 @@ export interface WlAppointmentBookScheduleCalendar78Response {
     k_location: string;
 }
 export interface WlAppointmentBookScheduleDayTime78Params {
+    /** Keys of the assets to return the times of. Empty for no list. */
+    a_resource: Array<string>;
     /** The list of staff members to limit the availability to. Empty means no limit. */
     a_staff: Array<string>;
     /** List of user keys to book appointments. */
@@ -29421,6 +29597,8 @@ export interface WlAppointmentBookScheduleDayTime78Params {
     id_gender_staff: AGenderSid;
     /** Determines whether multiple appointments are booked in back-to-back mode. */
     is_back_to_back: boolean;
+    /** `true` to return the times when at least one asset of the location that clients can book is free,... */
+    is_resource_any: boolean;
     /** `true` if the request is made by staff member; in this case booking policy restrictions are ignored. */
     is_staff: boolean;
     /** `true` - search in all tabs. */
@@ -29435,6 +29613,8 @@ export interface WlAppointmentBookScheduleDayTime78Params {
     k_location: string;
     /** The resource key to show which days are available for booking. */
     k_resource: string;
+    /** Key of the asset category that limits {@link WlAppointmentBookScheduleNamespace#dayTime78} to the... */
+    k_resource_category: string;
     /** The service key used for showing the available appointment booking schedule. */
     k_service: string;
     /** The staff key to show what days are available for booking. */
@@ -29486,6 +29666,8 @@ export interface WlAppointmentBookScheduleDayTime78Response {
     k_location: string;
 }
 export interface WlAppointmentBookScheduleNextAvailableDay78Params {
+    /** Keys of the assets to find the next available date of. Empty for no list. */
+    a_resource: Array<string>;
     /** The list of staff members to limit the availability to. Empty means no limit. */
     a_staff: Array<string>;
     /** List of user keys to book appointments. */
@@ -30282,6 +30464,8 @@ export interface WlAppointmentBookFinishFinishMultipleResponse {
     a_visit: Array<string>;
     /** Keys of booked visits. */
     a_visit_provider: Array<Array<string>>;
+    /** The position of the entry of `a_provider` of `a_book_data` whose phone number `text_phone` is ref... */
+    i_provider_error: number | null;
 }
 export interface WlAppointmentBookFinishFinishGetParams {
     /** List of user keys to book appointments. */
@@ -30479,24 +30663,24 @@ export interface WlAppointmentBookFinishClientChangeParams {
     k_appointment: string;
     /** The business key. */
     k_business: string;
-    /** The location of the original appointment and of the new booking. */
+    /** The location of the new booking. It may differ from the location of the original appointment: the... */
     k_location: string;
-    /** The visit key of the original visit being cancelled. */
+    /** The visit key of the original visit being ended. */
     k_visit: string;
-    /** The user key of the new client to book. */
+    /** The user key of the new client to book. Empty for a walk-in. */
     uid_new: string;
-    /** The user key of the original client whose visit is being cancelled. */
+    /** The user key of the original client whose visit is being ended. */
     uid_original: string;
 }
 export interface WlAppointmentBookFinishClientChangeResponse {
-    /** The booked appointments. Every element has the key: */
+    /** The booked appointments of the new client. Every element is described by */
     a_appointment: Array<{
         /** The appointment key. */
         k_appointment: string;
     }>;
-    /** The activity IDs of bookings that have been made. */
+    /** The activity keys of bookings that have been made. */
     a_login_activity_visit: Array<string>;
-    /** The visit IDs of the newly booked appointments. */
+    /** The visit keys of the newly booked appointments. */
     a_visit: Array<string>;
     /** Keys of booked visits. */
     a_visit_provider: Array<Array<string>>;
@@ -37490,6 +37674,8 @@ export declare class WlAppointmentPhoneNamespace {
     phoneGet(params?: WlAppointmentPhonePhoneGetParams): Promise<WlAppointmentPhonePhoneGetResponse>;
     /** Changes the number of the visit. */
     phonePut(params?: WlAppointmentPhonePhonePutParams): Promise<WlAppointmentPhonePhonePutResponse>;
+    /** Checks a phone number for a Phone Call booking and returns it in the form that the booking stores. */
+    phoneValidate(params?: WlAppointmentPhonePhoneValidateParams): Promise<WlAppointmentPhonePhoneValidateResponse>;
 }
 export declare class WlAppointmentRepeatNamespace {
     private readonly _client;
