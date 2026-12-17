@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261217102854
+ * Spec version: 1.1.20261217111849
  * Build date:   2026-12-17
  * Endpoints:    725
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261217102854';
+  WlClient.SPEC_VERSION = '1.1.20261217111849';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (725 total)
@@ -8905,7 +8905,8 @@
    * Books a class for the client and marks the visit as attended via the Attendance Kiosk.
    *
    * Validates the Attendance Kiosk secret, books the specified class period for the client, and immediately marks
-   * the resulting visit as attended.
+   * the resulting visit as attended. The class period must be one that the staff member who set up the Attendance
+   * Kiosk may view.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.dtu_date The UTC datetime for the class in MySQL format.
@@ -8926,7 +8927,8 @@
    * Books a class for the client via the Attendance Kiosk and returns whether the client was placed on the class list or waitlist.
    *
    * Validates the Attendance Kiosk secret and books the client into the specified class period, returning a flag
-   * indicating whether the client was placed on the class list or the waitlist.
+   * indicating whether the client was placed on the class list or the waitlist. The class period must be one that
+   * the staff member who set up the Attendance Kiosk may view.
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
@@ -8942,7 +8944,7 @@
    * Marks the visit as not attended via the Attendance Kiosk.
    *
    * Validates the Attendance Kiosk secret and updates the specified visit record to reflect that the client did
-   * not attend the session.
+   * not attend the session. The session must be one that the staff member who set up the Attendance Kiosk may view.
    * 
    * If `is_cancel_skip` is `true`, the checked-in visit returns to the booked status and the booking is never
    * cancelled, whether or not the session has started .
@@ -8962,6 +8964,9 @@
    *
    * Requires backend access and validates that the specified location belongs to the given business, then returns
    * the secret token used to authenticate Attendance Kiosk API requests.
+   * 
+   * The signed-in staff member is linked to the secret: the kiosk then shows only the sessions and the attendance
+   * lists that this staff member may see. A new setup of the kiosk links the staff member who makes it.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Key of the business.
