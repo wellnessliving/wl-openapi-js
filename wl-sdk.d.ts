@@ -7663,6 +7663,8 @@ export interface WlTicketTicketListResponse {
         uid_contract_skip: string | null;
         /** Link to the PDF file with the tickets of the order for the event of the list, not for its other i... */
         url_pdf: string;
+        /** Full link to the page for staff with the details of the transaction of the sale of the order: the... */
+        url_transaction: string;
         /** Link to the page with the tickets of the order for the event of the list, not for its other insta... */
         url_viewer: string;
     }>;
