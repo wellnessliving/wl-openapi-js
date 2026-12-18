@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261218151510
+ * Spec version: 1.1.20261218180715
  * Build date:   2026-12-18
  * Endpoints:    855
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261218151510';
+  WlClient.SPEC_VERSION = '1.1.20261218180715';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (855 total)
@@ -1884,7 +1884,7 @@
    *  `a_event` {Object[]} Events of the plan.
    *  `a_installment_due_date` {string[]} Dates when the installments of the plan are due, in the form the tuition serv...
    *  `a_membership` {Object[]} Purchase options that give access to the events of the plan.
-   *  `a_registration_fee_tax` {string[]} Taxes of the registration fee of the plan, as the tuition service gives them.
+   *  `a_registration_fee_tax_key` {string[]} Taxes of the registration fee of the plan, as the tuition service gives them.
    *  `i_client_count` {number} Number of the clients enrolled to the plan.
    *  `i_installment_repeat_interval` {?number} Number of the units between two installments of the plan.
    *  `id_status` {number} List of tuition statuses. See {@link WlClient.WlTuitionTuitionPlanStatusEnum}.
@@ -16346,11 +16346,11 @@
    * Retrieves an information about staff members for the current service.
    *
    * Returns the list of staff members who can perform the specified service at the given location
-   *  on the specified date and time. Each entry includes the staff member's name, image, gender,
-   *  and availability. An 'any staff' option is included when the service allows random staff assignment.
+   * on the specified date and time. Each entry includes the staff member's name, image, gender,
+   * and availability. An 'any staff' option is included when the service allows random staff assignment.
    * 
    * When {@link WlClient#wlAppointmentBookStaffList} is `true` and {@link WlClient#wlAppointmentBookStaffList} is passed, the list holds the staff
-   *  members who can perform the service at the location, whatever {@link WlClient#wlAppointmentBookStaffList} says, and no
+   * members who can perform the service at the location, whatever {@link WlClient#wlAppointmentBookStaffList} says, and no
    * ...
    * @deprecated Use {@link \Wl\Appointment\Book\Staff\StaffListApi} instead.
    *
@@ -16382,11 +16382,11 @@
    * Retrieves an information about staff members for the current service.
    *
    * Returns the list of staff members who can perform the specified service at the given location
-   *  on the specified date and time. Each entry includes the staff member's name, image, gender,
-   *  and availability. An 'any staff' option is included when the service allows random staff assignment.
+   * on the specified date and time. Each entry includes the staff member's name, image, gender,
+   * and availability. An 'any staff' option is included when the service allows random staff assignment.
    * 
    * When {@link WlClient#wlAppointmentBookStaffList} is `true` and {@link WlClient#wlAppointmentBookStaffList} is passed, the list holds the staff
-   *  members who can perform the service at the location, whatever {@link WlClient#wlAppointmentBookStaffList} says, and no
+   * members who can perform the service at the location, whatever {@link WlClient#wlAppointmentBookStaffList} says, and no
    * ...
    *
    * @param {Object} [params] Request parameters.
@@ -16418,11 +16418,11 @@
    * Retrieves an information about staff members for the current service.
    *
    * Returns the list of staff members who can perform the specified service at the given location
-   *  on the specified date and time. Each entry includes the staff member's name, image, gender,
-   *  and availability. An 'any staff' option is included when the service allows random staff assignment.
+   * on the specified date and time. Each entry includes the staff member's name, image, gender,
+   * and availability. An 'any staff' option is included when the service allows random staff assignment.
    * 
    * When {@link WlClient#wlAppointmentBookStaffList} is `true` and {@link WlClient#wlAppointmentBookStaffList} is passed, the list holds the staff
-   *  members who can perform the service at the location, whatever {@link WlClient#wlAppointmentBookStaffList} says, and no
+   * members who can perform the service at the location, whatever {@link WlClient#wlAppointmentBookStaffList} says, and no
    * ...
    *
    * @param {Object} [params] Request parameters.
@@ -22328,6 +22328,18 @@
   });
 
   /**
+   * Attendance Restriction cycle type.
+   *
+   * @enum {number}
+   */
+  WlClient.WlPromotionEditLimitCycleSid = Object.freeze({
+    /** Attendance Restriction is applied at the start of the calendar cycle */
+    CALENDAR: 1,
+    /** Attendance Restriction is applied at the start of the payment cycle */
+    PAYMENT: 2,
+  });
+
+  /**
    * The unit that an attendance limit of a Purchase Option counts in (WL-97026).
    *
    * @enum {number}
@@ -24855,18 +24867,6 @@
     ETERNAL: 3,
     /** Examples: 12 days, 2 months, 2 hours etc */
     PERIOD: 1,
-  });
-
-  /**
-   * Attendance Restriction cycle type.
-   *
-   * @enum {number}
-   */
-  WlClient.WlPromotionEditLimitCycleSid = Object.freeze({
-    /** Attendance Restriction is applied at the start of the calendar cycle */
-    CALENDAR: 1,
-    /** Attendance Restriction is applied at the start of the payment cycle */
-    PAYMENT: 2,
   });
 
   /**

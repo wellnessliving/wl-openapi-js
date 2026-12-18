@@ -2926,6 +2926,13 @@ export declare enum AFlagSid {
     /** Records with the flag turned on */
     ON = 3
 }
+/** Attendance Restriction cycle type. */
+export declare enum WlPromotionEditLimitCycleSid {
+    /** Attendance Restriction is applied at the start of the calendar cycle */
+    CALENDAR = 1,
+    /** Attendance Restriction is applied at the start of the payment cycle */
+    PAYMENT = 2
+}
 /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). */
 export declare enum WlPromotionRestrictionLimitUnitEnum {
     /** The limit counts hours. The row keeps minutes, the page shows hours */
@@ -4865,13 +4872,6 @@ export declare enum WlCouponEditDurationTypeSid {
     ETERNAL = 3,
     /** Examples: 12 days, 2 months, 2 hours etc */
     PERIOD = 1
-}
-/** Attendance Restriction cycle type. */
-export declare enum WlPromotionEditLimitCycleSid {
-    /** Attendance Restriction is applied at the start of the calendar cycle */
-    CALENDAR = 1,
-    /** Attendance Restriction is applied at the start of the payment cycle */
-    PAYMENT = 2
 }
 /** Guest Pass reset type. */
 export declare enum WlPromotionGuestPassGuestPassResetTypeSid {
@@ -8471,6 +8471,8 @@ export interface WlPromotionPromotionGetResponse {
             i_roll_over_cap: number;
             /** The number of `id_roll_over_expire` units after which the rolled-over visits that are not used ar... */
             i_roll_over_expire: number;
+            /** Attendance Restriction cycle type. @see WlPromotionEditLimitCycleSid */
+            id_limit_cycle: WlPromotionEditLimitCycleSid;
             /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
             id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
             /** A class for managing time intervals. @see ADurationSid */
@@ -10741,7 +10743,7 @@ export interface WlTuitionTuitionPlanResponse {
         text_title: string;
     }>;
     /** Taxes of the registration fee of the plan, as the tuition service gives them. */
-    a_registration_fee_tax: Array<string>;
+    a_registration_fee_tax_key: Array<string>;
     /** Number of the clients enrolled to the plan. */
     i_client_count: number;
     /** Number of the units between two installments of the plan. */

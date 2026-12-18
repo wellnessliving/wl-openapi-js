@@ -1,6 +1,6 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261218151510
+// OpenAPI spec version: 1.1.20261218180715
 // Build date: 2026-12-18
 // Endpoints: 855
 // Enums: 303
@@ -2968,6 +2968,14 @@ export var AFlagSid;
     /** Records with the flag turned on */
     AFlagSid[AFlagSid["ON"] = 3] = "ON";
 })(AFlagSid || (AFlagSid = {}));
+/** Attendance Restriction cycle type. */
+export var WlPromotionEditLimitCycleSid;
+(function (WlPromotionEditLimitCycleSid) {
+    /** Attendance Restriction is applied at the start of the calendar cycle */
+    WlPromotionEditLimitCycleSid[WlPromotionEditLimitCycleSid["CALENDAR"] = 1] = "CALENDAR";
+    /** Attendance Restriction is applied at the start of the payment cycle */
+    WlPromotionEditLimitCycleSid[WlPromotionEditLimitCycleSid["PAYMENT"] = 2] = "PAYMENT";
+})(WlPromotionEditLimitCycleSid || (WlPromotionEditLimitCycleSid = {}));
 /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). */
 export var WlPromotionRestrictionLimitUnitEnum;
 (function (WlPromotionRestrictionLimitUnitEnum) {
@@ -5026,14 +5034,6 @@ export var WlCouponEditDurationTypeSid;
     /** Examples: 12 days, 2 months, 2 hours etc */
     WlCouponEditDurationTypeSid[WlCouponEditDurationTypeSid["PERIOD"] = 1] = "PERIOD";
 })(WlCouponEditDurationTypeSid || (WlCouponEditDurationTypeSid = {}));
-/** Attendance Restriction cycle type. */
-export var WlPromotionEditLimitCycleSid;
-(function (WlPromotionEditLimitCycleSid) {
-    /** Attendance Restriction is applied at the start of the calendar cycle */
-    WlPromotionEditLimitCycleSid[WlPromotionEditLimitCycleSid["CALENDAR"] = 1] = "CALENDAR";
-    /** Attendance Restriction is applied at the start of the payment cycle */
-    WlPromotionEditLimitCycleSid[WlPromotionEditLimitCycleSid["PAYMENT"] = 2] = "PAYMENT";
-})(WlPromotionEditLimitCycleSid || (WlPromotionEditLimitCycleSid = {}));
 /** Guest Pass reset type. */
 export var WlPromotionGuestPassGuestPassResetTypeSid;
 (function (WlPromotionGuestPassGuestPassResetTypeSid) {
