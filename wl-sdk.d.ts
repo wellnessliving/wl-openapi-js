@@ -37539,6 +37539,8 @@ export interface WlAppointmentBookPaymentPaymentMultipleGetParams {
             i_provider_parent?: number;
             /** The key of the asset booking. */
             k_resource: string;
+            /** The time zone in which the client wrote `dt_date`, the key of a time zone. */
+            k_timezone?: string;
             /** The key of the appointment booking service. */
             k_service: string;
             /** The signature for the Purchase Option contract. */
