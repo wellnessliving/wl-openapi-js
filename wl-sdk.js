@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261218094931
+ * Spec version: 1.1.20261218111913
  * Build date:   2026-12-18
- * Endpoints:    853
+ * Endpoints:    855
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261218094931';
+  WlClient.SPEC_VERSION = '1.1.20261218111913';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (853 total)
+  // Generated API methods (855 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -1869,6 +1869,43 @@
   WlClient.prototype.wlReportAccess = function(params)
   {
     return this.request('/Wl/Report/Access.json', params || {}, 'GET');
+  };
+
+  /**
+   * Gets the settings of one tuition plan of the business.
+   *
+   * Checks the access of the current user and that the plan belongs to the business, then reads the plan from the
+   * tuition service. The titles of the events and of the purchase options come from the business.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business of the plan.
+   * @param {string} params.s_tuition_id Key of the plan in the tuition service.
+   * @returns {Promise<Object>} Response data.
+   *  `a_event` {Object[]} Events of the plan.
+   *  `a_installment_due_date` {string[]} Dates when the installments of the plan are due, in the form the tuition serv...
+   *  `a_membership` {Object[]} Purchase options that give access to the events of the plan.
+   *  `a_registration_fee_tax` {string[]} Taxes of the registration fee of the plan, as the tuition service gives them.
+   *  `i_client_count` {number} Number of the clients enrolled to the plan.
+   *  `i_installment_repeat_interval` {?number} Number of the units between two installments of the plan.
+   *  `id_status` {number} List of tuition statuses. See {@link WlClient.WlTuitionTuitionPlanStatusEnum}.
+   *  `m_discount_value` {?string} Value of the discount of the plan.
+   *  `m_registration_fee_family_cap_amount` {?string} Largest registration fee of one family.
+   *  `m_registration_fee_per_participant` {?string} Registration fee of one participant.
+   *  `m_registration_fee_reduction_value` {?string} Value of the reduction of the registration fee.
+   *  `s_billing_model` {string} Billing model of the plan, as the tuition service gives it. For example, `mem...
+   *  `s_discount_basis` {?string} What the discount of the plan is based on, as the tuition service gives it.
+   *  `s_discount_structure` {?string} Structure of the discount of the plan, as the tuition service gives it.
+   *  `s_discount_type` {?string} Type of the discount of the plan, as the tuition service gives it.
+   *  `s_installment_repeat_unit` {?string} Unit of the interval between two installments of the plan, as the tuition ser...
+   *  `s_membership_end_by` {?string} When the purchase options of the plan end, as the tuition service gives it.
+   *  `s_proration_method` {?string} Method of the proration of the plan, as the tuition service gives it.
+   *  `s_registration_fee_collection_trigger` {?string} When the registration fee is collected, as the tuition service gives it.
+   *  `s_registration_fee_reduction_type` {?string} Type of the reduction of the registration fee, as the tuition service gives it.
+   *  `...` {*}
+   */
+  WlClient.prototype.wlTuitionTuitionPlan = function(params)
+  {
+    return this.request('/Wl/Tuition/TuitionPlan.json', params || {}, 'GET');
   };
 
   /**
@@ -5836,13 +5873,15 @@
    *
    * Used by the booking widget and checkout flow to know the rules governing client interactions: which
    * family member relations are allowed, whether clients or staff must select a location at checkout,
-   * what cancellation penalties apply, and whether white-label mode is active.
+   * what cancellation penalties apply, and whether white-label mode is active. Staff members of the business also
+   * get the account balance priority policy for automatic payments.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business The business key.
    * @returns {Promise<Object>} Response data.
    *  `a_business_policy` {Object} All business policies connected to clients and bookings.
    *  `a_penalty` {Object} A list of business penalties.
+   *  `is_account` {?boolean} The account balance priority policy of the business for automatic payments, a...
    *  `is_location_client_select` {boolean} Whether client must select a location at checkout.
    *  `is_location_select` {boolean} Determines whether staff members should select a location at checkout.
    *  `is_white_label` {boolean} Determines whether the business has white label setting enabled in the admin ...
@@ -8763,6 +8802,24 @@
   WlClient.prototype.wlCalendarCordovaCordovaCalendarStaff = function(params)
   {
     return this.request('/Wl/Calendar/Cordova/CordovaCalendarStaff.json', params || {}, 'POST');
+  };
+
+  /**
+   * Returns the state of the calendar connections of the signed-in staff member.
+   *
+   * The state is read from what is stored: Google and Microsoft are not called, no access token is refreshed and
+   * nothing is written. No token of a grant is returned. The signed-in user must be an active staff member of the
+   * business, and the session must be allowed to use the privileges of that user: a session switched to the staff
+   * member by a person without the right to sign in as other users is refused.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Key of the business where the signed-in user is a staff member.
+   * @returns {Promise<Object>} Response data.
+   *  `a_provider` {Object[]} The state of the connection of the calendar of the signed-in user for each ca...
+   */
+  WlClient.prototype.wlCalendarProviderProviderState = function(params)
+  {
+    return this.request('/Wl/Calendar/Provider/ProviderState.json', params || {}, 'GET');
   };
 
   /**
@@ -12616,7 +12673,7 @@
    *  `dl_convert_min` {string} The first date on what conversion can be scheduled.
    *  `dl_hold_end` {string} Local date, when hold ends, if PO is on hold right now.
    *  `dl_hold_start` {string} Local date, when hold starts, if PO is on hold right now.
-   *  `id_convert` {number} List of options to convert promotion. See {@link WlClient.WlPromotionConvertPromotionConvertSid}.
+   *  `id_convert` {?number} List of options to convert promotion. See {@link WlClient.WlPromotionConvertPromotionConvertSid}.
    *  `id_convert_when` {?number} Different types of conversion behavior: when and how it should be converted. See {@link WlClient.WlLoginPromotionConvertConvertWhenSid}.
    *  `is_edit` {boolean} Determines whether the conversion request is new or editing an existing conve...
    *  `is_renew` {boolean} `true` if PO is going to be renewed and not converted.
@@ -12641,7 +12698,7 @@
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.dl_convert The conversion date, in the local time zone.
-   * @param {number} params.id_convert The conversion ID. One of the {@link WlClient.WlPromotionConvertPromotionConvertSid} constants.
+   * @param {?number} params.id_convert The conversion ID. One of the {@link WlClient.WlPromotionConvertPromotionConvertSid} constants.
    * @param {?number} [params.id_convert_when] When conversion should be done. One of the {@link WlClient.WlLoginPromotionConvertConvertWhenSid}...
    * @param {string} params.k_business The business key.
    * @param {string} params.k_login_promotion The login promotion key.
@@ -19125,7 +19182,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (322 total)
+  // Enum constants (327 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -22257,6 +22314,52 @@
   });
 
   /**
+   * List of actions that can be done when promotion expires.
+   *
+   * @enum {number}
+   */
+  WlClient.WlPromotionAfterExpireSid = Object.freeze({
+    /** After expiration promotion will be converted */
+    CONVERT: 3,
+    /** After expiration does nothing */
+    NONE: 1,
+    /** After expiration package will be auto-renewed */
+    PACKAGE_RENEW: 4,
+    /** After expiration package will be auto-renewed and current contents will be cancelled */
+    PACKAGE_RENEW_CANCEL: 5,
+    /** After expiration promotion will be auto-renewed */
+    RENEW: 2,
+  });
+
+  /**
+   * Cancel policy for cancel memberships.
+   *
+   * @enum {number}
+   */
+  WlClient.WlPromotionCancelPolicySid = Object.freeze({
+    /** Clients can use remaining visits after membership cancellation */
+    USE_CLIENT: 1,
+    /** Clients cannot use remaining visits after membership cancellation */
+    USE_NONE: 2,
+    /** Staff member can choose whether a client can use remaining visits after membership cancellation */
+    USE_STAFF: 3,
+  });
+
+  /**
+   * List of options to convert promotion.
+   *
+   * @enum {number}
+   */
+  WlClient.WlPromotionConvertPromotionConvertSid = Object.freeze({
+    /** Promotion conversion downgraded */
+    DOWNGRADE: 1,
+    /** Type of the promotion conversion */
+    EQUAL_VALUE: 2,
+    /** Promotion conversion upgraded */
+    UPGRADE: 3,
+  });
+
+  /**
    * Class to process string identifiers for duration types
    *
    * @enum {number}
@@ -22287,6 +22390,20 @@
   });
 
   /**
+   * Priorities in which order promotion should be applied to pay for the visit.
+   *
+   * @enum {number}
+   */
+  WlClient.WlPromotionPriorityPromotionPrioritySid = Object.freeze({
+    /** High priority */
+    HIGH: 3,
+    /** Low priority */
+    LOW: 1,
+    /** Medium priority */
+    MEDIUM: 2,
+  });
+
+  /**
    * Purchase restrictions.
    *
    * @enum {number}
@@ -22298,6 +22415,20 @@
     INTRODUCTORY: 2,
     /** Purchase option available for clients with special login type or member group */
     TYPE: 3,
+  });
+
+  /**
+   * Where clients can buy a purchase option online.
+   *
+   * @enum {number}
+   */
+  WlClient.WlPromotionSaleWhereSid = Object.freeze({
+    /** Clients can buy the purchase option anywhere online */
+    ANYWHERE: 1,
+    /** Clients can buy the purchase option only during booking */
+    BOOKING_ONLY: 3,
+    /** Clients can buy the purchase option only through its direct buy URL */
+    DIRECT_URL: 2,
   });
 
   /**
@@ -22574,6 +22705,24 @@
     LINE: 3,
     /** Year-by-year comparisons in the column chart */
     YEAR_COLUMN: 4,
+  });
+
+  /**
+   * List of tuition statuses.
+   *
+   * @enum {number}
+   */
+  WlClient.WlTuitionTuitionPlanStatusEnum = Object.freeze({
+    /** Tuition plan status - in progress right now */
+    IN_PROGRESS: 1,
+    /** Tuition plan status - cancelled */
+    CANCELLED: 2,
+    /** Tuition plan status - completed */
+    COMPLETED: 3,
+    /** Tuition plan status - undefined */
+    UNDEFINED: 5,
+    /** Tuition plan status - upcoming */
+    UPCOMING: 4,
   });
 
   /**
@@ -26484,20 +26633,6 @@
     VERIFY: 1,
     /** VOID operation was applied */
     VOID: 9,
-  });
-
-  /**
-   * List of options to convert promotion.
-   *
-   * @enum {number}
-   */
-  WlClient.WlPromotionConvertPromotionConvertSid = Object.freeze({
-    /** Promotion conversion downgraded */
-    DOWNGRADE: 1,
-    /** Type of the promotion conversion */
-    EQUAL_VALUE: 2,
-    /** Promotion conversion upgraded */
-    UPGRADE: 3,
   });
 
   /**

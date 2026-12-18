@@ -2917,6 +2917,37 @@ export declare enum AFlagSid {
     /** Records with the flag turned on */
     ON = 3
 }
+/** List of actions that can be done when promotion expires. */
+export declare enum WlPromotionAfterExpireSid {
+    /** After expiration promotion will be converted */
+    CONVERT = 3,
+    /** After expiration does nothing */
+    NONE = 1,
+    /** After expiration package will be auto-renewed */
+    PACKAGE_RENEW = 4,
+    /** After expiration package will be auto-renewed and current contents will be cancelled */
+    PACKAGE_RENEW_CANCEL = 5,
+    /** After expiration promotion will be auto-renewed */
+    RENEW = 2
+}
+/** Cancel policy for cancel memberships. */
+export declare enum WlPromotionCancelPolicySid {
+    /** Clients can use remaining visits after membership cancellation */
+    USE_CLIENT = 1,
+    /** Clients cannot use remaining visits after membership cancellation */
+    USE_NONE = 2,
+    /** Staff member can choose whether a client can use remaining visits after membership cancellation */
+    USE_STAFF = 3
+}
+/** List of options to convert promotion. */
+export declare enum WlPromotionConvertPromotionConvertSid {
+    /** Promotion conversion downgraded */
+    DOWNGRADE = 1,
+    /** Type of the promotion conversion */
+    EQUAL_VALUE = 2,
+    /** Promotion conversion upgraded */
+    UPGRADE = 3
+}
 /** Class to process string identifiers for duration types */
 export declare enum RsDurationTypeSid {
     /** Specific date. Example, 2013-12-24 */
@@ -2937,6 +2968,15 @@ export declare enum WlPromotionPayPromotionPayHoldSid {
     /** Scheme in which payments continue on schedule with standard amount regardless of pauses */
     WL_STRICT_SCHEDULE = 4
 }
+/** Priorities in which order promotion should be applied to pay for the visit. */
+export declare enum WlPromotionPriorityPromotionPrioritySid {
+    /** High priority */
+    HIGH = 3,
+    /** Low priority */
+    LOW = 1,
+    /** Medium priority */
+    MEDIUM = 2
+}
 /** Purchase restrictions. */
 export declare enum WlPromotionPurchaseRestrictionSid {
     /** Purchase option available for all clients */
@@ -2945,6 +2985,15 @@ export declare enum WlPromotionPurchaseRestrictionSid {
     INTRODUCTORY = 2,
     /** Purchase option available for clients with special login type or member group */
     TYPE = 3
+}
+/** Where clients can buy a purchase option online. */
+export declare enum WlPromotionSaleWhereSid {
+    /** Clients can buy the purchase option anywhere online */
+    ANYWHERE = 1,
+    /** Clients can buy the purchase option only during booking */
+    BOOKING_ONLY = 3,
+    /** Clients can buy the purchase option only through its direct buy URL */
+    DIRECT_URL = 2
 }
 /** A class for the days of the week. */
 export declare enum ADateWeekSid {
@@ -3156,6 +3205,19 @@ export declare enum RsReportChartViewSid {
     LINE = 3,
     /** Year-by-year comparisons in the column chart */
     YEAR_COLUMN = 4
+}
+/** List of tuition statuses. */
+export declare enum WlTuitionTuitionPlanStatusEnum {
+    /** Tuition plan status - in progress right now */
+    IN_PROGRESS = 1,
+    /** Tuition plan status - cancelled */
+    CANCELLED = 2,
+    /** Tuition plan status - completed */
+    COMPLETED = 3,
+    /** Tuition plan status - undefined */
+    UNDEFINED = 5,
+    /** Tuition plan status - upcoming */
+    UPCOMING = 4
 }
 /** Types of taxes. */
 export declare enum RsTaxSid {
@@ -6222,15 +6284,6 @@ export declare enum RsPayTransactionProcessSid {
     /** VOID operation was applied */
     VOID = 9
 }
-/** List of options to convert promotion. */
-export declare enum WlPromotionConvertPromotionConvertSid {
-    /** Promotion conversion downgraded */
-    DOWNGRADE = 1,
-    /** Type of the promotion conversion */
-    EQUAL_VALUE = 2,
-    /** Promotion conversion upgraded */
-    UPGRADE = 3
-}
 /** Different types of conversion behavior: when and how it should be converted. */
 export declare enum WlLoginPromotionConvertConvertWhenSid {
     /** Purchase Option converts one day after the scheduled expiration date and the client is charged for the new purchase option */
@@ -8390,6 +8443,29 @@ export interface WlPromotionPromotionGetResponse {
         a_tag: Array<string>;
         /** The video categories that the Purchase Option gives access to. */
         a_video_category?: Array<string>;
+        /** The attendance restrictions of the Purchase Option, one item for each period. */
+        a_visit_limit?: {
+            /** The number of visits that the client can use in the period. Minutes for a restriction that counts... */
+            i_limit: number;
+            /** The length of the period: the number of `id_period` units. */
+            i_period: number;
+            /** The largest number of rolled-over visits that a client can hold at one time, in the unit of `i_li... */
+            i_roll_over_cap: number;
+            /** The number of `id_roll_over_expire` units after which the rolled-over visits that are not used ar... */
+            i_roll_over_expire: number;
+            /** A class for managing time intervals. @see ADurationSid */
+            id_period: ADurationSid;
+            /** A class for managing time intervals. @see ADurationSid */
+            id_roll_over_expire: ADurationSid;
+            /** `true` if the rolled-over visits expire after `i_roll_over_expire` units, `false` otherwise. */
+            is_roll_over_expire: boolean;
+            /** `true` if clients can use the rolled-over visits during a hold, `false` otherwise. */
+            is_roll_over_hold: boolean;
+            /** `true` if the rolled-over visits are kept when the Purchase Option renews, `false` otherwise. */
+            is_roll_over_renew: boolean;
+            /** `true` if the visits that are not used in a period are rolled over, `false` otherwise. */
+            is_rollup: boolean;
+        };
         /** The local expiration date. This is the last day when the Purchase Option is active. */
         dl_expire: string;
         /** Date when promotion should be terminated. `null` if there is no terminate date. */
@@ -8406,6 +8482,14 @@ export interface WlPromotionPromotionGetResponse {
         i_limit: number;
         /** The number of `id_duration` periods between payments for memberships. */
         i_payment_period: number;
+        /** The largest number of purchases of the Purchase Option that one client can make. */
+        i_quantity_limit?: number | null;
+        /** List of actions that can be done when promotion expires. @see WlPromotionAfterExpireSid */
+        id_after_expire?: WlPromotionAfterExpireSid;
+        /** Cancel policy for cancel memberships. @see WlPromotionCancelPolicySid */
+        id_cancel_policy?: WlPromotionCancelPolicySid;
+        /** List of options to convert promotion. @see WlPromotionConvertPromotionConvertSid */
+        id_convert?: WlPromotionConvertPromotionConvertSid | null;
         /** A class for managing time intervals. @see ADurationSid */
         id_duration: ADurationSid;
         /** Class to process string identifiers for duration types @see RsDurationTypeSid */
@@ -8414,14 +8498,22 @@ export interface WlPromotionPromotionGetResponse {
         id_hold?: WlPromotionPayPromotionPayHoldSid;
         /** Program types. @see RsProgramSid */
         id_program: RsProgramSid;
+        /** Priorities in which order promotion should be applied to pay for the visit. @see WlPromotionPriorityPromotionPrioritySid */
+        id_promotion_priority?: WlPromotionPriorityPromotionPrioritySid | null;
         /** Purchase restrictions. @see WlPromotionPurchaseRestrictionSid */
         id_restriction: WlPromotionPurchaseRestrictionSid;
+        /** Where clients can buy a purchase option online. @see WlPromotionSaleWhereSid */
+        id_sale_where?: WlPromotionSaleWhereSid;
         /** A class for filter states for flagged fields. @see AFlagSid */
         id_video_category_access?: AFlagSid;
         /** Whether this promotion is active. */
         is_active: boolean;
         /** Whether this promotion is available for all locations of the business. */
         is_business_wide: boolean;
+        /** `true` if the Purchase Option can be bought only as a part of a package, `false` otherwise. */
+        is_component?: boolean;
+        /** `true` if a client must sign the contract of the Purchase Option, `false` otherwise. */
+        is_contract?: boolean;
         /** `true` if new holds can be added to the purchases of this Purchase Option, `false` otherwise. */
         is_hold?: boolean;
         /** If `true`, this promotion is for introductory clients. Otherwise, this will be `false`. */
@@ -8430,6 +8522,8 @@ export interface WlPromotionPromotionGetResponse {
         is_online: boolean;
         /** Whether clients who purchase this item excluded from payroll calculations. */
         is_payroll: boolean;
+        /** `true` if the priority of the Purchase Options is on in the business, `false` otherwise. */
+        is_promotion_priority?: boolean;
         /** Whether a guest may redeem this Guest Pass at other locations within the regions listed in */
         is_regional: boolean;
         /** Whether the regional access setting can be configured for this Guest Pass promotion and business ... */
@@ -8438,12 +8532,16 @@ export interface WlPromotionPromotionGetResponse {
         is_regional_access_readonly: boolean;
         /** If `true` need to add approximate revenue per session value. */
         is_revenue_single: boolean;
+        /** `true` if a client who was transferred the Purchase Option must sign its contract, `false` otherw... */
+        is_transfer_contract_sign?: boolean;
         /** Whether promotion can be used for booking. `null` if there is no termination. */
         is_use: boolean;
         /** `true` if the Purchase Option gives access to gym visits, `false` otherwise. */
         is_visit?: boolean;
         /** The key of the promotion. */
         k_promotion: string;
+        /** The key of the Purchase Option to which this Purchase Option is converted after expiration. */
+        k_promotion_convert?: string | null;
         /** Primary tag. */
         k_tag_primary: string;
         /** The price. */
@@ -10596,6 +10694,74 @@ export interface WlReportAccessParams {
 export interface WlReportAccessResponse {
     /** `true` - access is granted; `false` - access is denied. */
     has_access: boolean;
+}
+export interface WlTuitionTuitionPlanParams {
+    /** Key of the business of the plan. */
+    k_business: string;
+    /** Key of the plan in the tuition service. */
+    s_tuition_id: string;
+}
+export interface WlTuitionTuitionPlanResponse {
+    /** Events of the plan. */
+    a_event: Array<{
+        /** Key of the event. */
+        k_class: string;
+        /** Title of the event. Empty if the event is not found in the business. */
+        text_title: string;
+    }>;
+    /** Dates when the installments of the plan are due, in the form the tuition service gives them. */
+    a_installment_due_date: Array<string>;
+    /** Purchase options that give access to the events of the plan. */
+    a_membership: Array<{
+        /** Key of the event. */
+        k_class: string;
+        /** Key of the purchase option. */
+        k_promotion: string;
+        /** Title of the purchase option. Empty if the purchase option is not found in the business. */
+        text_title: string;
+    }>;
+    /** Taxes of the registration fee of the plan, as the tuition service gives them. */
+    a_registration_fee_tax: Array<string>;
+    /** Number of the clients enrolled to the plan. */
+    i_client_count: number;
+    /** Number of the units between two installments of the plan. */
+    i_installment_repeat_interval: number | null;
+    /** List of tuition statuses. @see WlTuitionTuitionPlanStatusEnum */
+    id_status: WlTuitionTuitionPlanStatusEnum;
+    /** Value of the discount of the plan. */
+    m_discount_value: string | null;
+    /** Largest registration fee of one family. */
+    m_registration_fee_family_cap_amount: string | null;
+    /** Registration fee of one participant. */
+    m_registration_fee_per_participant: string | null;
+    /** Value of the reduction of the registration fee. */
+    m_registration_fee_reduction_value: string | null;
+    /** Billing model of the plan, as the tuition service gives it. For example, `membership` or `install... */
+    s_billing_model: string;
+    /** What the discount of the plan is based on, as the tuition service gives it. */
+    s_discount_basis: string | null;
+    /** Structure of the discount of the plan, as the tuition service gives it. */
+    s_discount_structure: string | null;
+    /** Type of the discount of the plan, as the tuition service gives it. */
+    s_discount_type: string | null;
+    /** Unit of the interval between two installments of the plan, as the tuition service gives it. */
+    s_installment_repeat_unit: string | null;
+    /** When the purchase options of the plan end, as the tuition service gives it. */
+    s_membership_end_by: string | null;
+    /** Method of the proration of the plan, as the tuition service gives it. */
+    s_proration_method: string | null;
+    /** When the registration fee is collected, as the tuition service gives it. */
+    s_registration_fee_collection_trigger: string | null;
+    /** Type of the reduction of the registration fee, as the tuition service gives it. */
+    s_registration_fee_reduction_type: string | null;
+    /** Date of the first installment of the plan, in the form the tuition service gives it. */
+    text_installment_first_payment_date: string | null;
+    /** Date when the plan ends, in the form the tuition service gives it. */
+    text_plan_end_date: string | null;
+    /** Date when the plan starts, in the form the tuition service gives it. */
+    text_plan_start_date: string | null;
+    /** Title of the plan. */
+    text_title: string;
 }
 export type WlFeedbackFeedbackLogParams = Record<string, unknown>;
 export type WlFeedbackFeedbackLogResponse = Record<string, unknown>;
@@ -17452,6 +17618,8 @@ export interface WlBusinessConfigBusinessConfigResponse {
         /** `1` if all services are selected, `0` - otherwise. */
         is_service_all: boolean;
     };
+    /** The account balance priority policy of the business for automatic payments, as it is now. */
+    is_account: boolean | null;
     /** Whether client must select a location at checkout. */
     is_location_client_select: boolean;
     /** Determines whether staff members should select a location at checkout. */
@@ -24073,6 +24241,23 @@ export interface WlCalendarCordovaCordovaCalendarStaffResponse {
         url?: string;
     }>;
 }
+export interface WlCalendarProviderProviderStateParams {
+    /** Key of the business where the signed-in user is a staff member. */
+    k_business: string;
+}
+export interface WlCalendarProviderProviderStateResponse {
+    /** The state of the connection of the calendar of the signed-in user for each calendar provider: the... */
+    a_provider: Array<{
+        /** Base class for all external calendar providers. */
+        cid_provider: number;
+        /** `true` if a calendar of this provider is recorded for the user, `false` otherwise. */
+        has_calendar: boolean;
+        /** `true` if the user has granted access to the account of this provider and the grant is marked as ... */
+        is_expire: boolean;
+        /** `true` if the user has granted access to the account of this provider, `false` otherwise. `false`... */
+        is_link: boolean;
+    }>;
+}
 export interface WlDiscountCodeDiscountCodeParams {
     /** List of event keys to filter the discount codes by. */
     a_event_filter: Array<string>;
@@ -29402,7 +29587,7 @@ export interface WlLoginPromotionConvertConvertGetResponse {
     /** Local date, when hold starts, if PO is on hold right now. */
     dl_hold_start: string;
     /** List of options to convert promotion. @see WlPromotionConvertPromotionConvertSid */
-    id_convert: WlPromotionConvertPromotionConvertSid;
+    id_convert: WlPromotionConvertPromotionConvertSid | null;
     /** Different types of conversion behavior: when and how it should be converted. @see WlLoginPromotionConvertConvertWhenSid */
     id_convert_when: WlLoginPromotionConvertConvertWhenSid | null;
     /** Determines whether the conversion request is new or editing an existing conversion. */
@@ -29426,7 +29611,7 @@ export interface WlLoginPromotionConvertConvertPostParams {
     /** The conversion date, in the local time zone. */
     dl_convert: string;
     /** The conversion ID. One of the {@link WlPromotionConvertPromotionConvertSid} constants. */
-    id_convert: WlPromotionConvertPromotionConvertSid;
+    id_convert: WlPromotionConvertPromotionConvertSid | null;
     /** The business key. */
     k_business: string;
     /** The login promotion key. */
@@ -31315,7 +31500,7 @@ export interface WlBookProcessPurchasePurchaseResponse {
         i_limit: number;
         /** The maximum number of minutes the Purchase Option can be used for. */
         i_limit_duration: number | null;
-        /** Priority of this promotion. Result of PromotionPrioritySid::priorityGet() method. */
+        /** Priority of this promotion. Result of {@link WlPromotionPriorityPromotionPrioritySid} method. */
         i_promotion_priority: number;
         /** Program types. @see RsProgramSid */
         id_program: RsProgramSid;
@@ -31583,7 +31768,7 @@ export interface WlBookProcessPurchasePurchase56Response {
         i_limit: number;
         /** The maximum number of minutes the Purchase Option can be used for. */
         i_limit_duration: number | null;
-        /** Priority of this promotion. Result of PromotionPrioritySid::priorityGet() method. */
+        /** Priority of this promotion. Result of {@link WlPromotionPriorityPromotionPrioritySid} method. */
         i_promotion_priority: number;
         /** Program types. @see RsProgramSid */
         id_program: RsProgramSid;
@@ -35640,7 +35825,7 @@ export interface WlAppointmentBookPurchasePurchaseResponse {
         i_limit: number;
         /** The maximum number of minutes that current Purchase Option can be used for. */
         i_limit_duration: number | null;
-        /** Priority of this promotion. Result of PromotionPrioritySid::priorityGet() method. */
+        /** Priority of this promotion. Result of {@link WlPromotionPriorityPromotionPrioritySid} method. */
         i_promotion_priority: number;
         /** Program types. @see RsProgramSid */
         id_program: RsProgramSid;
@@ -35914,7 +36099,7 @@ export interface WlAppointmentBookPurchasePurchase72Response {
         i_limit: number;
         /** The maximum number of minutes that current Purchase Option can be used for. */
         i_limit_duration: number | null;
-        /** Priority of this promotion. Result of PromotionPrioritySid::priorityGet() method. */
+        /** Priority of this promotion. Result of {@link WlPromotionPriorityPromotionPrioritySid} method. */
         i_promotion_priority: number;
         /** Program types. @see RsProgramSid */
         id_program: RsProgramSid;
@@ -36190,7 +36375,7 @@ export interface WlAppointmentBookPurchasePurchase78Response {
         i_limit: number;
         /** The maximum number of minutes that current Purchase Option can be used for. */
         i_limit_duration: number | null;
-        /** Priority of this promotion. Result of PromotionPrioritySid::priorityGet() method. */
+        /** Priority of this promotion. Result of {@link WlPromotionPriorityPromotionPrioritySid} method. */
         i_promotion_priority: number;
         /** Program types. @see RsProgramSid */
         id_program: RsProgramSid;
@@ -43496,6 +43681,23 @@ export declare class WlReportNamespace {
     /** Checks access to given report. */
     access(params?: WlReportAccessParams): Promise<WlReportAccessResponse>;
 }
+export declare class WlTuitionEnrollmentNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Returns summary of clients and events enrolled for the given tuitions. */
+    tuitionClientsSummary(params?: WlTuitionEnrollmentTuitionClientsSummaryParams): Promise<WlTuitionEnrollmentTuitionClientsSummaryResponse>;
+    /** Allows canceling certain event enrollments within tuition. */
+    tuitionEnrollmentCancel(params?: WlTuitionEnrollmentTuitionEnrollmentCancelParams): Promise<WlTuitionEnrollmentTuitionEnrollmentCancelResponse>;
+    /** Returns list of enrollments for the tuition. */
+    tuitionEnrollmentList(params?: WlTuitionEnrollmentTuitionEnrollmentListParams): Promise<WlTuitionEnrollmentTuitionEnrollmentListResponse>;
+}
+export declare class WlTuitionNamespace {
+    private readonly _client;
+    readonly enrollment: WlTuitionEnrollmentNamespace;
+    constructor(_client: WlClient);
+    /** Gets the settings of one tuition plan of the business. */
+    tuitionPlan(params?: WlTuitionTuitionPlanParams): Promise<WlTuitionTuitionPlanResponse>;
+}
 export declare class WlFeedbackNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -44678,9 +44880,16 @@ export declare class WlCalendarCordovaNamespace {
     /** Gets schedule for calendar synchronisation. */
     cordovaCalendarStaff(params?: WlCalendarCordovaCordovaCalendarStaffParams): Promise<WlCalendarCordovaCordovaCalendarStaffResponse>;
 }
+export declare class WlCalendarProviderNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Returns the state of the calendar connections of the signed-in staff member. */
+    providerState(params?: WlCalendarProviderProviderStateParams): Promise<WlCalendarProviderProviderStateResponse>;
+}
 export declare class WlCalendarNamespace {
     private readonly _client;
     readonly cordova: WlCalendarCordovaNamespace;
+    readonly provider: WlCalendarProviderNamespace;
     constructor(_client: WlClient);
 }
 export declare class WlDiscountCodeEditNamespace {
@@ -45127,21 +45336,6 @@ export declare class WlWidgetNamespace {
     readonly analytics: WlWidgetAnalyticsNamespace;
     constructor(_client: WlClient);
 }
-export declare class WlTuitionEnrollmentNamespace {
-    private readonly _client;
-    constructor(_client: WlClient);
-    /** Returns summary of clients and events enrolled for the given tuitions. */
-    tuitionClientsSummary(params?: WlTuitionEnrollmentTuitionClientsSummaryParams): Promise<WlTuitionEnrollmentTuitionClientsSummaryResponse>;
-    /** Allows canceling certain event enrollments within tuition. */
-    tuitionEnrollmentCancel(params?: WlTuitionEnrollmentTuitionEnrollmentCancelParams): Promise<WlTuitionEnrollmentTuitionEnrollmentCancelResponse>;
-    /** Returns list of enrollments for the tuition. */
-    tuitionEnrollmentList(params?: WlTuitionEnrollmentTuitionEnrollmentListParams): Promise<WlTuitionEnrollmentTuitionEnrollmentListResponse>;
-}
-export declare class WlTuitionNamespace {
-    private readonly _client;
-    readonly enrollment: WlTuitionEnrollmentNamespace;
-    constructor(_client: WlClient);
-}
 export declare class WlServiceAgeRestrictionNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -45539,6 +45733,7 @@ export declare class WlNamespace {
     readonly ticket: WlTicketNamespace;
     readonly event: WlEventNamespace;
     readonly report: WlReportNamespace;
+    readonly tuition: WlTuitionNamespace;
     readonly feedback: WlFeedbackNamespace;
     readonly fitbuilder: WlFitbuilderNamespace;
     readonly virtual: WlVirtualNamespace;
@@ -45572,7 +45767,6 @@ export declare class WlNamespace {
     readonly member: WlMemberNamespace;
     readonly task: WlTaskNamespace;
     readonly widget: WlWidgetNamespace;
-    readonly tuition: WlTuitionNamespace;
     readonly service: WlServiceNamespace;
     readonly reception: WlReceptionNamespace;
     readonly passport: WlPassportNamespace;

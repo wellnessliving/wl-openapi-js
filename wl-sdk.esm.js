@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261218094931
+// OpenAPI spec version: 1.1.20261218111913
 // Build date: 2026-12-18
-// Endpoints: 853
-// Enums: 296
+// Endpoints: 855
+// Enums: 301
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (296 total) ---
+// --- Enum types (301 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -2958,6 +2958,40 @@ export var AFlagSid;
     /** Records with the flag turned on */
     AFlagSid[AFlagSid["ON"] = 3] = "ON";
 })(AFlagSid || (AFlagSid = {}));
+/** List of actions that can be done when promotion expires. */
+export var WlPromotionAfterExpireSid;
+(function (WlPromotionAfterExpireSid) {
+    /** After expiration promotion will be converted */
+    WlPromotionAfterExpireSid[WlPromotionAfterExpireSid["CONVERT"] = 3] = "CONVERT";
+    /** After expiration does nothing */
+    WlPromotionAfterExpireSid[WlPromotionAfterExpireSid["NONE"] = 1] = "NONE";
+    /** After expiration package will be auto-renewed */
+    WlPromotionAfterExpireSid[WlPromotionAfterExpireSid["PACKAGE_RENEW"] = 4] = "PACKAGE_RENEW";
+    /** After expiration package will be auto-renewed and current contents will be cancelled */
+    WlPromotionAfterExpireSid[WlPromotionAfterExpireSid["PACKAGE_RENEW_CANCEL"] = 5] = "PACKAGE_RENEW_CANCEL";
+    /** After expiration promotion will be auto-renewed */
+    WlPromotionAfterExpireSid[WlPromotionAfterExpireSid["RENEW"] = 2] = "RENEW";
+})(WlPromotionAfterExpireSid || (WlPromotionAfterExpireSid = {}));
+/** Cancel policy for cancel memberships. */
+export var WlPromotionCancelPolicySid;
+(function (WlPromotionCancelPolicySid) {
+    /** Clients can use remaining visits after membership cancellation */
+    WlPromotionCancelPolicySid[WlPromotionCancelPolicySid["USE_CLIENT"] = 1] = "USE_CLIENT";
+    /** Clients cannot use remaining visits after membership cancellation */
+    WlPromotionCancelPolicySid[WlPromotionCancelPolicySid["USE_NONE"] = 2] = "USE_NONE";
+    /** Staff member can choose whether a client can use remaining visits after membership cancellation */
+    WlPromotionCancelPolicySid[WlPromotionCancelPolicySid["USE_STAFF"] = 3] = "USE_STAFF";
+})(WlPromotionCancelPolicySid || (WlPromotionCancelPolicySid = {}));
+/** List of options to convert promotion. */
+export var WlPromotionConvertPromotionConvertSid;
+(function (WlPromotionConvertPromotionConvertSid) {
+    /** Promotion conversion downgraded */
+    WlPromotionConvertPromotionConvertSid[WlPromotionConvertPromotionConvertSid["DOWNGRADE"] = 1] = "DOWNGRADE";
+    /** Type of the promotion conversion */
+    WlPromotionConvertPromotionConvertSid[WlPromotionConvertPromotionConvertSid["EQUAL_VALUE"] = 2] = "EQUAL_VALUE";
+    /** Promotion conversion upgraded */
+    WlPromotionConvertPromotionConvertSid[WlPromotionConvertPromotionConvertSid["UPGRADE"] = 3] = "UPGRADE";
+})(WlPromotionConvertPromotionConvertSid || (WlPromotionConvertPromotionConvertSid = {}));
 /** Class to process string identifiers for duration types */
 export var RsDurationTypeSid;
 (function (RsDurationTypeSid) {
@@ -2980,6 +3014,16 @@ export var WlPromotionPayPromotionPayHoldSid;
     /** Scheme in which payments continue on schedule with standard amount regardless of pauses */
     WlPromotionPayPromotionPayHoldSid[WlPromotionPayPromotionPayHoldSid["WL_STRICT_SCHEDULE"] = 4] = "WL_STRICT_SCHEDULE";
 })(WlPromotionPayPromotionPayHoldSid || (WlPromotionPayPromotionPayHoldSid = {}));
+/** Priorities in which order promotion should be applied to pay for the visit. */
+export var WlPromotionPriorityPromotionPrioritySid;
+(function (WlPromotionPriorityPromotionPrioritySid) {
+    /** High priority */
+    WlPromotionPriorityPromotionPrioritySid[WlPromotionPriorityPromotionPrioritySid["HIGH"] = 3] = "HIGH";
+    /** Low priority */
+    WlPromotionPriorityPromotionPrioritySid[WlPromotionPriorityPromotionPrioritySid["LOW"] = 1] = "LOW";
+    /** Medium priority */
+    WlPromotionPriorityPromotionPrioritySid[WlPromotionPriorityPromotionPrioritySid["MEDIUM"] = 2] = "MEDIUM";
+})(WlPromotionPriorityPromotionPrioritySid || (WlPromotionPriorityPromotionPrioritySid = {}));
 /** Purchase restrictions. */
 export var WlPromotionPurchaseRestrictionSid;
 (function (WlPromotionPurchaseRestrictionSid) {
@@ -2990,6 +3034,16 @@ export var WlPromotionPurchaseRestrictionSid;
     /** Purchase option available for clients with special login type or member group */
     WlPromotionPurchaseRestrictionSid[WlPromotionPurchaseRestrictionSid["TYPE"] = 3] = "TYPE";
 })(WlPromotionPurchaseRestrictionSid || (WlPromotionPurchaseRestrictionSid = {}));
+/** Where clients can buy a purchase option online. */
+export var WlPromotionSaleWhereSid;
+(function (WlPromotionSaleWhereSid) {
+    /** Clients can buy the purchase option anywhere online */
+    WlPromotionSaleWhereSid[WlPromotionSaleWhereSid["ANYWHERE"] = 1] = "ANYWHERE";
+    /** Clients can buy the purchase option only during booking */
+    WlPromotionSaleWhereSid[WlPromotionSaleWhereSid["BOOKING_ONLY"] = 3] = "BOOKING_ONLY";
+    /** Clients can buy the purchase option only through its direct buy URL */
+    WlPromotionSaleWhereSid[WlPromotionSaleWhereSid["DIRECT_URL"] = 2] = "DIRECT_URL";
+})(WlPromotionSaleWhereSid || (WlPromotionSaleWhereSid = {}));
 /** A class for the days of the week. */
 export var ADateWeekSid;
 (function (ADateWeekSid) {
@@ -3214,6 +3268,20 @@ export var RsReportChartViewSid;
     /** Year-by-year comparisons in the column chart */
     RsReportChartViewSid[RsReportChartViewSid["YEAR_COLUMN"] = 4] = "YEAR_COLUMN";
 })(RsReportChartViewSid || (RsReportChartViewSid = {}));
+/** List of tuition statuses. */
+export var WlTuitionTuitionPlanStatusEnum;
+(function (WlTuitionTuitionPlanStatusEnum) {
+    /** Tuition plan status - in progress right now */
+    WlTuitionTuitionPlanStatusEnum[WlTuitionTuitionPlanStatusEnum["IN_PROGRESS"] = 1] = "IN_PROGRESS";
+    /** Tuition plan status - cancelled */
+    WlTuitionTuitionPlanStatusEnum[WlTuitionTuitionPlanStatusEnum["CANCELLED"] = 2] = "CANCELLED";
+    /** Tuition plan status - completed */
+    WlTuitionTuitionPlanStatusEnum[WlTuitionTuitionPlanStatusEnum["COMPLETED"] = 3] = "COMPLETED";
+    /** Tuition plan status - undefined */
+    WlTuitionTuitionPlanStatusEnum[WlTuitionTuitionPlanStatusEnum["UNDEFINED"] = 5] = "UNDEFINED";
+    /** Tuition plan status - upcoming */
+    WlTuitionTuitionPlanStatusEnum[WlTuitionTuitionPlanStatusEnum["UPCOMING"] = 4] = "UPCOMING";
+})(WlTuitionTuitionPlanStatusEnum || (WlTuitionTuitionPlanStatusEnum = {}));
 /** Types of taxes. */
 export var RsTaxSid;
 (function (RsTaxSid) {
@@ -6448,16 +6516,6 @@ export var RsPayTransactionProcessSid;
     /** VOID operation was applied */
     RsPayTransactionProcessSid[RsPayTransactionProcessSid["VOID"] = 9] = "VOID";
 })(RsPayTransactionProcessSid || (RsPayTransactionProcessSid = {}));
-/** List of options to convert promotion. */
-export var WlPromotionConvertPromotionConvertSid;
-(function (WlPromotionConvertPromotionConvertSid) {
-    /** Promotion conversion downgraded */
-    WlPromotionConvertPromotionConvertSid[WlPromotionConvertPromotionConvertSid["DOWNGRADE"] = 1] = "DOWNGRADE";
-    /** Type of the promotion conversion */
-    WlPromotionConvertPromotionConvertSid[WlPromotionConvertPromotionConvertSid["EQUAL_VALUE"] = 2] = "EQUAL_VALUE";
-    /** Promotion conversion upgraded */
-    WlPromotionConvertPromotionConvertSid[WlPromotionConvertPromotionConvertSid["UPGRADE"] = 3] = "UPGRADE";
-})(WlPromotionConvertPromotionConvertSid || (WlPromotionConvertPromotionConvertSid = {}));
 /** Different types of conversion behavior: when and how it should be converted. */
 export var WlLoginPromotionConvertConvertWhenSid;
 (function (WlLoginPromotionConvertConvertWhenSid) {
@@ -10641,6 +10699,33 @@ export class WlReportNamespace {
         return this._client._request('/Wl/Report/Access.json', params, 'GET');
     }
 }
+export class WlTuitionEnrollmentNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Returns summary of clients and events enrolled for the given tuitions. */
+    tuitionClientsSummary(params) {
+        return this._client._request('/Wl/Tuition/Enrollment/TuitionClientsSummary.json', params, 'GET');
+    }
+    /** Allows canceling certain event enrollments within tuition. */
+    tuitionEnrollmentCancel(params) {
+        return this._client._request('/Wl/Tuition/Enrollment/TuitionEnrollmentCancel.json', params, 'PUT');
+    }
+    /** Returns list of enrollments for the tuition. */
+    tuitionEnrollmentList(params) {
+        return this._client._request('/Wl/Tuition/Enrollment/TuitionEnrollmentList.json', params, 'GET');
+    }
+}
+export class WlTuitionNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.enrollment = new WlTuitionEnrollmentNamespace(this._client);
+    }
+    /** Gets the settings of one tuition plan of the business. */
+    tuitionPlan(params) {
+        return this._client._request('/Wl/Tuition/TuitionPlan.json', params, 'GET');
+    }
+}
 export class WlFeedbackNamespace {
     constructor(_client) {
         this._client = _client;
@@ -12481,10 +12566,20 @@ export class WlCalendarCordovaNamespace {
         return this._client._request('/Wl/Calendar/Cordova/CordovaCalendarStaff.json', params, 'POST');
     }
 }
+export class WlCalendarProviderNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Returns the state of the calendar connections of the signed-in staff member. */
+    providerState(params) {
+        return this._client._request('/Wl/Calendar/Provider/ProviderState.json', params, 'GET');
+    }
+}
 export class WlCalendarNamespace {
     constructor(_client) {
         this._client = _client;
         this.cordova = new WlCalendarCordovaNamespace(this._client);
+        this.provider = new WlCalendarProviderNamespace(this._client);
     }
 }
 export class WlDiscountCodeEditNamespace {
@@ -13175,29 +13270,6 @@ export class WlWidgetNamespace {
         this.analytics = new WlWidgetAnalyticsNamespace(this._client);
     }
 }
-export class WlTuitionEnrollmentNamespace {
-    constructor(_client) {
-        this._client = _client;
-    }
-    /** Returns summary of clients and events enrolled for the given tuitions. */
-    tuitionClientsSummary(params) {
-        return this._client._request('/Wl/Tuition/Enrollment/TuitionClientsSummary.json', params, 'GET');
-    }
-    /** Allows canceling certain event enrollments within tuition. */
-    tuitionEnrollmentCancel(params) {
-        return this._client._request('/Wl/Tuition/Enrollment/TuitionEnrollmentCancel.json', params, 'PUT');
-    }
-    /** Returns list of enrollments for the tuition. */
-    tuitionEnrollmentList(params) {
-        return this._client._request('/Wl/Tuition/Enrollment/TuitionEnrollmentList.json', params, 'GET');
-    }
-}
-export class WlTuitionNamespace {
-    constructor(_client) {
-        this._client = _client;
-        this.enrollment = new WlTuitionEnrollmentNamespace(this._client);
-    }
-}
 export class WlServiceAgeRestrictionNamespace {
     constructor(_client) {
         this._client = _client;
@@ -13758,6 +13830,7 @@ export class WlNamespace {
         this.ticket = new WlTicketNamespace(this._client);
         this.event = new WlEventNamespace(this._client);
         this.report = new WlReportNamespace(this._client);
+        this.tuition = new WlTuitionNamespace(this._client);
         this.feedback = new WlFeedbackNamespace(this._client);
         this.fitbuilder = new WlFitbuilderNamespace(this._client);
         this.virtual = new WlVirtualNamespace(this._client);
@@ -13791,7 +13864,6 @@ export class WlNamespace {
         this.member = new WlMemberNamespace(this._client);
         this.task = new WlTaskNamespace(this._client);
         this.widget = new WlWidgetNamespace(this._client);
-        this.tuition = new WlTuitionNamespace(this._client);
         this.service = new WlServiceNamespace(this._client);
         this.reception = new WlReceptionNamespace(this._client);
         this.passport = new WlPassportNamespace(this._client);
