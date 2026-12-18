@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261218114137
+// OpenAPI spec version: 1.1.20261218151510
 // Build date: 2026-12-18
 // Endpoints: 855
-// Enums: 301
+// Enums: 303
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (301 total) ---
+// --- Enum types (303 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -1644,6 +1644,12 @@ export var RsMailCopySid;
     /** Carbon copy */
     RsMailCopySid[RsMailCopySid["CC"] = 1] = "CC";
 })(RsMailCopySid || (RsMailCopySid = {}));
+/** Why the system cancelled a class session by itself. */
+export var WlClassesCancelCancelReasonEnum;
+(function (WlClassesCancelCancelReasonEnum) {
+    /** Fewer clients were booked into the session than the minimum of the rule of the business or of the class, when */
+    WlClassesCancelCancelReasonEnum[WlClassesCancelCancelReasonEnum["LOW_ATTENDANCE"] = 1] = "LOW_ATTENDANCE";
+})(WlClassesCancelCancelReasonEnum || (WlClassesCancelCancelReasonEnum = {}));
 /** The step of the funds of a Stripe dispute that failed, and that Finance must do by hand. */
 export var ThothWlPayDisputeFinanceMailFailEnum;
 (function (ThothWlPayDisputeFinanceMailFailEnum) {
@@ -2265,6 +2271,8 @@ export var RsMailSid;
     RsMailSid[RsMailSid["APPOINTMENT_REPEAT_CANCEL_STAFF"] = 105] = "APPOINTMENT_REPEAT_CANCEL_STAFF";
     /** Sends one email to a client when several sessions of one or several appointments or single session of recurring */
     RsMailSid[RsMailSid["APPOINTMENT_REPEAT_CANCEL_USER"] = 131] = "APPOINTMENT_REPEAT_CANCEL_USER";
+    /** Sends one email to a staff member with the recurring appointment series of clients whose last session comes within the */
+    RsMailSid[RsMailSid["APPOINTMENT_REPEAT_ENDING_STAFF"] = 240] = "APPOINTMENT_REPEAT_ENDING_STAFF";
     /** Sends one email to a staff member with the dates of recurring appointments that could not be booked and the series that */
     RsMailSid[RsMailSid["APPOINTMENT_REPEAT_SKIP_STAFF"] = 239] = "APPOINTMENT_REPEAT_SKIP_STAFF";
     /** Sent to staff when the AI Agent receives an appointment request */
@@ -2960,6 +2968,16 @@ export var AFlagSid;
     /** Records with the flag turned on */
     AFlagSid[AFlagSid["ON"] = 3] = "ON";
 })(AFlagSid || (AFlagSid = {}));
+/** The unit that an attendance limit of a Purchase Option counts in (WL-97026). */
+export var WlPromotionRestrictionLimitUnitEnum;
+(function (WlPromotionRestrictionLimitUnitEnum) {
+    /** The limit counts hours. The row keeps minutes, the page shows hours */
+    WlPromotionRestrictionLimitUnitEnum[WlPromotionRestrictionLimitUnitEnum["HOUR"] = 3] = "HOUR";
+    /** The limit counts minutes */
+    WlPromotionRestrictionLimitUnitEnum[WlPromotionRestrictionLimitUnitEnum["MINUTE"] = 2] = "MINUTE";
+    /** The limit counts visits. The unit of a row that has no unit */
+    WlPromotionRestrictionLimitUnitEnum[WlPromotionRestrictionLimitUnitEnum["VISIT"] = 1] = "VISIT";
+})(WlPromotionRestrictionLimitUnitEnum || (WlPromotionRestrictionLimitUnitEnum = {}));
 /** List of actions that can be done when promotion expires. */
 export var WlPromotionAfterExpireSid;
 (function (WlPromotionAfterExpireSid) {

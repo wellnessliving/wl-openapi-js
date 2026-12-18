@@ -1624,6 +1624,11 @@ export declare enum RsMailCopySid {
     /** Carbon copy */
     CC = 1
 }
+/** Why the system cancelled a class session by itself. */
+export declare enum WlClassesCancelCancelReasonEnum {
+    /** Fewer clients were booked into the session than the minimum of the rule of the business or of the class, when */
+    LOW_ATTENDANCE = 1
+}
 /** The step of the funds of a Stripe dispute that failed, and that Finance must do by hand. */
 export declare enum ThothWlPayDisputeFinanceMailFailEnum {
     /** The funds came back to the platform, but the code did not recover them from the studio */
@@ -2238,6 +2243,8 @@ export declare enum RsMailSid {
     APPOINTMENT_REPEAT_CANCEL_STAFF = 105,
     /** Sends one email to a client when several sessions of one or several appointments or single session of recurring */
     APPOINTMENT_REPEAT_CANCEL_USER = 131,
+    /** Sends one email to a staff member with the recurring appointment series of clients whose last session comes within the */
+    APPOINTMENT_REPEAT_ENDING_STAFF = 240,
     /** Sends one email to a staff member with the dates of recurring appointments that could not be booked and the series that */
     APPOINTMENT_REPEAT_SKIP_STAFF = 239,
     /** Sent to staff when the AI Agent receives an appointment request */
@@ -2918,6 +2925,15 @@ export declare enum AFlagSid {
     OFF = 2,
     /** Records with the flag turned on */
     ON = 3
+}
+/** The unit that an attendance limit of a Purchase Option counts in (WL-97026). */
+export declare enum WlPromotionRestrictionLimitUnitEnum {
+    /** The limit counts hours. The row keeps minutes, the page shows hours */
+    HOUR = 3,
+    /** The limit counts minutes */
+    MINUTE = 2,
+    /** The limit counts visits. The unit of a row that has no unit */
+    VISIT = 1
 }
 /** List of actions that can be done when promotion expires. */
 export declare enum WlPromotionAfterExpireSid {
@@ -8447,7 +8463,7 @@ export interface WlPromotionPromotionGetResponse {
         a_video_category?: Array<string>;
         /** The attendance restrictions of the Purchase Option, one item for each period. */
         a_visit_limit?: {
-            /** The number of visits that the client can use in the period. Minutes for a restriction that counts... */
+            /** The number of visits that the client can use in the period. Minutes where `id_limit_unit` is a un... */
             i_limit: number;
             /** The length of the period: the number of `id_period` units. */
             i_period: number;
@@ -8455,6 +8471,8 @@ export interface WlPromotionPromotionGetResponse {
             i_roll_over_cap: number;
             /** The number of `id_roll_over_expire` units after which the rolled-over visits that are not used ar... */
             i_roll_over_expire: number;
+            /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+            id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
             /** A class for managing time intervals. @see ADurationSid */
             id_period: ADurationSid;
             /** A class for managing time intervals. @see ADurationSid */
@@ -13722,6 +13740,8 @@ export interface WlLoginAttendanceAttendanceListResponse {
         i_visit_return?: number;
         /** String identifiers for gender. @see AGenderSid */
         id_gender: AGenderSid;
+        /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+        id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
         /** List foreign sites that can pay for visits. @see WlVisitPassProspectSid */
         id_pass_prospect: WlVisitPassProspectSid;
         /** Program types. @see RsProgramSid */
@@ -13774,8 +13794,6 @@ export interface WlLoginAttendanceAttendanceListResponse {
         k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
-        /** The unit of `i_left` and `i_total` (WL-97026): `sessions` where they count visits; `minutes` or `... */
-        sid_limit_unit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
         o_purchase_item: string | null;
         /** The expiry information for the Purchase Option. This field is deprecated, use the text_ version i... */
@@ -14023,6 +14041,8 @@ export interface WlLoginAttendanceAttendanceListResponse {
         i_visit_return?: number;
         /** String identifiers for gender. @see AGenderSid */
         id_gender: AGenderSid;
+        /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+        id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
         /** List foreign sites that can pay for visits. @see WlVisitPassProspectSid */
         id_pass_prospect: WlVisitPassProspectSid;
         /** Program types. @see RsProgramSid */
@@ -14075,8 +14095,6 @@ export interface WlLoginAttendanceAttendanceListResponse {
         k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
-        /** The unit of `i_left` and `i_total` (WL-97026): `sessions` where they count visits; `minutes` or `... */
-        sid_limit_unit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
         o_purchase_item: string | null;
         /** The expiry information for the Purchase Option. This field is deprecated, use the text_ version i... */
@@ -14324,6 +14342,8 @@ export interface WlLoginAttendanceAttendanceListResponse {
         i_visit_return?: number;
         /** String identifiers for gender. @see AGenderSid */
         id_gender: AGenderSid;
+        /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+        id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
         /** List foreign sites that can pay for visits. @see WlVisitPassProspectSid */
         id_pass_prospect: WlVisitPassProspectSid;
         /** Program types. @see RsProgramSid */
@@ -14376,8 +14396,6 @@ export interface WlLoginAttendanceAttendanceListResponse {
         k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
-        /** The unit of `i_left` and `i_total` (WL-97026): `sessions` where they count visits; `minutes` or `... */
-        sid_limit_unit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
         o_purchase_item: string | null;
         /** The expiry information for the Purchase Option. This field is deprecated, use the text_ version i... */
@@ -14651,6 +14669,8 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         i_visit_return?: number;
         /** String identifiers for gender. @see AGenderSid */
         id_gender: AGenderSid;
+        /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+        id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
         /** List foreign sites that can pay for visits. @see WlVisitPassProspectSid */
         id_pass_prospect: WlVisitPassProspectSid;
         /** Program types. @see RsProgramSid */
@@ -14703,8 +14723,6 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
-        /** The unit of `i_left` and `i_total` (WL-97026): `sessions` where they count visits; `minutes` or `... */
-        sid_limit_unit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
         o_purchase_item: string | null;
         /** The expiry information for the Purchase Option. This field is deprecated, use the text_ version i... */
@@ -14952,6 +14970,8 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         i_visit_return?: number;
         /** String identifiers for gender. @see AGenderSid */
         id_gender: AGenderSid;
+        /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+        id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
         /** List foreign sites that can pay for visits. @see WlVisitPassProspectSid */
         id_pass_prospect: WlVisitPassProspectSid;
         /** Program types. @see RsProgramSid */
@@ -15004,8 +15024,6 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
-        /** The unit of `i_left` and `i_total` (WL-97026): `sessions` where they count visits; `minutes` or `... */
-        sid_limit_unit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
         o_purchase_item: string | null;
         /** The expiry information for the Purchase Option. This field is deprecated, use the text_ version i... */
@@ -15253,6 +15271,8 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         i_visit_return?: number;
         /** String identifiers for gender. @see AGenderSid */
         id_gender: AGenderSid;
+        /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+        id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
         /** List foreign sites that can pay for visits. @see WlVisitPassProspectSid */
         id_pass_prospect: WlVisitPassProspectSid;
         /** Program types. @see RsProgramSid */
@@ -15305,8 +15325,6 @@ export interface WlLoginAttendanceAttendanceListByTokenResponse {
         k_login_promotion_spend: string;
         /** The key of the visit. */
         k_visit: string;
-        /** The unit of `i_left` and `i_total` (WL-97026): `sessions` where they count visits; `minutes` or `... */
-        sid_limit_unit: string;
         /** The purchase used to pay for the session. Instance of {@link WlProfilePurchaseListNamespace#purch... */
         o_purchase_item: string | null;
         /** The expiry information for the Purchase Option. This field is deprecated, use the text_ version i... */
@@ -15991,12 +16009,12 @@ export interface WlProfilePurchasePurchaseElementResponse {
     };
     /** This field is used only for promotions. It contains restrictions that will */
     a_restrict: Array<{
-        /** The number of sessions that may be booked during this period. Minutes when `sid_limit_unit` count... */
+        /** The number of sessions that may be booked during this period. Minutes when `id_limit_unit` counts... */
         i_limit: number;
         /** The number of sessions that remain available, never more than the sessions left on the purchase. ... */
         i_remain: number;
-        /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` o... */
-        sid_limit_unit: string;
+        /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+        id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
         /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed.... */
         i_remain_minute: number | null;
         /** The name of the period type. */
@@ -16454,14 +16472,14 @@ export interface WlProfilePurchaseListPurchaseListElementResponse {
     } | null;
     /** This field is used only for promotions. It contains restrictions that will apply to bookings made... */
     a_restrict: Array<{
-        /** The number of sessions that may be booked during this period. Minutes when `sid_limit_unit` count... */
+        /** The number of sessions that may be booked during this period. Minutes when `id_limit_unit` counts... */
         i_limit: number;
         /** The number of sessions that remain available, never more than the sessions left on the purchase. ... */
         i_remain: number;
-        /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` o... */
-        sid_limit_unit: string;
         /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed.... */
         i_remain_minute: number | null;
+        /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+        id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
         /** The name of the period type. */
         text_date: string;
     }>;
@@ -16490,7 +16508,7 @@ export interface WlProfilePurchaseListPurchaseListElementResponse {
             /** `true` if today's date is within the period. `false` otherwise. */
             is_today: boolean;
         };
-        /** The number of visits that the client can use in a period. Minutes where `sid_limit_unit` counts t... */
+        /** The number of visits that the client can use in a period. Minutes where `id_limit_unit` counts time. */
         i_limit: number;
         /** The length of a period in the units of `id_duration`: "every n" units. */
         i_period: number;
@@ -16498,6 +16516,8 @@ export interface WlProfilePurchaseListPurchaseListElementResponse {
         id_calculate: WlLoginPromotionAttendanceRestrictionCalculateSid;
         /** A class for managing time intervals. @see ADurationSid */
         id_duration: ADurationSid;
+        /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+        id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
         /** `true` if unpaid visits are paid off when the visit limit resets. `false` otherwise. */
         is_reconcile_visit: boolean;
         /** `true` if rolled-over visits expire. `false` otherwise. */
@@ -16506,8 +16526,6 @@ export interface WlProfilePurchaseListPurchaseListElementResponse {
         is_roll_over_hold: boolean;
         /** `true` if the visits can be used after the purchase option expires. `false` otherwise. */
         is_visit_conversion: boolean;
-        /** The unit of the visit limit (WL-97026): `sessions` where it counts visits, `minutes` or `hours` w... */
-        sid_limit_unit: string;
         /** The title of `id_calculate`. */
         text_calculate: string;
         /** The title of `id_duration`. */
@@ -17540,8 +17558,8 @@ export interface WlBusinessConfigBusinessConfigResponse {
         id_book_future: ADurationSid;
         /** A class for managing time intervals. @see ADurationSid */
         id_cancel: ADurationSid;
-        /** The unit of `i_cancel_attendance_check`: {@link ADurationSid} or {@link ADurationSid}. */
-        id_cancel_attendance_check: number;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_cancel_attendance_check: ADurationSid;
         /** A class for managing time intervals. @see ADurationSid */
         id_promote: ADurationSid;
         /** A class for managing time intervals. @see ADurationSid */
@@ -18956,16 +18974,18 @@ export interface WlCatalogCatalogListElementGetResponse {
         a_visit_limit: {
             /** The local date from which the restriction is counted, in MySQL format. Empty if it is not set. */
             dt_from: string;
-            /** The number of visits every `i_period`. Minutes where `sid_limit_unit` counts time. */
+            /** The number of visits every `i_period`. Minutes where `id_limit_unit` counts time. */
             i_limit: number;
             /** The number of periods of `id_period` in one period of the restriction. */
             i_period: number;
-            /** The limit of the rolled-over visits. Minutes where `sid_limit_unit` counts time. */
+            /** The limit of the rolled-over visits. Minutes where `id_limit_unit` counts time. */
             i_roll_over_cap: number;
             /** The number of periods of `id_roll_over_expire` after which the rolled-over visits expire. */
             i_roll_over_expire: number;
             /** Attendance Restriction cycle type. @see WlPromotionEditLimitCycleSid */
             id_limit_cycle: WlPromotionEditLimitCycleSid;
+            /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+            id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
             /** A class for managing time intervals. @see ADurationSid */
             id_period: ADurationSid;
             /** A class for managing time intervals. @see ADurationSid */
@@ -18980,8 +19000,6 @@ export interface WlCatalogCatalogListElementGetResponse {
             is_rollup: boolean;
             /** `true` if the visits left can be used after the purchase option expires, `false` otherwise. */
             is_visit_conversion: boolean;
-            /** The unit of the restriction (WL-97026): `sessions` where it counts visits, `minutes` or `hours` w... */
-            sid_limit_unit: string;
         };
         /** List of ticket options available for booking the event. Empty if the item is not a */
         a_tickets: {
@@ -19330,16 +19348,18 @@ export interface WlCatalogCatalogListElementPostResponse {
         a_visit_limit: {
             /** The local date from which the restriction is counted, in MySQL format. Empty if it is not set. */
             dt_from: string;
-            /** The number of visits every `i_period`. Minutes where `sid_limit_unit` counts time. */
+            /** The number of visits every `i_period`. Minutes where `id_limit_unit` counts time. */
             i_limit: number;
             /** The number of periods of `id_period` in one period of the restriction. */
             i_period: number;
-            /** The limit of the rolled-over visits. Minutes where `sid_limit_unit` counts time. */
+            /** The limit of the rolled-over visits. Minutes where `id_limit_unit` counts time. */
             i_roll_over_cap: number;
             /** The number of periods of `id_roll_over_expire` after which the rolled-over visits expire. */
             i_roll_over_expire: number;
             /** Attendance Restriction cycle type. @see WlPromotionEditLimitCycleSid */
             id_limit_cycle: WlPromotionEditLimitCycleSid;
+            /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+            id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
             /** A class for managing time intervals. @see ADurationSid */
             id_period: ADurationSid;
             /** A class for managing time intervals. @see ADurationSid */
@@ -19354,8 +19374,6 @@ export interface WlCatalogCatalogListElementPostResponse {
             is_rollup: boolean;
             /** `true` if the visits left can be used after the purchase option expires, `false` otherwise. */
             is_visit_conversion: boolean;
-            /** The unit of the restriction (WL-97026): `sessions` where it counts visits, `minutes` or `hours` w... */
-            sid_limit_unit: string;
         };
         /** List of ticket options available for booking the event. Empty if the item is not a */
         a_tickets: {
@@ -21847,11 +21865,11 @@ export interface WlPromotionIndexPromotionIndexResponse {
         };
         /** Attendance restrictions, if available. If unavailable, this will be an empty array. Every element... */
         a_visit_limit: {
-            /** The quantity of sessions every `i_period`. Minutes where `sid_limit_unit` counts time. */
+            /** The quantity of sessions every `i_period`. Minutes where `id_limit_unit` counts time. */
             i_limit: number;
             /** The duration of the time period. This depends on a key of `a_visit_limit` array. */
             i_period: number;
-            /** The limit number of rollover sessions. Minutes where `sid_limit_unit` counts time. */
+            /** The limit number of rollover sessions. Minutes where `id_limit_unit` counts time. */
             i_roll_over_cap: number;
             /** The duration of the time period after which rolled over session will expire. */
             i_roll_over_expire: number;
@@ -21859,6 +21877,8 @@ export interface WlPromotionIndexPromotionIndexResponse {
             id_roll_over_expire: ADurationSid;
             /** Attendance Restriction cycle type. @see WlPromotionEditLimitCycleSid */
             id_limit_cycle: WlPromotionEditLimitCycleSid;
+            /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+            id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
             /** Determines whether to reconcile unpaid sessions on restrictions reset. */
             is_reconcile_visit: boolean;
             /** Determines if the rolled over session is expired. */
@@ -21869,8 +21889,6 @@ export interface WlPromotionIndexPromotionIndexResponse {
             is_rollup: boolean;
             /** Determines whether to convert remaining visits. */
             is_visit_conversion: boolean;
-            /** The unit of the restriction (WL-97026): `sessions` where it counts visits, `minutes` or `hours` w... */
-            sid_limit_unit: string;
         };
         /** The local expiration date. This is the last day of the Purchase Option's active status. */
         dl_expire: string;
@@ -22037,7 +22055,7 @@ export interface WlShopSupplierSupplierListResponse {
         text_postal: string;
         /** The name of the supplier, in the language of the request or in the nearest language that has it. */
         text_title: string;
-        /** The URL of the website of the supplier. An empty string when there is none. */
+        /** The URL of the website of the supplier, as it was typed: a full link (`https://example.com/shop`)... */
         url_site: string;
     }>;
 }
@@ -27662,12 +27680,12 @@ export interface WlReceptionApplicationReceptionSchedulePostResponse {
         a_payment: {
             /** Calendar restrictions. A duration pass will only have elements if a restriction has been met. Thi... */
             a_restrict: {
-                /** The count of possible visits. Minutes where `sid_limit_unit` counts time. */
+                /** The count of possible visits. Minutes where `id_limit_unit` counts time. */
                 i_limit: number;
-                /** The count of remaining visits. Minutes where `sid_limit_unit` counts time. */
+                /** The count of remaining visits. Minutes where `id_limit_unit` counts time. */
                 i_remain: number;
-                /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or */
-                sid_limit_unit: string;
+                /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+                id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
                 /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed. */
                 i_remain_minute: number | null;
                 /** The calendar period name. */
@@ -31458,8 +31476,8 @@ export interface WlBookProcessPurchasePurchaseResponse {
             i_remain: number;
             /** `true` if the restriction counts time. */
             is_limit_time: boolean;
-            /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or */
-            sid_limit_unit: string;
+            /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+            id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
             /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed. */
             i_remain_minute: number | null;
             /** The limit in hours and minutes, for example `6 h`. Empty if the restriction counts visits. */
@@ -31485,8 +31503,8 @@ export interface WlBookProcessPurchasePurchaseResponse {
             i_visit_past: number;
             /** `true` if the restriction counts time. */
             is_limit_time: boolean;
-            /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or */
-            sid_limit_unit: string;
+            /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+            id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
             /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed. */
             i_remain_minute: number | null;
             /** The limit in hours and minutes, for example `6 h`. Empty if the restriction counts visits. */
@@ -31726,8 +31744,8 @@ export interface WlBookProcessPurchasePurchase56Response {
             i_remain: number;
             /** `true` if the restriction counts time. */
             is_limit_time: boolean;
-            /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or */
-            sid_limit_unit: string;
+            /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+            id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
             /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed. */
             i_remain_minute: number | null;
             /** The limit in hours and minutes, for example `6 h`. Empty if the restriction counts visits. */
@@ -31753,8 +31771,8 @@ export interface WlBookProcessPurchasePurchase56Response {
             i_visit_past: number;
             /** `true` if the restriction counts time. */
             is_limit_time: boolean;
-            /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or */
-            sid_limit_unit: string;
+            /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+            id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
             /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed. */
             i_remain_minute: number | null;
             /** The limit in hours and minutes, for example `6 h`. Empty if the restriction counts visits. */
@@ -33796,7 +33814,7 @@ export interface WlShopSupplierEditSupplierEditGetResponse {
     is_active: boolean | null;
     /** The key of the city of the supplier. The country and the region of the supplier are the ones of t... */
     k_city: string | null;
-    /** The address of the supplier, at most 512 characters. */
+    /** The address of the supplier, at most 255 characters. */
     text_address: string | null;
     /** The title of the city of the supplier, in the language of the request. An empty string when the s... */
     text_city: string;
@@ -35783,8 +35801,8 @@ export interface WlAppointmentBookPurchasePurchaseResponse {
             i_remain: number;
             /** `true` if the restriction counts time. */
             is_limit_time: boolean;
-            /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or */
-            sid_limit_unit: string;
+            /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+            id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
             /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed. */
             i_remain_minute: number | null;
             /** The description of the shortest restriction period. For example "this week" or "for a four-day pe... */
@@ -35810,8 +35828,8 @@ export interface WlAppointmentBookPurchasePurchaseResponse {
             i_visit_past: number;
             /** `true` if the restriction counts time. */
             is_limit_time: boolean;
-            /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or */
-            sid_limit_unit: string;
+            /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+            id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
             /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed. */
             i_remain_minute: number | null;
             /** The description of restriction period. For example, "this week" or "for a four-day period". */
@@ -36057,8 +36075,8 @@ export interface WlAppointmentBookPurchasePurchase72Response {
             i_remain: number;
             /** `true` if the restriction counts time. */
             is_limit_time: boolean;
-            /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or */
-            sid_limit_unit: string;
+            /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+            id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
             /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed. */
             i_remain_minute: number | null;
             /** The description of the shortest restriction period. For example "this week" or "for a four-day pe... */
@@ -36084,8 +36102,8 @@ export interface WlAppointmentBookPurchasePurchase72Response {
             i_visit_past: number;
             /** `true` if the restriction counts time. */
             is_limit_time: boolean;
-            /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or */
-            sid_limit_unit: string;
+            /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+            id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
             /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed. */
             i_remain_minute: number | null;
             /** The description of restriction period. For example, "this week" or "for a four-day period". */
@@ -36333,8 +36351,8 @@ export interface WlAppointmentBookPurchasePurchase78Response {
             i_remain: number;
             /** `true` if the restriction counts time. */
             is_limit_time: boolean;
-            /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or */
-            sid_limit_unit: string;
+            /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+            id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
             /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed. */
             i_remain_minute: number | null;
             /** The description of the shortest restriction period. For example "this week" or "for a four-day pe... */
@@ -36360,8 +36378,8 @@ export interface WlAppointmentBookPurchasePurchase78Response {
             i_visit_past: number;
             /** `true` if the restriction counts time. */
             is_limit_time: boolean;
-            /** The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or */
-            sid_limit_unit: string;
+            /** The unit that an attendance limit of a Purchase Option counts in (WL-97026). @see WlPromotionRestrictionLimitUnitEnum */
+            id_limit_unit: WlPromotionRestrictionLimitUnitEnum;
             /** The whole minutes left of a restriction counting time, `0` where more time was used than allowed. */
             i_remain_minute: number | null;
             /** The description of restriction period. For example, "this week" or "for a four-day period". */
@@ -39172,8 +39190,8 @@ export interface WlEventBookEventViewElementResponse {
         id_book_future: ADurationSid;
         /** A class for managing time intervals. @see ADurationSid */
         id_cancel: ADurationSid;
-        /** The unit of `i_cancel_attendance_check`: {@link ADurationSid} or {@link ADurationSid}. */
-        id_cancel_attendance_check: number;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_cancel_attendance_check: ADurationSid;
         /** A class for managing time intervals. @see ADurationSid */
         id_promote: ADurationSid;
         /** A class for managing time intervals. @see ADurationSid */

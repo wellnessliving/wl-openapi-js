@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261218114137
+ * Spec version: 1.1.20261218151510
  * Build date:   2026-12-18
  * Endpoints:    855
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261218114137';
+  WlClient.SPEC_VERSION = '1.1.20261218151510';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (855 total)
@@ -13575,10 +13575,10 @@
   /**
    * Saves the email settings of a business.
    *
-   * Saves only the fields that are sent: a field that is not sent keeps its value. Nothing is saved if any of the
-   * sent fields is invalid. If the reply-to email address was verified, or was being verified, a new address ends
-   * that verification, and the new address has to be verified again. Returns the saved values, as the GET request
-   * does.
+   * Saves only the properties that are sent: a property that is not sent keeps its value. Nothing is saved if any
+   * of the sent properties is invalid. If the reply-to email address was verified, or was being verified, a new
+   * address ends that verification, and the new address has to be verified again. Returns the saved values, as the
+   * GET request does.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Key of the business.
@@ -15031,7 +15031,7 @@
    *  `i_product_other` {number} The number of the products of the store that use the supplier and that the us...
    *  `is_active` {?boolean} Whether the supplier is active.
    *  `k_city` {?string} The key of the city of the supplier. The country and the region of the suppli...
-   *  `text_address` {?string} The address of the supplier, at most 512 characters.
+   *  `text_address` {?string} The address of the supplier, at most 255 characters.
    *  `text_city` {string} The title of the city of the supplier, in the language of the request. An emp...
    *  `text_country` {string} The title of the country of the city of the supplier, in the language of the ...
    *  `text_note` {?string} The note about the supplier, in the language of the request, at most 10240 ch...
@@ -19182,7 +19182,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (327 total)
+  // Enum constants (329 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -20916,6 +20916,16 @@
   });
 
   /**
+   * Why the system cancelled a class session by itself.
+   *
+   * @enum {number}
+   */
+  WlClient.WlClassesCancelCancelReasonEnum = Object.freeze({
+    /** Fewer clients were booked into the session than the minimum of the rule of the business or of the class, when */
+    LOW_ATTENDANCE: 1,
+  });
+
+  /**
    * The step of the funds of a Stripe dispute that failed, and that Finance must do by hand.
    *
    * @enum {number}
@@ -21563,6 +21573,8 @@
     APPOINTMENT_REPEAT_CANCEL_STAFF: 105,
     /** Sends one email to a client when several sessions of one or several appointments or single session of recurring */
     APPOINTMENT_REPEAT_CANCEL_USER: 131,
+    /** Sends one email to a staff member with the recurring appointment series of clients whose last session comes within the */
+    APPOINTMENT_REPEAT_ENDING_STAFF: 240,
     /** Sends one email to a staff member with the dates of recurring appointments that could not be booked and the series that */
     APPOINTMENT_REPEAT_SKIP_STAFF: 239,
     /** Sent to staff when the AI Agent receives an appointment request */
@@ -22313,6 +22325,20 @@
     OFF: 2,
     /** Records with the flag turned on */
     ON: 3,
+  });
+
+  /**
+   * The unit that an attendance limit of a Purchase Option counts in (WL-97026).
+   *
+   * @enum {number}
+   */
+  WlClient.WlPromotionRestrictionLimitUnitEnum = Object.freeze({
+    /** The limit counts hours. The row keeps minutes, the page shows hours */
+    HOUR: 3,
+    /** The limit counts minutes */
+    MINUTE: 2,
+    /** The limit counts visits. The unit of a row that has no unit */
+    VISIT: 1,
   });
 
   /**
