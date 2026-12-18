@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — stable channel
-// OpenAPI spec version: 1.1.20261218043300
+// OpenAPI spec version: 1.1.20261218055909
 // Build date: 2026-12-18
 // Endpoints: 725
-// Enums: 234
+// Enums: 235
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (234 total) ---
+// --- Enum types (235 total) ---
 /** Possible states of the visit: book, attended, cancelled, etc. */
 export var WlVisitVisitSid;
 (function (WlVisitVisitSid) {
@@ -1834,6 +1834,12 @@ export var RsMailCopySid;
     /** Carbon copy */
     RsMailCopySid[RsMailCopySid["CC"] = 1] = "CC";
 })(RsMailCopySid || (RsMailCopySid = {}));
+/** Why the system cancelled a class session by itself, see CancelReason. */
+export var WlClassesCancelCancelReasonEnum;
+(function (WlClassesCancelCancelReasonEnum) {
+    /** Fewer clients were booked into the session than the minimum of the rule of the business or of the class, when */
+    WlClassesCancelCancelReasonEnum[WlClassesCancelCancelReasonEnum["LOW_ATTENDANCE"] = 1] = "LOW_ATTENDANCE";
+})(WlClassesCancelCancelReasonEnum || (WlClassesCancelCancelReasonEnum = {}));
 /** The step of the funds of a Stripe dispute that failed, and that Finance must do by hand. */
 export var ThothWlPayDisputeFinanceMailFailEnum;
 (function (ThothWlPayDisputeFinanceMailFailEnum) {

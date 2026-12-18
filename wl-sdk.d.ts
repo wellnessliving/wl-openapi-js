@@ -1803,6 +1803,11 @@ export declare enum RsMailCopySid {
     /** Carbon copy */
     CC = 1
 }
+/** Why the system cancelled a class session by itself, see CancelReason. */
+export declare enum WlClassesCancelCancelReasonEnum {
+    /** Fewer clients were booked into the session than the minimum of the rule of the business or of the class, when */
+    LOW_ATTENDANCE = 1
+}
 /** The step of the funds of a Stripe dispute that failed, and that Finance must do by hand. */
 export declare enum ThothWlPayDisputeFinanceMailFailEnum {
     /** The funds came back to the platform, but the code did not recover them from the studio */

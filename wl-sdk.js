@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261218043300
+ * Spec version: 1.1.20261218055909
  * Build date:   2026-12-18
  * Endpoints:    725
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261218043300';
+  WlClient.SPEC_VERSION = '1.1.20261218055909';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (725 total)
@@ -15943,7 +15943,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (253 total)
+  // Enum constants (254 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -17908,6 +17908,16 @@
     BCC: 2,
     /** Carbon copy */
     CC: 1,
+  });
+
+  /**
+   * Why the system cancelled a class session by itself, see CancelReason.
+   *
+   * @enum {number}
+   */
+  WlClient.WlClassesCancelCancelReasonEnum = Object.freeze({
+    /** Fewer clients were booked into the session than the minimum of the rule of the business or of the class, when */
+    LOW_ATTENDANCE: 1,
   });
 
   /**
