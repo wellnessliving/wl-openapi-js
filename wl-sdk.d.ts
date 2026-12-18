@@ -3750,6 +3750,66 @@ export declare enum WlVisitPassProspectSid {
     /** Gym Pass */
     GYMPASS = 2
 }
+/** Payment transaction statuses. */
+export declare enum ThothWlPayTransactionStatusPayTransactionStatusSid {
+    /** The authorization or store transaction is being performed now */
+    AUTHORIZE_ACTIVE = 8,
+    /** Authorization or store transaction is completed with errors */
+    AUTHORIZE_ERROR = 10,
+    /** Authorization or store transaction is completed successfully */
+    AUTHORIZE_OK = 9,
+    /** The transaction is being performed now */
+    PURCHASE_ACTIVE = 1,
+    /** Transaction is completed with errors */
+    PURCHASE_ERROR = 3,
+    /** Transaction is completed successfully, but the purchase wasn't finished (failed by a temporary error) */
+    PURCHASE_FAILED = 15,
+    /** Transaction is completed successfully */
+    PURCHASE_OK = 2,
+    /** Transaction is completed successfully, but should be hidden from reports */
+    PURCHASE_OK_HIDDEN = 14,
+    /** We are waiting when financial institution (e.g. bank) will process our transaction. For example, cheques or bank */
+    PURCHASE_WAIT = 11,
+    /** Transaction is being refunded now, and previous status was successful payment */
+    REFUND_ACTIVE = 5,
+    /** Transaction is being refunded now */
+    REFUND_ACTIVE_WAIT = 13,
+    /** Refund operation has failed */
+    REFUND_ERROR = 6,
+    /** Transaction was refunded fully */
+    REFUND_FULL = 4,
+    /** Transaction was refunded partially */
+    REFUND_PARTIAL = 7,
+    /** Transaction was refunded fully and purchase has been cancelled */
+    VOID = 12
+}
+/** List of point of redemptions. */
+export declare enum WlLoginCouponPointOfRedemptionSid {
+    /** If gift card got redeemed at the client's profile */
+    CLIENT_PROFILE = 1,
+    /** If gift card got redeemed at the online store in the staff’s backend, Client Web App, Achieve App, or Elevate App */
+    ONLINE_STORE = 2
+}
+/** Redemption status of the gift card. */
+export declare enum WlReportFilterGiftCardRedemptionCouponStatusSid {
+    /** Redemption date is null and is not active */
+    DEACTIVATED = 3,
+    /** Redemption date is null and end date is before today */
+    EXPIRED = 4,
+    /** Redemption date is null and end date is today or after */
+    NOT_REDEEMED = 5,
+    /** Redemption date is not null */
+    REDEEMED = 1
+}
+/** List of possible types of Gift Cards. */
+export declare enum WlCouponTypeSid {
+    /** Amount Gift Card */
+    AMOUNT = 2,
+    /** Product Gift Card */
+    COMPONENT = 1,
+    /** Quick Gift Card */
+    QUICK = 3
+}
 /** A list of client type IDs. */
 export declare enum WlLoginTypeClientTypeSid {
     /** Record contains type of member */
@@ -4244,6 +4304,30 @@ export declare enum CoreSmsSmsStatusSid {
     UNDELIVERED = 9,
     /** Unknown status */
     UNKNOWN = 6
+}
+/** List of mail form modes. */
+export declare enum RsMailFormSid {
+    /** Form with all mail models. Means that you can manage mail, sms, postcard on the one form */
+    ALL = 1,
+    /** Form with mail model. Only mail form will be shown */
+    MAIL = 2,
+    /** Form with postcard model. Only postcard form will be shown */
+    POSTCARD = 4,
+    /** Form with push notification model */
+    PUSH = 5,
+    /** Form with sms  model. Only sms form will be shown */
+    SMS = 3
+}
+/** Possible statuses of the mail campaigns. */
+export declare enum WlMailCampaignMailCampaignStatusSid {
+    /** Email campaign is sent but has no successfully delivered emails */
+    BOUNCED = 4,
+    /** Email campaign is sent but all emails are not delivered due to mail server errors */
+    FAIL = 3,
+    /** Email campaign will be sent in the future */
+    FUTURE = 2,
+    /** Email campaign is sent */
+    PAST = 1
 }
 /** Defines if client has "Late cancel" or "No shows" sessions. */
 export declare enum WlBusinessPolicyBlameSid {
@@ -5333,15 +5417,6 @@ export declare enum WlCouponPurchaseRestrictionSid {
     /** Purchase option available for clients with special login type or member group */
     TYPE = 3
 }
-/** List of possible types of Gift Cards. */
-export declare enum WlCouponTypeSid {
-    /** Amount Gift Card */
-    AMOUNT = 2,
-    /** Product Gift Card */
-    COMPONENT = 1,
-    /** Quick Gift Card */
-    QUICK = 3
-}
 /** Purchase restrictions. */
 export declare enum WlShopProductPurchaseRestrictionSid {
     /** Purchase option available for all clients */
@@ -6226,17 +6301,6 @@ export declare enum WlLoginTypeShapeSid {
     HEXAGON = 3,
     /** Rectangle */
     STAR = 1
-}
-/** List of mail form modes. */
-export declare enum RsMailFormSid {
-    /** Form with all mail models. Means that you can manage mail, sms, postcard on the one form */
-    ALL = 1,
-    /** Form with mail model. Only mail form will be shown */
-    MAIL = 2,
-    /** Form with push notification model */
-    PUSH = 5,
-    /** Form with sms  model. Only sms form will be shown */
-    SMS = 3
 }
 /** Manages mails groups. */
 export declare enum RsMailGroupSid {
@@ -8303,8 +8367,29 @@ export interface WlPromotionPromotionGetResponse {
         a_login_type: Array<string>;
         /** A list of login types linked with this promotion. */
         a_member_group: Array<string>;
+        /** The items of the package: its Purchase Options, events and products. A deactivated Purchase Optio... */
+        a_package_item?: {
+            /** The discount of the item within the package: an amount, or a percentage if `is_percent` is `true`. */
+            f_discount: string;
+            /** The quantity of the item in the package. */
+            i_quantity: number;
+            /** A list of purchase types. @see RsPurchaseItemSid */
+            id_purchase_item: RsPurchaseItemSid;
+            /** `true` if the Purchase Option is active, `false` if it is deactivated. */
+            is_active?: boolean;
+            /** `true` if `f_discount` is a percentage, `false` if it is an amount. */
+            is_percent: boolean;
+            /** The key of the item: of the Purchase Option, of the event or of the product option. */
+            k_id: string;
+            /** The price of one item within the package, after the discount of the package. */
+            m_price: string;
+            /** The title of the item. For a product, the title of the product followed by the title of its optio... */
+            text_title: string;
+        };
         /** List of selected tags. */
         a_tag: Array<string>;
+        /** The video categories that the Purchase Option gives access to. */
+        a_video_category?: Array<string>;
         /** The local expiration date. This is the last day when the Purchase Option is active. */
         dl_expire: string;
         /** Date when promotion should be terminated. `null` if there is no terminate date. */
@@ -8331,6 +8416,8 @@ export interface WlPromotionPromotionGetResponse {
         id_program: RsProgramSid;
         /** Purchase restrictions. @see WlPromotionPurchaseRestrictionSid */
         id_restriction: WlPromotionPurchaseRestrictionSid;
+        /** A class for filter states for flagged fields. @see AFlagSid */
+        id_video_category_access?: AFlagSid;
         /** Whether this promotion is active. */
         is_active: boolean;
         /** Whether this promotion is available for all locations of the business. */
@@ -8353,6 +8440,8 @@ export interface WlPromotionPromotionGetResponse {
         is_revenue_single: boolean;
         /** Whether promotion can be used for booking. `null` if there is no termination. */
         is_use: boolean;
+        /** `true` if the Purchase Option gives access to gym visits, `false` otherwise. */
+        is_visit?: boolean;
         /** The key of the promotion. */
         k_promotion: string;
         /** Primary tag. */
@@ -15179,6 +15268,95 @@ export interface WlLoginCouponCouponResponse {
     /** The gift card amount. */
     m_amount: string;
 }
+export interface WlLoginCouponCouponInfoParams {
+    /** The key of the business. */
+    k_business: string;
+    /** The key of the sold gift card. */
+    k_login_coupon?: string | null;
+    /** The number of the gift card. At most 20 bytes. */
+    s_code?: string | null;
+}
+export interface WlLoginCouponCouponInfoResponse {
+    /** The items that the gift card holds, for a Product Gift Card or a Quick Gift Card. Empty for a Dol... */
+    a_item: Array<{
+        /** How many of the item the gift card holds. */
+        i_count: number;
+        /** A list of purchase types. @see RsPurchaseItemSid */
+        id_purchase_item: RsPurchaseItemSid;
+        /** The key of the item in the table of its type. */
+        k_id: string;
+        /** The title of the item. */
+        text_title: string;
+    }>;
+    /** The payments of the business made with the gift card, from the oldest to the newest. */
+    a_payment: Array<{
+        /** The date and time of the payment in the time zone of the business, in the MySQL format. */
+        dtl_date: string;
+        /** Payment transaction statuses. @see ThothWlPayTransactionStatusPayTransactionStatusSid */
+        id_pay_transaction_status: ThothWlPayTransactionStatusPayTransactionStatusSid;
+        /** The key of the payment. */
+        k_pay_transaction: string;
+        /** The key of the purchase that is paid. */
+        k_purchase: string | null;
+        /** The amount of the payment. */
+        m_amount: string;
+    }>;
+    /** The uses of the gift card, from the first to the last. For a franchisee, the uses at every locati... */
+    a_redeem: Array<{
+        /** The date and time of the use in the time zone of the business, in the MySQL format. */
+        dtl_redeem: string;
+        /** List of point of redemptions. @see WlLoginCouponPointOfRedemptionSid */
+        id_point: WlLoginCouponPointOfRedemptionSid | null;
+        /** The business where the gift card was used. */
+        k_business: string;
+        /** The amount used. */
+        m_amount: string;
+        /** The user who used the gift card.  `null` if it */
+        uid: string | null;
+    }>;
+    /** The last day when the gift card can be used, a local date in the MySQL format. `null` if the gift... */
+    dl_end: string | null;
+    /** The first day when the gift card can be used, a local date in the MySQL format. `null` if the gif... */
+    dl_start: string | null;
+    /** The date and time when the gift card was deactivated, in the time zone of the business, in the My... */
+    dtl_deactivate: string | null;
+    /** The date and time when the gift card was sold, in the time zone of the business, in the MySQL for... */
+    dtl_purchase: string;
+    /** The date and time when the gift card was used, in the time zone of the business, in the MySQL for... */
+    dtl_redeem: string | null;
+    /** List of point of redemptions. @see WlLoginCouponPointOfRedemptionSid */
+    id_point_of_redemption: WlLoginCouponPointOfRedemptionSid | null;
+    /** Redemption status of the gift card. @see WlReportFilterGiftCardRedemptionCouponStatusSid */
+    id_status: WlReportFilterGiftCardRedemptionCouponStatusSid;
+    /** List of possible types of Gift Cards. @see WlCouponTypeSid */
+    id_type: WlCouponTypeSid;
+    /** `true` if the gift card is active; `false` if it is deactivated. */
+    is_active: boolean;
+    /** `true` if the sale of the gift card is voided; `false` otherwise, also when the gift card was not... */
+    is_void: boolean;
+    /** The key of the gift card in the setup of the business. */
+    k_coupon: string;
+    /** The key of the currency of the gift card. */
+    k_currency: string;
+    /** The key of the sold gift card. */
+    k_login_coupon: string | null;
+    /** The key of the purchase in which the gift card was sold. `null` if the gift card was not sold in ... */
+    k_purchase: string | null;
+    /** The balance of the gift card. `null` if the gift card holds no money. */
+    m_amount: string | null;
+    /** The amount of the gift card when it was sold. */
+    m_amount_initial: string;
+    /** The name of the recipient of the gift card. An empty string if it is not set. */
+    text_recipient: string;
+    /** The title of the gift card. */
+    text_title: string;
+    /** The user who bought the gift card. `null` if it is not known, for example for a walk-in. */
+    uid: string | null;
+    /** The user who deactivated the gift card. `null` if the gift card is not deactivated or this is not... */
+    uid_deactivate: string | null;
+    /** The client of the business who received the gift card, found by the email of the recipient. `null... */
+    uid_recipient: string | null;
+}
 export interface WlLoginTypeLoginTypeParams {
     /** If `true`, this `k_business` is a franchisor, and login types of all franchisees should be returned. */
     is_franchisor: boolean;
@@ -17052,6 +17230,53 @@ export interface WlMailCampaignCampaignRecipientListResponse {
     }>;
     /** Number of the messages of the campaign, the page not applied. */
     i_count: number;
+}
+export interface WlMailCampaignCampaignListParams {
+    /** Last day of the range of the dates of creation of the campaigns, in the time zone of the business. */
+    dl_end: string;
+    /** First day of the range of the dates of creation of the campaigns, in the time zone of the business. */
+    dl_start: string;
+    /** Key of the business whose campaigns to list. */
+    k_business: string;
+    /** Part of the name of the campaign to search, the case ignored. */
+    text_search: string;
+}
+export interface WlMailCampaignCampaignListResponse {
+    /** Campaigns created in the range of the dates, the newest first. */
+    a_campaign: Array<{
+        /** Date and time when the campaign was created, in the time zone of the business. */
+        dtl_create: string;
+        /** Date and time when the campaign was sent or is to be sent, in the time zone of the business. */
+        dtl_send: string;
+        /** Number of the bounced e-mails. `0` for an SMS or a push notification campaign. */
+        i_bounced: number;
+        /** Number of the clicks on the links of the e-mails, several clicks of one recipient included. `0` f... */
+        i_click_total: number;
+        /** Number of the recipients who clicked on a link of the e-mail. `0` for an SMS or a push notification */
+        i_click_unique: number;
+        /** Number of the delivered messages. */
+        i_delivered: number;
+        /** Number of the messages that were not delivered. */
+        i_fail: number;
+        /** Number of the opened e-mails. `0` for an SMS or a push notification campaign. */
+        i_open: number;
+        /** Number of the recipients of the campaign. */
+        i_recipient: number;
+        /** Number of the recipients who unsubscribed by the link of the e-mail. `0` for an SMS or a push not... */
+        i_unsubscribe: number;
+        /** List of mail form modes. @see RsMailFormSid */
+        id_form: RsMailFormSid;
+        /** Possible statuses of the mail campaigns. @see WlMailCampaignMailCampaignStatusSid */
+        id_status: WlMailCampaignMailCampaignStatusSid;
+        /** Key of the campaign. */
+        k_mail_pattern_live: string;
+        /** Subject of the campaign as it is stored, the merge tags not replaced. It may be empty, above all ... */
+        text_subject: string;
+        /** Name of the campaign. */
+        text_title: string;
+        /** Key of the user who created the campaign. */
+        uid_create: string | null;
+    }>;
 }
 export type WlBusinessSmsSmsSendParams = Record<string, unknown>;
 export interface WlBusinessSmsSmsSendResponse {
@@ -20991,8 +21216,37 @@ export interface WlClassesClassViewElementResponse {
         };
         /** Keys are client type keys. */
         a_login_type_restriction?: Record<string, unknown>;
+        /** The classes and events whose sessions a client can book as a make-up of this class or event. */
+        a_makeup_class?: {
+            /** The key of the class or event. */
+            k_class: string;
+            /** The title of the class or event. `null` if the class or event has no title. */
+            text_title: string | null;
+        };
         /** Keys are client group keys. */
         a_member_group_restriction?: Record<string, unknown>;
+        /** The custom confirmation of a booking of the class, as the notifications of the class setup show it. */
+        a_notification_confirmation?: {
+            /** `true` if the class has its own active template of this notification, `false` otherwise. */
+            is_active: boolean;
+            /** `true` if the own template of the class is sent by email, `false` otherwise or if the class has n... */
+            is_mail: boolean;
+            /** `true` if the own template of the class is sent as a push notification, `false` otherwise or if t... */
+            is_push: boolean;
+            /** `true` if the own template of the class is sent by SMS, `false` otherwise or if the class has no own */
+            is_sms: boolean;
+        };
+        /** The custom reminder of a visit to the class, as the notifications of the class setup show it. */
+        a_notification_reminder?: {
+            /** `true` if the class has its own active template of this notification, `false` otherwise. */
+            is_active: boolean;
+            /** `true` if the own template of the class is sent by email, `false` otherwise or if the class has n... */
+            is_mail: boolean;
+            /** `true` if the own template of the class is sent as a push notification, `false` otherwise or if t... */
+            is_push: boolean;
+            /** `true` if the own template of the class is sent by SMS, `false` otherwise or if the class has no own */
+            is_sms: boolean;
+        };
         /** Tags for quick search. */
         a_search_tag: {
             /** Search tag key. */
@@ -21029,12 +21283,22 @@ export interface WlClassesClassViewElementResponse {
         i_age_to_month: number;
         /** The maximum age restriction (years). */
         i_age_to_year: number;
+        /** The number of make-up sessions that a client may take, from `0` to `100`. */
+        i_makeup_cap?: number;
         /** A list of bookable types. @see WlServiceBookableSid */
         id_bookable?: WlServiceBookableSid;
+        /** List of possible modes to require amount while booking a class. @see WlClassesRequirePaySid */
+        id_pay_require: WlClassesRequirePaySid;
         /** Determines whether age restriction exist and should be taken into account prior to booking this c... */
         is_age_public: boolean;
         /** Determines whether clients can book the class or event online. */
         is_bookable: boolean;
+        /** The client notification switch of the class: `true` if it is on, `false` if it is off, and then t... */
+        is_client_notification?: boolean;
+        /** `true` if the deposit in `m_deposit` is a percent of the price, `false` if it is an amount of money. */
+        is_deposit_percent: boolean;
+        /** `true` if make-up sessions are allowed for the class or event: it has at least one class or event in */
+        is_makeup?: boolean;
         /** `true` - show classes only for clients who can book online. */
         is_online_private: boolean;
         /** Determines whether clients of the business can see a list of applicable Purchase Options. */
@@ -21053,6 +21317,8 @@ export interface WlClassesClassViewElementResponse {
         k_class: string;
         /** Promotion key of the default promotion to use when paying for the class. */
         k_promotion_default: string;
+        /** The deposit that clients leave to book the class or the event: a percent of the price or an amoun... */
+        m_deposit: string | null;
         /** Drop In price, if the class allows payment for one visit. */
         m_price: string;
         /** This will be `true` if special instructions can be public. */
@@ -39428,6 +39694,29 @@ export interface WlPassportLoginRegisterRegisterOtpPostResponse {
     /** Redirect url after successful authorization. */
     url_redirect: string;
 }
+export interface WlIntegrationGoHighLevelLocationLocationListParams {
+    /** Business key. */
+    k_business: string;
+}
+export interface WlIntegrationGoHighLevelLocationLocationListResponse {
+    /** The locations of the business, in the order of the setup page of the `GoHighLevel` integration: t... */
+    a_location: Array<{
+        /** Date and time in UTC when the location was connected to `GoHighLevel` for the first time. */
+        dtu_connect: string | null;
+        /** Date and time in UTC when the token of the location was changed for the last time. */
+        dtu_refresh: string | null;
+        /** `true` if the location is connected to `GoHighLevel`, `false` otherwise. */
+        is_connected: boolean;
+        /** Location key. */
+        k_location: string;
+        /** Name of the `GoHighLevel` account of the location. `null` if the location is not connected. */
+        text_account: string | null;
+        /** Title of the location. */
+        text_location: string;
+        /** `GoHighLevel` location ID given when the location was connected. `null` if the location is not */
+        text_location_id: string | null;
+    }>;
+}
 export type WlSkinApplicationResourceApplicationResourceMaterialParams = Record<string, unknown>;
 export type WlSkinApplicationResourceApplicationResourceMaterialResponse = Record<string, unknown>;
 export type WlSkinApplicationResourceApplicationResourceUploadParams = Record<string, unknown>;
@@ -41585,7 +41874,7 @@ export declare class WlLoginPromotionNamespace {
     constructor(_client: WlClient);
     /** Deletes specified promotion payment pause. */
     promotionPayPauseDelete(params?: WlLoginPromotionPromotionPayPauseDeleteParams): Promise<WlLoginPromotionPromotionPayPauseDeleteResponse>;
-    /** Returns promotion payment pause data: all hold periods when {@link WlLoginPromotionNamespace#promotionPayPauseGet} is `true`,  the specified hold period when {@link WlLoginPromotionPromotionPayPauseGetResponse.k_promotion_pay_pause} is provided, or the currently  active hold period otherwise. */
+    /** Returns promotion payment pause data: all hold periods when {@link WlLoginPromotionNamespace#promotionPayPauseGet} is `true`, the specified hold period when {@link WlLoginPromotionPromotionPayPauseGetResponse.k_promotion_pay_pause} is provided, or the currently active hold period otherwise. */
     promotionPayPauseGet(params?: WlLoginPromotionPromotionPayPauseGetParams): Promise<WlLoginPromotionPromotionPayPauseGetResponse>;
     /** Adds or updates a payment pause period for promotion. */
     promotionPayPausePost(params?: WlLoginPromotionPromotionPayPausePostParams): Promise<WlLoginPromotionPromotionPayPausePostResponse>;
@@ -41708,6 +41997,8 @@ export declare class WlLoginCouponNamespace {
     constructor(_client: WlClient);
     /** Retrieves the key and balance of a gift card by its code for the specified business. */
     coupon(params?: WlLoginCouponCouponParams): Promise<WlLoginCouponCouponResponse>;
+    /** Retrieves the information about a sold gift card of the business. */
+    couponInfo(params?: WlLoginCouponCouponInfoParams): Promise<WlLoginCouponCouponInfoResponse>;
 }
 export declare class WlLoginTypeEditNamespace {
     private readonly _client;
@@ -42060,6 +42351,8 @@ export declare class WlMailCampaignNamespace {
     constructor(_client: WlClient);
     /** Lists the messages that the campaign sent and the delivery status of each one. */
     campaignRecipientList(params?: WlMailCampaignCampaignRecipientListParams): Promise<WlMailCampaignCampaignRecipientListResponse>;
+    /** Lists the campaigns of the business created in the range of the dates. */
+    campaignList(params?: WlMailCampaignCampaignListParams): Promise<WlMailCampaignCampaignListResponse>;
 }
 export declare class WlMailPatternEditNamespace {
     private readonly _client;
@@ -45022,12 +45315,24 @@ export declare class WlIntegrationDragonFlyNamespace {
     /** Checks if the user can physically access the location. */
     access(params?: WlIntegrationDragonFlyAccessParams): Promise<WlIntegrationDragonFlyAccessResponse>;
 }
+export declare class WlIntegrationGoHighLevelLocationNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Gets the `GoHighLevel` connection of every location of the business. */
+    locationList(params?: WlIntegrationGoHighLevelLocationLocationListParams): Promise<WlIntegrationGoHighLevelLocationLocationListResponse>;
+}
+export declare class WlIntegrationGoHighLevelNamespace {
+    private readonly _client;
+    readonly location: WlIntegrationGoHighLevelLocationNamespace;
+    constructor(_client: WlClient);
+}
 export declare class WlIntegrationNamespace {
     private readonly _client;
     readonly autymate: WlIntegrationAutymateNamespace;
     readonly saml: WlIntegrationSamlNamespace;
     readonly curves: WlIntegrationCurvesNamespace;
     readonly dragonFly: WlIntegrationDragonFlyNamespace;
+    readonly goHighLevel: WlIntegrationGoHighLevelNamespace;
     constructor(_client: WlClient);
 }
 export declare class WlSearchTagNamespace {

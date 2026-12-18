@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261217193748
- * Build date:   2026-12-17
- * Endpoints:    850
+ * Spec version: 1.1.20261218041442
+ * Build date:   2026-12-18
+ * Endpoints:    853
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261217193748';
+  WlClient.SPEC_VERSION = '1.1.20261218041442';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (850 total)
+  // Generated API methods (853 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -3971,8 +3971,8 @@
 
   /**
    * Returns promotion payment pause data: all hold periods when {@link WlClient#wlLoginPromotionPromotionPayPauseGet} is `true`,
-   the specified hold period when {@link WlClient#wlLoginPromotionPromotionPayPauseGet} is provided, or the currently
-   active hold period otherwise.
+  the specified hold period when {@link WlClient#wlLoginPromotionPromotionPayPauseGet} is provided, or the currently
+  active hold period otherwise.
    *
    * Also returns notification settings (email, push, SMS flags and email pattern key) and the date the last
    * notification was sent for the hold period, if a hold notification template is configured for the business.
@@ -4407,6 +4407,48 @@
   WlClient.prototype.wlLoginCouponCoupon = function(params)
   {
     return this.request('/Wl/Login/Coupon/Coupon.json', params || {}, 'GET');
+  };
+
+  /**
+   * Retrieves the information about a sold gift card of the business.
+   *
+   * Send either the number of the gift card or its key. The staff member needs the privilege to see the sales
+   * report.
+   * 
+   * The status is "Redeemed" when the gift card was used at least once, otherwise "Deactivated" when the gift card
+   * is deactivated, otherwise "Expired" when the last day of the gift card is in the past, otherwise "Not
+   * redeemed".
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business The key of the business.
+   * @param {?string} [params.k_login_coupon] The key of the sold gift card.
+   * @param {?string} [params.s_code] The number of the gift card. At most 20 bytes.
+   * @returns {Promise<Object>} Response data.
+   *  `a_item` {Object[]} The items that the gift card holds, for a Product Gift Card or a Quick Gift C...
+   *  `a_payment` {Object[]} The payments of the business made with the gift card, from the oldest to the ...
+   *  `a_redeem` {Object[]} The uses of the gift card, from the first to the last. For a franchisee, the ...
+   *  `dl_end` {?string} The last day when the gift card can be used, a local date in the MySQL format...
+   *  `dl_start` {?string} The first day when the gift card can be used, a local date in the MySQL forma...
+   *  `dtl_deactivate` {?string} The date and time when the gift card was deactivated, in the time zone of the...
+   *  `dtl_purchase` {string} The date and time when the gift card was sold, in the time zone of the busine...
+   *  `dtl_redeem` {?string} The date and time when the gift card was used, in the time zone of the busine...
+   *  `id_point_of_redemption` {?number} List of point of redemptions. See {@link WlClient.WlLoginCouponPointOfRedemptionSid}.
+   *  `id_status` {number} Redemption status of the gift card. See {@link WlClient.WlReportFilterGiftCardRedemptionCouponStatusSid}.
+   *  `id_type` {number} List of possible types of Gift Cards. See {@link WlClient.WlCouponTypeSid}.
+   *  `is_active` {boolean} `true` if the gift card is active; `false` if it is deactivated.
+   *  `is_void` {boolean} `true` if the sale of the gift card is voided; `false` otherwise, also when t...
+   *  `k_coupon` {string} The key of the gift card in the setup of the business.
+   *  `k_currency` {string} The key of the currency of the gift card.
+   *  `k_login_coupon` {?string} The key of the sold gift card.
+   *  `k_purchase` {?string} The key of the purchase in which the gift card was sold. `null` if the gift c...
+   *  `m_amount` {?string} The balance of the gift card. `null` if the gift card holds no money.
+   *  `m_amount_initial` {string} The amount of the gift card when it was sold.
+   *  `text_recipient` {string} The name of the recipient of the gift card. An empty string if it is not set.
+   *  `...` {*}
+   */
+  WlClient.prototype.wlLoginCouponCouponInfo = function(params)
+  {
+    return this.request('/Wl/Login/Coupon/CouponInfo.json', params || {}, 'GET');
   };
 
   /**
@@ -5630,6 +5672,28 @@
   WlClient.prototype.wlMailCampaignCampaignRecipientList = function(params)
   {
     return this.request('/Wl/Mail/Campaign/CampaignRecipientList.json', params || {}, 'GET');
+  };
+
+  /**
+   * Lists the campaigns of the business created in the range of the dates.
+   *
+   * Every campaign comes with its channel, status, dates, creator and counts of the messages, the same as the
+   * "Marketing Campaigns" report shows. The counts are computed at the moment of the call. A campaign without a
+   * name is not listed, and the SMS and push notification campaigns are listed only while the business has an
+   * active "Marketing Suite" subscription. The current user must be an active staff member of the business with
+   * the access to the reports of the campaigns.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.dl_end Last day of the range of the dates of creation of the campaigns, in the time zone of the business.
+   * @param {string} params.dl_start First day of the range of the dates of creation of the campaigns, in the time zone of the business.
+   * @param {string} params.k_business Key of the business whose campaigns to list.
+   * @param {string} params.text_search Part of the name of the campaign to search, the case ignored.
+   * @returns {Promise<Object>} Response data.
+   *  `a_campaign` {Object[]} Campaigns created in the range of the dates, the newest first.
+   */
+  WlClient.prototype.wlMailCampaignCampaignList = function(params)
+  {
+    return this.request('/Wl/Mail/Campaign/CampaignList.json', params || {}, 'GET');
   };
 
   /**
@@ -17686,6 +17750,24 @@
   };
 
   /**
+   * Gets the `GoHighLevel` connection of every location of the business.
+   *
+   * Returns every active location of the business, or of the franchisees of a franchisor, with its connection
+   * data: the dates of the connection and of the last change of the token, the name of the `GoHighLevel` account
+   * and the `GoHighLevel` location ID. Neither a token nor the result of a synchronization is returned. The caller
+   * must be allowed to manage the `GoHighLevel` integration of the business.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Business key.
+   * @returns {Promise<Object>} Response data.
+   *  `a_location` {Object[]} The locations of the business, in the order of the setup page of the `GoHighL...
+   */
+  WlClient.prototype.wlIntegrationGoHighLevelLocationLocationList = function(params)
+  {
+    return this.request('/Wl/Integration/GoHighLevel/Location/LocationList.json', params || {}, 'GET');
+  };
+
+  /**
    * Saves text metadata for the given business application.
    *
    * Persists all text fields of the Client App Materials form (store listing copy, contact details,
@@ -19043,7 +19125,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (318 total)
+  // Enum constants (322 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -23283,6 +23365,86 @@
   });
 
   /**
+   * Payment transaction statuses.
+   *
+   * @enum {number}
+   */
+  WlClient.ThothWlPayTransactionStatusPayTransactionStatusSid = Object.freeze({
+    /** The authorization or store transaction is being performed now */
+    AUTHORIZE_ACTIVE: 8,
+    /** Authorization or store transaction is completed with errors */
+    AUTHORIZE_ERROR: 10,
+    /** Authorization or store transaction is completed successfully */
+    AUTHORIZE_OK: 9,
+    /** The transaction is being performed now */
+    PURCHASE_ACTIVE: 1,
+    /** Transaction is completed with errors */
+    PURCHASE_ERROR: 3,
+    /** Transaction is completed successfully, but the purchase wasn't finished (failed by a temporary error) */
+    PURCHASE_FAILED: 15,
+    /** Transaction is completed successfully */
+    PURCHASE_OK: 2,
+    /** Transaction is completed successfully, but should be hidden from reports */
+    PURCHASE_OK_HIDDEN: 14,
+    /** We are waiting when financial institution (e.g. bank) will process our transaction. For example, cheques or bank */
+    PURCHASE_WAIT: 11,
+    /** Transaction is being refunded now, and previous status was successful payment */
+    REFUND_ACTIVE: 5,
+    /** Transaction is being refunded now */
+    REFUND_ACTIVE_WAIT: 13,
+    /** Refund operation has failed */
+    REFUND_ERROR: 6,
+    /** Transaction was refunded fully */
+    REFUND_FULL: 4,
+    /** Transaction was refunded partially */
+    REFUND_PARTIAL: 7,
+    /** Transaction was refunded fully and purchase has been cancelled */
+    VOID: 12,
+  });
+
+  /**
+   * List of point of redemptions.
+   *
+   * @enum {number}
+   */
+  WlClient.WlLoginCouponPointOfRedemptionSid = Object.freeze({
+    /** If gift card got redeemed at the client's profile */
+    CLIENT_PROFILE: 1,
+    /** If gift card got redeemed at the online store in the staff’s backend, Client Web App, Achieve App, or Elevate App */
+    ONLINE_STORE: 2,
+  });
+
+  /**
+   * Redemption status of the gift card.
+   *
+   * @enum {number}
+   */
+  WlClient.WlReportFilterGiftCardRedemptionCouponStatusSid = Object.freeze({
+    /** Redemption date is null and is not active */
+    DEACTIVATED: 3,
+    /** Redemption date is null and end date is before today */
+    EXPIRED: 4,
+    /** Redemption date is null and end date is today or after */
+    NOT_REDEEMED: 5,
+    /** Redemption date is not null */
+    REDEEMED: 1,
+  });
+
+  /**
+   * List of possible types of Gift Cards.
+   *
+   * @enum {number}
+   */
+  WlClient.WlCouponTypeSid = Object.freeze({
+    /** Amount Gift Card */
+    AMOUNT: 2,
+    /** Product Gift Card */
+    COMPONENT: 1,
+    /** Quick Gift Card */
+    QUICK: 3,
+  });
+
+  /**
    * A list of client type IDs.
    *
    * @enum {number}
@@ -23900,6 +24062,40 @@
     UNDELIVERED: 9,
     /** Unknown status */
     UNKNOWN: 6,
+  });
+
+  /**
+   * List of mail form modes.
+   *
+   * @enum {number}
+   */
+  WlClient.RsMailFormSid = Object.freeze({
+    /** Form with all mail models. Means that you can manage mail, sms, postcard on the one form */
+    ALL: 1,
+    /** Form with mail model. Only mail form will be shown */
+    MAIL: 2,
+    /** Form with postcard model. Only postcard form will be shown */
+    POSTCARD: 4,
+    /** Form with push notification model */
+    PUSH: 5,
+    /** Form with sms  model. Only sms form will be shown */
+    SMS: 3,
+  });
+
+  /**
+   * Possible statuses of the mail campaigns.
+   *
+   * @enum {number}
+   */
+  WlClient.WlMailCampaignMailCampaignStatusSid = Object.freeze({
+    /** Email campaign is sent but has no successfully delivered emails */
+    BOUNCED: 4,
+    /** Email campaign is sent but all emails are not delivered due to mail server errors */
+    FAIL: 3,
+    /** Email campaign will be sent in the future */
+    FUTURE: 2,
+    /** Email campaign is sent */
+    PAST: 1,
   });
 
   /**
@@ -25181,20 +25377,6 @@
   });
 
   /**
-   * List of possible types of Gift Cards.
-   *
-   * @enum {number}
-   */
-  WlClient.WlCouponTypeSid = Object.freeze({
-    /** Amount Gift Card */
-    AMOUNT: 2,
-    /** Product Gift Card */
-    COMPONENT: 1,
-    /** Quick Gift Card */
-    QUICK: 3,
-  });
-
-  /**
    * Purchase restrictions.
    *
    * @enum {number}
@@ -26412,22 +26594,6 @@
     HEXAGON: 3,
     /** Rectangle */
     STAR: 1,
-  });
-
-  /**
-   * List of mail form modes.
-   *
-   * @enum {number}
-   */
-  WlClient.RsMailFormSid = Object.freeze({
-    /** Form with all mail models. Means that you can manage mail, sms, postcard on the one form */
-    ALL: 1,
-    /** Form with mail model. Only mail form will be shown */
-    MAIL: 2,
-    /** Form with push notification model */
-    PUSH: 5,
-    /** Form with sms  model. Only sms form will be shown */
-    SMS: 3,
   });
 
   /**

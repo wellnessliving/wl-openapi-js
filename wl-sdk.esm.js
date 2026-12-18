@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261217193748
-// Build date: 2026-12-17
-// Endpoints: 850
-// Enums: 292
+// OpenAPI spec version: 1.1.20261218041442
+// Build date: 2026-12-18
+// Endpoints: 853
+// Enums: 296
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (292 total) ---
+// --- Enum types (296 total) ---
 /** List of Google reCaptcha versions. */
 export var CoreGoogleCaptchaCaptchaVersionSid;
 (function (CoreGoogleCaptchaCaptchaVersionSid) {
@@ -3846,6 +3846,70 @@ export var WlVisitPassProspectSid;
     /** Gym Pass */
     WlVisitPassProspectSid[WlVisitPassProspectSid["GYMPASS"] = 2] = "GYMPASS";
 })(WlVisitPassProspectSid || (WlVisitPassProspectSid = {}));
+/** Payment transaction statuses. */
+export var ThothWlPayTransactionStatusPayTransactionStatusSid;
+(function (ThothWlPayTransactionStatusPayTransactionStatusSid) {
+    /** The authorization or store transaction is being performed now */
+    ThothWlPayTransactionStatusPayTransactionStatusSid[ThothWlPayTransactionStatusPayTransactionStatusSid["AUTHORIZE_ACTIVE"] = 8] = "AUTHORIZE_ACTIVE";
+    /** Authorization or store transaction is completed with errors */
+    ThothWlPayTransactionStatusPayTransactionStatusSid[ThothWlPayTransactionStatusPayTransactionStatusSid["AUTHORIZE_ERROR"] = 10] = "AUTHORIZE_ERROR";
+    /** Authorization or store transaction is completed successfully */
+    ThothWlPayTransactionStatusPayTransactionStatusSid[ThothWlPayTransactionStatusPayTransactionStatusSid["AUTHORIZE_OK"] = 9] = "AUTHORIZE_OK";
+    /** The transaction is being performed now */
+    ThothWlPayTransactionStatusPayTransactionStatusSid[ThothWlPayTransactionStatusPayTransactionStatusSid["PURCHASE_ACTIVE"] = 1] = "PURCHASE_ACTIVE";
+    /** Transaction is completed with errors */
+    ThothWlPayTransactionStatusPayTransactionStatusSid[ThothWlPayTransactionStatusPayTransactionStatusSid["PURCHASE_ERROR"] = 3] = "PURCHASE_ERROR";
+    /** Transaction is completed successfully, but the purchase wasn't finished (failed by a temporary error) */
+    ThothWlPayTransactionStatusPayTransactionStatusSid[ThothWlPayTransactionStatusPayTransactionStatusSid["PURCHASE_FAILED"] = 15] = "PURCHASE_FAILED";
+    /** Transaction is completed successfully */
+    ThothWlPayTransactionStatusPayTransactionStatusSid[ThothWlPayTransactionStatusPayTransactionStatusSid["PURCHASE_OK"] = 2] = "PURCHASE_OK";
+    /** Transaction is completed successfully, but should be hidden from reports */
+    ThothWlPayTransactionStatusPayTransactionStatusSid[ThothWlPayTransactionStatusPayTransactionStatusSid["PURCHASE_OK_HIDDEN"] = 14] = "PURCHASE_OK_HIDDEN";
+    /** We are waiting when financial institution (e.g. bank) will process our transaction. For example, cheques or bank */
+    ThothWlPayTransactionStatusPayTransactionStatusSid[ThothWlPayTransactionStatusPayTransactionStatusSid["PURCHASE_WAIT"] = 11] = "PURCHASE_WAIT";
+    /** Transaction is being refunded now, and previous status was successful payment */
+    ThothWlPayTransactionStatusPayTransactionStatusSid[ThothWlPayTransactionStatusPayTransactionStatusSid["REFUND_ACTIVE"] = 5] = "REFUND_ACTIVE";
+    /** Transaction is being refunded now */
+    ThothWlPayTransactionStatusPayTransactionStatusSid[ThothWlPayTransactionStatusPayTransactionStatusSid["REFUND_ACTIVE_WAIT"] = 13] = "REFUND_ACTIVE_WAIT";
+    /** Refund operation has failed */
+    ThothWlPayTransactionStatusPayTransactionStatusSid[ThothWlPayTransactionStatusPayTransactionStatusSid["REFUND_ERROR"] = 6] = "REFUND_ERROR";
+    /** Transaction was refunded fully */
+    ThothWlPayTransactionStatusPayTransactionStatusSid[ThothWlPayTransactionStatusPayTransactionStatusSid["REFUND_FULL"] = 4] = "REFUND_FULL";
+    /** Transaction was refunded partially */
+    ThothWlPayTransactionStatusPayTransactionStatusSid[ThothWlPayTransactionStatusPayTransactionStatusSid["REFUND_PARTIAL"] = 7] = "REFUND_PARTIAL";
+    /** Transaction was refunded fully and purchase has been cancelled */
+    ThothWlPayTransactionStatusPayTransactionStatusSid[ThothWlPayTransactionStatusPayTransactionStatusSid["VOID"] = 12] = "VOID";
+})(ThothWlPayTransactionStatusPayTransactionStatusSid || (ThothWlPayTransactionStatusPayTransactionStatusSid = {}));
+/** List of point of redemptions. */
+export var WlLoginCouponPointOfRedemptionSid;
+(function (WlLoginCouponPointOfRedemptionSid) {
+    /** If gift card got redeemed at the client's profile */
+    WlLoginCouponPointOfRedemptionSid[WlLoginCouponPointOfRedemptionSid["CLIENT_PROFILE"] = 1] = "CLIENT_PROFILE";
+    /** If gift card got redeemed at the online store in the staff’s backend, Client Web App, Achieve App, or Elevate App */
+    WlLoginCouponPointOfRedemptionSid[WlLoginCouponPointOfRedemptionSid["ONLINE_STORE"] = 2] = "ONLINE_STORE";
+})(WlLoginCouponPointOfRedemptionSid || (WlLoginCouponPointOfRedemptionSid = {}));
+/** Redemption status of the gift card. */
+export var WlReportFilterGiftCardRedemptionCouponStatusSid;
+(function (WlReportFilterGiftCardRedemptionCouponStatusSid) {
+    /** Redemption date is null and is not active */
+    WlReportFilterGiftCardRedemptionCouponStatusSid[WlReportFilterGiftCardRedemptionCouponStatusSid["DEACTIVATED"] = 3] = "DEACTIVATED";
+    /** Redemption date is null and end date is before today */
+    WlReportFilterGiftCardRedemptionCouponStatusSid[WlReportFilterGiftCardRedemptionCouponStatusSid["EXPIRED"] = 4] = "EXPIRED";
+    /** Redemption date is null and end date is today or after */
+    WlReportFilterGiftCardRedemptionCouponStatusSid[WlReportFilterGiftCardRedemptionCouponStatusSid["NOT_REDEEMED"] = 5] = "NOT_REDEEMED";
+    /** Redemption date is not null */
+    WlReportFilterGiftCardRedemptionCouponStatusSid[WlReportFilterGiftCardRedemptionCouponStatusSid["REDEEMED"] = 1] = "REDEEMED";
+})(WlReportFilterGiftCardRedemptionCouponStatusSid || (WlReportFilterGiftCardRedemptionCouponStatusSid = {}));
+/** List of possible types of Gift Cards. */
+export var WlCouponTypeSid;
+(function (WlCouponTypeSid) {
+    /** Amount Gift Card */
+    WlCouponTypeSid[WlCouponTypeSid["AMOUNT"] = 2] = "AMOUNT";
+    /** Product Gift Card */
+    WlCouponTypeSid[WlCouponTypeSid["COMPONENT"] = 1] = "COMPONENT";
+    /** Quick Gift Card */
+    WlCouponTypeSid[WlCouponTypeSid["QUICK"] = 3] = "QUICK";
+})(WlCouponTypeSid || (WlCouponTypeSid = {}));
 /** A list of client type IDs. */
 export var WlLoginTypeClientTypeSid;
 (function (WlLoginTypeClientTypeSid) {
@@ -4366,6 +4430,32 @@ export var CoreSmsSmsStatusSid;
     /** Unknown status */
     CoreSmsSmsStatusSid[CoreSmsSmsStatusSid["UNKNOWN"] = 6] = "UNKNOWN";
 })(CoreSmsSmsStatusSid || (CoreSmsSmsStatusSid = {}));
+/** List of mail form modes. */
+export var RsMailFormSid;
+(function (RsMailFormSid) {
+    /** Form with all mail models. Means that you can manage mail, sms, postcard on the one form */
+    RsMailFormSid[RsMailFormSid["ALL"] = 1] = "ALL";
+    /** Form with mail model. Only mail form will be shown */
+    RsMailFormSid[RsMailFormSid["MAIL"] = 2] = "MAIL";
+    /** Form with postcard model. Only postcard form will be shown */
+    RsMailFormSid[RsMailFormSid["POSTCARD"] = 4] = "POSTCARD";
+    /** Form with push notification model */
+    RsMailFormSid[RsMailFormSid["PUSH"] = 5] = "PUSH";
+    /** Form with sms  model. Only sms form will be shown */
+    RsMailFormSid[RsMailFormSid["SMS"] = 3] = "SMS";
+})(RsMailFormSid || (RsMailFormSid = {}));
+/** Possible statuses of the mail campaigns. */
+export var WlMailCampaignMailCampaignStatusSid;
+(function (WlMailCampaignMailCampaignStatusSid) {
+    /** Email campaign is sent but has no successfully delivered emails */
+    WlMailCampaignMailCampaignStatusSid[WlMailCampaignMailCampaignStatusSid["BOUNCED"] = 4] = "BOUNCED";
+    /** Email campaign is sent but all emails are not delivered due to mail server errors */
+    WlMailCampaignMailCampaignStatusSid[WlMailCampaignMailCampaignStatusSid["FAIL"] = 3] = "FAIL";
+    /** Email campaign will be sent in the future */
+    WlMailCampaignMailCampaignStatusSid[WlMailCampaignMailCampaignStatusSid["FUTURE"] = 2] = "FUTURE";
+    /** Email campaign is sent */
+    WlMailCampaignMailCampaignStatusSid[WlMailCampaignMailCampaignStatusSid["PAST"] = 1] = "PAST";
+})(WlMailCampaignMailCampaignStatusSid || (WlMailCampaignMailCampaignStatusSid = {}));
 /** Defines if client has "Late cancel" or "No shows" sessions. */
 export var WlBusinessPolicyBlameSid;
 (function (WlBusinessPolicyBlameSid) {
@@ -5492,16 +5582,6 @@ export var WlCouponPurchaseRestrictionSid;
     /** Purchase option available for clients with special login type or member group */
     WlCouponPurchaseRestrictionSid[WlCouponPurchaseRestrictionSid["TYPE"] = 3] = "TYPE";
 })(WlCouponPurchaseRestrictionSid || (WlCouponPurchaseRestrictionSid = {}));
-/** List of possible types of Gift Cards. */
-export var WlCouponTypeSid;
-(function (WlCouponTypeSid) {
-    /** Amount Gift Card */
-    WlCouponTypeSid[WlCouponTypeSid["AMOUNT"] = 2] = "AMOUNT";
-    /** Product Gift Card */
-    WlCouponTypeSid[WlCouponTypeSid["COMPONENT"] = 1] = "COMPONENT";
-    /** Quick Gift Card */
-    WlCouponTypeSid[WlCouponTypeSid["QUICK"] = 3] = "QUICK";
-})(WlCouponTypeSid || (WlCouponTypeSid = {}));
 /** Purchase restrictions. */
 export var WlShopProductPurchaseRestrictionSid;
 (function (WlShopProductPurchaseRestrictionSid) {
@@ -6454,18 +6534,6 @@ export var WlLoginTypeShapeSid;
     /** Rectangle */
     WlLoginTypeShapeSid[WlLoginTypeShapeSid["STAR"] = 1] = "STAR";
 })(WlLoginTypeShapeSid || (WlLoginTypeShapeSid = {}));
-/** List of mail form modes. */
-export var RsMailFormSid;
-(function (RsMailFormSid) {
-    /** Form with all mail models. Means that you can manage mail, sms, postcard on the one form */
-    RsMailFormSid[RsMailFormSid["ALL"] = 1] = "ALL";
-    /** Form with mail model. Only mail form will be shown */
-    RsMailFormSid[RsMailFormSid["MAIL"] = 2] = "MAIL";
-    /** Form with push notification model */
-    RsMailFormSid[RsMailFormSid["PUSH"] = 5] = "PUSH";
-    /** Form with sms  model. Only sms form will be shown */
-    RsMailFormSid[RsMailFormSid["SMS"] = 3] = "SMS";
-})(RsMailFormSid || (RsMailFormSid = {}));
 /** Manages mails groups. */
 export var RsMailGroupSid;
 (function (RsMailGroupSid) {
@@ -8074,7 +8142,7 @@ export class WlLoginPromotionNamespace {
     promotionPayPauseDelete(params) {
         return this._client._request('/Wl/Login/Promotion/PromotionPayPause.json', params, 'DELETE');
     }
-    /** Returns promotion payment pause data: all hold periods when {@link WlLoginPromotionNamespace#promotionPayPauseGet} is `true`,  the specified hold period when {@link WlLoginPromotionPromotionPayPauseGetResponse.k_promotion_pay_pause} is provided, or the currently  active hold period otherwise. */
+    /** Returns promotion payment pause data: all hold periods when {@link WlLoginPromotionNamespace#promotionPayPauseGet} is `true`, the specified hold period when {@link WlLoginPromotionPromotionPayPauseGetResponse.k_promotion_pay_pause} is provided, or the currently active hold period otherwise. */
     promotionPayPauseGet(params) {
         return this._client._request('/Wl/Login/Promotion/PromotionPayPause.json', params, 'GET');
     }
@@ -8264,6 +8332,10 @@ export class WlLoginCouponNamespace {
     /** Retrieves the key and balance of a gift card by its code for the specified business. */
     coupon(params) {
         return this._client._request('/Wl/Login/Coupon/Coupon.json', params, 'GET');
+    }
+    /** Retrieves the information about a sold gift card of the business. */
+    couponInfo(params) {
+        return this._client._request('/Wl/Login/Coupon/CouponInfo.json', params, 'GET');
     }
 }
 export class WlLoginTypeEditNamespace {
@@ -8817,6 +8889,10 @@ export class WlMailCampaignNamespace {
     /** Lists the messages that the campaign sent and the delivery status of each one. */
     campaignRecipientList(params) {
         return this._client._request('/Wl/Mail/Campaign/CampaignRecipientList.json', params, 'GET');
+    }
+    /** Lists the campaigns of the business created in the range of the dates. */
+    campaignList(params) {
+        return this._client._request('/Wl/Mail/Campaign/CampaignList.json', params, 'GET');
     }
 }
 export class WlMailPatternEditNamespace {
@@ -13385,6 +13461,21 @@ export class WlIntegrationDragonFlyNamespace {
         return this._client._request('/Wl/Integration/DragonFly/Access.json', params, 'GET');
     }
 }
+export class WlIntegrationGoHighLevelLocationNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Gets the `GoHighLevel` connection of every location of the business. */
+    locationList(params) {
+        return this._client._request('/Wl/Integration/GoHighLevel/Location/LocationList.json', params, 'GET');
+    }
+}
+export class WlIntegrationGoHighLevelNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.location = new WlIntegrationGoHighLevelLocationNamespace(this._client);
+    }
+}
 export class WlIntegrationNamespace {
     constructor(_client) {
         this._client = _client;
@@ -13392,6 +13483,7 @@ export class WlIntegrationNamespace {
         this.saml = new WlIntegrationSamlNamespace(this._client);
         this.curves = new WlIntegrationCurvesNamespace(this._client);
         this.dragonFly = new WlIntegrationDragonFlyNamespace(this._client);
+        this.goHighLevel = new WlIntegrationGoHighLevelNamespace(this._client);
     }
 }
 export class WlSearchTagNamespace {
