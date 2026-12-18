@@ -2238,6 +2238,8 @@ export declare enum RsMailSid {
     APPOINTMENT_REPEAT_CANCEL_STAFF = 105,
     /** Sends one email to a client when several sessions of one or several appointments or single session of recurring */
     APPOINTMENT_REPEAT_CANCEL_USER = 131,
+    /** Sends one email to a staff member with the dates of recurring appointments that could not be booked and the series that */
+    APPOINTMENT_REPEAT_SKIP_STAFF = 239,
     /** Sent to staff when the AI Agent receives an appointment request */
     APPOINTMENT_REQUEST_AI = 200,
     /** Requested appointment has been denied */
@@ -25539,7 +25541,7 @@ export interface WlResourceEditResourceEditGetResponse {
         k_class_tab?: string | null;
         /** Key of the location of the asset. The only location of the business when it has one. */
         k_location?: string;
-        /** Key of the default purchase option. `null` if not set. */
+        /** Key of the default purchase option. `null` if not set, or if the option is not active or has expi... */
         k_promotion_default?: string | null;
         /** Colors of the background and of the border in the calendar, separated by a space. */
         s_color?: string;

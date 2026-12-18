@@ -1,7 +1,7 @@
 "use strict";
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261218111913
+// OpenAPI spec version: 1.1.20261218114137
 // Build date: 2026-12-18
 // Endpoints: 855
 // Enums: 301
@@ -2285,6 +2285,8 @@ var RsMailSid;
     RsMailSid[RsMailSid["APPOINTMENT_REPEAT_CANCEL_STAFF"] = 105] = "APPOINTMENT_REPEAT_CANCEL_STAFF";
     /** Sends one email to a client when several sessions of one or several appointments or single session of recurring */
     RsMailSid[RsMailSid["APPOINTMENT_REPEAT_CANCEL_USER"] = 131] = "APPOINTMENT_REPEAT_CANCEL_USER";
+    /** Sends one email to a staff member with the dates of recurring appointments that could not be booked and the series that */
+    RsMailSid[RsMailSid["APPOINTMENT_REPEAT_SKIP_STAFF"] = 239] = "APPOINTMENT_REPEAT_SKIP_STAFF";
     /** Sent to staff when the AI Agent receives an appointment request */
     RsMailSid[RsMailSid["APPOINTMENT_REQUEST_AI"] = 200] = "APPOINTMENT_REQUEST_AI";
     /** Requested appointment has been denied */

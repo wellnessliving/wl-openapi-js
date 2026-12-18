@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261218111913
+ * Spec version: 1.1.20261218114137
  * Build date:   2026-12-18
  * Endpoints:    855
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261218111913';
+  WlClient.SPEC_VERSION = '1.1.20261218114137';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (855 total)
@@ -21563,6 +21563,8 @@
     APPOINTMENT_REPEAT_CANCEL_STAFF: 105,
     /** Sends one email to a client when several sessions of one or several appointments or single session of recurring */
     APPOINTMENT_REPEAT_CANCEL_USER: 131,
+    /** Sends one email to a staff member with the dates of recurring appointments that could not be booked and the series that */
+    APPOINTMENT_REPEAT_SKIP_STAFF: 239,
     /** Sent to staff when the AI Agent receives an appointment request */
     APPOINTMENT_REQUEST_AI: 200,
     /** Requested appointment has been denied */
