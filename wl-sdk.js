@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261217111849
+ * Spec version: 1.1.20261218034714
  * Build date:   2026-12-18
  * Endpoints:    725
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261217111849';
+  WlClient.SPEC_VERSION = '1.1.20261218034714';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (725 total)
@@ -5528,8 +5528,8 @@
 
   /**
    * Returns promotion payment pause data: all hold periods when {@link WlClient#wlLoginPromotionPromotionPayPauseGet} is `true`,
-   the specified hold period when {@link WlClient#wlLoginPromotionPromotionPayPauseGet} is provided, or the currently
-   active hold period otherwise.
+  the specified hold period when {@link WlClient#wlLoginPromotionPromotionPayPauseGet} is provided, or the currently
+  active hold period otherwise.
    *
    * Also returns notification settings (email, push, SMS flags and email pattern key) and the date the last
    * notification was sent for the hold period, if a hold notification template is configured for the business.
@@ -13303,7 +13303,8 @@
    *
    * Checks whether the Welcome email, Password Reset email and Brivo mobile pass invitation
    * actions are available for the client identified by {@link WlClient#wlProfileOverviewQuickContactQuickContactOption}
-   * and {@link WlClient#wlProfileOverviewQuickContactQuickContactOption}.
+   * and {@link WlClient#wlProfileOverviewQuickContactQuickContactOption}, and whether an SMS can be sent to the client: the client has a cell
+   * phone number in this business.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.
@@ -13311,6 +13312,7 @@
    * @returns {Promise<Object>} Response data.
    *  `is_brivo` {boolean} Whether the Brivo mobile pass invitation action is available for this client.
    *  `is_password_reset` {boolean} Whether the Password Reset email action is available for this client.
+   *  `is_sms` {boolean} Whether an SMS can be sent to this client.
    *  `is_welcome` {boolean} Whether the Welcome email action is available for this client.
    *  `is_welcome_sent` {boolean} Whether the Welcome email has already been sent to this client.
    */

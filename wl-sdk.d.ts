@@ -11483,8 +11483,8 @@ export interface WlBusinessConfigBusinessConfigResponse {
         id_book_future: ADurationSid;
         /** A class for managing time intervals. @see ADurationSid */
         id_cancel: ADurationSid;
-        /** The unit of `i_cancel_attendance_check`: {@link ADurationSid} or {@link ADurationSid}. */
-        id_cancel_attendance_check: number;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_cancel_attendance_check: ADurationSid;
         /** A class for managing time intervals. @see ADurationSid */
         id_promote: ADurationSid;
         /** A class for managing time intervals. @see ADurationSid */
@@ -30323,8 +30323,8 @@ export interface WlEventBookEventViewElementResponse {
         id_book_future: ADurationSid;
         /** A class for managing time intervals. @see ADurationSid */
         id_cancel: ADurationSid;
-        /** The unit of `i_cancel_attendance_check`: {@link ADurationSid} or {@link ADurationSid}. */
-        id_cancel_attendance_check: number;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_cancel_attendance_check: ADurationSid;
         /** A class for managing time intervals. @see ADurationSid */
         id_promote: ADurationSid;
         /** A class for managing time intervals. @see ADurationSid */
@@ -30810,6 +30810,8 @@ export interface WlProfileOverviewQuickContactQuickContactOptionResponse {
     is_brivo: boolean;
     /** Whether the Password Reset email action is available for this client. */
     is_password_reset: boolean;
+    /** Whether an SMS can be sent to this client. */
+    is_sms: boolean;
     /** Whether the Welcome email action is available for this client. */
     is_welcome: boolean;
     /** Whether the Welcome email has already been sent to this client. */
@@ -35930,7 +35932,7 @@ export declare class WlLoginPromotionNamespace {
     constructor(_client: WlClient);
     /** Deletes specified promotion payment pause. */
     promotionPayPauseDelete(params?: WlLoginPromotionPromotionPayPauseDeleteParams): Promise<WlLoginPromotionPromotionPayPauseDeleteResponse>;
-    /** Returns promotion payment pause data: all hold periods when {@link WlLoginPromotionNamespace#promotionPayPauseGet} is `true`,  the specified hold period when {@link WlLoginPromotionPromotionPayPauseGetResponse.k_promotion_pay_pause} is provided, or the currently  active hold period otherwise. */
+    /** Returns promotion payment pause data: all hold periods when {@link WlLoginPromotionNamespace#promotionPayPauseGet} is `true`, the specified hold period when {@link WlLoginPromotionPromotionPayPauseGetResponse.k_promotion_pay_pause} is provided, or the currently active hold period otherwise. */
     promotionPayPauseGet(params?: WlLoginPromotionPromotionPayPauseGetParams): Promise<WlLoginPromotionPromotionPayPauseGetResponse>;
     /** Adds or updates a payment pause period for promotion. */
     promotionPayPausePost(params?: WlLoginPromotionPromotionPayPausePostParams): Promise<WlLoginPromotionPromotionPayPausePostResponse>;
