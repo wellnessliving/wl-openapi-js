@@ -12634,7 +12634,7 @@ export interface WlAppointmentInfoInfoResponse {
         k_visit: string;
         /** Title of next appointment. */
         text_appointment_title: string;
-        /** Full staff name or empty if no staff assigned. */
+        /** Name of the staff member. For a request from the back office of the business, the full first and ... */
         text_staff_name: string;
     };
     /** Previous appointment data, or empty array if there are no appointments in the past: */
@@ -12653,7 +12653,7 @@ export interface WlAppointmentInfoInfoResponse {
         k_visit: string;
         /** Title of previous appointment. */
         text_appointment_title: string;
-        /** Full staff name or empty if no staff assigned. */
+        /** Name of the staff member. For a request from the back office of the business, the full first and ... */
         text_staff_name: string;
     };
     /** List of questions and answers: */
@@ -26477,7 +26477,7 @@ export interface WlAppointmentBookStaffListResponse {
         k_staff: string;
         /** Position of the staff member in the business. */
         s_position: string;
-        /** Name of the staff member. */
+        /** Name of the staff member, in the form that the business shows to clients (the setting of the busi... */
         s_staff: string;
         /** UID of the staff member. */
         uid: string;
@@ -26538,7 +26538,7 @@ export interface WlAppointmentBookStaffStaffListResponse {
         k_staff: string;
         /** Position of the staff member in the business. */
         s_position: string;
-        /** Name of the staff member. */
+        /** Name of the staff member, in the form that the business shows to clients (the setting of the busi... */
         s_staff: string;
         /** UID of the staff member. */
         uid: string;
@@ -26601,7 +26601,7 @@ export interface WlAppointmentBookStaffStaffList78Response {
         k_staff: string;
         /** Position of the staff member in the business. */
         s_position: string;
-        /** Name of the staff member. */
+        /** Name of the staff member, in the form that the business shows to clients (the setting of the busi... */
         s_staff: string;
         /** UID of the staff member. */
         uid: string;
