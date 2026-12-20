@@ -1,7 +1,7 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261218180715
-// Build date: 2026-12-19
+// OpenAPI spec version: 1.1.20261220011144
+// Build date: 2026-12-20
 // Endpoints: 855
 // Enums: 303
 export class WlApiError extends Error {
@@ -1133,7 +1133,7 @@ export var RsPayException;
     RsPayException[RsPayException["INSTALLMENT_DATE_FORMAT"] = 82] = "INSTALLMENT_DATE_FORMAT";
     /** Installment date is too deep in the future */
     RsPayException[RsPayException["INSTALLMENT_DATE_FUTURE"] = 84] = "INSTALLMENT_DATE_FUTURE";
-    /** Installment date is in the past (minimum is today) */
+    /** Installment date is in the past (minimum is today), or the day has changed since the payment form was opened */
     RsPayException[RsPayException["INSTALLMENT_DATE_PAST"] = 83] = "INSTALLMENT_DATE_PAST";
     /** Installment plan: Duration of a period is not allowed */
     RsPayException[RsPayException["INSTALLMENT_DURATION_DISABLE"] = 91] = "INSTALLMENT_DURATION_DISABLE";
@@ -2003,7 +2003,7 @@ export var ThothWlPayPayExceptionSid;
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["INSTALLMENT_DATE_FORMAT"] = 82] = "INSTALLMENT_DATE_FORMAT";
     /** Installment date is too deep in the future */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["INSTALLMENT_DATE_FUTURE"] = 84] = "INSTALLMENT_DATE_FUTURE";
-    /** Installment date is in the past (minimum is today) */
+    /** Installment date is in the past (minimum is today), or the day has changed since the payment form was opened */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["INSTALLMENT_DATE_PAST"] = 83] = "INSTALLMENT_DATE_PAST";
     /** Installment plan: Duration of a period is not allowed */
     ThothWlPayPayExceptionSid[ThothWlPayPayExceptionSid["INSTALLMENT_DURATION_DISABLE"] = 91] = "INSTALLMENT_DURATION_DISABLE";

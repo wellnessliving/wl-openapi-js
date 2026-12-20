@@ -1,7 +1,7 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261218180715
- * Build date:   2026-12-19
+ * Spec version: 1.1.20261220011144
+ * Build date:   2026-12-20
  * Endpoints:    855
  *
  * Auto-generated from:
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261218180715';
+  WlClient.SPEC_VERSION = '1.1.20261220011144';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (855 total)
@@ -4468,7 +4468,7 @@
    *  `dl_start` {?string} The first day when the gift card can be used, a local date in the MySQL forma...
    *  `dtl_deactivate` {?string} The date and time when the gift card was deactivated, in the time zone of the...
    *  `dtl_purchase` {string} The date and time when the gift card was sold, in the time zone of the busine...
-   *  `dtl_redeem` {?string} The date and time when the gift card was used, in the time zone of the busine...
+   *  `dtl_redeem` {?string} The date and time when the gift card was redeemed completely, by the use that...
    *  `id_point_of_redemption` {?number} List of point of redemptions. See {@link WlClient.WlLoginCouponPointOfRedemptionSid}.
    *  `id_status` {number} Redemption status of the gift card. See {@link WlClient.WlReportFilterGiftCardRedemptionCouponStatusSid}.
    *  `id_type` {number} List of possible types of Gift Cards. See {@link WlClient.WlCouponTypeSid}.
@@ -15031,14 +15031,14 @@
    *  `i_product_other` {number} The number of the products of the store that use the supplier and that the us...
    *  `is_active` {?boolean} Whether the supplier is active.
    *  `k_city` {?string} The key of the city of the supplier. The country and the region of the suppli...
-   *  `text_address` {?string} The address of the supplier, at most 255 characters.
+   *  `text_address` {?string} The address of the supplier, at most 255 bytes: a letter of several bytes cou...
    *  `text_city` {string} The title of the city of the supplier, in the language of the request. An emp...
    *  `text_country` {string} The title of the country of the city of the supplier, in the language of the ...
-   *  `text_note` {?string} The note about the supplier, in the language of the request, at most 10240 ch...
-   *  `text_postal` {?string} The postal code of the supplier, at most 128 characters.
+   *  `text_note` {?string} The note about the supplier, in the language of the request, at most 4098 byt...
+   *  `text_postal` {?string} The postal code of the supplier, at most 128 bytes: a letter of several bytes...
    *  `text_region` {string} The title of the region of the city of the supplier, in the language of the r...
    *  `text_title` {?string} The name of the supplier, in the language of the request. The spaces at its s...
-   *  `url_site` {?string} The URL of the website of the supplier, at most 1024 characters, for example ...
+   *  `url_site` {?string} The URL of the website of the supplier, at most 255 bytes, for example `https...
    */
   WlClient.prototype.wlShopSupplierEditSupplierEditGet = function(params)
   {
@@ -20351,7 +20351,7 @@
     INSTALLMENT_DATE_FORMAT: 82,
     /** Installment date is too deep in the future */
     INSTALLMENT_DATE_FUTURE: 84,
-    /** Installment date is in the past (minimum is today) */
+    /** Installment date is in the past (minimum is today), or the day has changed since the payment form was opened */
     INSTALLMENT_DATE_PAST: 83,
     /** Installment plan: Duration of a period is not allowed */
     INSTALLMENT_DURATION_DISABLE: 91,
@@ -21285,7 +21285,7 @@
     INSTALLMENT_DATE_FORMAT: 82,
     /** Installment date is too deep in the future */
     INSTALLMENT_DATE_FUTURE: 84,
-    /** Installment date is in the past (minimum is today) */
+    /** Installment date is in the past (minimum is today), or the day has changed since the payment form was opened */
     INSTALLMENT_DATE_PAST: 83,
     /** Installment plan: Duration of a period is not allowed */
     INSTALLMENT_DURATION_DISABLE: 91,

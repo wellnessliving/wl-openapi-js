@@ -1126,7 +1126,7 @@ export declare enum RsPayException {
     INSTALLMENT_DATE_FORMAT = 82,
     /** Installment date is too deep in the future */
     INSTALLMENT_DATE_FUTURE = 84,
-    /** Installment date is in the past (minimum is today) */
+    /** Installment date is in the past (minimum is today), or the day has changed since the payment form was opened */
     INSTALLMENT_DATE_PAST = 83,
     /** Installment plan: Duration of a period is not allowed */
     INSTALLMENT_DURATION_DISABLE = 91,
@@ -1980,7 +1980,7 @@ export declare enum ThothWlPayPayExceptionSid {
     INSTALLMENT_DATE_FORMAT = 82,
     /** Installment date is too deep in the future */
     INSTALLMENT_DATE_FUTURE = 84,
-    /** Installment date is in the past (minimum is today) */
+    /** Installment date is in the past (minimum is today), or the day has changed since the payment form was opened */
     INSTALLMENT_DATE_PAST = 83,
     /** Installment plan: Duration of a period is not allowed */
     INSTALLMENT_DURATION_DISABLE = 91,
@@ -15510,7 +15510,7 @@ export interface WlLoginCouponCouponInfoResponse {
     dtl_deactivate: string | null;
     /** The date and time when the gift card was sold, in the time zone of the business, in the MySQL for... */
     dtl_purchase: string;
-    /** The date and time when the gift card was used, in the time zone of the business, in the MySQL for... */
+    /** The date and time when the gift card was redeemed completely, by the use that brought its balance... */
     dtl_redeem: string | null;
     /** List of point of redemptions. @see WlLoginCouponPointOfRedemptionSid */
     id_point_of_redemption: WlLoginCouponPointOfRedemptionSid | null;
@@ -30571,14 +30571,14 @@ export interface WlBusinessCustomTermsCustomTermsGetResponse {
     a_term_word: Array<{
         /** Term slots available on the Custom Terms settings page. @see WlBusinessCustomTermsCustomTermSid */
         id_term: WlBusinessCustomTermsCustomTermSid;
-        /** The indefinite article of the word: `a` or `an`. */
-        s_article?: string | null;
-        /** The language of the word: `en`. Only English words are accepted now. */
+        /** The language of the word: `en`. Only English words are accepted now. Required in a save: an entry... */
         s_language: string;
+        /** The indefinite article of the word: `a` or `an`. */
+        text_article?: string | null;
         /** The plural of the word ("Athletes"). */
-        s_many?: string | null;
+        text_plural?: string | null;
         /** The singular of the word ("Athlete"). 1 to 50 characters: letters, spaces, hyphens and apostrophe... */
-        s_one: string;
+        text_singular: string;
     }>;
     /** The version of the words in use. It changes whenever a word in use changes, so a client can tell ... */
     s_version: string;
@@ -33816,21 +33816,21 @@ export interface WlShopSupplierEditSupplierEditGetResponse {
     is_active: boolean | null;
     /** The key of the city of the supplier. The country and the region of the supplier are the ones of t... */
     k_city: string | null;
-    /** The address of the supplier, at most 255 characters. */
+    /** The address of the supplier, at most 255 bytes: a letter of several bytes counts as many. */
     text_address: string | null;
     /** The title of the city of the supplier, in the language of the request. An empty string when the s... */
     text_city: string;
     /** The title of the country of the city of the supplier, in the language of the request. An empty st... */
     text_country: string;
-    /** The note about the supplier, in the language of the request, at most 10240 characters. */
+    /** The note about the supplier, in the language of the request, at most 4098 bytes: a letter of seve... */
     text_note: string | null;
-    /** The postal code of the supplier, at most 128 characters. */
+    /** The postal code of the supplier, at most 128 bytes: a letter of several bytes counts as many. */
     text_postal: string | null;
     /** The title of the region of the city of the supplier, in the language of the request. An empty str... */
     text_region: string;
     /** The name of the supplier, in the language of the request. The spaces at its start and at its end ... */
     text_title: string | null;
-    /** The URL of the website of the supplier, at most 1024 characters, for example `https://example.com/`. */
+    /** The URL of the website of the supplier, at most 255 bytes, for example `https://example.com/`. */
     url_site: string | null;
 }
 export interface WlShopSupplierEditSupplierEditPostParams {
