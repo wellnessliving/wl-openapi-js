@@ -1803,7 +1803,7 @@ export declare enum RsMailCopySid {
     /** Carbon copy */
     CC = 1
 }
-/** Why the system cancelled a class session by itself, see CancelReason. */
+/** Why the system cancelled a class session by itself. */
 export declare enum WlClassesCancelCancelReasonEnum {
     /** Fewer clients were booked into the session than the minimum of the rule of the business or of the class, when */
     LOW_ATTENDANCE = 1

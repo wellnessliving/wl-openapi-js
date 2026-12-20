@@ -1,7 +1,7 @@
 "use strict";
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — stable channel
-// OpenAPI spec version: 1.1.20261218072457
+// OpenAPI spec version: 1.1.20261220150011
 // Build date: 2026-12-20
 // Endpoints: 725
 // Enums: 235
@@ -1851,7 +1851,7 @@ var RsMailCopySid;
     /** Carbon copy */
     RsMailCopySid[RsMailCopySid["CC"] = 1] = "CC";
 })(RsMailCopySid || (exports.RsMailCopySid = RsMailCopySid = {}));
-/** Why the system cancelled a class session by itself, see CancelReason. */
+/** Why the system cancelled a class session by itself. */
 var WlClassesCancelCancelReasonEnum;
 (function (WlClassesCancelCancelReasonEnum) {
     /** Fewer clients were booked into the session than the minimum of the rule of the business or of the class, when */
