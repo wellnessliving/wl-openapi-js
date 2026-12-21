@@ -27207,6 +27207,8 @@ export interface WlTaskManagerTaskManagerOptionGetParams {
 export interface WlTaskManagerTaskManagerOptionGetResponse {
     /** The shown columns in their order. One of {@link WlTaskManagerTaskManagerColumnEnum} cases each, a... */
     a_column: Array<WlTaskManagerTaskManagerColumnEnum | null> | null;
+    /** The widths that the staff member gave the columns by the resize of the table, in pixels, keyed by... */
+    a_width: Record<string, unknown> | null;
     /** How many tasks a page of the table has: 25, 50 or 100. */
     i_page_size: number | null;
 }

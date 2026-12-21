@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261220102752
+ * Spec version: 1.1.20261221081646
  * Build date:   2026-12-21
  * Endpoints:    855
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261220102752';
+  WlClient.SPEC_VERSION = '1.1.20261221081646';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (855 total)
@@ -10525,13 +10525,15 @@
   /**
    * Returns the settings of the table of the Task Manager of the signed-in staff member.
    *
-   * Gives the shown columns in their order and the size of a page that the staff member chose in the business, or
-   * the defaults when they changed nothing: every column but Date created, and 25 tasks a page.
+   * Gives the shown columns in their order, the widths of the columns and the size of a page that the staff member
+   * chose in the business, or the defaults when they changed nothing: every column but Date created, no width (each
+   * column takes the width of its content), and 25 tasks a page.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Key of the business whose Task Manager the settings belong to.
    * @returns {Promise<Object>} Response data.
    *  `a_column` {??number[]} The shown columns in their order. One of {@link WlClient.WlTaskManagerTaskMan...
+   *  `a_width` {?Object} The widths that the staff member gave the columns by the resize of the table,...
    *  `i_page_size` {?number} How many tasks a page of the table has: 25, 50 or 100.
    */
   WlClient.prototype.wlTaskManagerTaskManagerOptionGet = function(params)
@@ -10542,8 +10544,9 @@
   /**
    * Saves the settings of the table of the Task Manager of the signed-in staff member.
    *
-   * Saves the shown columns in their order, or sets them back to the default, and the size of a page. A setting
-   * that is not given stays as it is. The settings are kept per staff member and business.
+   * Saves the shown columns in their order, or sets them back to the default with their widths, the widths of the
+   * columns, and the size of a page. A setting that is not given stays as it is. The settings are kept per staff
+   * member and business.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Key of the business whose Task Manager the settings belong to.
@@ -18912,7 +18915,7 @@
    * 
    * The user must be able to enter the backend of the business (a staff member or a user of the system allowed
    * there, from an allowed IP address, while the business is active and not removed) and have the privilege to
-   * manage the Progress Log there, or be an administrator of the system.
+   * manage the Progress Log there, or be an admin of the project.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.
