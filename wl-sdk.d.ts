@@ -34048,7 +34048,7 @@ export interface ThothReportCoreQueryEngineReportCustomizationReportQueryCustomi
     s_report: string;
     /** Current user's primary key. */
     uid_actor: string;
-    /** SQL query primary key. Primary key in ReportQuerySql. */
+    /** SQL query primary key. */
     k_report_query?: string | null;
     /** Primary key of a saved report. */
     k_report_save?: string | null;
@@ -34085,7 +34085,7 @@ export interface ThothReportCoreQueryEngineReportCustomizationReportQueryCustomi
     k_business: string;
     /** Current user's primary key. */
     uid_actor: string;
-    /** SQL query primary key. Primary key in ReportQuerySql. */
+    /** SQL query primary key. */
     k_report_query?: string | null;
     /** Primary key of a saved report. */
     k_report_save?: string | null;

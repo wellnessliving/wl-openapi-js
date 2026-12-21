@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261221134115
+ * Spec version: 1.1.20261221152602
  * Build date:   2026-12-21
  * Endpoints:    725
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261221134115';
+  WlClient.SPEC_VERSION = '1.1.20261221152602';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (725 total)
@@ -15062,7 +15062,7 @@
    * @param {number} params.cid_page Report page CID.
    * @param {number} params.cid_report Report CID.
    * @param {string} params.k_business Business primary key.
-   * @param {?string} [params.k_report_query] SQL query primary key. Primary key in ReportQuerySql.
+   * @param {?string} [params.k_report_query] SQL query primary key.
    * @param {?string} [params.k_report_save] Primary key of a saved report.
    * @param {string} params.s_report Report CID list to that page customization form must be converted. String separated with `,`.
    * @param {string} params.uid_actor Current user's primary key.
@@ -15084,7 +15084,7 @@
    * @param {number} params.cid_page Report page CID.
    * @param {number} params.cid_report Report CID.
    * @param {string} params.k_business Business primary key.
-   * @param {?string} [params.k_report_query] SQL query primary key. Primary key in ReportQuerySql.
+   * @param {?string} [params.k_report_query] SQL query primary key.
    * @param {?string} [params.k_report_save] Primary key of a saved report.
    * @param {string} params.uid_actor Current user's primary key.
    * @returns {Promise<Object>} Response data.
