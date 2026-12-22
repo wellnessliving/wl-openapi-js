@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261221200946
+ * Spec version: 1.1.20261222145050
  * Build date:   2026-12-22
- * Endpoints:    855
+ * Endpoints:    857
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261221200946';
+  WlClient.SPEC_VERSION = '1.1.20261222145050';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (855 total)
+  // Generated API methods (857 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -9507,26 +9507,26 @@
    * @param {string} params.k_business Key of the business of the Gift Card.
    * @param {?string} [params.k_coupon] Key of the Gift Card to show or to change.
    * @returns {Promise<Object>} Response data.
-   *  `a_amount` {?number[]} The amounts that a client chooses from when buying the Gift Card, in the curr...
-   *  `a_component` {?Object[]} The items included in the Gift Card. Each item has the following structure:
-   *  `a_franchise_region` {?string[]} Keys of the franchise regions where the Gift Card is sold.
-   *  `a_login_type` {?string[]} Keys of the login types that may buy the Gift Card. An empty list if any logi...
-   *  `a_member_group` {?string[]} Keys of the client groups that may buy the Gift Card. An empty list if any cl...
-   *  `a_shop_category` {?number[]} Keys of the store categories where the Gift Card is shown.
-   *  `a_tag` {?Object[]} The revenue categories of the Gift Card. Each of them has the following struc...
+   *  `a_amount` {string[]|string|null} The amounts that a client chooses from when buying the Gift Card, in the curr...
+   *  `a_component` {?Object} The items included in the Gift Card. Each item has the following structure:
+   *  `a_component_list` {Object[]} The items that may be included in a Gift Card of the type {@link WlClient.WlC...
+   *  `a_franchise_region` {string[]|string|null} Keys of the franchise regions where the Gift Card is sold.
+   *  `a_image` {Object[]} The images of the gallery of the Gift Cards of the business, in the order of ...
+   *  `a_login_type` {string[]|string|null} Keys of the login types that may buy the Gift Card. An empty list if any logi...
+   *  `a_login_type_list` {Object[]} The client types that may be picked to buy the Gift Card: the active types of...
+   *  `a_member_group` {string[]|string|null} Keys of the client groups that may buy the Gift Card. An empty list if any cl...
+   *  `a_member_group_list` {Object[]} The client groups that may be picked to buy the Gift Card: the groups of the ...
+   *  `a_region_list` {Object[]} The franchise regions that the Gift Card may be sold in, to pick from, in the...
+   *  `a_shop_category` {string[]|string|null} Keys of the store categories where the Gift Card is shown.
+   *  `a_shop_category_list` {Object[]} The store categories that the Gift Card may be shown in, to pick from, in the...
+   *  `a_tag` {?Object} The revenue categories of the Gift Card. Each of them has the following struc...
    *  `dl_expire` {?string} The local date when the Gift Card expires, for example `2027-12-31`.
    *  `dl_start` {?string} The local date when the Gift Card starts, for example `2027-01-01`.
+   *  `has_region` {boolean} `true` if the franchise regions are available for the Gift Card and the busin...
    *  `i_duration` {number} Class to process string identifiers for duration types See {@link WlClient.WlCouponEditDurationTypeSid}.
    *  `id_activation` {number} Coupon date start rule. See {@link WlClient.WlCouponEditActivationSid}.
    *  `id_duration` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
    *  `id_duration_type` {number} Class to process string identifiers for duration types See {@link WlClient.WlCouponEditDurationTypeSid}.
-   *  `id_restriction` {?number} Purchase restrictions. See {@link WlClient.WlShopProductPurchaseRestrictionSid}.
-   *  `id_type` {number} List of possible types of Gift Cards. See {@link WlClient.WlCouponTypeSid}.
-   *  `is_active` {?boolean} `true` if the Gift Card is active and may be sold, `false` if it may not be s...
-   *  `is_custom` {?boolean} `true` if a client may enter an amount of their own when buying the Gift Card...
-   *  `is_online_sell` {?boolean} `true` if clients may buy the Gift Card online, `false` if only the staff may...
-   *  `text_title` {?string} The title of the Gift Card, at most 1024 characters. It must not be empty.
-   *  `xml_advertisement` {?string} The advertisement of the Gift Card in HTML, at most 2048 characters.
    *  `...` {*}
    */
   WlClient.prototype.wlCouponEditorCouponEditorGet = function(params)
@@ -10199,6 +10199,41 @@
   WlClient.prototype.wlExplorerProgramProgramGroupList = function(params)
   {
     return this.request('/Wl/Explorer/Program/ProgramGroupList.json', params || {}, 'GET');
+  };
+
+  /**
+   * Gives a `FitCircle` search of the signed-in member and its pod.
+   *
+   * Without {@link WlClient#wlExplorerCircleCircleSearchGet} it gives the latest search of the member and the pod in which
+   * the member holds a seat; so the application also finds a search that the system started by itself, whose key it
+   * never got. With the key, it gives that search and the pod of the seat that this search got.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {?string} [params.k_circle_search] Key of a search of the signed-in member.
+   * @returns {Promise<Object>} Response data.
+   *  `a_pod` {?Object} The pod of the signed-in member: the pod that is matched or booked, in which ...
+   *  `a_search` {?Object} The search of the signed-in member: its status and whether it ended with no p...
+   */
+  WlClient.prototype.wlExplorerCircleCircleSearchGet = function(params)
+  {
+    return this.request('/Wl/Explorer/Circle/CircleSearch.json', params || {}, 'GET');
+  };
+
+  /**
+   * Starts a `FitCircle` search of the signed-in member.
+   *
+   * The search is made from the saved profile of `FitCircle` of the member, its matching is queued, and its key is
+   * returned in {@link WlClient#wlExplorerCircleCircleSearchGet}. A POST from a booked pod is "Match me again": it holds the
+   * booked class until the member books the class of the new pod, and that booking cancels the held one with the
+   * normal cancellation window. `a_pod.is_held_late` of GET tells whether that cancel would be late now.
+   *
+   * @param {Object} [params] Request parameters.
+   * @returns {Promise<Object>} Response data.
+   *  `k_circle_search` {?string} Key of a search of the signed-in member.
+   */
+  WlClient.prototype.wlExplorerCircleCircleSearchPost = function(params)
+  {
+    return this.request('/Wl/Explorer/Circle/CircleSearch.json', params || {}, 'POST');
   };
 
   /**
@@ -16293,9 +16328,10 @@
    * Retrieves a list of information about available purchase options.
    *
    * Extends `get()` to also support rescheduling an existing appointment by
-   *  accepting an optional appointment key. When a key is provided, the existing appointment is
-   *  validated and its current Purchase Option usage is taken into account when calculating
-   *  eligibility for available options.
+   * accepting an optional appointment key. When a key is provided, the existing appointment is
+   * validated and its current Purchase Option usage is taken into account when calculating
+   * eligibility for available options. Also returns the number of visits of a Purchase Option that one booking
+   * of the requested service or asset takes.
    *
    * @param {Object} [params] Request parameters.
    * @param {Object[]} params.a_service List of selected services without current {@link WlClient#wlAppointmentBookPurchasePurchase}.
@@ -16320,6 +16356,7 @@
    *  `a_purchase` {Object[]} An array with information about available Purchase Options.
    *  `a_reward_prize` {Object} List of redeemable prizes which can be used to pay for service.
    *  `a_session_pass` {Object} Session pass information in a case if user books same appointment second time...
+   *  `i_visit` {number} The number of visits of a Purchase Option that one booking of the requested s...
    *  `is_single_default` {boolean} Indicates if drop-in rate should be the default purchase option.
    *  `k_location` {string} Location to show available appointment booking schedule.
    *  `k_login_promotion` {?string} The Purchase Option ID used to pay for the appointment.
@@ -16363,6 +16400,7 @@
    *  `a_purchase` {Object[]} An array with information about available Purchase Options.
    *  `a_reward_prize` {Object} List of redeemable prizes which can be used to pay for service.
    *  `a_session_pass` {Object} Session pass information in a case if user books same appointment second time...
+   *  `i_visit` {number} The number of visits of a Purchase Option that one booking of the requested s...
    *  `is_single_default` {boolean} Indicates if drop-in rate should be the default purchase option.
    *  `k_location` {string} Location to show available appointment booking schedule.
    *  `k_login_promotion` {?string} The Purchase Option ID used to pay for the appointment.
@@ -18213,7 +18251,7 @@
    * @param {number} params.cid_page Report page CID.
    * @param {number} params.cid_report Report CID.
    * @param {string} params.k_business Business primary key.
-   * @param {?string} [params.k_report_query] SQL query primary key. Primary key in ReportQuerySql.
+   * @param {?string} [params.k_report_query] SQL query primary key.
    * @param {?string} [params.k_report_save] Primary key of a saved report.
    * @param {string} params.s_report Report CID list to that page customization form must be converted. String separated with `,`.
    * @param {string} params.uid_actor Current user's primary key.
@@ -18235,7 +18273,7 @@
    * @param {number} params.cid_page Report page CID.
    * @param {number} params.cid_report Report CID.
    * @param {string} params.k_business Business primary key.
-   * @param {?string} [params.k_report_query] SQL query primary key. Primary key in ReportQuerySql.
+   * @param {?string} [params.k_report_query] SQL query primary key.
    * @param {?string} [params.k_report_save] Primary key of a saved report.
    * @param {string} params.uid_actor Current user's primary key.
    * @returns {Promise<Object>} Response data.
@@ -19189,7 +19227,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (329 total)
+  // Enum constants (332 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -23232,6 +23270,8 @@
     BBPOS_WISEPAD3: 1,
     /** The BBPOS Wise POS E is a countertop reader for Stripe Terminal apps */
     BBPOS_WISEPOS_E: 4,
+    /** A phone of the staff that takes contactless payments itself by Tap to Pay of the Elevate Staff app */
+    MOBILE_PHONE_READER: 11,
     /** Simulated Stripe Reader S700, for tests without a device */
     SIMULATED_STRIPE_S700: 9,
     /** Simulated Stripe Reader S710, for tests without a device */
@@ -24478,14 +24518,10 @@
     FAVORITE_ADD_CLASS: 4,
     /** Client added a location to favorites */
     FAVORITE_ADD_LOCATION: 5,
-    /** Client added a staff member to favorites */
-    FAVORITE_ADD_STAFF: 6,
     /** Client removed a class from favorites */
     FAVORITE_REMOVE_CLASS: 7,
     /** Client removed a location from favorites */
     FAVORITE_REMOVE_LOCATION: 8,
-    /** Client removed a staff member from favorites */
-    FAVORITE_REMOVE_STAFF: 9,
     /** Client added a friend */
     FRIEND_ADD: 10,
     /** A guest pass invitation sent by the client expired: the guest did not claim it, or claimed it and did not visit */
@@ -25884,6 +25920,58 @@
     FIT_CIRCLE: 8,
     /** Promote to the program `FitPassport Discovery Pass` of Explorer */
     FIT_PASSPORT: 7,
+  });
+
+  /**
+   * A status of a seat of a pod of `FitCircle`.
+   *
+   * @enum {number}
+   */
+  WlClient.WlExplorerCircleCircleSeatStatusEnum = Object.freeze({
+    /** The member booked the class of the pod */
+    BOOKED: 2,
+    /** The member declined the seat, or used the re-roll */
+    DECLINED: 3,
+    /** The hold of the seat ran out before the member booked */
+    EXPIRED: 4,
+    /** The booking failed: the class was full, or the member reached the cap of the classes of `FitCircle` at the */
+    FAILED: 5,
+    /** The member cancelled the booking and left the pod */
+    LEFT: 6,
+    /** The seat is offered to the member, who may book it while the hold lasts */
+    OFFERED: 1,
+  });
+
+  /**
+   * A status of a pod of `FitCircle`: a small group of members for one class session
+   *
+   * @enum {number}
+   */
+  WlClient.WlExplorerCircleCirclePodStatusEnum = Object.freeze({
+    /** The group runs: the least number of members for a pod  or more booked the */
+    BOOKED: 2,
+    /** Fewer than the least number of members for a pod  booked when the online */
+    CANCELLED: 4,
+    /** The class took place */
+    COMPLETED: 3,
+    /** The pod is made and its seats are offered */
+    MATCHED: 1,
+  });
+
+  /**
+   * A status of a search of `FitCircle`: a record "this member wants a pod".
+   *
+   * @enum {number}
+   */
+  WlClient.WlExplorerCircleCircleSearchStatusEnum = Object.freeze({
+    /** The search ran out: its time passed , or no fitting class is */
+    EXPIRED: 3,
+    /** The member was put into a pod */
+    MATCHED: 2,
+    /** The search waits for a pod */
+    OPEN: 1,
+    /** The member stopped the search */
+    STOPPED: 4,
   });
 
   /**

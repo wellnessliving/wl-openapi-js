@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261221200946
+// OpenAPI spec version: 1.1.20261222145050
 // Build date: 2026-12-22
-// Endpoints: 855
-// Enums: 303
+// Endpoints: 857
+// Enums: 306
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (303 total) ---
+// --- Enum types (306 total) ---
 /** A class for the days of the week. */
 export var ADateWeekSid;
 (function (ADateWeekSid) {
@@ -3679,6 +3679,8 @@ export var ThothPayProcessorStripeComTerminalStripeReaderModelSid;
     ThothPayProcessorStripeComTerminalStripeReaderModelSid[ThothPayProcessorStripeComTerminalStripeReaderModelSid["BBPOS_WISEPAD3"] = 1] = "BBPOS_WISEPAD3";
     /** The BBPOS Wise POS E is a countertop reader for Stripe Terminal apps */
     ThothPayProcessorStripeComTerminalStripeReaderModelSid[ThothPayProcessorStripeComTerminalStripeReaderModelSid["BBPOS_WISEPOS_E"] = 4] = "BBPOS_WISEPOS_E";
+    /** A phone of the staff that takes contactless payments itself by Tap to Pay of the Elevate Staff app */
+    ThothPayProcessorStripeComTerminalStripeReaderModelSid[ThothPayProcessorStripeComTerminalStripeReaderModelSid["MOBILE_PHONE_READER"] = 11] = "MOBILE_PHONE_READER";
     /** Simulated Stripe Reader S700, for tests without a device */
     ThothPayProcessorStripeComTerminalStripeReaderModelSid[ThothPayProcessorStripeComTerminalStripeReaderModelSid["SIMULATED_STRIPE_S700"] = 9] = "SIMULATED_STRIPE_S700";
     /** Simulated Stripe Reader S710, for tests without a device */
@@ -4681,14 +4683,10 @@ export var RsLoginActivityTypeSid;
     RsLoginActivityTypeSid[RsLoginActivityTypeSid["FAVORITE_ADD_CLASS"] = 4] = "FAVORITE_ADD_CLASS";
     /** Client added a location to favorites */
     RsLoginActivityTypeSid[RsLoginActivityTypeSid["FAVORITE_ADD_LOCATION"] = 5] = "FAVORITE_ADD_LOCATION";
-    /** Client added a staff member to favorites */
-    RsLoginActivityTypeSid[RsLoginActivityTypeSid["FAVORITE_ADD_STAFF"] = 6] = "FAVORITE_ADD_STAFF";
     /** Client removed a class from favorites */
     RsLoginActivityTypeSid[RsLoginActivityTypeSid["FAVORITE_REMOVE_CLASS"] = 7] = "FAVORITE_REMOVE_CLASS";
     /** Client removed a location from favorites */
     RsLoginActivityTypeSid[RsLoginActivityTypeSid["FAVORITE_REMOVE_LOCATION"] = 8] = "FAVORITE_REMOVE_LOCATION";
-    /** Client removed a staff member from favorites */
-    RsLoginActivityTypeSid[RsLoginActivityTypeSid["FAVORITE_REMOVE_STAFF"] = 9] = "FAVORITE_REMOVE_STAFF";
     /** Client added a friend */
     RsLoginActivityTypeSid[RsLoginActivityTypeSid["FRIEND_ADD"] = 10] = "FRIEND_ADD";
     /** A guest pass invitation sent by the client expired: the guest did not claim it, or claimed it and did not visit */
@@ -5888,6 +5886,46 @@ export var WlBusinessPromotePromoteEnum;
     /** Promote to the program `FitPassport Discovery Pass` of Explorer */
     WlBusinessPromotePromoteEnum[WlBusinessPromotePromoteEnum["FIT_PASSPORT"] = 7] = "FIT_PASSPORT";
 })(WlBusinessPromotePromoteEnum || (WlBusinessPromotePromoteEnum = {}));
+/** A status of a seat of a pod of `FitCircle`. */
+export var WlExplorerCircleCircleSeatStatusEnum;
+(function (WlExplorerCircleCircleSeatStatusEnum) {
+    /** The member booked the class of the pod */
+    WlExplorerCircleCircleSeatStatusEnum[WlExplorerCircleCircleSeatStatusEnum["BOOKED"] = 2] = "BOOKED";
+    /** The member declined the seat, or used the re-roll */
+    WlExplorerCircleCircleSeatStatusEnum[WlExplorerCircleCircleSeatStatusEnum["DECLINED"] = 3] = "DECLINED";
+    /** The hold of the seat ran out before the member booked */
+    WlExplorerCircleCircleSeatStatusEnum[WlExplorerCircleCircleSeatStatusEnum["EXPIRED"] = 4] = "EXPIRED";
+    /** The booking failed: the class was full, or the member reached the cap of the classes of `FitCircle` at the */
+    WlExplorerCircleCircleSeatStatusEnum[WlExplorerCircleCircleSeatStatusEnum["FAILED"] = 5] = "FAILED";
+    /** The member cancelled the booking and left the pod */
+    WlExplorerCircleCircleSeatStatusEnum[WlExplorerCircleCircleSeatStatusEnum["LEFT"] = 6] = "LEFT";
+    /** The seat is offered to the member, who may book it while the hold lasts */
+    WlExplorerCircleCircleSeatStatusEnum[WlExplorerCircleCircleSeatStatusEnum["OFFERED"] = 1] = "OFFERED";
+})(WlExplorerCircleCircleSeatStatusEnum || (WlExplorerCircleCircleSeatStatusEnum = {}));
+/** A status of a pod of `FitCircle`: a small group of members for one class session */
+export var WlExplorerCircleCirclePodStatusEnum;
+(function (WlExplorerCircleCirclePodStatusEnum) {
+    /** The group runs: the least number of members for a pod  or more booked the */
+    WlExplorerCircleCirclePodStatusEnum[WlExplorerCircleCirclePodStatusEnum["BOOKED"] = 2] = "BOOKED";
+    /** Fewer than the least number of members for a pod  booked when the online */
+    WlExplorerCircleCirclePodStatusEnum[WlExplorerCircleCirclePodStatusEnum["CANCELLED"] = 4] = "CANCELLED";
+    /** The class took place */
+    WlExplorerCircleCirclePodStatusEnum[WlExplorerCircleCirclePodStatusEnum["COMPLETED"] = 3] = "COMPLETED";
+    /** The pod is made and its seats are offered */
+    WlExplorerCircleCirclePodStatusEnum[WlExplorerCircleCirclePodStatusEnum["MATCHED"] = 1] = "MATCHED";
+})(WlExplorerCircleCirclePodStatusEnum || (WlExplorerCircleCirclePodStatusEnum = {}));
+/** A status of a search of `FitCircle`: a record "this member wants a pod". */
+export var WlExplorerCircleCircleSearchStatusEnum;
+(function (WlExplorerCircleCircleSearchStatusEnum) {
+    /** The search ran out: its time passed , or no fitting class is */
+    WlExplorerCircleCircleSearchStatusEnum[WlExplorerCircleCircleSearchStatusEnum["EXPIRED"] = 3] = "EXPIRED";
+    /** The member was put into a pod */
+    WlExplorerCircleCircleSearchStatusEnum[WlExplorerCircleCircleSearchStatusEnum["MATCHED"] = 2] = "MATCHED";
+    /** The search waits for a pod */
+    WlExplorerCircleCircleSearchStatusEnum[WlExplorerCircleCircleSearchStatusEnum["OPEN"] = 1] = "OPEN";
+    /** The member stopped the search */
+    WlExplorerCircleCircleSearchStatusEnum[WlExplorerCircleCircleSearchStatusEnum["STOPPED"] = 4] = "STOPPED";
+})(WlExplorerCircleCircleSearchStatusEnum || (WlExplorerCircleCircleSearchStatusEnum = {}));
 /** Source of a reservation that a client made through the application of Explorer. */
 export var WlExplorerReservationReservationSourceEnum;
 (function (WlExplorerReservationReservationSourceEnum) {
@@ -12745,6 +12783,19 @@ export class WlExplorerProgramNamespace {
         return this._client._request('/Wl/Explorer/Program/ProgramGroupList.json', params, 'GET');
     }
 }
+export class WlExplorerCircleNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Gives a `FitCircle` search of the signed-in member and its pod. */
+    circleSearchGet(params) {
+        return this._client._request('/Wl/Explorer/Circle/CircleSearch.json', params, 'GET');
+    }
+    /** Starts a `FitCircle` search of the signed-in member. */
+    circleSearchPost(params) {
+        return this._client._request('/Wl/Explorer/Circle/CircleSearch.json', params, 'POST');
+    }
+}
 export class WlExplorerReservationNamespace {
     constructor(_client) {
         this._client = _client;
@@ -12758,6 +12809,7 @@ export class WlExplorerNamespace {
     constructor(_client) {
         this._client = _client;
         this.program = new WlExplorerProgramNamespace(this._client);
+        this.circle = new WlExplorerCircleNamespace(this._client);
         this.reservation = new WlExplorerReservationNamespace(this._client);
     }
 }

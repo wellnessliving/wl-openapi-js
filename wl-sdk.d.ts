@@ -3590,6 +3590,8 @@ export declare enum ThothPayProcessorStripeComTerminalStripeReaderModelSid {
     BBPOS_WISEPAD3 = 1,
     /** The BBPOS Wise POS E is a countertop reader for Stripe Terminal apps */
     BBPOS_WISEPOS_E = 4,
+    /** A phone of the staff that takes contactless payments itself by Tap to Pay of the Elevate Staff app */
+    MOBILE_PHONE_READER = 11,
     /** Simulated Stripe Reader S700, for tests without a device */
     SIMULATED_STRIPE_S700 = 9,
     /** Simulated Stripe Reader S710, for tests without a device */
@@ -4531,14 +4533,10 @@ export declare enum RsLoginActivityTypeSid {
     FAVORITE_ADD_CLASS = 4,
     /** Client added a location to favorites */
     FAVORITE_ADD_LOCATION = 5,
-    /** Client added a staff member to favorites */
-    FAVORITE_ADD_STAFF = 6,
     /** Client removed a class from favorites */
     FAVORITE_REMOVE_CLASS = 7,
     /** Client removed a location from favorites */
     FAVORITE_REMOVE_LOCATION = 8,
-    /** Client removed a staff member from favorites */
-    FAVORITE_REMOVE_STAFF = 9,
     /** Client added a friend */
     FRIEND_ADD = 10,
     /** A guest pass invitation sent by the client expired: the guest did not claim it, or claimed it and did not visit */
@@ -5687,6 +5685,43 @@ export declare enum WlBusinessPromotePromoteEnum {
     FIT_CIRCLE = 8,
     /** Promote to the program `FitPassport Discovery Pass` of Explorer */
     FIT_PASSPORT = 7
+}
+/** A status of a seat of a pod of `FitCircle`. */
+export declare enum WlExplorerCircleCircleSeatStatusEnum {
+    /** The member booked the class of the pod */
+    BOOKED = 2,
+    /** The member declined the seat, or used the re-roll */
+    DECLINED = 3,
+    /** The hold of the seat ran out before the member booked */
+    EXPIRED = 4,
+    /** The booking failed: the class was full, or the member reached the cap of the classes of `FitCircle` at the */
+    FAILED = 5,
+    /** The member cancelled the booking and left the pod */
+    LEFT = 6,
+    /** The seat is offered to the member, who may book it while the hold lasts */
+    OFFERED = 1
+}
+/** A status of a pod of `FitCircle`: a small group of members for one class session */
+export declare enum WlExplorerCircleCirclePodStatusEnum {
+    /** The group runs: the least number of members for a pod  or more booked the */
+    BOOKED = 2,
+    /** Fewer than the least number of members for a pod  booked when the online */
+    CANCELLED = 4,
+    /** The class took place */
+    COMPLETED = 3,
+    /** The pod is made and its seats are offered */
+    MATCHED = 1
+}
+/** A status of a search of `FitCircle`: a record "this member wants a pod". */
+export declare enum WlExplorerCircleCircleSearchStatusEnum {
+    /** The search ran out: its time passed , or no fitting class is */
+    EXPIRED = 3,
+    /** The member was put into a pod */
+    MATCHED = 2,
+    /** The search waits for a pod */
+    OPEN = 1,
+    /** The member stopped the search */
+    STOPPED = 4
 }
 /** Source of a reservation that a client made through the application of Explorer. */
 export declare enum WlExplorerReservationReservationSourceEnum {
@@ -7580,6 +7615,8 @@ export interface WlTicketTicketListResponse {
         m_subtotal: string;
         /** Surcharge taken for the purchase of the order. `0` if there is none. Decimal string. It is the su... */
         m_surcharge: string;
+        /** Surcharge refunded so far for the purchase of the order, the card and the ACH surcharge together:... */
+        m_surcharge_refund: string;
         /** Taxes of the tickets of the order, with the currency {@link WlTicketTicketListResponse.k_currency... */
         m_tax: string;
         /** Tax part of the refunds of the tickets of the order: the refund tax of every refund, with the cur... */
@@ -12002,6 +12039,8 @@ export interface WlPayFormEnvironmentResponse {
         a_terminal_location: {
             /** Terminal lists grouped by connection type: */
             a_terminal: Record<string, unknown>;
+            /** The connected account of `stripe.com` of the merchant of this location, which the Tap to Pay of the */
+            s_account: string | null;
             /** Stripe location ID assigned by the gateway. */
             s_location_id: string;
             /** Display name of the location. */
@@ -12137,6 +12176,8 @@ export interface WlPayFormEnvironmentUserResponse {
         a_terminal_location: {
             /** Terminal lists grouped by connection type: */
             a_terminal: Record<string, unknown>;
+            /** The connected account of `stripe.com` of the merchant of this location, which the Tap to Pay of the */
+            s_account: string | null;
             /** Stripe location ID assigned by the gateway. */
             s_location_id: string;
             /** Display name of the location. */
@@ -19019,6 +19060,10 @@ export interface WlTuitionEnrollmentTuitionEnrollmentListResponse {
         i_payments_total: number;
         /** Installment plan status. */
         id_installment_status?: number | null;
+        /** Relationship between the payer and the user who purchased the tuition. */
+        id_payer_relation?: number | null;
+        /** Whether the payer is the default payer of the user who purchased the tuition. */
+        is_payer_default: boolean;
         /** Key of the tuition purchase item. This is enrollment key, which can be used to modify and cancel ... */
         k_purchase_item_tuition: string;
         /** Rest amount has been already paid. */
@@ -19031,6 +19076,8 @@ export interface WlTuitionEnrollmentTuitionEnrollmentListResponse {
         m_total?: string | null;
         /** Payer for this enrollment. */
         uid_payer: string;
+        /** User who purchased the tuition. */
+        uid_purchase: string;
     }>;
     /** List of users who has paid or are scheduled to pay tuition fee. */
     a_enrollment_fee: {
@@ -20409,6 +20456,8 @@ export interface WlProfileAlertAlertResponse {
         is_book_restricted: boolean;
         /** This will be `true` if the client is flagged. Otherwise, this will be `false`. */
         is_flag: boolean;
+        /** `true` if the note is shown when hovering over the note icon or the appointment on the schedule, ... */
+        is_icon: boolean;
         /** `true` means that client is restricted to make purchases. Otherwise, this will be `false`. */
         is_purchase_restricted: boolean;
         /** This will be `true` if the warning was added today. Otherwise, this will be `false`. */
@@ -25235,9 +25284,9 @@ export interface WlCouponEditorCouponEditorGetParams {
 }
 export interface WlCouponEditorCouponEditorGetResponse {
     /** The amounts that a client chooses from when buying the Gift Card, in the currency of the business... */
-    a_amount: Array<WlCouponTypeSid> | null;
+    a_amount: Array<string> | string | null;
     /** The items included in the Gift Card. Each item has the following structure: */
-    a_component: Array<{
+    a_component: {
         /** The discount for the item: an amount in the currency of the business, or percents when `is_percen... */
         f_discount: string;
         /** How many of the item the Gift Card includes. */
@@ -25248,26 +25297,80 @@ export interface WlCouponEditorCouponEditorGetResponse {
         is_percent: boolean;
         /** The key of the item: the key of the event, of the option of the product, or of the purchase option. */
         k_id: string;
-    }> | null;
+    } | null;
+    /** The items that may be included in a Gift Card of the type {@link WlCouponTypeSid}, to pick from: ... */
+    a_component_list: Array<{
+        /** A list of purchase types. @see RsPurchaseItemSid */
+        id_purchase_item: RsPurchaseItemSid;
+        /** `true` if the item is active, `false` if it is an inactive item of the Gift Card. */
+        is_active: boolean;
+        /** The key of the item, as in {@link WlCouponEditorCouponEditorGetResponse.a_component}. */
+        k_id: string;
+        /** The price of one item in the currency of the business, for example `25.00`. */
+        m_price: string;
+        /** The title of the item, plain text: an event has its dates in it. */
+        text_title: string;
+    }>;
     /** Keys of the franchise regions where the Gift Card is sold. */
-    a_franchise_region: Array<string> | null;
+    a_franchise_region: Array<string> | string | null;
+    /** The images of the gallery of the Gift Cards of the business, in the order of their places. */
+    a_image: Array<{
+        /** The place of the image in the gallery, from `0`. The places may have gaps. */
+        i_index: number;
+        /** The link of the image on the drive, which the image upload control of the page takes. */
+        s_link: string;
+        /** The URL of the thumbnail of the image. */
+        url_thumbnail: string;
+    }>;
     /** Keys of the login types that may buy the Gift Card. An empty list if any login type may buy it. */
-    a_login_type: Array<string> | null;
+    a_login_type: Array<string> | string | null;
+    /** The client types that may be picked to buy the Gift Card: the active types of the business, the o... */
+    a_login_type_list: Array<{
+        /** A list of client type IDs. @see WlLoginTypeClientTypeSid */
+        id_client_type: WlLoginTypeClientTypeSid;
+        /** Key of the type. */
+        k_login_type: string;
+        /** Title of the type, plain text. */
+        text_title: string;
+    }>;
     /** Keys of the client groups that may buy the Gift Card. An empty list if any client may buy it. */
-    a_member_group: Array<string> | null;
+    a_member_group: Array<string> | string | null;
+    /** The client groups that may be picked to buy the Gift Card: the groups of the business. Each group... */
+    a_member_group_list: Array<{
+        /** Key of the group. */
+        k_member_group: string;
+        /** Title of the group, plain text. */
+        text_title: string;
+    }>;
+    /** The franchise regions that the Gift Card may be sold in, to pick from, in the order of their titl... */
+    a_region_list: Array<{
+        /** Key of the region. */
+        k_franchise_region: string;
+        /** Title of the region, plain text. */
+        text_title: string;
+    }>;
     /** Keys of the store categories where the Gift Card is shown. */
-    a_shop_category: Array<WlCouponTypeSid> | null;
+    a_shop_category: Array<string> | string | null;
+    /** The store categories that the Gift Card may be shown in, to pick from, in the order of the store:... */
+    a_shop_category_list: Array<{
+        /** Key of the category. */
+        k_shop_category: string;
+        /** Title of the category, plain text. */
+        text_title: string;
+    }>;
     /** The revenue categories of the Gift Card. Each of them has the following structure: */
-    a_tag: Array<{
+    a_tag: {
         /** `true` if this is the primary revenue category of the Gift Card. At most one of them is primary. */
         is_primary: boolean;
         /** Key of the revenue category. */
         k_tag: string;
-    }> | null;
+    } | null;
     /** The local date when the Gift Card expires, for example `2027-12-31`. */
     dl_expire: string | null;
     /** The local date when the Gift Card starts, for example `2027-01-01`. */
     dl_start: string | null;
+    /** `true` if the franchise regions are available for the Gift Card and the business: the business is... */
+    has_region: boolean;
     /** Class to process string identifiers for duration types @see WlCouponEditDurationTypeSid */
     i_duration: WlCouponEditDurationTypeSid;
     /** Coupon date start rule. @see WlCouponEditActivationSid */
@@ -25286,8 +25389,16 @@ export interface WlCouponEditorCouponEditorGetResponse {
     is_custom: boolean | null;
     /** `true` if clients may buy the Gift Card online, `false` if only the staff may sell it. */
     is_online_sell: boolean | null;
-    /** The title of the Gift Card, at most 1024 characters. It must not be empty. */
+    /** `true` if the Gift Card was ever purchased: it cannot be removed, and the page hides its Delete. ... */
+    is_purchased: boolean;
+    /** `true` if the business may not change the franchise regions of the Gift Card: a franchisee sees t... */
+    is_region_readonly: boolean;
+    /** The title of the Gift Card, at most 127 characters. It must not be empty. */
     text_title: string | null;
+    /** The link of the Gift Card in the online store (the product details link). An empty string for a n... */
+    url_details: string;
+    /** The address of the old setup page of the Gift Card while the new one is switched off for the busi... */
+    url_legacy: string;
     /** The advertisement of the Gift Card in HTML, at most 2048 characters. */
     xml_advertisement: string | null;
     /** The description of the Gift Card in HTML, at most 65535 bytes. */
@@ -26872,6 +26983,84 @@ export interface WlExplorerProgramProgramGroupListParams {
 export interface WlExplorerProgramProgramGroupListResponse {
     /** The settings and the sets of schedules of the programs, for each requested location. */
     a_program: Record<string, unknown>;
+}
+export interface WlExplorerCircleCircleSearchGetParams {
+    /** Key of a search of the signed-in member. */
+    k_circle_search?: string | null;
+}
+export interface WlExplorerCircleCircleSearchGetResponse {
+    /** The pod of the signed-in member: the pod that is matched or booked, in which the member holds a s... */
+    a_pod: {
+        /** The other members of the pod who hold a seat, offered or booked, the earlier offer first. Each: */
+        a_member: {
+            /** Whether the member is the warm-anchor of the pod: an existing member of the studio. */
+            is_warm_anchor: boolean;
+            /** The initials of the member: the first letters of the first and of the last name. Empty if no name is */
+            text_initials: string;
+            /** The first name of the member. Empty if it is not known. */
+            text_name_first: string;
+        };
+        /** The seat of the member: */
+        a_seat: {
+            /** When the hold of an offered seat ends, in UTC, in MySQL format. */
+            dtu_hold: string;
+            /** A status of a seat of a pod of `FitCircle`. @see WlExplorerCircleCircleSeatStatusEnum */
+            id_seat_status: WlExplorerCircleCircleSeatStatusEnum;
+            /** Whether the member is the warm-anchor of the pod, who books with the own membership. */
+            is_warm_anchor: boolean;
+            /** Key of the seat. */
+            k_circle_seat: string;
+        };
+        /** The class session of the pod: */
+        a_session: {
+            /** The start, in UTC, in MySQL format. */
+            dtu_session: string;
+            /** The distance from the point of the search of the member to the location, in kilometers, to 0.1. */
+            f_distance_km: number;
+            /** The duration of the class, in minutes. */
+            i_duration: number;
+            /** Key of the business of the class. */
+            k_business: string;
+            /** Key of the class. */
+            k_class: string;
+            /** Key of the schedule. */
+            k_class_period: string;
+            /** Key of the location. */
+            k_location: string;
+            /** The area of the location: the name of its city. Empty if the location has no city. */
+            text_area: string;
+            /** The name of the class. */
+            text_class: string;
+            /** The name of the studio: the name of the location. */
+            text_location: string;
+        };
+        /** The end of the cancellation window, in UTC, in MySQL format: a cancel after it is late. For a boo... */
+        dtu_cancel: string;
+        /** A status of a pod of `FitCircle`: a small group of members for one class session @see WlExplorerCircleCirclePodStatusEnum */
+        id_pod_status: WlExplorerCircleCirclePodStatusEnum;
+        /** Whether the system cancel of the booking held by "Match me again" would be late now. `null` if no... */
+        is_held_late: boolean | null;
+        /** Key of the pod. */
+        k_circle_pod: string;
+        /** The reason line: why these members are together. */
+        text_reason: string;
+    } | null;
+    /** The search of the signed-in member: its status and whether it ended with no pod ("No match yet"). */
+    a_search: {
+        /** When an open search expires, in UTC, in MySQL format. */
+        dtu_expire: string;
+        /** A status of a search of `FitCircle`: a record "this member wants a pod". @see WlExplorerCircleCircleSearchStatusEnum */
+        id_search_status: WlExplorerCircleCircleSearchStatusEnum;
+        /** Whether the search ended with no pod: the state "No match yet", with "Search again" */
+        is_no_match: boolean;
+        /** Key of the search. */
+        k_circle_search: string;
+    } | null;
+}
+export type WlExplorerCircleCircleSearchPostParams = Record<string, unknown>;
+export interface WlExplorerCircleCircleSearchPostResponse {
+    /** Key of a search of the signed-in member. */
+    k_circle_search: string | null;
 }
 export type WlExplorerReservationReservationListParams = Record<string, unknown>;
 export interface WlExplorerReservationReservationListResponse {
@@ -37524,6 +37713,8 @@ export interface WlAppointmentBookPurchasePurchase72Response {
         /** Session pass title. */
         s_title: string;
     };
+    /** The number of visits of a Purchase Option that one booking of the requested service or asset take... */
+    i_visit: number;
     /** Indicates if drop-in rate should be the default purchase option. */
     is_single_default: boolean;
     /** Location to show available appointment booking schedule. */
@@ -37800,6 +37991,8 @@ export interface WlAppointmentBookPurchasePurchase78Response {
         /** Session pass title. */
         s_title: string;
     };
+    /** The number of visits of a Purchase Option that one booking of the requested service or asset take... */
+    i_visit: number;
     /** Indicates if drop-in rate should be the default purchase option. */
     is_single_default: boolean;
     /** Location to show available appointment booking schedule. */
@@ -40389,7 +40582,7 @@ export interface ThothReportCoreQueryEngineReportCustomizationReportQueryCustomi
     s_report: string;
     /** Current user's primary key. */
     uid_actor: string;
-    /** SQL query primary key. Primary key in ReportQuerySql. */
+    /** SQL query primary key. */
     k_report_query?: string | null;
     /** Primary key of a saved report. */
     k_report_save?: string | null;
@@ -40426,7 +40619,7 @@ export interface ThothReportCoreQueryEngineReportCustomizationReportQueryCustomi
     k_business: string;
     /** Current user's primary key. */
     uid_actor: string;
-    /** SQL query primary key. Primary key in ReportQuerySql. */
+    /** SQL query primary key. */
     k_report_query?: string | null;
     /** Primary key of a saved report. */
     k_report_save?: string | null;
@@ -41039,6 +41232,10 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
     is_save_optional: boolean | null;
     /** Whether the batch numbers of the payment processor are used in the All Sales Report and the Batch... */
     is_sync_batch_number: boolean | null;
+    /** Whether the prices of the business include tax, the setting "Tax on prices" (WL-91296). */
+    is_tax_include: boolean | null;
+    /** Whether the setting "Tax on prices" is available to the business, so the page shows it. */
+    is_tax_include_available: boolean;
     /** Whether the sales taxes apply to products by default. */
     is_tax_product: boolean | null;
     /** Whether the sales taxes apply to purchase options by default. */
@@ -41176,6 +41373,10 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
     is_save_optional: boolean | null;
     /** Whether the batch numbers of the payment processor are used in the All Sales Report and the Batch... */
     is_sync_batch_number: boolean | null;
+    /** Whether the prices of the business include tax, the setting "Tax on prices" (WL-91296). */
+    is_tax_include: boolean | null;
+    /** Whether the setting "Tax on prices" is available to the business, so the page shows it. */
+    is_tax_include_available: boolean;
     /** Whether the sales taxes apply to products by default. */
     is_tax_product: boolean | null;
     /** Whether the sales taxes apply to purchase options by default. */
@@ -45015,6 +45216,14 @@ export declare class WlExplorerProgramNamespace {
     /** Gets the settings and the sets of schedules of the programs of the locations. */
     programGroupList(params?: WlExplorerProgramProgramGroupListParams): Promise<WlExplorerProgramProgramGroupListResponse>;
 }
+export declare class WlExplorerCircleNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Gives a `FitCircle` search of the signed-in member and its pod. */
+    circleSearchGet(params?: WlExplorerCircleCircleSearchGetParams): Promise<WlExplorerCircleCircleSearchGetResponse>;
+    /** Starts a `FitCircle` search of the signed-in member. */
+    circleSearchPost(params?: WlExplorerCircleCircleSearchPostParams): Promise<WlExplorerCircleCircleSearchPostResponse>;
+}
 export declare class WlExplorerReservationNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -45024,6 +45233,7 @@ export declare class WlExplorerReservationNamespace {
 export declare class WlExplorerNamespace {
     private readonly _client;
     readonly program: WlExplorerProgramNamespace;
+    readonly circle: WlExplorerCircleNamespace;
     readonly reservation: WlExplorerReservationNamespace;
     constructor(_client: WlClient);
 }
