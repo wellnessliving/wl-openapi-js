@@ -14988,6 +14988,10 @@ export interface WlTuitionEnrollmentTuitionEnrollmentListResponse {
         i_payments_total: number;
         /** Installment plan status. */
         id_installment_status?: number | null;
+        /** Relationship between the payer and the user who purchased the tuition. */
+        id_payer_relation?: number | null;
+        /** Whether the payer is the default payer of the user who purchased the tuition. */
+        is_payer_default: boolean;
         /** Key of the tuition purchase item. This is enrollment key, which can be used to modify and cancel ... */
         k_purchase_item_tuition: string;
         /** Rest amount has been already paid. */
@@ -15000,6 +15004,8 @@ export interface WlTuitionEnrollmentTuitionEnrollmentListResponse {
         m_total?: string | null;
         /** Payer for this enrollment. */
         uid_payer: string;
+        /** User who purchased the tuition. */
+        uid_purchase: string;
     }>;
     /** List of users who has paid or are scheduled to pay tuition fee. */
     a_enrollment_fee: {
@@ -20395,6 +20401,8 @@ export interface WlProfileAlertAlertResponse {
         is_book_restricted: boolean;
         /** This will be `true` if the client is flagged. Otherwise, this will be `false`. */
         is_flag: boolean;
+        /** `true` if the note is shown when hovering over the note icon or the appointment on the schedule, ... */
+        is_icon: boolean;
         /** `true` means that client is restricted to make purchases. Otherwise, this will be `false`. */
         is_purchase_restricted: boolean;
         /** This will be `true` if the warning was added today. Otherwise, this will be `false`. */
@@ -31106,6 +31114,8 @@ export interface WlAppointmentBookPurchasePurchase78Response {
         /** Session pass title. */
         s_title: string;
     };
+    /** The number of visits of a Purchase Option that one booking of the requested service or asset take... */
+    i_visit: number;
     /** Indicates if drop-in rate should be the default purchase option. */
     is_single_default: boolean;
     /** Location to show available appointment booking schedule. */
@@ -31604,6 +31614,8 @@ export interface WlAppointmentBookPurchasePurchase72Response {
         /** Session pass title. */
         s_title: string;
     };
+    /** The number of visits of a Purchase Option that one booking of the requested service or asset take... */
+    i_visit: number;
     /** Indicates if drop-in rate should be the default purchase option. */
     is_single_default: boolean;
     /** Location to show available appointment booking schedule. */

@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261222061603
+ * Spec version: 1.1.20261222094015
  * Build date:   2026-12-22
  * Endpoints:    725
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261222061603';
+  WlClient.SPEC_VERSION = '1.1.20261222094015';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (725 total)
@@ -13033,6 +13033,7 @@
    *  `a_purchase` {Object[]} An array with information about available Purchase Options.
    *  `a_reward_prize` {Object} List of redeemable prizes which can be used to pay for service.
    *  `a_session_pass` {Object} Session pass information in a case if user books same appointment second time...
+   *  `i_visit` {number} The number of visits of a Purchase Option that one booking of the requested s...
    *  `is_single_default` {boolean} Indicates if drop-in rate should be the default purchase option.
    *  `k_location` {string} Location to show available appointment booking schedule.
    *  `k_login_promotion` {?string} The Purchase Option ID used to pay for the appointment.
@@ -13089,9 +13090,10 @@
    * Retrieves a list of information about available purchase options.
    *
    * Extends `get()` to also support rescheduling an existing appointment by
-   *  accepting an optional appointment key. When a key is provided, the existing appointment is
-   *  validated and its current Purchase Option usage is taken into account when calculating
-   *  eligibility for available options.
+   * accepting an optional appointment key. When a key is provided, the existing appointment is
+   * validated and its current Purchase Option usage is taken into account when calculating
+   * eligibility for available options. Also returns the number of visits of a Purchase Option that one booking
+   * of the requested service or asset takes.
    *
    * @param {Object} [params] Request parameters.
    * @param {Object[]} params.a_service List of selected services without current {@link WlClient#wlAppointmentBookPurchasePurchase}.
@@ -13116,6 +13118,7 @@
    *  `a_purchase` {Object[]} An array with information about available Purchase Options.
    *  `a_reward_prize` {Object} List of redeemable prizes which can be used to pay for service.
    *  `a_session_pass` {Object} Session pass information in a case if user books same appointment second time...
+   *  `i_visit` {number} The number of visits of a Purchase Option that one booking of the requested s...
    *  `is_single_default` {boolean} Indicates if drop-in rate should be the default purchase option.
    *  `k_location` {string} Location to show available appointment booking schedule.
    *  `k_login_promotion` {?string} The Purchase Option ID used to pay for the appointment.
