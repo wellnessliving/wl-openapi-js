@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261223162905
+ * Spec version: 1.1.20261223173035
  * Build date:   2026-12-23
  * Endpoints:    858
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261223162905';
+  WlClient.SPEC_VERSION = '1.1.20261223173035';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (858 total)
@@ -3386,6 +3386,9 @@
    * Accepts a list of clients with their purchase items, resources, sessions, and quiz responses, then validates
    * capacity and eligibility, processes payment for all clients at once, creates booking records, and dispatches
    * confirmation emails. Returns visit keys, activity keys, and purchase activity key upon success.
+   * 
+   * The group is booked all or nothing. If the booking fails after the payment, the whole purchase is taken back by
+   * BookPaymentReverseTask.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.dt_date_gmt Date/time to which session is booked.
