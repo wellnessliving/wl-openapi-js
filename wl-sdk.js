@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261222145050
+ * Spec version: 1.1.20261223104910
  * Build date:   2026-12-23
- * Endpoints:    857
+ * Endpoints:    858
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261222145050';
+  WlClient.SPEC_VERSION = '1.1.20261223104910';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (857 total)
+  // Generated API methods (858 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -1294,6 +1294,26 @@
   WlClient.prototype.wlStaffStaffElementInfo = function(params)
   {
     return this.request('/Wl/Staff/StaffElementInfo.json', params || {}, 'GET');
+  };
+
+  /**
+   * Update or create staff.
+   *
+   * Creates a new staff member or updates an existing one in the business. When creating,
+   * a new user account is provisioned if no matching email exists. When updating, the target
+   * staff member must already belong to the business. Role, location, contact details,
+   * employment dates, and custom profile fields can all be set in a single call.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {?string} [params.k_staff] The key of the staff member resolved and used internally by this API.
+   * @returns {Promise<Object>} Response data.
+   *  `a_service_remove` {Object[]} The appointment types that this call removed from the staff member in the bus...
+   *  `k_staff` {?string} The key of the staff member resolved and used internally by this API.
+   *  `uid_staff` {?string} User key of a staff member.
+   */
+  WlClient.prototype.wlStaffStaffElement79 = function(params)
+  {
+    return this.request('/Wl/Staff/StaffElement79.json', params || {}, 'POST');
   };
 
   /**
@@ -3497,9 +3517,9 @@
    * Promotes a visit.
    *
    * Confirms a client's booking for a class or event, or marks it as promoted when no explicit
-   *  confirmation is required. The visit must belong to the given business and must be a class
-   *  or event booking - appointments are not supported by this endpoint. Returns a message that
-   *  describes the outcome: confirmed, promoted, or promoted with a confirmation email pending.
+   * confirmation is required. The visit must belong to the given business and must be a class
+   * or event booking - appointments are not supported by this endpoint. Returns a message that
+   * describes the outcome: confirmed, promoted, or promoted with a confirmation email pending.
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
@@ -27044,13 +27064,13 @@
    * @enum {number}
    */
   WlClient.WlPromotionEditorListListCreateTypeEnum = Object.freeze({
-    /** A guest pass: lets members bring a guest */
+    /** A guest pass: a pass that lets a client bring a guest */
     GUEST_PASS: 4,
-    /** A membership: recurring access, billed on a schedule */
+    /** A membership: recurring access, billed on a set schedule, such as monthly */
     MEMBERSHIP: 1,
     /** A package: Purchase Options and products sold together. It has no service category */
     PACKAGE: 2,
-    /** A session pass: a set number of visits or sessions */
+    /** A session pass: a set number of visits */
     SESSION_PASS: 3,
   });
 

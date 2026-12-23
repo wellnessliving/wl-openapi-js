@@ -6564,13 +6564,13 @@ export declare enum RsMailPageSid {
 }
 /** The types of Purchase Options that the dialog "Create a Purchase Option" of the list offers (WL-97153). */
 export declare enum WlPromotionEditorListListCreateTypeEnum {
-    /** A guest pass: lets members bring a guest */
+    /** A guest pass: a pass that lets a client bring a guest */
     GUEST_PASS = 4,
-    /** A membership: recurring access, billed on a schedule */
+    /** A membership: recurring access, billed on a set schedule, such as monthly */
     MEMBERSHIP = 1,
     /** A package: Purchase Options and products sold together. It has no service category */
     PACKAGE = 2,
-    /** A session pass: a set number of visits or sessions */
+    /** A session pass: a set number of visits */
     SESSION_PASS = 3
 }
 /** The optional columns of the list of Purchase Options, whose data is read only when it is asked. */
@@ -8957,6 +8957,40 @@ export interface WlStaffStaffElementInfoResponse {
     text_postal: string;
     /** The time of the day when the class attendance report email is sent, local in the business, in the... */
     tl_attendance: string | null;
+}
+export interface WlStaffStaffElement79Params {
+    /** The key of the staff member resolved and used internally by this API. */
+    k_staff?: string | null;
+}
+export interface WlStaffStaffElement79Response {
+    /** The appointment types that this call removed from the staff member in the business, because */
+    a_service_remove: Array<{
+        /** The periods of the working hours of the staff member from which the appointment type was removed.... */
+        a_staff_period: {
+            /** The last date of the period, for example `2026-12-31`. `null` if the period has no end date. */
+            dl_end: string | null;
+            /** The first date of the period, for example `2026-01-01`. `null` if the period has no start date. */
+            dl_start: string | null;
+            /** The end time of the period on its day, for example `18:00:00`. */
+            dt_end_time: string;
+            /** The start time of the period on its day, for example `09:00:00`. */
+            dt_start_time: string;
+            /** The day of the week of the period: `1` is Monday, `7` is Sunday. */
+            i_day: number;
+            /** The key of the location of the period. `null` if the period has no location. */
+            k_location: string | null;
+            /** The key of the period of the working hours. */
+            k_staff_period: string;
+        };
+        /** The key of the appointment type. */
+        k_service: string;
+        /** The key of the pay rate that the staff member had for the appointment type. `null` if the staff m... */
+        k_staff_pay: string | null;
+    }>;
+    /** The key of the staff member resolved and used internally by this API. */
+    k_staff: string | null;
+    /** User key of a staff member. */
+    uid_staff: string | null;
 }
 export interface WlVirtualMeetingListParams {
     /** Business key. */
@@ -43505,6 +43539,8 @@ export declare class WlStaffNamespace {
     staffElement(params?: WlStaffStaffElementParams): Promise<WlStaffStaffElementResponse>;
     /** Gets the information of a staff member in a business. */
     staffElementInfo(params?: WlStaffStaffElementInfoParams): Promise<WlStaffStaffElementInfoResponse>;
+    /** Update or create staff. */
+    staffElement79(params?: WlStaffStaffElement79Params): Promise<WlStaffStaffElement79Response>;
 }
 export declare class WlVirtualMeetingZoomNamespace {
     private readonly _client;

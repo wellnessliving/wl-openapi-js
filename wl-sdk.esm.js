@@ -1,8 +1,8 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261222145050
+// OpenAPI spec version: 1.1.20261223104910
 // Build date: 2026-12-23
-// Endpoints: 857
+// Endpoints: 858
 // Enums: 306
 export class WlApiError extends Error {
     constructor(status, body) {
@@ -6813,13 +6813,13 @@ export var RsMailPageSid;
 /** The types of Purchase Options that the dialog "Create a Purchase Option" of the list offers (WL-97153). */
 export var WlPromotionEditorListListCreateTypeEnum;
 (function (WlPromotionEditorListListCreateTypeEnum) {
-    /** A guest pass: lets members bring a guest */
+    /** A guest pass: a pass that lets a client bring a guest */
     WlPromotionEditorListListCreateTypeEnum[WlPromotionEditorListListCreateTypeEnum["GUEST_PASS"] = 4] = "GUEST_PASS";
-    /** A membership: recurring access, billed on a schedule */
+    /** A membership: recurring access, billed on a set schedule, such as monthly */
     WlPromotionEditorListListCreateTypeEnum[WlPromotionEditorListListCreateTypeEnum["MEMBERSHIP"] = 1] = "MEMBERSHIP";
     /** A package: Purchase Options and products sold together. It has no service category */
     WlPromotionEditorListListCreateTypeEnum[WlPromotionEditorListListCreateTypeEnum["PACKAGE"] = 2] = "PACKAGE";
-    /** A session pass: a set number of visits or sessions */
+    /** A session pass: a set number of visits */
     WlPromotionEditorListListCreateTypeEnum[WlPromotionEditorListListCreateTypeEnum["SESSION_PASS"] = 3] = "SESSION_PASS";
 })(WlPromotionEditorListListCreateTypeEnum || (WlPromotionEditorListListCreateTypeEnum = {}));
 /** The optional columns of the list of Purchase Options, whose data is read only when it is asked. */
@@ -10132,6 +10132,10 @@ export class WlStaffNamespace {
     /** Gets the information of a staff member in a business. */
     staffElementInfo(params) {
         return this._client._request('/Wl/Staff/StaffElementInfo.json', params, 'GET');
+    }
+    /** Update or create staff. */
+    staffElement79(params) {
+        return this._client._request('/Wl/Staff/StaffElement79.json', params, 'POST');
     }
 }
 export class WlVirtualMeetingZoomNamespace {
