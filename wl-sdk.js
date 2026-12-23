@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261223051924
+ * Spec version: 1.1.20261223110350
  * Build date:   2026-12-23
  * Endpoints:    725
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261223051924';
+  WlClient.SPEC_VERSION = '1.1.20261223110350';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (725 total)
@@ -12895,9 +12895,9 @@
    * Gets booking conflicts.
    *
    * Validates the requested date, duration, location, staff member, and either the selected
-   *  asset or service, then checks for scheduling conflicts (staff working hours, holidays,
-   *  asset availability) and, for services with an age restriction, for client age conflicts.
-   *  The result is written to {@link WlClient#wlAppointmentBookConflictConflict56}.
+   * asset or service, then checks for scheduling conflicts (staff working hours, holidays,
+   * asset availability) and, for services with an age restriction, for client age conflicts.
+   * The result is written to {@link WlClient#wlAppointmentBookConflictConflict56}.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_product List of add-ons.
@@ -12931,9 +12931,9 @@
    * Gets booking conflicts.
    *
    * Validates the requested date, duration, location, staff member, and either the selected
-   *  asset or service, then checks for scheduling conflicts (staff working hours, holidays,
-   *  asset availability) and, for services with an age restriction, for client age conflicts.
-   *  The result is written to {@link WlClient#wlAppointmentBookConflictConflict56}.
+   * asset or service, then checks for scheduling conflicts (staff working hours, holidays,
+   * asset availability) and, for services with an age restriction, for client age conflicts.
+   * The result is written to {@link WlClient#wlAppointmentBookConflictConflict56}.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_product List of add-ons.
@@ -12968,9 +12968,9 @@
    * Gets booking conflicts.
    *
    * Validates the requested date, duration, location, staff member, and either the selected
-   *  asset or service, then checks for scheduling conflicts (staff working hours, holidays,
-   *  asset availability) and, for services with an age restriction, for client age conflicts.
-   *  The result is written to {@link WlClient#wlAppointmentBookConflictConflict56}.
+   * asset or service, then checks for scheduling conflicts (staff working hours, holidays,
+   * asset availability) and, for services with an age restriction, for client age conflicts.
+   * The result is written to {@link WlClient#wlAppointmentBookConflictConflict56}.
    * @deprecated New version {@link \Wl\Appointment\Book\Conflict\Conflict56Api} should be used instead.
    *
    * @param {Object} [params] Request parameters.
