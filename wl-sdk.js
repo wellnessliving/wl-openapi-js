@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261223104910
+ * Spec version: 1.1.20261223130444
  * Build date:   2026-12-23
  * Endpoints:    858
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261223104910';
+  WlClient.SPEC_VERSION = '1.1.20261223130444';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (858 total)
@@ -9567,6 +9567,7 @@
    * @param {string} params.k_business Key of the business of the Gift Card.
    * @param {?string} [params.k_coupon] Key of the Gift Card to show or to change.
    * @returns {Promise<Object>} Response data.
+   *  `a_image_error` {string[]} The errors of the images that could not be written after the Gift Card was sa...
    *  `k_coupon_save` {string} Key of the saved Gift Card: of the new one, or the same as {@link WlClient#wl...
    */
   WlClient.prototype.wlCouponEditorCouponEditorPost = function(params)
@@ -11196,9 +11197,9 @@
    * Changes an asset occupied by specified visit.
    *
    * Validates that the specified resource and visit belong to the same business and that the
-   *  resource is available for the visit's session, then checks that the current user has
-   *  attendance privileges for the class location. When the visit belongs to a block event, the
-   *  new asset is applied to all sessions of that event for the same visitor.
+   * resource is available for the visit's session, then checks that the current user has
+   * attendance privileges for the class location. When the visit belongs to a block event, the
+   * new asset is applied to all sessions of that event for the same visitor.
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.

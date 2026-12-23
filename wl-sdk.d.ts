@@ -25338,7 +25338,7 @@ export interface WlCouponEditorCouponEditorGetResponse {
         id_purchase_item: RsPurchaseItemSid;
         /** `true` if the item is active, `false` if it is an inactive item of the Gift Card. */
         is_active: boolean;
-        /** The key of the item, as in {@link WlCouponEditorCouponEditorGetResponse.a_component}. */
+        /** The key of the item: the key of the event, of the option of the product, or of the purchase option. */
         k_id: string;
         /** The price of one item in the currency of the business, for example `25.00`. */
         m_price: string;
@@ -25351,7 +25351,7 @@ export interface WlCouponEditorCouponEditorGetResponse {
     a_image: Array<{
         /** The place of the image in the gallery, from `0`. The places may have gaps. */
         i_index: number;
-        /** The link of the image on the drive, which the image upload control of the page takes. */
+        /** The link of the image on the drive, which the image upload control of the page takes, for example */
         s_link: string;
         /** The URL of the thumbnail of the image. */
         url_thumbnail: string;
@@ -25447,6 +25447,8 @@ export interface WlCouponEditorCouponEditorPostParams {
     k_coupon?: string | null;
 }
 export interface WlCouponEditorCouponEditorPostResponse {
+    /** The errors of the images that could not be written after the Gift Card was saved, plain text. The... */
+    a_image_error: Array<string>;
     /** Key of the saved Gift Card: of the new one, or the same as {@link WlCouponEditorNamespace#couponE... */
     k_coupon_save: string;
 }
