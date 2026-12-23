@@ -3371,6 +3371,22 @@ export declare enum RsPayOwnerSid {
     /** System user */
     USER = 1
 }
+/** List of {@link ThothPayProcessorPayProcessorSid} supported terminal types. */
+export declare enum ThothPayProcessorNuveiTerminalNuveiTerminalTypeSid {
+    /** Card terminals that work via OMNI Channel API */
+    OMNICHANNEL = 2,
+    /** Magtek USB */
+    MAGTEK_USB = 1
+}
+/** List of possible status of readers. */
+export declare enum ThothPayProcessorTerminalTerminalStatusSid {
+    /** Status active */
+    ACTIVE = 1,
+    /** Status inactive */
+    INACTIVE = 2,
+    /** Status setup, reader is active but not added to stripe yet */
+    SETUP = 3
+}
 /** Paragon device type of reader. */
 export declare enum ThothPayProcessorDirectConnectTerminalDirectConnectReaderModelSid {
     /** Verifone e285 reader */
@@ -3387,15 +3403,6 @@ export declare enum ThothPayProcessorDirectConnectTerminalDirectConnectReaderMod
     V400_C_PLUS = 7,
     /** Verifone V400m reader */
     V400_M = 6
-}
-/** List of possible status of readers. */
-export declare enum ThothPayProcessorTerminalTerminalStatusSid {
-    /** Status active */
-    ACTIVE = 1,
-    /** Status inactive */
-    INACTIVE = 2,
-    /** Status setup, reader is active but not added to stripe yet */
-    SETUP = 3
 }
 /** List of supported terminal interaction types. */
 export declare enum ThothPayProcessorTerminalTerminalTypeSid {
@@ -3438,13 +3445,6 @@ export declare enum ThothWlPayCordovaCordovaCcrDeviceSid {
     STRIPE_READER_M2_BLUETOOTH = 16,
     /** Virtual device for testing purposes */
     VIRTUAL = 10
-}
-/** List of {@link ThothPayProcessorPayProcessorSid} supported terminal types. */
-export declare enum ThothPayProcessorNuveiTerminalNuveiTerminalTypeSid {
-    /** Card terminals that work via OMNI Channel API */
-    OMNICHANNEL = 2,
-    /** Magtek USB */
-    MAGTEK_USB = 1
 }
 /** Stripe device type of reader. */
 export declare enum ThothPayProcessorStripeComTerminalStripeReaderModelSid {
@@ -6238,26 +6238,6 @@ export declare enum WlSkinApplicationUpgradeAppUpdateTypeEnum {
     /** Major update (3) - for incompatible API changes or major new features */
     MAJOR = 3
 }
-/** A list of bank account types. */
-export declare enum RsPayBankSid {
-    /** Bank account for ACH direct bank transactions. USA-specific system */
-    ACH = 2,
-    /** A credit card */
-    CARD = 1,
-    /** Bank account for Direct Entry direct bank transactions.  Australian-specific system */
-    DIRECT_ENTRY = 3
-}
-/** A list of SEC codes which can be chosen. */
-export declare enum RsPayBankAchSecSid {
-    /** Corporate bank account */
-    CCD = 4,
-    /** Prearranged Payment & Deposit */
-    PPD = 2,
-    /** Telephone Initiated Entry */
-    TEL = 3,
-    /** Web Initiated Entry */
-    WEB = 1
-}
 /** A list of card types. */
 export declare enum WlCardCardSystemSid {
     /** American Express */
@@ -6296,6 +6276,26 @@ export declare enum RsPayModeSid {
     /** A form is shown in a simple mode */
     SIMPLE = 3,
     /** A form is shown in the web browser */
+    WEB = 1
+}
+/** A list of bank account types. */
+export declare enum RsPayBankSid {
+    /** Bank account for ACH direct bank transactions. USA-specific system */
+    ACH = 2,
+    /** A credit card */
+    CARD = 1,
+    /** Bank account for Direct Entry direct bank transactions.  Australian-specific system */
+    DIRECT_ENTRY = 3
+}
+/** A list of SEC codes which can be chosen. */
+export declare enum RsPayBankAchSecSid {
+    /** Corporate bank account */
+    CCD = 4,
+    /** Prearranged Payment & Deposit */
+    PPD = 2,
+    /** Telephone Initiated Entry */
+    TEL = 3,
+    /** Web Initiated Entry */
     WEB = 1
 }
 /** Lifecycle state of a guest pass invitation. */
@@ -10290,6 +10290,8 @@ export interface WlPayOwnerOwnerResponse {
     /** Key of the money owner. */
     k_pay_owner_money: string;
 }
+export type WlPayBankPrimaryParams = Record<string, unknown>;
+export type WlPayBankPrimaryResponse = Record<string, unknown>;
 export interface WlPayMethodListParams {
     /** Whether only active payment methods should be returned. */
     is_active: boolean;
@@ -10311,8 +10313,6 @@ export interface WlPayMethodListResponse {
         s_title: string;
     }>;
 }
-export type WlPayBankPrimaryParams = Record<string, unknown>;
-export type WlPayBankPrimaryResponse = Record<string, unknown>;
 export interface WlPayFormEnvironmentParams {
     /** The key of the business to retrieve payment information for. */
     k_business: string;
@@ -10342,24 +10342,6 @@ export interface WlPayFormEnvironmentResponse {
     /** The configuration array that's sent to mobile card reader plugin. */
     a_mobile_config: {
         /** Terminal configuration keyed by location key. */
-        a_terminal_location: {
-            /** Terminal lists grouped by connection type: */
-            a_terminal: Record<string, unknown>;
-            /** Display name of the location. */
-            text_location_name: string;
-        };
-        /** Whether card swipe can be cancelled from the POS terminal. */
-        can_cancel_swipe_from_pos: boolean;
-        /** Whether the card expiry date entry is required. */
-        has_expire_date: boolean;
-        /** Whether the card reader selection UI is shown. */
-        has_readers_selection: boolean;
-        /** A list of devices supported by credit card reader plugin. @see ThothWlPayCordovaCordovaCcrDeviceSid */
-        id_device: ThothWlPayCordovaCordovaCcrDeviceSid;
-        /** Whether `MagTek` USB reader is supported. */
-        is_support_magtek: boolean;
-    } | {
-        /** Terminal configuration keyed by location key. */
         a_terminal_location?: {
             /** Terminal lists grouped by connection type. */
             a_terminal: Record<string, unknown>;
@@ -10379,6 +10361,29 @@ export interface WlPayFormEnvironmentResponse {
         a_terminal_location: {
             /** Terminal lists grouped by connection type: */
             a_terminal: Record<string, unknown>;
+            /** Display name of the location. */
+            text_location_name: string;
+        };
+        /** Whether card swipe can be cancelled from the POS terminal. */
+        can_cancel_swipe_from_pos: boolean;
+        /** Whether the card expiry date entry is required. */
+        has_expire_date: boolean;
+        /** Whether the card reader selection UI is shown. */
+        has_readers_selection: boolean;
+        /** A list of devices supported by credit card reader plugin. @see ThothWlPayCordovaCordovaCcrDeviceSid */
+        id_device: ThothWlPayCordovaCordovaCcrDeviceSid;
+        /** Whether `MagTek` USB reader is supported. */
+        is_support_magtek: boolean;
+    } | {
+        /** A list of devices supported by credit card reader plugin. @see ThothWlPayCordovaCordovaCcrDeviceSid */
+        id_device: ThothWlPayCordovaCordovaCcrDeviceSid;
+        /** NMI SDK key for the card reader plugin. */
+        s_key: string;
+    } | {
+        /** Terminal configuration keyed by location key. */
+        a_terminal_location: {
+            /** Terminal lists grouped by connection type: */
+            a_terminal: Record<string, unknown>;
             /** Stripe location ID assigned by the gateway. */
             s_location_id: string;
             /** Display name of the location. */
@@ -10390,11 +10395,6 @@ export interface WlPayFormEnvironmentResponse {
         has_readers_selection: boolean;
         /** Whether `MagTek` USB reader is supported. */
         is_support_magtek: boolean;
-    } | {
-        /** A list of devices supported by credit card reader plugin. @see ThothWlPayCordovaCordovaCcrDeviceSid */
-        id_device: ThothWlPayCordovaCordovaCcrDeviceSid;
-        /** NMI SDK key for the card reader plugin. */
-        s_key: string;
     } | null;
     /** Represents information about payment processors. */
     a_pay_processor: Array<{
@@ -10475,24 +10475,6 @@ export interface WlPayFormEnvironmentUserResponse {
     /** The configuration array that's sent to mobile card reader plugin. */
     a_mobile_config: {
         /** Terminal configuration keyed by location key. */
-        a_terminal_location: {
-            /** Terminal lists grouped by connection type: */
-            a_terminal: Record<string, unknown>;
-            /** Display name of the location. */
-            text_location_name: string;
-        };
-        /** Whether card swipe can be cancelled from the POS terminal. */
-        can_cancel_swipe_from_pos: boolean;
-        /** Whether the card expiry date entry is required. */
-        has_expire_date: boolean;
-        /** Whether the card reader selection UI is shown. */
-        has_readers_selection: boolean;
-        /** A list of devices supported by credit card reader plugin. @see ThothWlPayCordovaCordovaCcrDeviceSid */
-        id_device: ThothWlPayCordovaCordovaCcrDeviceSid;
-        /** Whether `MagTek` USB reader is supported. */
-        is_support_magtek: boolean;
-    } | {
-        /** Terminal configuration keyed by location key. */
         a_terminal_location?: {
             /** Terminal lists grouped by connection type. */
             a_terminal: Record<string, unknown>;
@@ -10512,6 +10494,29 @@ export interface WlPayFormEnvironmentUserResponse {
         a_terminal_location: {
             /** Terminal lists grouped by connection type: */
             a_terminal: Record<string, unknown>;
+            /** Display name of the location. */
+            text_location_name: string;
+        };
+        /** Whether card swipe can be cancelled from the POS terminal. */
+        can_cancel_swipe_from_pos: boolean;
+        /** Whether the card expiry date entry is required. */
+        has_expire_date: boolean;
+        /** Whether the card reader selection UI is shown. */
+        has_readers_selection: boolean;
+        /** A list of devices supported by credit card reader plugin. @see ThothWlPayCordovaCordovaCcrDeviceSid */
+        id_device: ThothWlPayCordovaCordovaCcrDeviceSid;
+        /** Whether `MagTek` USB reader is supported. */
+        is_support_magtek: boolean;
+    } | {
+        /** A list of devices supported by credit card reader plugin. @see ThothWlPayCordovaCordovaCcrDeviceSid */
+        id_device: ThothWlPayCordovaCordovaCcrDeviceSid;
+        /** NMI SDK key for the card reader plugin. */
+        s_key: string;
+    } | {
+        /** Terminal configuration keyed by location key. */
+        a_terminal_location: {
+            /** Terminal lists grouped by connection type: */
+            a_terminal: Record<string, unknown>;
             /** Stripe location ID assigned by the gateway. */
             s_location_id: string;
             /** Display name of the location. */
@@ -10523,11 +10528,6 @@ export interface WlPayFormEnvironmentUserResponse {
         has_readers_selection: boolean;
         /** Whether `MagTek` USB reader is supported. */
         is_support_magtek: boolean;
-    } | {
-        /** A list of devices supported by credit card reader plugin. @see ThothWlPayCordovaCordovaCcrDeviceSid */
-        id_device: ThothWlPayCordovaCordovaCcrDeviceSid;
-        /** NMI SDK key for the card reader plugin. */
-        s_key: string;
     } | null;
     /** Represents information about payment processors. */
     a_pay_processor: Array<{
@@ -10691,6 +10691,76 @@ export interface WlPayAddressProfileResponse {
     s_street1: string | null;
     /** The second line of the client address. */
     s_street2: string | null;
+}
+export type WlReportGeneratorQueryParams = Record<string, unknown>;
+export interface WlReportGeneratorQueryResponse {
+    /** A list of dynamic fields in this report. */
+    a_dynamic: Array<{
+        /** Fields of the complex cell. */
+        a_cell: Array<Record<string, unknown>>;
+        /** Elements of a customization from that are required by this filter field. */
+        a_customization_element: Array<Array<unknown>>;
+        /** A list of scalar types of values that this field can get. */
+        a_type: Array<unknown>;
+        /** Whether this field is dynamic or static. */
+        is_dynamic: boolean;
+        /** Whether this field is used for export. */
+        is_export?: boolean | null;
+        /** Whether this field should be hidden by default. It can later be shown by using the customization ... */
+        is_hide_by_default: boolean;
+        /** Whether this field should be hidden if the entire column is empty. */
+        is_hide_if_empty: boolean;
+        /** Whether this field is nullable. */
+        is_null: boolean;
+        /** Whether the ordering by this field is available. */
+        is_order?: boolean | null;
+        /** Whether this field should be shown during report render. */
+        is_show: boolean;
+        /** Whether this field is stored in the report storage. */
+        is_store: boolean;
+        /** Argument for the MySQL function `cast()`. */
+        s_cast?: string | null;
+        /** Name of a cell class. */
+        s_class?: Record<string, unknown> | null;
+        /** CSS class that is used for formatting of this field. */
+        s_class_css: string;
+        /** Name of formatting method that is used for formatting of this field during export. */
+        s_format?: string | null;
+        /** Name of a public property in which value of this field is stored. */
+        s_name: string;
+        /** A string by which report columns are sorted. */
+        s_sort: string;
+        /** Type of this field, as specified in its PHP doc. */
+        s_type: string;
+        /** Data to derive title of a column which values are represented by this report field. */
+        text_title?: string | null;
+        /** Title of this field that is used during export. */
+        text_title_export?: string | null;
+        /** Text of the cell info tooltip. */
+        text_title_info?: string | null;
+    }>;
+    /** A list of fields in this report. */
+    a_field: Array<string>;
+    /** Report data. */
+    a_row: Array<Array<string>>;
+    /** A list of stale rows. */
+    a_stale: Array<number>;
+    /** Warning list of the report. */
+    a_warning: Array<string>;
+    /** Date and time when this report has completed generation. */
+    dtu_complete: string;
+    /** Date and time when this report was put on generation queue. */
+    dtu_queue: string;
+    /** Date and time when generation of this report has started. */
+    dtu_start: string;
+    /** A CAS (compare-and-swap) number that allows to track changes in the report storage. */
+    i_cas_change: number;
+    /** Lists statuses of reports from point of view of its generation. @see ThothReportCoreGeneratorReportGeneratorStatusSid */
+    id_report_status: ThothReportCoreGeneratorReportGeneratorStatusSid;
+    /** Key of this report. */
+    s_report: string;
+    /** Text of an error message that occurred during generation of the report. */
+    text_error: string;
 }
 export type ThothPayProcessorNuveiNuveiTransactionOnAuthSuccessParams = Record<string, unknown>;
 export type ThothPayProcessorNuveiNuveiTransactionOnAuthSuccessResponse = Record<string, unknown>;
@@ -10890,76 +10960,6 @@ export interface WlHardwareStripeComStripeComHardwareElementPostParams {
 export interface WlHardwareStripeComStripeComHardwareElementPostResponse {
     /** Terminal key. */
     k_terminal: string | null;
-}
-export type WlReportGeneratorQueryParams = Record<string, unknown>;
-export interface WlReportGeneratorQueryResponse {
-    /** A list of dynamic fields in this report. */
-    a_dynamic: Array<{
-        /** Fields of the complex cell. */
-        a_cell: Array<Record<string, unknown>>;
-        /** Elements of a customization from that are required by this filter field. */
-        a_customization_element: Array<Array<unknown>>;
-        /** A list of scalar types of values that this field can get. */
-        a_type: Array<unknown>;
-        /** Whether this field is dynamic or static. */
-        is_dynamic: boolean;
-        /** Whether this field is used for export. */
-        is_export?: boolean | null;
-        /** Whether this field should be hidden by default. It can later be shown by using the customization ... */
-        is_hide_by_default: boolean;
-        /** Whether this field should be hidden if the entire column is empty. */
-        is_hide_if_empty: boolean;
-        /** Whether this field is nullable. */
-        is_null: boolean;
-        /** Whether the ordering by this field is available. */
-        is_order?: boolean | null;
-        /** Whether this field should be shown during report render. */
-        is_show: boolean;
-        /** Whether this field is stored in the report storage. */
-        is_store: boolean;
-        /** Argument for the MySQL function `cast()`. */
-        s_cast?: string | null;
-        /** Name of a cell class. */
-        s_class?: Record<string, unknown> | null;
-        /** CSS class that is used for formatting of this field. */
-        s_class_css: string;
-        /** Name of formatting method that is used for formatting of this field during export. */
-        s_format?: string | null;
-        /** Name of a public property in which value of this field is stored. */
-        s_name: string;
-        /** A string by which report columns are sorted. */
-        s_sort: string;
-        /** Type of this field, as specified in its PHP doc. */
-        s_type: string;
-        /** Data to derive title of a column which values are represented by this report field. */
-        text_title?: string | null;
-        /** Title of this field that is used during export. */
-        text_title_export?: string | null;
-        /** Text of the cell info tooltip. */
-        text_title_info?: string | null;
-    }>;
-    /** A list of fields in this report. */
-    a_field: Array<string>;
-    /** Report data. */
-    a_row: Array<Array<string>>;
-    /** A list of stale rows. */
-    a_stale: Array<number>;
-    /** Warning list of the report. */
-    a_warning: Array<string>;
-    /** Date and time when this report has completed generation. */
-    dtu_complete: string;
-    /** Date and time when this report was put on generation queue. */
-    dtu_queue: string;
-    /** Date and time when generation of this report has started. */
-    dtu_start: string;
-    /** A CAS (compare-and-swap) number that allows to track changes in the report storage. */
-    i_cas_change: number;
-    /** Lists statuses of reports from point of view of its generation. @see ThothReportCoreGeneratorReportGeneratorStatusSid */
-    id_report_status: ThothReportCoreGeneratorReportGeneratorStatusSid;
-    /** Key of this report. */
-    s_report: string;
-    /** Text of an error message that occurred during generation of the report. */
-    text_error: string;
 }
 export interface WlLoginTypeLoginTypeParams {
     /** If `true`, this `k_business` is a franchisor, and login types of all franchisees should be returned. */
@@ -24566,82 +24566,6 @@ export interface CoreGeoRegionRegionResponse {
         s_title: string;
     }>;
 }
-export interface ThothWlPayMethodEditMethodEditDeleteParams {
-    /** The key of the business. */
-    k_business: string;
-    /** The key of the custom payment method to change or to delete. */
-    k_pay_method: string;
-}
-export type ThothWlPayMethodEditMethodEditDeleteResponse = Record<string, unknown>;
-export interface ThothWlPayMethodEditMethodEditGetParams {
-    /** The key of the business. */
-    k_business: string;
-}
-export interface ThothWlPayMethodEditMethodEditGetResponse {
-    /** The options of the payment from the account balance. */
-    a_account: {
-        /** Whether clients may go into a negative account balance when they pay online. Always `false` while */
-        is_account_negative: boolean;
-        /** Whether clients may pay from their account balance in the online store. */
-        is_client: boolean;
-    };
-    /** The custom payment methods of the business, in the order of their creation. */
-    a_method: Array<{
-        /** Whether the method may be deleted: `false` if any payment was ever recorded with it. */
-        can_remove: boolean;
-        /** A list of payment methods. @see RsPayMethodSid */
-        id_pay_method: RsPayMethodSid | null;
-        /** Whether clients may go into a negative account balance with this method. Always `false` while `is... */
-        is_account_negative: boolean;
-        /** Whether the method is turned on. */
-        is_active: boolean;
-        /** Whether clients may pay with this method in the online store. */
-        is_client: boolean;
-        /** The key of the method. */
-        k_pay_method: string;
-        /** The name of the method. */
-        text_title: string;
-    }>;
-}
-export interface ThothWlPayMethodEditMethodEditPostParams {
-    /** The key of the business. */
-    k_business: string;
-    /** The key of the custom payment method to change or to delete. */
-    k_pay_method: string;
-}
-export interface ThothWlPayMethodEditMethodEditPostResponse {
-    /** The key of the saved custom payment method: the key of the new method when a method is added. */
-    k_pay_method_save: string;
-}
-export interface WlPayBankAchListParams {
-    /** ID of current business. */
-    k_business: string;
-    /** Location to show information for. */
-    k_location: string;
-    /** ID of a user to show information for. */
-    uid: string;
-}
-export interface WlPayBankAchListResponse {
-    /** List of ACH accounts: */
-    a_list: Array<{
-        /** A list of account holder types which can be chosen. @see RsPayBankAchHolderSid */
-        id_pay_bank_ach_holder: RsPayBankAchHolderSid;
-        /** A list of account types which can be chosen. @see RsPayBankAchTypeSid */
-        id_pay_bank_ach_type: RsPayBankAchTypeSid;
-        /** `true` - this account is default payment method; `false` - otherwise. */
-        is_default: boolean;
-        /** ID of bank account. */
-        k_pay_bank: string;
-        /** Account name. */
-        text_name_account: string;
-        /** Account holder name. */
-        text_name_holder: string;
-        /** ACH account number. */
-        text_number: string;
-    }>;
-    /** Whether new ACH account can be added. */
-    can_add: boolean;
-}
 export interface WlPayBankCardListParams {
     /** ID of current business. */
     k_business: string;
@@ -24703,6 +24627,82 @@ export interface WlPayBankCardListResponse {
     can_remove_self: boolean;
     /** Whether the feature "client is allowed to remove their own saved credit cards" has been released. */
     has_remove_self: boolean;
+}
+export interface WlPayBankAchListParams {
+    /** ID of current business. */
+    k_business: string;
+    /** Location to show information for. */
+    k_location: string;
+    /** ID of a user to show information for. */
+    uid: string;
+}
+export interface WlPayBankAchListResponse {
+    /** List of ACH accounts: */
+    a_list: Array<{
+        /** A list of account holder types which can be chosen. @see RsPayBankAchHolderSid */
+        id_pay_bank_ach_holder: RsPayBankAchHolderSid;
+        /** A list of account types which can be chosen. @see RsPayBankAchTypeSid */
+        id_pay_bank_ach_type: RsPayBankAchTypeSid;
+        /** `true` - this account is default payment method; `false` - otherwise. */
+        is_default: boolean;
+        /** ID of bank account. */
+        k_pay_bank: string;
+        /** Account name. */
+        text_name_account: string;
+        /** Account holder name. */
+        text_name_holder: string;
+        /** ACH account number. */
+        text_number: string;
+    }>;
+    /** Whether new ACH account can be added. */
+    can_add: boolean;
+}
+export interface ThothWlPayMethodEditMethodEditDeleteParams {
+    /** The key of the business. */
+    k_business: string;
+    /** The key of the custom payment method to change or to delete. */
+    k_pay_method: string;
+}
+export type ThothWlPayMethodEditMethodEditDeleteResponse = Record<string, unknown>;
+export interface ThothWlPayMethodEditMethodEditGetParams {
+    /** The key of the business. */
+    k_business: string;
+}
+export interface ThothWlPayMethodEditMethodEditGetResponse {
+    /** The options of the payment from the account balance. */
+    a_account: {
+        /** Whether clients may go into a negative account balance when they pay online. Always `false` while */
+        is_account_negative: boolean;
+        /** Whether clients may pay from their account balance in the online store. */
+        is_client: boolean;
+    };
+    /** The custom payment methods of the business, in the order of their creation. */
+    a_method: Array<{
+        /** Whether the method may be deleted: `false` if any payment was ever recorded with it. */
+        can_remove: boolean;
+        /** A list of payment methods. @see RsPayMethodSid */
+        id_pay_method: RsPayMethodSid | null;
+        /** Whether clients may go into a negative account balance with this method. Always `false` while `is... */
+        is_account_negative: boolean;
+        /** Whether the method is turned on. */
+        is_active: boolean;
+        /** Whether clients may pay with this method in the online store. */
+        is_client: boolean;
+        /** The key of the method. */
+        k_pay_method: string;
+        /** The name of the method. */
+        text_title: string;
+    }>;
+}
+export interface ThothWlPayMethodEditMethodEditPostParams {
+    /** The key of the business. */
+    k_business: string;
+    /** The key of the custom payment method to change or to delete. */
+    k_pay_method: string;
+}
+export interface ThothWlPayMethodEditMethodEditPostResponse {
+    /** The key of the saved custom payment method: the key of the new method when a method is added. */
+    k_pay_method_save: string;
 }
 export interface WlPayFormSurchargeSurchargeTenderParams {
     /** Payment method the card would be charged with. @see RsPayMethodSid */
@@ -33816,6 +33816,143 @@ export interface CorePassportUserEmailEmailExistResponse {
     /** Determines whether the email address exists. */
     is_exist: boolean;
 }
+export interface ThothReportSalesReportClientAccountReportAccountHistoryReportInfoParams {
+    /** Business key. */
+    k_business?: string | null;
+    /** Client user key. */
+    uid_client?: string | null;
+}
+export interface ThothReportSalesReportClientAccountReportAccountHistoryReportInfoResponse {
+    /** Whether the client is currently a payer, i.e. pays for at least one relationship member. */
+    is_payer: boolean;
+    /** Whether the client has at least one past account transaction paid on behalf of a relationship mem... */
+    is_payer_has_history: boolean;
+    /** Full name of the user who pays for this client. */
+    text_payer_name: string;
+    /** UID of the user who pays for this client. */
+    uid_payer: string;
+    /** URL of the payer's Balance History and Statements page. */
+    url_payer_balance_history: string;
+    /** URL of the payer's Statement History tab on the Balance History and Statements page. */
+    url_payer_statement_history: string;
+}
+export interface ThothReportSalesReportClientClientStatementHistoryReportClientStatementHistoryDownloadParams {
+    /** Business key. */
+    k_business?: string | null;
+    /** Statement primary key. */
+    k_statement?: string | null;
+}
+export interface ThothReportSalesReportClientClientStatementHistoryReportClientStatementHistoryDownloadResponse {
+    /** Base64-encoded PDF binary content. */
+    s_pdf_base64: string;
+    /** Suggested file name for the downloaded PDF. */
+    text_filename: string;
+}
+export interface ThothReportSalesReportClientClientStatementHistoryReportClientStatementHistoryPreviewParams {
+    /** Business key. */
+    k_business?: string | null;
+    /** Statement key. */
+    k_statement?: string | null;
+}
+export interface ThothReportSalesReportClientClientStatementHistoryReportClientStatementHistoryPreviewResponse {
+    /** The complete HTML document of the statement, to be shown in an isolated frame. */
+    html_statement: string;
+}
+export interface WlPayBankCardWidgetWidgetSelectParams {
+    /** Payment method. @see RsPayMethodSid */
+    id_pay_method: RsPayMethodSid | null;
+    /** Payment mode. @see RsPayModeSid */
+    id_pay_mode: RsPayModeSid;
+    /** Payment owner kind. @see RsPayOwnerSid */
+    id_pay_owner: RsPayOwnerSid;
+    /** Business key. */
+    k_business: string;
+    /** Currency key. */
+    k_currency: string;
+    /** Payment owner. */
+    k_id: string;
+    /** Location key. */
+    k_location: string;
+}
+export interface WlPayBankCardWidgetWidgetSelectResponse {
+    /** Keys of the saved bank cards of WidgetSelectApi::$a_pay_card for which the payment form has to re... */
+    a_pay_bank_challenge: Array<string>;
+    /** List of saved bank cards. */
+    a_pay_card: {
+        /** An enum of credit card types. @see ThothWlPayBankCardCardTypeEnum */
+        eid_card_type: ThothWlPayBankCardCardTypeEnum | null;
+        /** Card expiration month. */
+        i_month: number;
+        /** Card expiration year. */
+        i_year: number;
+        /** A list of card types. @see WlCardCardSystemSid */
+        id_card_system: WlCardCardSystemSid;
+        /** An enum of credit card types. @see ThothWlPayBankCardCardTypeEnum */
+        id_card_type: ThothWlPayBankCardCardTypeEnum | null;
+        /** A list of payment gateways or processors. @see ThothPayProcessorPayProcessorSid */
+        id_pay_processor: ThothPayProcessorPayProcessorSid;
+        /** `true` if this card is the default payment method; `false` otherwise. */
+        is_default: boolean;
+        /** Billing address key. */
+        k_pay_address: string;
+        /** Payment card key. */
+        k_pay_bank: string;
+        /** Recurrent payment token key. */
+        k_pay_recurrent: string;
+        /** Billing region key. */
+        k_region: string;
+        /** Card nickname. Auto-generated from card system and masked number if not explicitly set. */
+        s_name: string;
+        /** Partial card number. */
+        s_number: string;
+        /** Card system SID. One of {@link WlCardCardSystemSid} constants as string. */
+        sid_card_system: string;
+        /** Billing city. */
+        text_city: string;
+        /** Country name resolved from the region's parent geo entity. Empty if region has no parent. */
+        text_country: string;
+        /** Cardholder name. */
+        text_holder: string;
+        /** Billing postal code. */
+        text_postal: string;
+        /** Public representation of the recurrent payment token, safe for browser output. */
+        text_public_token: string;
+        /** Region name resolved from the region key. Empty if no region is set. */
+        text_region: string;
+        /** Billing street address line 1. */
+        text_street_1: string;
+        /** Billing street address line 2. */
+        text_street_2: string;
+    };
+}
+export interface WlPayBankCardAddAddDeleteParams {
+    /** The business key number used internally by WellnessLiving. */
+    k_business: string;
+    /** Pay bank key to delete. */
+    k_pay_bank: string;
+}
+export type WlPayBankCardAddAddDeleteResponse = Record<string, unknown>;
+export interface WlPayBankCardAddAddGetParams {
+    /** The business key number used internally by WellnessLiving. */
+    k_business: string;
+    /** The location key. */
+    k_location: string;
+    /** The payment owner ID. This is different from the user ID. It can be found with */
+    k_pay_owner: string;
+}
+export interface WlPayBankCardAddAddGetResponse {
+    /** The HTML form containing the fields required to add a card. */
+    html_widget: string;
+}
+export interface WlPayBankCardAddAddPostParams {
+    /** The business key number used internally by WellnessLiving. */
+    k_business: string;
+    /** The location key. */
+    k_location: string;
+    /** The payment owner ID. This is different from the user ID. It can be found with */
+    k_pay_owner: string;
+}
+export type WlPayBankCardAddAddPostResponse = Record<string, unknown>;
 export interface WlPayBankAchAddAddDeleteParams {
     /** Business key. */
     k_business: string;
@@ -33939,116 +34076,6 @@ export interface WlPayBankAchWidgetWidgetSelectResponse {
         text_region: string;
     };
 }
-export interface WlPayBankCardWidgetWidgetSelectParams {
-    /** Payment method. @see RsPayMethodSid */
-    id_pay_method: RsPayMethodSid | null;
-    /** Payment mode. @see RsPayModeSid */
-    id_pay_mode: RsPayModeSid;
-    /** Payment owner kind. @see RsPayOwnerSid */
-    id_pay_owner: RsPayOwnerSid;
-    /** Business key. */
-    k_business: string;
-    /** Currency key. */
-    k_currency: string;
-    /** Payment owner. */
-    k_id: string;
-    /** Location key. */
-    k_location: string;
-}
-export interface WlPayBankCardWidgetWidgetSelectResponse {
-    /** Keys of the saved bank cards of WidgetSelectApi::$a_pay_card for which the payment form has to re... */
-    a_pay_bank_challenge: Array<string>;
-    /** List of saved bank cards. */
-    a_pay_card: {
-        /** An enum of credit card types. @see ThothWlPayBankCardCardTypeEnum */
-        eid_card_type: ThothWlPayBankCardCardTypeEnum | null;
-        /** Card expiration month. */
-        i_month: number;
-        /** Card expiration year. */
-        i_year: number;
-        /** A list of card types. @see WlCardCardSystemSid */
-        id_card_system: WlCardCardSystemSid;
-        /** An enum of credit card types. @see ThothWlPayBankCardCardTypeEnum */
-        id_card_type: ThothWlPayBankCardCardTypeEnum | null;
-        /** A list of payment gateways or processors. @see ThothPayProcessorPayProcessorSid */
-        id_pay_processor: ThothPayProcessorPayProcessorSid;
-        /** `true` if this card is the default payment method; `false` otherwise. */
-        is_default: boolean;
-        /** Billing address key. */
-        k_pay_address: string;
-        /** Payment card key. */
-        k_pay_bank: string;
-        /** Recurrent payment token key. */
-        k_pay_recurrent: string;
-        /** Billing region key. */
-        k_region: string;
-        /** Card nickname. Auto-generated from card system and masked number if not explicitly set. */
-        s_name: string;
-        /** Partial card number. */
-        s_number: string;
-        /** Card system SID. One of {@link WlCardCardSystemSid} constants as string. */
-        sid_card_system: string;
-        /** Billing city. */
-        text_city: string;
-        /** Country name resolved from the region's parent geo entity. Empty if region has no parent. */
-        text_country: string;
-        /** Cardholder name. */
-        text_holder: string;
-        /** Billing postal code. */
-        text_postal: string;
-        /** Public representation of the recurrent payment token, safe for browser output. */
-        text_public_token: string;
-        /** Region name resolved from the region key. Empty if no region is set. */
-        text_region: string;
-        /** Billing street address line 1. */
-        text_street_1: string;
-        /** Billing street address line 2. */
-        text_street_2: string;
-    };
-}
-export interface WlPayBankCardAddAddDeleteParams {
-    /** The business key number used internally by WellnessLiving. */
-    k_business: string;
-    /** Pay bank key to delete. */
-    k_pay_bank: string;
-}
-export type WlPayBankCardAddAddDeleteResponse = Record<string, unknown>;
-export interface WlPayBankCardAddAddGetParams {
-    /** The business key number used internally by WellnessLiving. */
-    k_business: string;
-    /** The location key. */
-    k_location: string;
-    /** The payment owner ID. This is different from the user ID. It can be found with */
-    k_pay_owner: string;
-}
-export interface WlPayBankCardAddAddGetResponse {
-    /** The HTML form containing the fields required to add a card. */
-    html_widget: string;
-}
-export interface WlPayBankCardAddAddPostParams {
-    /** The business key number used internally by WellnessLiving. */
-    k_business: string;
-    /** The location key. */
-    k_location: string;
-    /** The payment owner ID. This is different from the user ID. It can be found with */
-    k_pay_owner: string;
-}
-export type WlPayBankCardAddAddPostResponse = Record<string, unknown>;
-export type ThothPayProcessorNuveiTerminalOMNIChannelApiNuveiTerminalTransactionStartParams = Record<string, unknown>;
-export interface ThothPayProcessorNuveiTerminalOMNIChannelApiNuveiTerminalTransactionStartResponse {
-    /** CS Response code class. @see ThothPayProcessorNuveiCodeCSResponseSid */
-    id_response: ThothPayProcessorNuveiCodeCSResponseSid | null;
-    /** Key of payment transaction that was created. */
-    k_pay_transaction: string | null;
-    /** Payment amount. */
-    m_amount: string | null;
-    /** Surcharge amount. */
-    m_surcharge: string | null;
-    /** The request exchange identification. */
-    s_exchange_identification: string;
-    /** Error message. */
-    text_message: string | null;
-}
 export interface ThothReportCoreQueryEngineReportCustomizationReportQueryCustomizationFormGetParams {
     /** Report page CID. */
     cid_page: number;
@@ -34103,47 +34130,20 @@ export interface ThothReportCoreQueryEngineReportCustomizationReportQueryCustomi
     k_report_save?: string | null;
 }
 export type ThothReportCoreQueryEngineReportCustomizationReportQueryCustomizationFormPostResponse = Record<string, unknown>;
-export interface ThothReportSalesReportClientAccountReportAccountHistoryReportInfoParams {
-    /** Business key. */
-    k_business?: string | null;
-    /** Client user key. */
-    uid_client?: string | null;
-}
-export interface ThothReportSalesReportClientAccountReportAccountHistoryReportInfoResponse {
-    /** Whether the client is currently a payer, i.e. pays for at least one relationship member. */
-    is_payer: boolean;
-    /** Whether the client has at least one past account transaction paid on behalf of a relationship mem... */
-    is_payer_has_history: boolean;
-    /** Full name of the user who pays for this client. */
-    text_payer_name: string;
-    /** UID of the user who pays for this client. */
-    uid_payer: string;
-    /** URL of the payer's Balance History and Statements page. */
-    url_payer_balance_history: string;
-    /** URL of the payer's Statement History tab on the Balance History and Statements page. */
-    url_payer_statement_history: string;
-}
-export interface ThothReportSalesReportClientClientStatementHistoryReportClientStatementHistoryDownloadParams {
-    /** Business key. */
-    k_business?: string | null;
-    /** Statement primary key. */
-    k_statement?: string | null;
-}
-export interface ThothReportSalesReportClientClientStatementHistoryReportClientStatementHistoryDownloadResponse {
-    /** Base64-encoded PDF binary content. */
-    s_pdf_base64: string;
-    /** Suggested file name for the downloaded PDF. */
-    text_filename: string;
-}
-export interface ThothReportSalesReportClientClientStatementHistoryReportClientStatementHistoryPreviewParams {
-    /** Business key. */
-    k_business?: string | null;
-    /** Statement key. */
-    k_statement?: string | null;
-}
-export interface ThothReportSalesReportClientClientStatementHistoryReportClientStatementHistoryPreviewResponse {
-    /** The complete HTML document of the statement, to be shown in an isolated frame. */
-    html_statement: string;
+export type ThothPayProcessorNuveiTerminalOMNIChannelApiNuveiTerminalTransactionStartParams = Record<string, unknown>;
+export interface ThothPayProcessorNuveiTerminalOMNIChannelApiNuveiTerminalTransactionStartResponse {
+    /** CS Response code class. @see ThothPayProcessorNuveiCodeCSResponseSid */
+    id_response: ThothPayProcessorNuveiCodeCSResponseSid | null;
+    /** Key of payment transaction that was created. */
+    k_pay_transaction: string | null;
+    /** Payment amount. */
+    m_amount: string | null;
+    /** Surcharge amount. */
+    m_surcharge: string | null;
+    /** The request exchange identification. */
+    s_exchange_identification: string;
+    /** Error message. */
+    text_message: string | null;
 }
 export interface WlMailPatternAutomatedMarketingCustomTemplatePatternGetParams {
     /** ID of the notification. One of {@link RsMailSid} constants. `0` for empty template. */
@@ -36772,36 +36772,6 @@ export declare class WlPayOwnerNamespace {
     /** Returns information about payment owner. */
     owner(params?: WlPayOwnerOwnerParams): Promise<WlPayOwnerOwnerResponse>;
 }
-export declare class WlPayMethodNamespace {
-    private readonly _client;
-    constructor(_client: WlClient);
-    /** Returns list of active payment methods data. */
-    list(params?: WlPayMethodListParams): Promise<WlPayMethodListResponse>;
-}
-export declare class WlPayBankAchAddNamespace {
-    private readonly _client;
-    constructor(_client: WlClient);
-    /** Deletes saved ACH. */
-    addDelete(params?: WlPayBankAchAddAddDeleteParams): Promise<WlPayBankAchAddAddDeleteResponse>;
-    /** Gets widget for ACH account add. */
-    addGet(params?: WlPayBankAchAddAddGetParams): Promise<WlPayBankAchAddAddGetResponse>;
-    /** Saves new ACH pay method. */
-    addPost(params?: WlPayBankAchAddAddPostParams): Promise<WlPayBankAchAddAddPostResponse>;
-}
-export declare class WlPayBankAchWidgetNamespace {
-    private readonly _client;
-    constructor(_client: WlClient);
-    /** Gets a list of saved bank account. */
-    widgetSelect(params?: WlPayBankAchWidgetWidgetSelectParams): Promise<WlPayBankAchWidgetWidgetSelectResponse>;
-}
-export declare class WlPayBankAchNamespace {
-    private readonly _client;
-    readonly add: WlPayBankAchAddNamespace;
-    readonly widget: WlPayBankAchWidgetNamespace;
-    constructor(_client: WlClient);
-    /** Retrieves information about user's ACH accounts. */
-    list(params?: WlPayBankAchListParams): Promise<WlPayBankAchListResponse>;
-}
 export declare class WlPayBankCardWidgetNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -36827,13 +36797,43 @@ export declare class WlPayBankCardNamespace {
     /** Retrieves information about user's bank cards. */
     list(params?: WlPayBankCardListParams): Promise<WlPayBankCardListResponse>;
 }
+export declare class WlPayBankAchAddNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Deletes saved ACH. */
+    addDelete(params?: WlPayBankAchAddAddDeleteParams): Promise<WlPayBankAchAddAddDeleteResponse>;
+    /** Gets widget for ACH account add. */
+    addGet(params?: WlPayBankAchAddAddGetParams): Promise<WlPayBankAchAddAddGetResponse>;
+    /** Saves new ACH pay method. */
+    addPost(params?: WlPayBankAchAddAddPostParams): Promise<WlPayBankAchAddAddPostResponse>;
+}
+export declare class WlPayBankAchWidgetNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Gets a list of saved bank account. */
+    widgetSelect(params?: WlPayBankAchWidgetWidgetSelectParams): Promise<WlPayBankAchWidgetWidgetSelectResponse>;
+}
+export declare class WlPayBankAchNamespace {
+    private readonly _client;
+    readonly add: WlPayBankAchAddNamespace;
+    readonly widget: WlPayBankAchWidgetNamespace;
+    constructor(_client: WlClient);
+    /** Retrieves information about user's ACH accounts. */
+    list(params?: WlPayBankAchListParams): Promise<WlPayBankAchListResponse>;
+}
 export declare class WlPayBankNamespace {
     private readonly _client;
-    readonly ach: WlPayBankAchNamespace;
     readonly card: WlPayBankCardNamespace;
+    readonly ach: WlPayBankAchNamespace;
     constructor(_client: WlClient);
     /** Sets a specified payment method as default. */
     primary(params?: WlPayBankPrimaryParams): Promise<WlPayBankPrimaryResponse>;
+}
+export declare class WlPayMethodNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Returns list of active payment methods data. */
+    list(params?: WlPayMethodListParams): Promise<WlPayMethodListResponse>;
 }
 export declare class WlPayFormSurchargeNamespace {
     private readonly _client;
@@ -36937,8 +36937,8 @@ export declare class WlPayTransactionNamespace {
 export declare class WlPayNamespace {
     private readonly _client;
     readonly owner: WlPayOwnerNamespace;
-    readonly method: WlPayMethodNamespace;
     readonly bank: WlPayBankNamespace;
+    readonly method: WlPayMethodNamespace;
     readonly form: WlPayFormNamespace;
     readonly account: WlPayAccountNamespace;
     readonly address: WlPayAddressNamespace;
@@ -38782,29 +38782,6 @@ export declare class ThothWlPayNamespace {
     readonly method: ThothWlPayMethodNamespace;
     constructor(_client: WlClient);
 }
-export declare class ThothReportCoreQueryEngineReportCustomizationNamespace {
-    private readonly _client;
-    constructor(_client: WlClient);
-    /** Loads customization data of the customization form that corresponds to specified report / report page. */
-    reportQueryCustomizationFormGet(params?: ThothReportCoreQueryEngineReportCustomizationReportQueryCustomizationFormGetParams): Promise<ThothReportCoreQueryEngineReportCustomizationReportQueryCustomizationFormGetResponse>;
-    /** Saves given data of a customization form into database. */
-    reportQueryCustomizationFormPost(params?: ThothReportCoreQueryEngineReportCustomizationReportQueryCustomizationFormPostParams): Promise<ThothReportCoreQueryEngineReportCustomizationReportQueryCustomizationFormPostResponse>;
-}
-export declare class ThothReportCoreQueryEngineReportNamespace {
-    private readonly _client;
-    readonly customization: ThothReportCoreQueryEngineReportCustomizationNamespace;
-    constructor(_client: WlClient);
-}
-export declare class ThothReportCoreQueryEngineNamespace {
-    private readonly _client;
-    readonly report: ThothReportCoreQueryEngineReportNamespace;
-    constructor(_client: WlClient);
-}
-export declare class ThothReportCoreNamespace {
-    private readonly _client;
-    readonly queryEngine: ThothReportCoreQueryEngineNamespace;
-    constructor(_client: WlClient);
-}
 export declare class ThothReportSalesReportClientAccountReportNamespace {
     private readonly _client;
     constructor(_client: WlClient);
@@ -38835,14 +38812,37 @@ export declare class ThothReportNamespace {
     readonly salesReport: ThothReportSalesReportNamespace;
     constructor(_client: WlClient);
 }
+export declare class ThothReportCoreQueryEngineReportCustomizationNamespace {
+    private readonly _client;
+    constructor(_client: WlClient);
+    /** Loads customization data of the customization form that corresponds to specified report / report page. */
+    reportQueryCustomizationFormGet(params?: ThothReportCoreQueryEngineReportCustomizationReportQueryCustomizationFormGetParams): Promise<ThothReportCoreQueryEngineReportCustomizationReportQueryCustomizationFormGetResponse>;
+    /** Saves given data of a customization form into database. */
+    reportQueryCustomizationFormPost(params?: ThothReportCoreQueryEngineReportCustomizationReportQueryCustomizationFormPostParams): Promise<ThothReportCoreQueryEngineReportCustomizationReportQueryCustomizationFormPostResponse>;
+}
+export declare class ThothReportCoreQueryEngineReportNamespace {
+    private readonly _client;
+    readonly customization: ThothReportCoreQueryEngineReportCustomizationNamespace;
+    constructor(_client: WlClient);
+}
+export declare class ThothReportCoreQueryEngineNamespace {
+    private readonly _client;
+    readonly report: ThothReportCoreQueryEngineReportNamespace;
+    constructor(_client: WlClient);
+}
+export declare class ThothReportCoreNamespace {
+    private readonly _client;
+    readonly queryEngine: ThothReportCoreQueryEngineNamespace;
+    constructor(_client: WlClient);
+}
 export declare class ThothNamespace {
     private readonly _client;
     readonly layoutBe: ThothLayoutBeNamespace;
     readonly explorerSearch: ThothExplorerSearchNamespace;
     readonly payProcessor: ThothPayProcessorNamespace;
     readonly wlPay: ThothWlPayNamespace;
-    readonly reportCore: ThothReportCoreNamespace;
     readonly report: ThothReportNamespace;
+    readonly reportCore: ThothReportCoreNamespace;
     constructor(_client: WlClient);
 }
 /** WellnessLiving API client. */

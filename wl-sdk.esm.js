@@ -1,6 +1,6 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — stable channel
-// OpenAPI spec version: 1.1.20261223021029
+// OpenAPI spec version: 1.1.20261223051924
 // Build date: 2026-12-23
 // Endpoints: 725
 // Enums: 235
@@ -3442,6 +3442,24 @@ export var RsPayOwnerSid;
     /** System user */
     RsPayOwnerSid[RsPayOwnerSid["USER"] = 1] = "USER";
 })(RsPayOwnerSid || (RsPayOwnerSid = {}));
+/** List of {@link ThothPayProcessorPayProcessorSid} supported terminal types. */
+export var ThothPayProcessorNuveiTerminalNuveiTerminalTypeSid;
+(function (ThothPayProcessorNuveiTerminalNuveiTerminalTypeSid) {
+    /** Card terminals that work via OMNI Channel API */
+    ThothPayProcessorNuveiTerminalNuveiTerminalTypeSid[ThothPayProcessorNuveiTerminalNuveiTerminalTypeSid["OMNICHANNEL"] = 2] = "OMNICHANNEL";
+    /** Magtek USB */
+    ThothPayProcessorNuveiTerminalNuveiTerminalTypeSid[ThothPayProcessorNuveiTerminalNuveiTerminalTypeSid["MAGTEK_USB"] = 1] = "MAGTEK_USB";
+})(ThothPayProcessorNuveiTerminalNuveiTerminalTypeSid || (ThothPayProcessorNuveiTerminalNuveiTerminalTypeSid = {}));
+/** List of possible status of readers. */
+export var ThothPayProcessorTerminalTerminalStatusSid;
+(function (ThothPayProcessorTerminalTerminalStatusSid) {
+    /** Status active */
+    ThothPayProcessorTerminalTerminalStatusSid[ThothPayProcessorTerminalTerminalStatusSid["ACTIVE"] = 1] = "ACTIVE";
+    /** Status inactive */
+    ThothPayProcessorTerminalTerminalStatusSid[ThothPayProcessorTerminalTerminalStatusSid["INACTIVE"] = 2] = "INACTIVE";
+    /** Status setup, reader is active but not added to stripe yet */
+    ThothPayProcessorTerminalTerminalStatusSid[ThothPayProcessorTerminalTerminalStatusSid["SETUP"] = 3] = "SETUP";
+})(ThothPayProcessorTerminalTerminalStatusSid || (ThothPayProcessorTerminalTerminalStatusSid = {}));
 /** Paragon device type of reader. */
 export var ThothPayProcessorDirectConnectTerminalDirectConnectReaderModelSid;
 (function (ThothPayProcessorDirectConnectTerminalDirectConnectReaderModelSid) {
@@ -3460,16 +3478,6 @@ export var ThothPayProcessorDirectConnectTerminalDirectConnectReaderModelSid;
     /** Verifone V400m reader */
     ThothPayProcessorDirectConnectTerminalDirectConnectReaderModelSid[ThothPayProcessorDirectConnectTerminalDirectConnectReaderModelSid["V400_M"] = 6] = "V400_M";
 })(ThothPayProcessorDirectConnectTerminalDirectConnectReaderModelSid || (ThothPayProcessorDirectConnectTerminalDirectConnectReaderModelSid = {}));
-/** List of possible status of readers. */
-export var ThothPayProcessorTerminalTerminalStatusSid;
-(function (ThothPayProcessorTerminalTerminalStatusSid) {
-    /** Status active */
-    ThothPayProcessorTerminalTerminalStatusSid[ThothPayProcessorTerminalTerminalStatusSid["ACTIVE"] = 1] = "ACTIVE";
-    /** Status inactive */
-    ThothPayProcessorTerminalTerminalStatusSid[ThothPayProcessorTerminalTerminalStatusSid["INACTIVE"] = 2] = "INACTIVE";
-    /** Status setup, reader is active but not added to stripe yet */
-    ThothPayProcessorTerminalTerminalStatusSid[ThothPayProcessorTerminalTerminalStatusSid["SETUP"] = 3] = "SETUP";
-})(ThothPayProcessorTerminalTerminalStatusSid || (ThothPayProcessorTerminalTerminalStatusSid = {}));
 /** List of supported terminal interaction types. */
 export var ThothPayProcessorTerminalTerminalTypeSid;
 (function (ThothPayProcessorTerminalTerminalTypeSid) {
@@ -3514,14 +3522,6 @@ export var ThothWlPayCordovaCordovaCcrDeviceSid;
     /** Virtual device for testing purposes */
     ThothWlPayCordovaCordovaCcrDeviceSid[ThothWlPayCordovaCordovaCcrDeviceSid["VIRTUAL"] = 10] = "VIRTUAL";
 })(ThothWlPayCordovaCordovaCcrDeviceSid || (ThothWlPayCordovaCordovaCcrDeviceSid = {}));
-/** List of {@link ThothPayProcessorPayProcessorSid} supported terminal types. */
-export var ThothPayProcessorNuveiTerminalNuveiTerminalTypeSid;
-(function (ThothPayProcessorNuveiTerminalNuveiTerminalTypeSid) {
-    /** Card terminals that work via OMNI Channel API */
-    ThothPayProcessorNuveiTerminalNuveiTerminalTypeSid[ThothPayProcessorNuveiTerminalNuveiTerminalTypeSid["OMNICHANNEL"] = 2] = "OMNICHANNEL";
-    /** Magtek USB */
-    ThothPayProcessorNuveiTerminalNuveiTerminalTypeSid[ThothPayProcessorNuveiTerminalNuveiTerminalTypeSid["MAGTEK_USB"] = 1] = "MAGTEK_USB";
-})(ThothPayProcessorNuveiTerminalNuveiTerminalTypeSid || (ThothPayProcessorNuveiTerminalNuveiTerminalTypeSid = {}));
 /** Stripe device type of reader. */
 export var ThothPayProcessorStripeComTerminalStripeReaderModelSid;
 (function (ThothPayProcessorStripeComTerminalStripeReaderModelSid) {
@@ -6462,28 +6462,6 @@ export var WlSkinApplicationUpgradeAppUpdateTypeEnum;
     /** Major update (3) - for incompatible API changes or major new features */
     WlSkinApplicationUpgradeAppUpdateTypeEnum[WlSkinApplicationUpgradeAppUpdateTypeEnum["MAJOR"] = 3] = "MAJOR";
 })(WlSkinApplicationUpgradeAppUpdateTypeEnum || (WlSkinApplicationUpgradeAppUpdateTypeEnum = {}));
-/** A list of bank account types. */
-export var RsPayBankSid;
-(function (RsPayBankSid) {
-    /** Bank account for ACH direct bank transactions. USA-specific system */
-    RsPayBankSid[RsPayBankSid["ACH"] = 2] = "ACH";
-    /** A credit card */
-    RsPayBankSid[RsPayBankSid["CARD"] = 1] = "CARD";
-    /** Bank account for Direct Entry direct bank transactions.  Australian-specific system */
-    RsPayBankSid[RsPayBankSid["DIRECT_ENTRY"] = 3] = "DIRECT_ENTRY";
-})(RsPayBankSid || (RsPayBankSid = {}));
-/** A list of SEC codes which can be chosen. */
-export var RsPayBankAchSecSid;
-(function (RsPayBankAchSecSid) {
-    /** Corporate bank account */
-    RsPayBankAchSecSid[RsPayBankAchSecSid["CCD"] = 4] = "CCD";
-    /** Prearranged Payment & Deposit */
-    RsPayBankAchSecSid[RsPayBankAchSecSid["PPD"] = 2] = "PPD";
-    /** Telephone Initiated Entry */
-    RsPayBankAchSecSid[RsPayBankAchSecSid["TEL"] = 3] = "TEL";
-    /** Web Initiated Entry */
-    RsPayBankAchSecSid[RsPayBankAchSecSid["WEB"] = 1] = "WEB";
-})(RsPayBankAchSecSid || (RsPayBankAchSecSid = {}));
 /** A list of card types. */
 export var WlCardCardSystemSid;
 (function (WlCardCardSystemSid) {
@@ -6526,6 +6504,28 @@ export var RsPayModeSid;
     /** A form is shown in the web browser */
     RsPayModeSid[RsPayModeSid["WEB"] = 1] = "WEB";
 })(RsPayModeSid || (RsPayModeSid = {}));
+/** A list of bank account types. */
+export var RsPayBankSid;
+(function (RsPayBankSid) {
+    /** Bank account for ACH direct bank transactions. USA-specific system */
+    RsPayBankSid[RsPayBankSid["ACH"] = 2] = "ACH";
+    /** A credit card */
+    RsPayBankSid[RsPayBankSid["CARD"] = 1] = "CARD";
+    /** Bank account for Direct Entry direct bank transactions.  Australian-specific system */
+    RsPayBankSid[RsPayBankSid["DIRECT_ENTRY"] = 3] = "DIRECT_ENTRY";
+})(RsPayBankSid || (RsPayBankSid = {}));
+/** A list of SEC codes which can be chosen. */
+export var RsPayBankAchSecSid;
+(function (RsPayBankAchSecSid) {
+    /** Corporate bank account */
+    RsPayBankAchSecSid[RsPayBankAchSecSid["CCD"] = 4] = "CCD";
+    /** Prearranged Payment & Deposit */
+    RsPayBankAchSecSid[RsPayBankAchSecSid["PPD"] = 2] = "PPD";
+    /** Telephone Initiated Entry */
+    RsPayBankAchSecSid[RsPayBankAchSecSid["TEL"] = 3] = "TEL";
+    /** Web Initiated Entry */
+    RsPayBankAchSecSid[RsPayBankAchSecSid["WEB"] = 1] = "WEB";
+})(RsPayBankAchSecSid || (RsPayBankAchSecSid = {}));
 /** Lifecycle state of a guest pass invitation. */
 export var WlLoginPromotionGuestPassInviteInviteStatusEnum;
 (function (WlLoginPromotionGuestPassInviteInviteStatusEnum) {
@@ -9171,13 +9171,42 @@ export class WlPayOwnerNamespace {
         return this._client._request('/Wl/Pay/Owner/Owner.json', params, 'GET');
     }
 }
-export class WlPayMethodNamespace {
+export class WlPayBankCardWidgetNamespace {
     constructor(_client) {
         this._client = _client;
     }
-    /** Returns list of active payment methods data. */
+    /** Gets a list of saved bank cards. */
+    widgetSelect(params) {
+        return this._client._request('/Wl/Pay/Bank/Card/Widget/WidgetSelect.json', params, 'GET');
+    }
+}
+export class WlPayBankCardAddNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Deletes saved card. */
+    addDelete(params) {
+        return this._client._request('/Wl/Pay/Bank/Card/Add/Add.json', params, 'DELETE');
+    }
+    /** Gets code of bank card widget. */
+    /** @deprecated */
+    addGet(params) {
+        return this._client._request('/Wl/Pay/Bank/Card/Add/Add.json', params, 'GET');
+    }
+    /** Saves new bank card. */
+    addPost(params) {
+        return this._client._request('/Wl/Pay/Bank/Card/Add/Add.json', params, 'POST');
+    }
+}
+export class WlPayBankCardNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.widget = new WlPayBankCardWidgetNamespace(this._client);
+        this.add = new WlPayBankCardAddNamespace(this._client);
+    }
+    /** Retrieves information about user's bank cards. */
     list(params) {
-        return this._client._request('/Wl/Pay/Method/List.json', params, 'GET');
+        return this._client._request('/Wl/Pay/Bank/Card/List.json', params, 'GET');
     }
 }
 export class WlPayBankAchAddNamespace {
@@ -9217,53 +9246,24 @@ export class WlPayBankAchNamespace {
         return this._client._request('/Wl/Pay/Bank/Ach/List.json', params, 'GET');
     }
 }
-export class WlPayBankCardWidgetNamespace {
-    constructor(_client) {
-        this._client = _client;
-    }
-    /** Gets a list of saved bank cards. */
-    widgetSelect(params) {
-        return this._client._request('/Wl/Pay/Bank/Card/Widget/WidgetSelect.json', params, 'GET');
-    }
-}
-export class WlPayBankCardAddNamespace {
-    constructor(_client) {
-        this._client = _client;
-    }
-    /** Deletes saved card. */
-    addDelete(params) {
-        return this._client._request('/Wl/Pay/Bank/Card/Add/Add.json', params, 'DELETE');
-    }
-    /** Gets code of bank card widget. */
-    /** @deprecated */
-    addGet(params) {
-        return this._client._request('/Wl/Pay/Bank/Card/Add/Add.json', params, 'GET');
-    }
-    /** Saves new bank card. */
-    addPost(params) {
-        return this._client._request('/Wl/Pay/Bank/Card/Add/Add.json', params, 'POST');
-    }
-}
-export class WlPayBankCardNamespace {
-    constructor(_client) {
-        this._client = _client;
-        this.widget = new WlPayBankCardWidgetNamespace(this._client);
-        this.add = new WlPayBankCardAddNamespace(this._client);
-    }
-    /** Retrieves information about user's bank cards. */
-    list(params) {
-        return this._client._request('/Wl/Pay/Bank/Card/List.json', params, 'GET');
-    }
-}
 export class WlPayBankNamespace {
     constructor(_client) {
         this._client = _client;
-        this.ach = new WlPayBankAchNamespace(this._client);
         this.card = new WlPayBankCardNamespace(this._client);
+        this.ach = new WlPayBankAchNamespace(this._client);
     }
     /** Sets a specified payment method as default. */
     primary(params) {
         return this._client._request('/Wl/Pay/Bank/Primary.json', params, 'PUT');
+    }
+}
+export class WlPayMethodNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Returns list of active payment methods data. */
+    list(params) {
+        return this._client._request('/Wl/Pay/Method/List.json', params, 'GET');
     }
 }
 export class WlPayFormSurchargeNamespace {
@@ -9423,8 +9423,8 @@ export class WlPayNamespace {
     constructor(_client) {
         this._client = _client;
         this.owner = new WlPayOwnerNamespace(this._client);
-        this.method = new WlPayMethodNamespace(this._client);
         this.bank = new WlPayBankNamespace(this._client);
+        this.method = new WlPayMethodNamespace(this._client);
         this.form = new WlPayFormNamespace(this._client);
         this.account = new WlPayAccountNamespace(this._client);
         this.address = new WlPayAddressNamespace(this._client);
@@ -12138,37 +12138,6 @@ export class ThothWlPayNamespace {
         this.method = new ThothWlPayMethodNamespace(this._client);
     }
 }
-export class ThothReportCoreQueryEngineReportCustomizationNamespace {
-    constructor(_client) {
-        this._client = _client;
-    }
-    /** Loads customization data of the customization form that corresponds to specified report / report page. */
-    reportQueryCustomizationFormGet(params) {
-        return this._client._request('/Thoth/ReportCore/QueryEngine/Report/Customization/ReportQueryCustomizationForm.json', params, 'GET');
-    }
-    /** Saves given data of a customization form into database. */
-    reportQueryCustomizationFormPost(params) {
-        return this._client._request('/Thoth/ReportCore/QueryEngine/Report/Customization/ReportQueryCustomizationForm.json', params, 'POST');
-    }
-}
-export class ThothReportCoreQueryEngineReportNamespace {
-    constructor(_client) {
-        this._client = _client;
-        this.customization = new ThothReportCoreQueryEngineReportCustomizationNamespace(this._client);
-    }
-}
-export class ThothReportCoreQueryEngineNamespace {
-    constructor(_client) {
-        this._client = _client;
-        this.report = new ThothReportCoreQueryEngineReportNamespace(this._client);
-    }
-}
-export class ThothReportCoreNamespace {
-    constructor(_client) {
-        this._client = _client;
-        this.queryEngine = new ThothReportCoreQueryEngineNamespace(this._client);
-    }
-}
 export class ThothReportSalesReportClientAccountReportNamespace {
     constructor(_client) {
         this._client = _client;
@@ -12210,6 +12179,37 @@ export class ThothReportNamespace {
         this.salesReport = new ThothReportSalesReportNamespace(this._client);
     }
 }
+export class ThothReportCoreQueryEngineReportCustomizationNamespace {
+    constructor(_client) {
+        this._client = _client;
+    }
+    /** Loads customization data of the customization form that corresponds to specified report / report page. */
+    reportQueryCustomizationFormGet(params) {
+        return this._client._request('/Thoth/ReportCore/QueryEngine/Report/Customization/ReportQueryCustomizationForm.json', params, 'GET');
+    }
+    /** Saves given data of a customization form into database. */
+    reportQueryCustomizationFormPost(params) {
+        return this._client._request('/Thoth/ReportCore/QueryEngine/Report/Customization/ReportQueryCustomizationForm.json', params, 'POST');
+    }
+}
+export class ThothReportCoreQueryEngineReportNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.customization = new ThothReportCoreQueryEngineReportCustomizationNamespace(this._client);
+    }
+}
+export class ThothReportCoreQueryEngineNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.report = new ThothReportCoreQueryEngineReportNamespace(this._client);
+    }
+}
+export class ThothReportCoreNamespace {
+    constructor(_client) {
+        this._client = _client;
+        this.queryEngine = new ThothReportCoreQueryEngineNamespace(this._client);
+    }
+}
 export class ThothNamespace {
     constructor(_client) {
         this._client = _client;
@@ -12217,8 +12217,8 @@ export class ThothNamespace {
         this.explorerSearch = new ThothExplorerSearchNamespace(this._client);
         this.payProcessor = new ThothPayProcessorNamespace(this._client);
         this.wlPay = new ThothWlPayNamespace(this._client);
-        this.reportCore = new ThothReportCoreNamespace(this._client);
         this.report = new ThothReportNamespace(this._client);
+        this.reportCore = new ThothReportCoreNamespace(this._client);
     }
 }
 // --- Client ---

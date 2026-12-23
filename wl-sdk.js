@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261223021029
+ * Spec version: 1.1.20261223051924
  * Build date:   2026-12-23
  * Endpoints:    725
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261223021029';
+  WlClient.SPEC_VERSION = '1.1.20261223051924';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (725 total)
@@ -2480,6 +2480,21 @@
   };
 
   /**
+   * Sets a specified payment method as default.
+   *
+   * Validates that the payment method exists, is not removed, not expired, and not already default,
+   * then verifies the acting user has access to the owning business or client profile before applying
+   * the change and logging it to the payment method history.
+   *
+   * @param {Object} [params] Request body fields.
+   * @returns {Promise<Object>} Response data.
+   */
+  WlClient.prototype.wlPayBankPrimary = function(params)
+  {
+    return this.request('/Wl/Pay/Bank/Primary.json', params || {}, 'PUT');
+  };
+
+  /**
    * Returns list of active payment methods data.
    *
    * Returns the system-level payment methods enabled for the business combined with any custom payment methods
@@ -2497,21 +2512,6 @@
   WlClient.prototype.wlPayMethodList = function(params)
   {
     return this.request('/Wl/Pay/Method/List.json', params || {}, 'GET');
-  };
-
-  /**
-   * Sets a specified payment method as default.
-   *
-   * Validates that the payment method exists, is not removed, not expired, and not already default,
-   * then verifies the acting user has access to the owning business or client profile before applying
-   * the change and logging it to the payment method history.
-   *
-   * @param {Object} [params] Request body fields.
-   * @returns {Promise<Object>} Response data.
-   */
-  WlClient.prototype.wlPayBankPrimary = function(params)
-  {
-    return this.request('/Wl/Pay/Bank/Primary.json', params || {}, 'PUT');
   };
 
   /**
@@ -2651,6 +2651,32 @@
   WlClient.prototype.wlPayAddressProfile = function(params)
   {
     return this.request('/Wl/Pay/Address/Profile.json', params || {}, 'GET');
+  };
+
+  /**
+   * Returns contents of a report as a table.
+   *
+   * If the report is not yet generated, it gets generated.
+   * If the report is being generated now, partial content may be returned.
+   *
+   * @param {Object} [params] Request body fields.
+   * @returns {Promise<Object>} Response data.
+   *  `a_dynamic` {Object[]} A list of dynamic fields in this report.
+   *  `a_field` {string[]} A list of fields in this report.
+   *  `a_row` {string[][]} Report data.
+   *  `a_stale` {number[]} A list of stale rows.
+   *  `a_warning` {string[]} Warning list of the report.
+   *  `dtu_complete` {string} Date and time when this report has completed generation.
+   *  `dtu_queue` {string} Date and time when this report was put on generation queue.
+   *  `dtu_start` {string} Date and time when generation of this report has started.
+   *  `i_cas_change` {number} A CAS (compare-and-swap) number that allows to track changes in the report st...
+   *  `id_report_status` {number} Lists statuses of reports from point of view of its generation. See {@link WlClient.ThothReportCoreGeneratorReportGeneratorStatusSid}.
+   *  `s_report` {string} Key of this report.
+   *  `text_error` {string} Text of an error message that occurred during generation of the report.
+   */
+  WlClient.prototype.wlReportGeneratorQuery = function(params)
+  {
+    return this.request('/Wl/Report/Generator/Query.json', params || {}, 'POST');
   };
 
   /**
@@ -2978,32 +3004,6 @@
   WlClient.prototype.wlHardwareStripeComStripeComHardwareElementPost = function(params)
   {
     return this.request('/Wl/Hardware/StripeCom/StripeComHardwareElement.json', params || {}, 'POST');
-  };
-
-  /**
-   * Returns contents of a report as a table.
-   *
-   * If the report is not yet generated, it gets generated.
-   * If the report is being generated now, partial content may be returned.
-   *
-   * @param {Object} [params] Request body fields.
-   * @returns {Promise<Object>} Response data.
-   *  `a_dynamic` {Object[]} A list of dynamic fields in this report.
-   *  `a_field` {string[]} A list of fields in this report.
-   *  `a_row` {string[][]} Report data.
-   *  `a_stale` {number[]} A list of stale rows.
-   *  `a_warning` {string[]} Warning list of the report.
-   *  `dtu_complete` {string} Date and time when this report has completed generation.
-   *  `dtu_queue` {string} Date and time when this report was put on generation queue.
-   *  `dtu_start` {string} Date and time when generation of this report has started.
-   *  `i_cas_change` {number} A CAS (compare-and-swap) number that allows to track changes in the report st...
-   *  `id_report_status` {number} Lists statuses of reports from point of view of its generation. See {@link WlClient.ThothReportCoreGeneratorReportGeneratorStatusSid}.
-   *  `s_report` {string} Key of this report.
-   *  `text_error` {string} Text of an error message that occurred during generation of the report.
-   */
-  WlClient.prototype.wlReportGeneratorQuery = function(params)
-  {
-    return this.request('/Wl/Report/Generator/Query.json', params || {}, 'POST');
   };
 
   /**
@@ -10161,6 +10161,47 @@
   };
 
   /**
+   * Retrieves information about user's bank cards.
+   *
+   * Returns the list of saved payment cards for the specified user and business, including card number fragment,
+   * expiry date, card system, holder name, and default status. Also returns whether new cards can be added.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business ID of current business.
+   * @param {string} params.k_location Location to show information for.
+   * @param {string} params.uid ID of a user to show information for.
+   * @returns {Promise<Object>} Response data.
+   *  `a_bank_card` {Object} A list of bank cards.
+   *  `a_list` {Object[]} List of bank cards.
+   *  `can_add` {boolean} Whether new card can be added.
+   *  `can_remove_self` {boolean} Whether the client is allowed to remove their own saved credit cards.
+   *  `has_remove_self` {boolean} Whether the feature "client is allowed to remove their own saved credit cards...
+   */
+  WlClient.prototype.wlPayBankCardList = function(params)
+  {
+    return this.request('/Wl/Pay/Bank/Card/List.json', params || {}, 'GET');
+  };
+
+  /**
+   * Retrieves information about user's ACH accounts.
+   *
+   * Validates the user, business, and location, then retrieves all saved ACH accounts for the resolved merchant.
+   *  Also reports whether the current owner is allowed to add a new ACH account.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business ID of current business.
+   * @param {string} params.k_location Location to show information for.
+   * @param {string} params.uid ID of a user to show information for.
+   * @returns {Promise<Object>} Response data.
+   *  `a_list` {Object[]} List of ACH accounts:
+   *  `can_add` {boolean} Whether new ACH account can be added.
+   */
+  WlClient.prototype.wlPayBankAchList = function(params)
+  {
+    return this.request('/Wl/Pay/Bank/Ach/List.json', params || {}, 'GET');
+  };
+
+  /**
    * Deletes a custom payment method of the business.
    *
    * The method is deleted at once, and the deletion is written to the log of the store settings. A method that any
@@ -10213,47 +10254,6 @@
   WlClient.prototype.thothWlPayMethodEditMethodEditPost = function(params)
   {
     return this.request('/Thoth/WlPay/Method/Edit/MethodEdit.json', params || {}, 'POST');
-  };
-
-  /**
-   * Retrieves information about user's ACH accounts.
-   *
-   * Validates the user, business, and location, then retrieves all saved ACH accounts for the resolved merchant.
-   *  Also reports whether the current owner is allowed to add a new ACH account.
-   *
-   * @param {Object} [params] Request parameters.
-   * @param {string} params.k_business ID of current business.
-   * @param {string} params.k_location Location to show information for.
-   * @param {string} params.uid ID of a user to show information for.
-   * @returns {Promise<Object>} Response data.
-   *  `a_list` {Object[]} List of ACH accounts:
-   *  `can_add` {boolean} Whether new ACH account can be added.
-   */
-  WlClient.prototype.wlPayBankAchList = function(params)
-  {
-    return this.request('/Wl/Pay/Bank/Ach/List.json', params || {}, 'GET');
-  };
-
-  /**
-   * Retrieves information about user's bank cards.
-   *
-   * Returns the list of saved payment cards for the specified user and business, including card number fragment,
-   * expiry date, card system, holder name, and default status. Also returns whether new cards can be added.
-   *
-   * @param {Object} [params] Request parameters.
-   * @param {string} params.k_business ID of current business.
-   * @param {string} params.k_location Location to show information for.
-   * @param {string} params.uid ID of a user to show information for.
-   * @returns {Promise<Object>} Response data.
-   *  `a_bank_card` {Object} A list of bank cards.
-   *  `a_list` {Object[]} List of bank cards.
-   *  `can_add` {boolean} Whether new card can be added.
-   *  `can_remove_self` {boolean} Whether the client is allowed to remove their own saved credit cards.
-   *  `has_remove_self` {boolean} Whether the feature "client is allowed to remove their own saved credit cards...
-   */
-  WlClient.prototype.wlPayBankCardList = function(params)
-  {
-    return this.request('/Wl/Pay/Bank/Card/List.json', params || {}, 'GET');
   };
 
   /**
@@ -14878,82 +14878,61 @@
   };
 
   /**
-   * Deletes saved ACH.
+   * Returns the payer information of the client.
    *
-   * Removes the ACH bank account identified by `k_pay_bank` from the pay owner's saved payment methods
-   *  for the given business.
+   * Tells whether the client pays for relationship members and who pays for the client.
+   * For a client paid for by another user, gives the name of the payer and the links to the payer's
+   * Balance History and Statement History pages.
    *
    * @param {Object} [params] Request parameters.
-   * @param {string} params.k_business Business key.
-   * @param {string} params.k_pay_bank Pay bank key to delete.
+   * @param {?string} [params.k_business] Business key.
+   * @param {?string} [params.uid_client] Client user key.
    * @returns {Promise<Object>} Response data.
+   *  `is_payer` {boolean} Whether the client is currently a payer, i.e. pays for at least one relations...
+   *  `is_payer_has_history` {boolean} Whether the client has at least one past account transaction paid on behalf o...
+   *  `text_payer_name` {string} Full name of the user who pays for this client.
+   *  `uid_payer` {string} UID of the user who pays for this client.
+   *  `url_payer_balance_history` {string} URL of the payer's Balance History and Statements page.
+   *  `url_payer_statement_history` {string} URL of the payer's Statement History tab on the Balance History and Statement...
    */
-  WlClient.prototype.wlPayBankAchAddAddDelete = function(params)
+  WlClient.prototype.thothReportSalesReportClientAccountReportAccountHistoryReportInfo = function(params)
   {
-    return this.request('/Wl/Pay/Bank/Ach/Add/Add.json', params || {}, 'DELETE');
+    return this.request('/Thoth/Report/SalesReport/Client/AccountReport/AccountHistoryReportInfo.json', params || {}, 'GET');
   };
 
   /**
-   * Gets widget for ACH account add.
+   * Returns the PDF of an account statement.
    *
-   * Validates the locale, business, and pay owner, then determines whether to use Direct Entry (Australia and New
-   *  Zealand) or ACH as the payment method. Returns the rendered widget HTML and the processor ID for the
-   *  resolved merchant.
+   * Checks that the statement belongs to the business and that the caller has access to the profile of the client,
+   * then gives the PDF as a Base64 string together with a suggested file name.
    *
    * @param {Object} [params] Request parameters.
-   * @param {number} [params.id_locale] Locale ID. See {@link WlClient.CoreLocaleLocaleSid}.
-   * @param {boolean} params.is_new Determines if the set of configs of the new payment form design is used.
-   * @param {string} params.k_business Business key.
-   * @param {string} params.k_location Location key.
-   * @param {string} params.k_pay_owner Pay owner key.
+   * @param {?string} [params.k_business] Business key.
+   * @param {?string} [params.k_statement] Statement primary key.
    * @returns {Promise<Object>} Response data.
-   *  `html_widget` {string} The HTML form containing the fields required to add a card.
-   *  `id_pay_processor` {number} A list of payment gateways or processors. See {@link WlClient.ThothPayProcessorPayProcessorSid}.
+   *  `s_pdf_base64` {string} Base64-encoded PDF binary content.
+   *  `text_filename` {string} Suggested file name for the downloaded PDF.
    */
-  WlClient.prototype.wlPayBankAchAddAddGet = function(params)
+  WlClient.prototype.thothReportSalesReportClientClientStatementHistoryReportClientStatementHistoryDownload = function(params)
   {
-    return this.request('/Wl/Pay/Bank/Ach/Add/Add.json', params || {}, 'GET');
+    return this.request('/Thoth/Report/SalesReport/Client/ClientStatementHistoryReport/ClientStatementHistoryDownload.json', params || {}, 'GET');
   };
 
   /**
-   * Saves new ACH pay method.
+   * Returns the HTML of an account statement.
    *
-   * Processes the submitted ACH widget data, saves the bank account under the given pay owner and business,
-   *  and optionally marks it as the default payment method. Returns the saved account details including billing
-   *  address information.
-   *
-   * @param {Object} [params] Request parameters.
-   * @param {string} params.k_business Business key.
-   * @param {string} params.k_location Location key.
-   * @param {string} params.k_pay_owner Pay owner key.
-   * @returns {Promise<Object>} Response data.
-   *  `a_pay_bank` {Object} ACH account information:
-   */
-  WlClient.prototype.wlPayBankAchAddAddPost = function(params)
-  {
-    return this.request('/Wl/Pay/Bank/Ach/Add/Add.json', params || {}, 'POST');
-  };
-
-  /**
-   * Gets a list of saved bank account.
-   *
-   * Validates the input parameters, resolves the payment owner and business merchant, checks access,
-   * and returns the list of bank accounts available for selection in the bank account widget.
+   * Checks that the statement belongs to the business and that the caller has access to the profile of the client,
+   * then gives the statement as a complete HTML document for a preview in an isolated frame.
    *
    * @param {Object} [params] Request parameters.
-   * @param {number} params.id_pay_bank Pay bank id. See {@link WlClient.RsPayBankSid}.
-   * @param {?number} params.id_pay_method Payment method. See {@link WlClient.RsPayMethodSid}.
-   * @param {number} params.id_pay_owner Payment owner kind. See {@link WlClient.RsPayOwnerSid}.
-   * @param {string} params.k_business Business key.
-   * @param {string} params.k_currency Currency key.
-   * @param {string} params.k_id Payment owner.
-   * @param {string} params.k_location Location key.
+   * @param {?string} [params.k_business] Business key.
+   * @param {?string} [params.k_statement] Statement key.
    * @returns {Promise<Object>} Response data.
-   *  `a_pay_bank` {Object} List of saved bank accounts, keyed by bank account key. Each entry:
+   *  `html_statement` {string} The complete HTML document of the statement, to be shown in an isolated frame.
    */
-  WlClient.prototype.wlPayBankAchWidgetWidgetSelect = function(params)
+  WlClient.prototype.thothReportSalesReportClientClientStatementHistoryReportClientStatementHistoryPreview = function(params)
   {
-    return this.request('/Wl/Pay/Bank/Ach/Widget/WidgetSelect.json', params || {}, 'GET');
+    return this.request('/Thoth/Report/SalesReport/Client/ClientStatementHistoryReport/ClientStatementHistoryPreview.json', params || {}, 'GET');
   };
 
   /**
@@ -15033,26 +15012,82 @@
   };
 
   /**
-   * Starts a payment transaction on a `Nuvei` POS terminal.
+   * Deletes saved ACH.
    *
-   * Validates the terminal, business merchant, and staff permissions, then creates a pay
-   *  transaction and sends a payment request to the terminal. If another transaction is already
-   *  in progress on the terminal, attempts to recover or cancel it. Schedules a background task to
-   *  poll the terminal for the swipe result and a fallback task to void the transaction if it is
-   *  never completed.
+   * Removes the ACH bank account identified by `k_pay_bank` from the pay owner's saved payment methods
+   *  for the given business.
    *
-   * @param {Object} [params] Request body fields.
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Business key.
+   * @param {string} params.k_pay_bank Pay bank key to delete.
    * @returns {Promise<Object>} Response data.
-   *  `id_response` {?number} CS Response code class. See {@link WlClient.ThothPayProcessorNuveiCodeCSResponseSid}.
-   *  `k_pay_transaction` {?string} Key of payment transaction that was created.
-   *  `m_amount` {?string} Payment amount.
-   *  `m_surcharge` {?string} Surcharge amount.
-   *  `s_exchange_identification` {string} The request exchange identification.
-   *  `text_message` {?string} Error message.
    */
-  WlClient.prototype.thothPayProcessorNuveiTerminalOMNIChannelApiNuveiTerminalTransactionStart = function(params)
+  WlClient.prototype.wlPayBankAchAddAddDelete = function(params)
   {
-    return this.request('/Thoth/PayProcessor/Nuvei/Terminal/OMNIChannelApi/NuveiTerminalTransactionStart.json', params || {}, 'POST');
+    return this.request('/Wl/Pay/Bank/Ach/Add/Add.json', params || {}, 'DELETE');
+  };
+
+  /**
+   * Gets widget for ACH account add.
+   *
+   * Validates the locale, business, and pay owner, then determines whether to use Direct Entry (Australia and New
+   *  Zealand) or ACH as the payment method. Returns the rendered widget HTML and the processor ID for the
+   *  resolved merchant.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {number} [params.id_locale] Locale ID. See {@link WlClient.CoreLocaleLocaleSid}.
+   * @param {boolean} params.is_new Determines if the set of configs of the new payment form design is used.
+   * @param {string} params.k_business Business key.
+   * @param {string} params.k_location Location key.
+   * @param {string} params.k_pay_owner Pay owner key.
+   * @returns {Promise<Object>} Response data.
+   *  `html_widget` {string} The HTML form containing the fields required to add a card.
+   *  `id_pay_processor` {number} A list of payment gateways or processors. See {@link WlClient.ThothPayProcessorPayProcessorSid}.
+   */
+  WlClient.prototype.wlPayBankAchAddAddGet = function(params)
+  {
+    return this.request('/Wl/Pay/Bank/Ach/Add/Add.json', params || {}, 'GET');
+  };
+
+  /**
+   * Saves new ACH pay method.
+   *
+   * Processes the submitted ACH widget data, saves the bank account under the given pay owner and business,
+   *  and optionally marks it as the default payment method. Returns the saved account details including billing
+   *  address information.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {string} params.k_business Business key.
+   * @param {string} params.k_location Location key.
+   * @param {string} params.k_pay_owner Pay owner key.
+   * @returns {Promise<Object>} Response data.
+   *  `a_pay_bank` {Object} ACH account information:
+   */
+  WlClient.prototype.wlPayBankAchAddAddPost = function(params)
+  {
+    return this.request('/Wl/Pay/Bank/Ach/Add/Add.json', params || {}, 'POST');
+  };
+
+  /**
+   * Gets a list of saved bank account.
+   *
+   * Validates the input parameters, resolves the payment owner and business merchant, checks access,
+   * and returns the list of bank accounts available for selection in the bank account widget.
+   *
+   * @param {Object} [params] Request parameters.
+   * @param {number} params.id_pay_bank Pay bank id. See {@link WlClient.RsPayBankSid}.
+   * @param {?number} params.id_pay_method Payment method. See {@link WlClient.RsPayMethodSid}.
+   * @param {number} params.id_pay_owner Payment owner kind. See {@link WlClient.RsPayOwnerSid}.
+   * @param {string} params.k_business Business key.
+   * @param {string} params.k_currency Currency key.
+   * @param {string} params.k_id Payment owner.
+   * @param {string} params.k_location Location key.
+   * @returns {Promise<Object>} Response data.
+   *  `a_pay_bank` {Object} List of saved bank accounts, keyed by bank account key. Each entry:
+   */
+  WlClient.prototype.wlPayBankAchWidgetWidgetSelect = function(params)
+  {
+    return this.request('/Wl/Pay/Bank/Ach/Widget/WidgetSelect.json', params || {}, 'GET');
   };
 
   /**
@@ -15098,61 +15133,26 @@
   };
 
   /**
-   * Returns the payer information of the client.
+   * Starts a payment transaction on a `Nuvei` POS terminal.
    *
-   * Tells whether the client pays for relationship members and who pays for the client.
-   * For a client paid for by another user, gives the name of the payer and the links to the payer's
-   * Balance History and Statement History pages.
+   * Validates the terminal, business merchant, and staff permissions, then creates a pay
+   *  transaction and sends a payment request to the terminal. If another transaction is already
+   *  in progress on the terminal, attempts to recover or cancel it. Schedules a background task to
+   *  poll the terminal for the swipe result and a fallback task to void the transaction if it is
+   *  never completed.
    *
-   * @param {Object} [params] Request parameters.
-   * @param {?string} [params.k_business] Business key.
-   * @param {?string} [params.uid_client] Client user key.
+   * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
-   *  `is_payer` {boolean} Whether the client is currently a payer, i.e. pays for at least one relations...
-   *  `is_payer_has_history` {boolean} Whether the client has at least one past account transaction paid on behalf o...
-   *  `text_payer_name` {string} Full name of the user who pays for this client.
-   *  `uid_payer` {string} UID of the user who pays for this client.
-   *  `url_payer_balance_history` {string} URL of the payer's Balance History and Statements page.
-   *  `url_payer_statement_history` {string} URL of the payer's Statement History tab on the Balance History and Statement...
+   *  `id_response` {?number} CS Response code class. See {@link WlClient.ThothPayProcessorNuveiCodeCSResponseSid}.
+   *  `k_pay_transaction` {?string} Key of payment transaction that was created.
+   *  `m_amount` {?string} Payment amount.
+   *  `m_surcharge` {?string} Surcharge amount.
+   *  `s_exchange_identification` {string} The request exchange identification.
+   *  `text_message` {?string} Error message.
    */
-  WlClient.prototype.thothReportSalesReportClientAccountReportAccountHistoryReportInfo = function(params)
+  WlClient.prototype.thothPayProcessorNuveiTerminalOMNIChannelApiNuveiTerminalTransactionStart = function(params)
   {
-    return this.request('/Thoth/Report/SalesReport/Client/AccountReport/AccountHistoryReportInfo.json', params || {}, 'GET');
-  };
-
-  /**
-   * Returns the PDF of an account statement.
-   *
-   * Checks that the statement belongs to the business and that the caller has access to the profile of the client,
-   * then gives the PDF as a Base64 string together with a suggested file name.
-   *
-   * @param {Object} [params] Request parameters.
-   * @param {?string} [params.k_business] Business key.
-   * @param {?string} [params.k_statement] Statement primary key.
-   * @returns {Promise<Object>} Response data.
-   *  `s_pdf_base64` {string} Base64-encoded PDF binary content.
-   *  `text_filename` {string} Suggested file name for the downloaded PDF.
-   */
-  WlClient.prototype.thothReportSalesReportClientClientStatementHistoryReportClientStatementHistoryDownload = function(params)
-  {
-    return this.request('/Thoth/Report/SalesReport/Client/ClientStatementHistoryReport/ClientStatementHistoryDownload.json', params || {}, 'GET');
-  };
-
-  /**
-   * Returns the HTML of an account statement.
-   *
-   * Checks that the statement belongs to the business and that the caller has access to the profile of the client,
-   * then gives the statement as a complete HTML document for a preview in an isolated frame.
-   *
-   * @param {Object} [params] Request parameters.
-   * @param {?string} [params.k_business] Business key.
-   * @param {?string} [params.k_statement] Statement key.
-   * @returns {Promise<Object>} Response data.
-   *  `html_statement` {string} The complete HTML document of the statement, to be shown in an isolated frame.
-   */
-  WlClient.prototype.thothReportSalesReportClientClientStatementHistoryReportClientStatementHistoryPreview = function(params)
-  {
-    return this.request('/Thoth/Report/SalesReport/Client/ClientStatementHistoryReport/ClientStatementHistoryPreview.json', params || {}, 'GET');
+    return this.request('/Thoth/PayProcessor/Nuvei/Terminal/OMNIChannelApi/NuveiTerminalTransactionStart.json', params || {}, 'POST');
   };
 
   /**
@@ -19682,6 +19682,32 @@
   });
 
   /**
+   * List of {@link WlClient.ThothPayProcessorPayProcessorSid} supported terminal types.
+   *
+   * @enum {number}
+   */
+  WlClient.ThothPayProcessorNuveiTerminalNuveiTerminalTypeSid = Object.freeze({
+    /** Card terminals that work via OMNI Channel API */
+    OMNICHANNEL: 2,
+    /** Magtek USB */
+    MAGTEK_USB: 1,
+  });
+
+  /**
+   * List of possible status of readers.
+   *
+   * @enum {number}
+   */
+  WlClient.ThothPayProcessorTerminalTerminalStatusSid = Object.freeze({
+    /** Status active */
+    ACTIVE: 1,
+    /** Status inactive */
+    INACTIVE: 2,
+    /** Status setup, reader is active but not added to stripe yet */
+    SETUP: 3,
+  });
+
+  /**
    * Paragon device type of reader.
    *
    * @enum {number}
@@ -19701,20 +19727,6 @@
     V400_C_PLUS: 7,
     /** Verifone V400m reader */
     V400_M: 6,
-  });
-
-  /**
-   * List of possible status of readers.
-   *
-   * @enum {number}
-   */
-  WlClient.ThothPayProcessorTerminalTerminalStatusSid = Object.freeze({
-    /** Status active */
-    ACTIVE: 1,
-    /** Status inactive */
-    INACTIVE: 2,
-    /** Status setup, reader is active but not added to stripe yet */
-    SETUP: 3,
   });
 
   /**
@@ -19767,18 +19779,6 @@
     STRIPE_READER_M2_BLUETOOTH: 16,
     /** Virtual device for testing purposes */
     VIRTUAL: 10,
-  });
-
-  /**
-   * List of {@link WlClient.ThothPayProcessorPayProcessorSid} supported terminal types.
-   *
-   * @enum {number}
-   */
-  WlClient.ThothPayProcessorNuveiTerminalNuveiTerminalTypeSid = Object.freeze({
-    /** Card terminals that work via OMNI Channel API */
-    OMNICHANNEL: 2,
-    /** Magtek USB */
-    MAGTEK_USB: 1,
   });
 
   /**
@@ -23314,36 +23314,6 @@
   });
 
   /**
-   * A list of bank account types.
-   *
-   * @enum {number}
-   */
-  WlClient.RsPayBankSid = Object.freeze({
-    /** Bank account for ACH direct bank transactions. USA-specific system */
-    ACH: 2,
-    /** A credit card */
-    CARD: 1,
-    /** Bank account for Direct Entry direct bank transactions.  Australian-specific system */
-    DIRECT_ENTRY: 3,
-  });
-
-  /**
-   * A list of SEC codes which can be chosen.
-   *
-   * @enum {number}
-   */
-  WlClient.RsPayBankAchSecSid = Object.freeze({
-    /** Corporate bank account */
-    CCD: 4,
-    /** Prearranged Payment & Deposit */
-    PPD: 2,
-    /** Telephone Initiated Entry */
-    TEL: 3,
-    /** Web Initiated Entry */
-    WEB: 1,
-  });
-
-  /**
    * A list of card types.
    *
    * @enum {number}
@@ -23390,6 +23360,36 @@
     /** A form is shown in a simple mode */
     SIMPLE: 3,
     /** A form is shown in the web browser */
+    WEB: 1,
+  });
+
+  /**
+   * A list of bank account types.
+   *
+   * @enum {number}
+   */
+  WlClient.RsPayBankSid = Object.freeze({
+    /** Bank account for ACH direct bank transactions. USA-specific system */
+    ACH: 2,
+    /** A credit card */
+    CARD: 1,
+    /** Bank account for Direct Entry direct bank transactions.  Australian-specific system */
+    DIRECT_ENTRY: 3,
+  });
+
+  /**
+   * A list of SEC codes which can be chosen.
+   *
+   * @enum {number}
+   */
+  WlClient.RsPayBankAchSecSid = Object.freeze({
+    /** Corporate bank account */
+    CCD: 4,
+    /** Prearranged Payment & Deposit */
+    PPD: 2,
+    /** Telephone Initiated Entry */
+    TEL: 3,
+    /** Web Initiated Entry */
     WEB: 1,
   });
 
