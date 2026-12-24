@@ -23343,6 +23343,8 @@ export interface WlReviewReviewListReviewElementGetResponse {
         dt_add: string;
         /** Review rate. */
         f_rate: number;
+        /** The source of a visit. @see WlModeModeSid */
+        id_mode: WlModeModeSid;
         /** Review status identifiers. @see RsReviewStatusSid */
         id_review_status: RsReviewStatusSid | null;
         /** If `true`, the review is featured. Otherwise, this will be `false`. */
@@ -23403,6 +23405,8 @@ export interface WlReviewReviewListReviewListResponse {
         dt_add: string;
         /** Rate of review. */
         f_rate: number;
+        /** The source of a visit. @see WlModeModeSid */
+        id_mode: WlModeModeSid;
         /** `true` if review is featured, `false` otherwise. */
         is_featured: boolean;
         /** `true` if review is verify, `false` otherwise. */
@@ -34346,6 +34350,8 @@ export interface WlAppointmentBookPaymentPaymentMultipleGetParams {
     is_walk_in: boolean;
     /** Location to show available appointment booking schedule. */
     k_location: string;
+    /** The key of an appointment visit that is already booked, to price the payment for this visit. */
+    k_visit: string;
     /** The gift card code. */
     text_coupon_code: string;
     /** The discount code. */

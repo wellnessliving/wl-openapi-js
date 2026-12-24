@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261224111000
+ * Spec version: 1.1.20261224140632
  * Build date:   2026-12-24
  * Endpoints:    858
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261224111000';
+  WlClient.SPEC_VERSION = '1.1.20261224140632';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (858 total)
@@ -4878,11 +4878,12 @@
    * Sends the confirmation of the purchase with the tickets.
    *
    * Checks the access to the purchase, finds the order of tickets of the purchase, and sends the email with the
-   * tickets and their QR codes to the buyer, or to `text_mail` if it is given. The email is not sent if the pattern
-   * is turned off in the business, or if the buyer has turned it off in the notification settings and no address is
-   * given. A guest, who is not signed in, gets the email at the address of the order.
-   *  Staff also need access to the sales report of the business
-   * of the purchase. The codes of the errors are listed in the description of the class.
+   * tickets and their QR codes to the buyer, or to `text_mail` if it is given. For a purchase of a guest, the buyer
+   * is the address that the guest gave when buying, and the email is not sent if neither that address nor `text_mail`
+   * is given. The email is not sent if the pattern is turned off in the business, or if the buyer has turned it off
+   * in the notification settings and no address is given. A guest, who is not signed in, gets the email at the
+   * address of the order.  Staff also need access to the sales
+   * ...
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
@@ -15008,6 +15009,7 @@
    * @param {number} params.id_mode The ID of the source mode. One of the {@link WlClient.WlModeModeSid} constants.
    * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
    * @param {string} params.k_location Location to show available appointment booking schedule.
+   * @param {string} params.k_visit The key of an appointment visit that is already booked, to price the payment for this visit.
    * @param {string} params.text_coupon_code The gift card code.
    * @param {string} params.text_discount_code The discount code.
    * @param {string} params.uid The user key.
