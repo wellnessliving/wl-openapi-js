@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261224062746
+ * Spec version: 1.1.20261224104610
  * Build date:   2026-12-24
  * Endpoints:    725
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261224062746';
+  WlClient.SPEC_VERSION = '1.1.20261224104610';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (725 total)
@@ -4538,7 +4538,7 @@
    * Because the addition of the filters creates a scenario where we can easily reach the maximum URL length of GET
    * requests and the browser refuse to send the request (situations with long class ID, event ID or staff ID lists).
    * 
-   *  - Added generation of a separate 'Quick filter'.
+   * - Added generation of a separate 'Quick filter'.
    * This generation is enabled using the flag {@link WlClient#wlScheduleClassListClassList68}.
    * ...
    *
