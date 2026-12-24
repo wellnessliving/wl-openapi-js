@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261223122753
+ * Spec version: 1.1.20261224062746
  * Build date:   2026-12-24
  * Endpoints:    725
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261223122753';
+  WlClient.SPEC_VERSION = '1.1.20261224062746';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (725 total)
@@ -11774,6 +11774,7 @@
    * @param {number} params.id_mode The ID of the source mode. One of the {@link WlClient.WlModeModeSid} constants.
    * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
    * @param {string} params.k_location Location to show available appointment booking schedule.
+   * @param {string} params.k_visit The key of an appointment visit that is already booked, to price the payment for this visit.
    * @param {string} params.text_coupon_code The gift card code.
    * @param {string} params.text_discount_code The discount code.
    * @param {string} params.uid The user key.

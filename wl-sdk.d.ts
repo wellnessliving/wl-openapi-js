@@ -28242,6 +28242,8 @@ export interface WlAppointmentBookPaymentPaymentMultipleGetParams {
     is_walk_in: boolean;
     /** Location to show available appointment booking schedule. */
     k_location: string;
+    /** The key of an appointment visit that is already booked, to price the payment for this visit. */
+    k_visit: string;
     /** The gift card code. */
     text_coupon_code: string;
     /** The discount code. */
