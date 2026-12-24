@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — production channel
-// OpenAPI spec version: 1.1.20261223062846
+// OpenAPI spec version: 1.1.20261224034307
 // Build date: 2026-12-24
 // Endpoints: 725
-// Enums: 234
+// Enums: 235
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (234 total) ---
+// --- Enum types (235 total) ---
 /** List of different types for landing pages based on business types. */
 export var RsHomeTourSid;
 (function (RsHomeTourSid) {
@@ -1148,6 +1148,12 @@ export var RsMailCopySid;
     /** Carbon copy */
     RsMailCopySid[RsMailCopySid["CC"] = 1] = "CC";
 })(RsMailCopySid || (RsMailCopySid = {}));
+/** Why the system cancelled a class session by itself. */
+export var WlClassesCancelCancelReasonEnum;
+(function (WlClassesCancelCancelReasonEnum) {
+    /** Fewer clients were booked into the session than the minimum of the rule of the business or of the class, when */
+    WlClassesCancelCancelReasonEnum[WlClassesCancelCancelReasonEnum["LOW_ATTENDANCE"] = 1] = "LOW_ATTENDANCE";
+})(WlClassesCancelCancelReasonEnum || (WlClassesCancelCancelReasonEnum = {}));
 /** The step of the funds of a Stripe dispute that failed, and that Finance must do by hand. */
 export var ThothWlPayDisputeFinanceMailFailEnum;
 (function (ThothWlPayDisputeFinanceMailFailEnum) {
@@ -6976,7 +6982,7 @@ export class WlLoginPromotionNamespace {
     promotionPayPauseDelete(params) {
         return this._client._request('/Wl/Login/Promotion/PromotionPayPause.json', params, 'DELETE');
     }
-    /** Returns promotion payment pause data: all hold periods when {@link WlLoginPromotionNamespace#promotionPayPauseGet} is `true`,  the specified hold period when {@link WlLoginPromotionPromotionPayPauseGetResponse.k_promotion_pay_pause} is provided, or the currently  active hold period otherwise. */
+    /** Returns promotion payment pause data: all hold periods when {@link WlLoginPromotionNamespace#promotionPayPauseGet} is `true`, the specified hold period when {@link WlLoginPromotionPromotionPayPauseGetResponse.k_promotion_pay_pause} is provided, or the currently active hold period otherwise. */
     promotionPayPauseGet(params) {
         return this._client._request('/Wl/Login/Promotion/PromotionPayPause.json', params, 'GET');
     }

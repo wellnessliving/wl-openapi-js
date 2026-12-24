@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (production)
- * Spec version: 1.1.20261223062846
+ * Spec version: 1.1.20261224034307
  * Build date:   2026-12-24
  * Endpoints:    725
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261223062846';
+  WlClient.SPEC_VERSION = '1.1.20261224034307';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (725 total)
@@ -3489,8 +3489,8 @@
 
   /**
    * Returns promotion payment pause data: all hold periods when {@link WlClient#wlLoginPromotionPromotionPayPauseGet} is `true`,
-   the specified hold period when {@link WlClient#wlLoginPromotionPromotionPayPauseGet} is provided, or the currently
-   active hold period otherwise.
+  the specified hold period when {@link WlClient#wlLoginPromotionPromotionPayPauseGet} is provided, or the currently
+  active hold period otherwise.
    *
    * Also returns notification settings (email, push, SMS flags and email pattern key) and the date the last
    * notification was sent for the hold period, if a hold notification template is configured for the business.
@@ -3788,7 +3788,7 @@
    * Marks the visit as not attended via the Attendance Kiosk.
    *
    * Validates the Attendance Kiosk secret and updates the specified visit record to reflect that the client did
-   * not attend the session.
+   * not attend the session. The session must be one that the staff member who set up the Attendance Kiosk may view.
    * 
    * If `is_cancel_skip` is `true`, the checked-in visit returns to the booked status and the booking is never
    * cancelled, whether or not the session has started .
@@ -3807,7 +3807,8 @@
    * Books a class for the client and marks the visit as attended via the Attendance Kiosk.
    *
    * Validates the Attendance Kiosk secret, books the specified class period for the client, and immediately marks
-   * the resulting visit as attended.
+   * the resulting visit as attended. The class period must be one that the staff member who set up the Attendance
+   * Kiosk may view.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.dtu_date The UTC datetime for the class in MySQL format.
@@ -3828,7 +3829,8 @@
    * Books a class for the client via the Attendance Kiosk and returns whether the client was placed on the class list or waitlist.
    *
    * Validates the Attendance Kiosk secret and books the client into the specified class period, returning a flag
-   * indicating whether the client was placed on the class list or the waitlist.
+   * indicating whether the client was placed on the class list or the waitlist. The class period must be one that
+   * the staff member who set up the Attendance Kiosk may view.
    *
    * @param {Object} [params] Request body fields.
    * @returns {Promise<Object>} Response data.
@@ -3845,6 +3847,9 @@
    *
    * Requires backend access and validates that the specified location belongs to the given business, then returns
    * the secret token used to authenticate Attendance Kiosk API requests.
+   * 
+   * The signed-in staff member is linked to the secret: the kiosk then shows only the sessions and the attendance
+   * lists that this staff member may see. A new setup of the kiosk links the staff member who makes it.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Key of the business.
@@ -11704,11 +11709,11 @@
    * Retrieves an information about staff members for the current service.
    *
    * Returns the list of staff members who can perform the specified service at the given location
-   *  on the specified date and time. Each entry includes the staff member's name, image, gender,
-   *  and availability. An 'any staff' option is included when the service allows random staff assignment.
+   * on the specified date and time. Each entry includes the staff member's name, image, gender,
+   * and availability. An 'any staff' option is included when the service allows random staff assignment.
    * 
    * When {@link WlClient#wlAppointmentBookStaffList} is `true` and {@link WlClient#wlAppointmentBookStaffList} is passed, the list holds the staff
-   *  members who can perform the service at the location, whatever {@link WlClient#wlAppointmentBookStaffList} says, and no
+   * members who can perform the service at the location, whatever {@link WlClient#wlAppointmentBookStaffList} says, and no
    * ...
    * @deprecated Use {@link \Wl\Appointment\Book\Staff\StaffListApi} instead.
    *
@@ -11740,11 +11745,11 @@
    * Retrieves an information about staff members for the current service.
    *
    * Returns the list of staff members who can perform the specified service at the given location
-   *  on the specified date and time. Each entry includes the staff member's name, image, gender,
-   *  and availability. An 'any staff' option is included when the service allows random staff assignment.
+   * on the specified date and time. Each entry includes the staff member's name, image, gender,
+   * and availability. An 'any staff' option is included when the service allows random staff assignment.
    * 
    * When {@link WlClient#wlAppointmentBookStaffList} is `true` and {@link WlClient#wlAppointmentBookStaffList} is passed, the list holds the staff
-   *  members who can perform the service at the location, whatever {@link WlClient#wlAppointmentBookStaffList} says, and no
+   * members who can perform the service at the location, whatever {@link WlClient#wlAppointmentBookStaffList} says, and no
    * ...
    *
    * @param {Object} [params] Request parameters.
@@ -11777,11 +11782,11 @@
    * Retrieves an information about staff members for the current service.
    *
    * Returns the list of staff members who can perform the specified service at the given location
-   *  on the specified date and time. Each entry includes the staff member's name, image, gender,
-   *  and availability. An 'any staff' option is included when the service allows random staff assignment.
+   * on the specified date and time. Each entry includes the staff member's name, image, gender,
+   * and availability. An 'any staff' option is included when the service allows random staff assignment.
    * 
    * When {@link WlClient#wlAppointmentBookStaffList} is `true` and {@link WlClient#wlAppointmentBookStaffList} is passed, the list holds the staff
-   *  members who can perform the service at the location, whatever {@link WlClient#wlAppointmentBookStaffList} says, and no
+   * members who can perform the service at the location, whatever {@link WlClient#wlAppointmentBookStaffList} says, and no
    * ...
    *
    * @param {Object} [params] Request parameters.
@@ -11932,9 +11937,9 @@
    * Gets booking conflicts.
    *
    * Validates the requested date, duration, location, staff member, and either the selected
-   *  asset or service, then checks for scheduling conflicts (staff working hours, holidays,
-   *  asset availability) and, for services with an age restriction, for client age conflicts.
-   *  The result is written to {@link WlClient#wlAppointmentBookConflictConflict56}.
+   * asset or service, then checks for scheduling conflicts (staff working hours, holidays,
+   * asset availability) and, for services with an age restriction, for client age conflicts.
+   * The result is written to {@link WlClient#wlAppointmentBookConflictConflict56}.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_product List of add-ons.
@@ -11968,9 +11973,9 @@
    * Gets booking conflicts.
    *
    * Validates the requested date, duration, location, staff member, and either the selected
-   *  asset or service, then checks for scheduling conflicts (staff working hours, holidays,
-   *  asset availability) and, for services with an age restriction, for client age conflicts.
-   *  The result is written to {@link WlClient#wlAppointmentBookConflictConflict56}.
+   * asset or service, then checks for scheduling conflicts (staff working hours, holidays,
+   * asset availability) and, for services with an age restriction, for client age conflicts.
+   * The result is written to {@link WlClient#wlAppointmentBookConflictConflict56}.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_product List of add-ons.
@@ -12005,9 +12010,9 @@
    * Gets booking conflicts.
    *
    * Validates the requested date, duration, location, staff member, and either the selected
-   *  asset or service, then checks for scheduling conflicts (staff working hours, holidays,
-   *  asset availability) and, for services with an age restriction, for client age conflicts.
-   *  The result is written to {@link WlClient#wlAppointmentBookConflictConflict56}.
+   * asset or service, then checks for scheduling conflicts (staff working hours, holidays,
+   * asset availability) and, for services with an age restriction, for client age conflicts.
+   * The result is written to {@link WlClient#wlAppointmentBookConflictConflict56}.
    * @deprecated New version {@link \Wl\Appointment\Book\Conflict\Conflict56Api} should be used instead.
    *
    * @param {Object} [params] Request parameters.
@@ -12070,6 +12075,7 @@
    *  `a_purchase` {Object[]} An array with information about available Purchase Options.
    *  `a_reward_prize` {Object} List of redeemable prizes which can be used to pay for service.
    *  `a_session_pass` {Object} Session pass information in a case if user books same appointment second time...
+   *  `i_visit` {number} The number of visits of a Purchase Option that one booking of the requested s...
    *  `is_single_default` {boolean} Indicates if drop-in rate should be the default purchase option.
    *  `k_location` {string} Location to show available appointment booking schedule.
    *  `k_login_promotion` {?string} The Purchase Option ID used to pay for the appointment.
@@ -12126,9 +12132,10 @@
    * Retrieves a list of information about available purchase options.
    *
    * Extends `get()` to also support rescheduling an existing appointment by
-   *  accepting an optional appointment key. When a key is provided, the existing appointment is
-   *  validated and its current Purchase Option usage is taken into account when calculating
-   *  eligibility for available options.
+   * accepting an optional appointment key. When a key is provided, the existing appointment is
+   * validated and its current Purchase Option usage is taken into account when calculating
+   * eligibility for available options. Also returns the number of visits of a Purchase Option that one booking
+   * of the requested service or asset takes.
    *
    * @param {Object} [params] Request parameters.
    * @param {Object[]} params.a_service List of selected services without current {@link WlClient#wlAppointmentBookPurchasePurchase}.
@@ -12153,6 +12160,7 @@
    *  `a_purchase` {Object[]} An array with information about available Purchase Options.
    *  `a_reward_prize` {Object} List of redeemable prizes which can be used to pay for service.
    *  `a_session_pass` {Object} Session pass information in a case if user books same appointment second time...
+   *  `i_visit` {number} The number of visits of a Purchase Option that one booking of the requested s...
    *  `is_single_default` {boolean} Indicates if drop-in rate should be the default purchase option.
    *  `k_location` {string} Location to show available appointment booking schedule.
    *  `k_login_promotion` {?string} The Purchase Option ID used to pay for the appointment.
@@ -12570,7 +12578,8 @@
    *
    * Checks whether the Welcome email, Password Reset email and Brivo mobile pass invitation
    * actions are available for the client identified by {@link WlClient#wlProfileOverviewQuickContactQuickContactOption}
-   * and {@link WlClient#wlProfileOverviewQuickContactQuickContactOption}.
+   * and {@link WlClient#wlProfileOverviewQuickContactQuickContactOption}, and whether an SMS can be sent to the client: the client has a cell
+   * phone number in this business.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.
@@ -12578,6 +12587,7 @@
    * @returns {Promise<Object>} Response data.
    *  `is_brivo` {boolean} Whether the Brivo mobile pass invitation action is available for this client.
    *  `is_password_reset` {boolean} Whether the Password Reset email action is available for this client.
+   *  `is_sms` {boolean} Whether an SMS can be sent to this client.
    *  `is_welcome` {boolean} Whether the Welcome email action is available for this client.
    *  `is_welcome_sent` {boolean} Whether the Welcome email has already been sent to this client.
    */
@@ -15936,7 +15946,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (253 total)
+  // Enum constants (254 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -17199,6 +17209,16 @@
     BCC: 2,
     /** Carbon copy */
     CC: 1,
+  });
+
+  /**
+   * Why the system cancelled a class session by itself.
+   *
+   * @enum {number}
+   */
+  WlClient.WlClassesCancelCancelReasonEnum = Object.freeze({
+    /** Fewer clients were booked into the session than the minimum of the rule of the business or of the class, when */
+    LOW_ATTENDANCE: 1,
   });
 
   /**

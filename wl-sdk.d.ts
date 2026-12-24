@@ -1121,6 +1121,11 @@ export declare enum RsMailCopySid {
     /** Carbon copy */
     CC = 1
 }
+/** Why the system cancelled a class session by itself. */
+export declare enum WlClassesCancelCancelReasonEnum {
+    /** Fewer clients were booked into the session than the minimum of the rule of the business or of the class, when */
+    LOW_ATTENDANCE = 1
+}
 /** The step of the funds of a Stripe dispute that failed, and that Finance must do by hand. */
 export declare enum ThothWlPayDisputeFinanceMailFailEnum {
     /** The funds came back to the platform, but the code did not recover them from the studio */
@@ -14530,7 +14535,7 @@ export interface WlAppointmentInfoInfoResponse {
         k_visit: string;
         /** Title of next appointment. */
         text_appointment_title: string;
-        /** Full staff name or empty if no staff assigned. */
+        /** Name of the staff member. For a request from the back office of the business, the full first and ... */
         text_staff_name: string;
     };
     /** Previous appointment data, or empty array if there are no appointments in the past: */
@@ -14549,7 +14554,7 @@ export interface WlAppointmentInfoInfoResponse {
         k_visit: string;
         /** Title of previous appointment. */
         text_appointment_title: string;
-        /** Full staff name or empty if no staff assigned. */
+        /** Name of the staff member. For a request from the back office of the business, the full first and ... */
         text_staff_name: string;
     };
     /** List of questions and answers: */
@@ -17087,6 +17092,8 @@ export interface WlProfileAlertAlertResponse {
         is_book_restricted: boolean;
         /** This will be `true` if the client is flagged. Otherwise, this will be `false`. */
         is_flag: boolean;
+        /** `true` if the note is shown when hovering over the note icon or the appointment on the schedule, ... */
+        is_icon: boolean;
         /** `true` means that client is restricted to make purchases. Otherwise, this will be `false`. */
         is_purchase_restricted: boolean;
         /** This will be `true` if the warning was added today. Otherwise, this will be `false`. */
@@ -19225,8 +19232,8 @@ export interface WlBusinessConfigBusinessConfigResponse {
         id_book_future: ADurationSid;
         /** A class for managing time intervals. @see ADurationSid */
         id_cancel: ADurationSid;
-        /** The unit of `i_cancel_attendance_check`: {@link ADurationSid} or {@link ADurationSid}. */
-        id_cancel_attendance_check: number;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_cancel_attendance_check: ADurationSid;
         /** A class for managing time intervals. @see ADurationSid */
         id_promote: ADurationSid;
         /** A class for managing time intervals. @see ADurationSid */
@@ -23899,6 +23906,10 @@ export interface WlTuitionEnrollmentTuitionEnrollmentListResponse {
         i_payments_total: number;
         /** Installment plan status. */
         id_installment_status?: number | null;
+        /** Relationship between the payer and the user who purchased the tuition. */
+        id_payer_relation?: number | null;
+        /** Whether the payer is the default payer of the user who purchased the tuition. */
+        is_payer_default: boolean;
         /** Key of the tuition purchase item. This is enrollment key, which can be used to modify and cancel ... */
         k_purchase_item_tuition: string;
         /** Rest amount has been already paid. */
@@ -23911,6 +23922,8 @@ export interface WlTuitionEnrollmentTuitionEnrollmentListResponse {
         m_total?: string | null;
         /** Payer for this enrollment. */
         uid_payer: string;
+        /** User who purchased the tuition. */
+        uid_purchase: string;
     }>;
     /** List of users who has paid or are scheduled to pay tuition fee. */
     a_enrollment_fee: {
@@ -27719,7 +27732,7 @@ export interface WlAppointmentBookStaffListResponse {
         k_staff: string;
         /** Position of the staff member in the business. */
         s_position: string;
-        /** Name of the staff member. */
+        /** Name of the staff member, in the form that the business shows to clients (the setting of the busi... */
         s_staff: string;
         /** UID of the staff member. */
         uid: string;
@@ -27782,7 +27795,7 @@ export interface WlAppointmentBookStaffStaffList78Response {
         k_staff: string;
         /** Position of the staff member in the business. */
         s_position: string;
-        /** Name of the staff member. */
+        /** Name of the staff member, in the form that the business shows to clients (the setting of the busi... */
         s_staff: string;
         /** UID of the staff member. */
         uid: string;
@@ -27843,7 +27856,7 @@ export interface WlAppointmentBookStaffStaffListResponse {
         k_staff: string;
         /** Position of the staff member in the business. */
         s_position: string;
-        /** Name of the staff member. */
+        /** Name of the staff member, in the form that the business shows to clients (the setting of the busi... */
         s_staff: string;
         /** UID of the staff member. */
         uid: string;
@@ -28579,6 +28592,8 @@ export interface WlAppointmentBookPurchasePurchase78Response {
         /** Session pass title. */
         s_title: string;
     };
+    /** The number of visits of a Purchase Option that one booking of the requested service or asset take... */
+    i_visit: number;
     /** Indicates if drop-in rate should be the default purchase option. */
     is_single_default: boolean;
     /** Location to show available appointment booking schedule. */
@@ -29077,6 +29092,8 @@ export interface WlAppointmentBookPurchasePurchase72Response {
         /** Session pass title. */
         s_title: string;
     };
+    /** The number of visits of a Purchase Option that one booking of the requested service or asset take... */
+    i_visit: number;
     /** Indicates if drop-in rate should be the default purchase option. */
     is_single_default: boolean;
     /** Location to show available appointment booking schedule. */
@@ -29860,6 +29877,8 @@ export interface WlProfileOverviewQuickContactQuickContactOptionResponse {
     is_brivo: boolean;
     /** Whether the Password Reset email action is available for this client. */
     is_password_reset: boolean;
+    /** Whether an SMS can be sent to this client. */
+    is_sms: boolean;
     /** Whether the Welcome email action is available for this client. */
     is_welcome: boolean;
     /** Whether the Welcome email has already been sent to this client. */
@@ -30905,8 +30924,8 @@ export interface WlEventBookEventViewElementResponse {
         id_book_future: ADurationSid;
         /** A class for managing time intervals. @see ADurationSid */
         id_cancel: ADurationSid;
-        /** The unit of `i_cancel_attendance_check`: {@link ADurationSid} or {@link ADurationSid}. */
-        id_cancel_attendance_check: number;
+        /** A class for managing time intervals. @see ADurationSid */
+        id_cancel_attendance_check: ADurationSid;
         /** A class for managing time intervals. @see ADurationSid */
         id_promote: ADurationSid;
         /** A class for managing time intervals. @see ADurationSid */
@@ -35360,7 +35379,7 @@ export declare class WlLoginPromotionNamespace {
     constructor(_client: WlClient);
     /** Deletes specified promotion payment pause. */
     promotionPayPauseDelete(params?: WlLoginPromotionPromotionPayPauseDeleteParams): Promise<WlLoginPromotionPromotionPayPauseDeleteResponse>;
-    /** Returns promotion payment pause data: all hold periods when {@link WlLoginPromotionNamespace#promotionPayPauseGet} is `true`,  the specified hold period when {@link WlLoginPromotionPromotionPayPauseGetResponse.k_promotion_pay_pause} is provided, or the currently  active hold period otherwise. */
+    /** Returns promotion payment pause data: all hold periods when {@link WlLoginPromotionNamespace#promotionPayPauseGet} is `true`, the specified hold period when {@link WlLoginPromotionPromotionPayPauseGetResponse.k_promotion_pay_pause} is provided, or the currently active hold period otherwise. */
     promotionPayPauseGet(params?: WlLoginPromotionPromotionPayPauseGetParams): Promise<WlLoginPromotionPromotionPayPauseGetResponse>;
     /** Adds or updates a payment pause period for promotion. */
     promotionPayPausePost(params?: WlLoginPromotionPromotionPayPausePostParams): Promise<WlLoginPromotionPromotionPayPausePostResponse>;
