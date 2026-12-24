@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261224140632
+ * Spec version: 1.1.20261224160348
  * Build date:   2026-12-24
  * Endpoints:    858
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261224140632';
+  WlClient.SPEC_VERSION = '1.1.20261224160348';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (858 total)
@@ -3913,7 +3913,7 @@
    * Because the addition of the filters creates a scenario where we can easily reach the maximum URL length of GET
    * requests and the browser refuse to send the request (situations with long class ID, event ID or staff ID lists).
    * 
-   *  - Added generation of a separate 'Quick filter'.
+   * - Added generation of a separate 'Quick filter'.
    * This generation is enabled using the flag {@link WlClient#wlScheduleClassListClassList68}.
    * ...
    *
@@ -15819,6 +15819,7 @@
    * @returns {Promise<Object>} Response data.
    *  `a_appointment` {Object[]} The booked appointments. Every element has the keys:
    *  `a_login_activity_visit` {string[]} The activity IDs of bookings that have been made.
+   *  `a_recurring_clash` {Object[]} The clients of the booking who already have a recurring appointment at the ti...
    *  `a_visit` {string[]} The visit IDs.
    *  `a_visit_provider` {string[][]} Keys of booked visits.
    *  `i_provider_error` {?number} The position of the entry of `a_provider` of `a_book_data` whose phone number...

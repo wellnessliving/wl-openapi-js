@@ -35970,6 +35970,13 @@ export interface WlAppointmentBookFinishFinishMultipleResponse {
     }>;
     /** The activity IDs of bookings that have been made. */
     a_login_activity_visit: Array<string>;
+    /** The clients of the booking who already have a recurring appointment at the time of a new series w... */
+    a_recurring_clash: Array<{
+        /** The full name of the client. */
+        text_client: string;
+        /** The warning to show to the staff member. It holds the name of the client. */
+        text_message: string;
+    }>;
     /** The visit IDs. */
     a_visit: Array<string>;
     /** Keys of booked visits. */
