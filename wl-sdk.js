@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261223173035
+ * Spec version: 1.1.20261224082904
  * Build date:   2026-12-24
  * Endpoints:    858
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261223173035';
+  WlClient.SPEC_VERSION = '1.1.20261224082904';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (858 total)
@@ -13495,8 +13495,8 @@
    * Checks whether the current user is allowed to reserve the specified class, service, or appointment.
    *
    * Validates the schedule, date, and time input, then checks login permission for the requested
-   *  reservation at the given date and time using the schedule's location timezone. Also determines
-   *  whether the current user is a franchise traveller for the business.
+   * reservation at the given date and time using the schedule's location timezone. Also determines
+   * whether the current user is a franchise traveller for the business.
    *
    * @param {Object} [params] Request parameters.
    * @param {Object} params.a_schedule Schedule item information. Has structure:
