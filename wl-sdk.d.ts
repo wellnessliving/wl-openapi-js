@@ -12906,7 +12906,7 @@ export interface WlClassesClassViewElementResponse {
             /** Schedule repeat options: */
             a_repeat: Record<string, unknown>;
             /** A list of staff member keys that provide sessions for this schedule. */
-            a_staff_key: Array<string>;
+            a_staff_key?: Array<string>;
             /** A list of staff member keys UID that provide sessions for this schedule. */
             a_uid_staff_key: Array<string>;
             /** The end date of the schedule in the location's time zone. */
@@ -18312,6 +18312,8 @@ export interface WlCatalogCatalogListListGetParams {
     i_limit: number;
     /** `true` to consider the requirement to have a credit card for booking */
     is_credit_card_check: boolean;
+    /** Whether to return all the items of the business at once, in the fast mode. */
+    is_fast: boolean;
     /** Whether to return the events as the store shows them to a visitor who is not signed in. */
     is_visitor: boolean;
     /** The business key. */
@@ -18326,8 +18328,26 @@ export interface WlCatalogCatalogListListGetParams {
 export interface WlCatalogCatalogListListGetResponse {
     /** The list of all sale items (de-duplicated). In the paged mode, only the items of the page or the ... */
     a_product: Array<{
+        /** Dates of an event. Returned for items with `id_sale` equal to {@link RsSaleSid} only. */
+        a_data?: {
+            /** Local date of the end of the event in MySQL format. */
+            dt_end: string;
+            /** Local date of the start of the event in MySQL format. */
+            dt_start: string;
+        };
+        /** Image of the item. The keys that every type of the items has are below; a type may have more. */
+        a_image: {
+            /** Height of the image in pixels. */
+            i_height: number;
+            /** Width of the image in pixels. */
+            i_width: number;
+            /** URL of the image. */
+            s_url?: string;
+        };
         /** The list of location keys where the sale item is available. */
         a_location: Array<string>;
+        /** Keys of the options of a product. Returned for items with `id_sale` equal to {@link RsSaleSid} */
+        a_option_keys?: Array<string>;
         /** Shop category keys the item belongs to. */
         a_shop_category: Array<string>;
         /** How many tickets can be sold for the event and how many of those are still available. Empty if the */
@@ -18352,8 +18372,16 @@ export interface WlCatalogCatalogListListGetResponse {
         dtu_create: string;
         /** The item price. */
         f_price: string;
+        /** The lowest price of a product whose options have different prices, instead of `f_price`. In the f... */
+        f_price_from?: string;
+        /** The highest price of a product whose options have different prices, instead of `f_price`. In the ... */
+        f_price_to?: string;
         /** `true` if the item should be hidden from the application, `false` otherwise. */
         hide_application: boolean;
+        /** Program types. @see RsProgramSid */
+        id_program?: RsProgramSid;
+        /** Program types. @see RsProgramTypeSid */
+        id_program_type?: RsProgramTypeSid;
         /** List of sale categories on the store page. @see RsSaleSid */
         id_sale: RsSaleSid | null;
         /** `true` if the item was accessed via a direct purchase link, `false` otherwise. */
@@ -18377,8 +18405,26 @@ export interface WlCatalogCatalogListListGetResponse {
     }>;
     /** The list of products to show with duplicates. */
     a_product_duplicate: {
+        /** Dates of an event. Returned for items with `id_sale` equal to {@link RsSaleSid} only. */
+        a_data?: {
+            /** Local date of the end of the event in MySQL format. */
+            dt_end: string;
+            /** Local date of the start of the event in MySQL format. */
+            dt_start: string;
+        };
+        /** Image of the item. The keys that every type of the items has are below; a type may have more. */
+        a_image: {
+            /** Height of the image in pixels. */
+            i_height: number;
+            /** Width of the image in pixels. */
+            i_width: number;
+            /** URL of the image. */
+            s_url?: string;
+        };
         /** The list of location keys where the sale item is available. */
         a_location: Array<string>;
+        /** Keys of the options of a product. Returned for items with `id_sale` equal to {@link RsSaleSid} */
+        a_option_keys?: Array<string>;
         /** Shop category keys the item belongs to. */
         a_shop_category: Array<string>;
         /** How many tickets can be sold for the event and how many of those are still available. Empty if the */
@@ -18403,8 +18449,16 @@ export interface WlCatalogCatalogListListGetResponse {
         dtu_create: string;
         /** The item price. */
         f_price: string;
+        /** The lowest price of a product whose options have different prices, instead of `f_price`. In the f... */
+        f_price_from?: string;
+        /** The highest price of a product whose options have different prices, instead of `f_price`. In the ... */
+        f_price_to?: string;
         /** `true` if the item should be hidden from the application, `false` otherwise. */
         hide_application: boolean;
+        /** Program types. @see RsProgramSid */
+        id_program?: RsProgramSid;
+        /** Program types. @see RsProgramTypeSid */
+        id_program_type?: RsProgramTypeSid;
         /** List of sale categories on the store page. @see RsSaleSid */
         id_sale: RsSaleSid | null;
         /** `true` if the item was accessed via a direct purchase link, `false` otherwise. */
@@ -18456,6 +18510,8 @@ export interface WlCatalogCatalogListListPostParams {
     i_limit: number;
     /** `true` to consider the requirement to have a credit card for booking */
     is_credit_card_check: boolean;
+    /** Whether to return all the items of the business at once, in the fast mode. */
+    is_fast: boolean;
     /** Whether to return the events as the store shows them to a visitor who is not signed in. */
     is_visitor: boolean;
     /** The business key. */
@@ -18470,8 +18526,26 @@ export interface WlCatalogCatalogListListPostParams {
 export interface WlCatalogCatalogListListPostResponse {
     /** The list of all sale items (de-duplicated). In the paged mode, only the items of the page or the ... */
     a_product: Array<{
+        /** Dates of an event. Returned for items with `id_sale` equal to {@link RsSaleSid} only. */
+        a_data?: {
+            /** Local date of the end of the event in MySQL format. */
+            dt_end: string;
+            /** Local date of the start of the event in MySQL format. */
+            dt_start: string;
+        };
+        /** Image of the item. The keys that every type of the items has are below; a type may have more. */
+        a_image: {
+            /** Height of the image in pixels. */
+            i_height: number;
+            /** Width of the image in pixels. */
+            i_width: number;
+            /** URL of the image. */
+            s_url?: string;
+        };
         /** The list of location keys where the sale item is available. */
         a_location: Array<string>;
+        /** Keys of the options of a product. Returned for items with `id_sale` equal to {@link RsSaleSid} */
+        a_option_keys?: Array<string>;
         /** Shop category keys the item belongs to. */
         a_shop_category: Array<string>;
         /** How many tickets can be sold for the event and how many of those are still available. Empty if the */
@@ -18496,8 +18570,16 @@ export interface WlCatalogCatalogListListPostResponse {
         dtu_create: string;
         /** The item price. */
         f_price: string;
+        /** The lowest price of a product whose options have different prices, instead of `f_price`. In the f... */
+        f_price_from?: string;
+        /** The highest price of a product whose options have different prices, instead of `f_price`. In the ... */
+        f_price_to?: string;
         /** `true` if the item should be hidden from the application, `false` otherwise. */
         hide_application: boolean;
+        /** Program types. @see RsProgramSid */
+        id_program?: RsProgramSid;
+        /** Program types. @see RsProgramTypeSid */
+        id_program_type?: RsProgramTypeSid;
         /** List of sale categories on the store page. @see RsSaleSid */
         id_sale: RsSaleSid | null;
         /** `true` if the item was accessed via a direct purchase link, `false` otherwise. */
@@ -18521,8 +18603,26 @@ export interface WlCatalogCatalogListListPostResponse {
     }>;
     /** The list of products to show with duplicates. */
     a_product_duplicate: {
+        /** Dates of an event. Returned for items with `id_sale` equal to {@link RsSaleSid} only. */
+        a_data?: {
+            /** Local date of the end of the event in MySQL format. */
+            dt_end: string;
+            /** Local date of the start of the event in MySQL format. */
+            dt_start: string;
+        };
+        /** Image of the item. The keys that every type of the items has are below; a type may have more. */
+        a_image: {
+            /** Height of the image in pixels. */
+            i_height: number;
+            /** Width of the image in pixels. */
+            i_width: number;
+            /** URL of the image. */
+            s_url?: string;
+        };
         /** The list of location keys where the sale item is available. */
         a_location: Array<string>;
+        /** Keys of the options of a product. Returned for items with `id_sale` equal to {@link RsSaleSid} */
+        a_option_keys?: Array<string>;
         /** Shop category keys the item belongs to. */
         a_shop_category: Array<string>;
         /** How many tickets can be sold for the event and how many of those are still available. Empty if the */
@@ -18547,8 +18647,16 @@ export interface WlCatalogCatalogListListPostResponse {
         dtu_create: string;
         /** The item price. */
         f_price: string;
+        /** The lowest price of a product whose options have different prices, instead of `f_price`. In the f... */
+        f_price_from?: string;
+        /** The highest price of a product whose options have different prices, instead of `f_price`. In the ... */
+        f_price_to?: string;
         /** `true` if the item should be hidden from the application, `false` otherwise. */
         hide_application: boolean;
+        /** Program types. @see RsProgramSid */
+        id_program?: RsProgramSid;
+        /** Program types. @see RsProgramTypeSid */
+        id_program_type?: RsProgramTypeSid;
         /** List of sale categories on the store page. @see RsSaleSid */
         id_sale: RsSaleSid | null;
         /** `true` if the item was accessed via a direct purchase link, `false` otherwise. */
@@ -23962,10 +24070,10 @@ export interface WlStaffRoleStaffRoleElementPostParams {
 export interface WlStaffRoleStaffRoleElementPostResponse {
     /** The staff members who had the role and were moved to the role of */
     a_staff_move: Array<{
-        /** Key of the staff member. */
-        k_staff: string;
         /** Name of the staff member. */
         text_name: string;
+        /** User key of the staff member. */
+        uid_staff: string;
     }>;
     /** Key of the saved role: the key of the new role when a POST request creates a role or makes the co... */
     k_business_role_save: string;
@@ -24346,8 +24454,8 @@ export interface WlStaffStaffViewStaffView74Response {
             id_gender: WlGenderGenderSid;
             /** Whether is empty. */
             is_empty: boolean;
-            /** Staff key. */
-            k_staff: string;
+            /** Staff key. Only the applications that still use the staff key get it in an answer of an API. */
+            k_staff?: string;
             /** Path to image. */
             s_url: string;
             /** Staff name. */
@@ -24516,8 +24624,8 @@ export interface WlStaffStaffViewStaffViewResponse {
             id_gender: WlGenderGenderSid;
             /** Whether is empty. */
             is_empty: boolean;
-            /** Staff key. */
-            k_staff: string;
+            /** Staff key. Only the applications that still use the staff key get it in an answer of an API. */
+            k_staff?: string;
             /** Path to image. */
             s_url: string;
             /** Staff name. */
@@ -28789,6 +28897,8 @@ export interface CorePassportPasskeyPasskeyCredentialGetParams {
 export interface CorePassportPasskeyPasskeyCredentialGetResponse {
     /** List of the signed-in user's registered passkey credentials. */
     a_credential: Array<{
+        /** Origins of the other addresses of the site where this credential works too, for example `https://... */
+        a_origin: Array<string>;
         /** Date and time when this credential was registered. */
         dtu_create: string;
         /** Date and time when this credential was last used to sign in, or `null` if never used. */
@@ -28805,6 +28915,8 @@ export interface CorePassportPasskeyPasskeyCredentialGetResponse {
         s_credential_id: string;
         /** `WebAuthn` user handle (`user.id`) stored with the passkey on the device, base64url encoded witho... */
         s_user_handle: string;
+        /** Relying Party ID of this credential: the address of the site that it belongs to. */
+        s_rp_id: string;
         /** Name of this credential, assigned at registration and changed by `put()`. */
         text_device: string;
         /** Name of the provider of the authenticator (for example the password manager) in the current langu... */
@@ -28814,7 +28926,7 @@ export interface CorePassportPasskeyPasskeyCredentialGetResponse {
         /** URL of the icon of the provider for a light theme, or an empty string if the provider is not know... */
         url_icon_light: string;
     }>;
-    /** Relying Party ID of the passkeys, the `rpId` the `WebAuthn` signal methods need. */
+    /** Relying Party ID of the main address of the site, the `rpId` the `WebAuthn` signal methods need. */
     s_rp_id: string;
     /** `WebAuthn` user handle (`user.id`) of the listed user, base64url encoded without padding. */
     s_user_handle: string;
@@ -36157,6 +36269,10 @@ export interface WlAppointmentBookFinishFinishPostParams {
         k_staff_date?: string;
         /** The number to call the client at, for a Phone Call appointment. Any format is accepted. */
         text_phone?: string;
+        /** The staff member conducting the appointment. Use it instead of `k_staff`. */
+        uid_staff?: string;
+        /** The staff member conducting the appointment. Use it instead of `k_staff_date`. */
+        uid_staff_date?: string;
     };
     /** List of user keys to book appointments. */
     a_uid: Array<string>;
@@ -36346,6 +36462,8 @@ export interface WlAppointmentBookConflictConflict56Params {
     i_duration: number;
     /** Scope of a staff reschedule of a recurring appointment. @see WlAppointmentEditEditRangeSid */
     id_edit_range: WlAppointmentEditEditRangeSid;
+    /** The mode type. One of the {@link WlModeModeSid} constants. */
+    id_mode: WlModeModeSid;
     /** If `true`, the client is a walk-in. Otherwise, this will be `false`. */
     is_walk_in: boolean;
     /** Appointment key. Empty for a new appointment. */
@@ -36450,6 +36568,8 @@ export interface WlAppointmentBookConflictConflict78Params {
     i_duration: number;
     /** Scope of a staff reschedule of a recurring appointment. @see WlAppointmentEditEditRangeSid */
     id_edit_range: WlAppointmentEditEditRangeSid;
+    /** The mode type. One of the {@link WlModeModeSid} constants. */
+    id_mode: WlModeModeSid;
     /** If `true`, the client is a walk-in. Otherwise, this will be `false`. */
     is_walk_in: boolean;
     /** Keys of the selected add-ons of the appointment, in JSON. */
@@ -36556,6 +36676,8 @@ export interface WlAppointmentBookConflictConflictParams {
     i_duration: number;
     /** Scope of a staff reschedule of a recurring appointment. @see WlAppointmentEditEditRangeSid */
     id_edit_range: WlAppointmentEditEditRangeSid;
+    /** The mode type. One of the {@link WlModeModeSid} constants. */
+    id_mode: WlModeModeSid;
     /** If `true`, the client is a walk-in. Otherwise, this will be `false`. */
     is_walk_in: boolean;
     /** Appointment key. Empty for a new appointment. */
@@ -39852,7 +39974,7 @@ export interface WlEventBookEventViewElementResponse {
     }>;
     /** IDs of online store category. */
     a_shop_category: Array<string>;
-    /** Photos of staff members. Keys are the keys of staff members. The values are the following: */
+    /** Photos of staff members. Keys are the user keys of staff members, as `uid_staff` of a staff membe... */
     a_staff_logo: {
         /** Image height. */
         i_height: number;

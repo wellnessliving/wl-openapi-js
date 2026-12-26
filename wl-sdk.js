@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261224200726
+ * Spec version: 1.1.20261226202005
  * Build date:   2026-12-26
  * Endpoints:    858
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261224200726';
+  WlClient.SPEC_VERSION = '1.1.20261226202005';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (858 total)
@@ -1794,11 +1794,11 @@
    * Saves the specified skin fields.
    *
    * Applies the given field values to the skin data and logs the change when any field value has
-   *  actually changed. The other values of the skin and its name, custom LESS, location, redirect and thank-you
-   *  text keep their stored values.
+   * actually changed. The other values of the skin and its name, custom LESS, location, redirect and thank-you
+   * text keep their stored values.
    * 
    * The skin of a schedule widget keeps the list of its staff members in the option `a_uid_staff` of the field
-   *  `filter-show`, by their user keys. The deprecated option `a_staff`, by their staff keys, is still taken: it is
+   * `filter-show`, by their user keys. The deprecated option `a_staff`, by their staff keys, is still taken: it is
    * ...
    *
    * @param {Object} [params] Request parameters.
@@ -3973,9 +3973,9 @@
    * Gets working hours for some staff.
    *
    * Returns the working and break periods, with time already occupied cut out, for the requested
-   *  staff within the given date range at the given location. When no staff identifier is given,
-   *  the periods are returned for all staff of the business. Exactly one of `k_staff` or
-   *  `uid_staff` may be provided.
+   * staff within the given date range at the given location. When no staff identifier is given,
+   * the periods are returned for all staff of the business. Exactly one of `k_staff` or
+   * `uid_staff` may be provided.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.dl_end End date of the staff working.
@@ -5071,6 +5071,7 @@
    * @param {?number} [params.i_last] Offset of the page: the number of the items shown before it. `0` for the first page.
    * @param {number} params.i_limit Number of the items in a page of the paged mode. See {@link WlClient#wlCatalogCatalogListListGet}.
    * @param {boolean} params.is_credit_card_check `true` to consider the requirement to have a credit card for booking
+   * @param {boolean} params.is_fast Whether to return all the items of the business at once, in the fast mode.
    * @param {boolean} params.is_visitor Whether to return the events as the store shows them to a visitor who is not signed in.
    * @param {string} params.k_business The business key.
    * @param {string} params.k_location The key of a location. If `0`, all products in the business are retrieved.
@@ -5094,13 +5095,15 @@
    * paged mode ({@link WlClient#wlCatalogCatalogListListGet}) and the items to look up ({@link WlClient#wlCatalogCatalogListListGet}) can be
    * sent in the body of the request instead of the URL, which avoids the limit of the length of the URL. They
    * replace {@link WlClient#wlCatalogCatalogListListGet} and {@link WlClient#wlCatalogCatalogListListGet}, which are not read from a POST request; the
-   * other inputs stay in the URL.
+   * other inputs stay in the URL. In the fast mode ({@link WlClient#wlCatalogCatalogListListGet}) a non-empty
+   * {@link WlClient#wlCatalogCatalogListListGet} or {@link WlClient#wlCatalogCatalogListListGet} is refused.
    *
    * @param {Object} [params] Request parameters.
    * @param {Object} params.a_direct_link Arguments from direct purchase link, which can give additional access to products, which are avai...
    * @param {?number} [params.i_last] Offset of the page: the number of the items shown before it. `0` for the first page.
    * @param {number} params.i_limit Number of the items in a page of the paged mode. See {@link WlClient#wlCatalogCatalogListListGet}.
    * @param {boolean} params.is_credit_card_check `true` to consider the requirement to have a credit card for booking
+   * @param {boolean} params.is_fast Whether to return all the items of the business at once, in the fast mode.
    * @param {boolean} params.is_visitor Whether to return the events as the store shows them to a visitor who is not signed in.
    * @param {string} params.k_business The business key.
    * @param {string} params.k_location The key of a location. If `0`, all products in the business are retrieved.
@@ -11848,7 +11851,7 @@
    * @param {string} params.uid Key of the user whose passkey credentials to manage. `'0'` or empty string to use the
    * @returns {Promise<Object>} Response data.
    *  `a_credential` {Object[]} List of the signed-in user's registered passkey credentials.
-   *  `s_rp_id` {string} Relying Party ID of the passkeys, the `rpId` the `WebAuthn` signal methods need.
+   *  `s_rp_id` {string} Relying Party ID of the main address of the site, the `rpId` the `WebAuthn` s...
    *  `s_user_handle` {string} `WebAuthn` user handle (`user.id`) of the listed user, base64url encoded with...
    */
   WlClient.prototype.corePassportPasskeyPasskeyCredentialGet = function(params)
@@ -15863,7 +15866,7 @@
    * Loads data to prepare client side to complete booking.
    *
    * Returns notification settings (email, push, SMS) for the appointment creation confirmation
-   *  so the client side can display the appropriate notification options before finalizing the booking.
+   * so the client side can display the appropriate notification options before finalizing the booking.
    * @deprecated Use {@link \Wl\Appointment\Book\Finish\Finish47Api} instead.
    *
    * @param {Object} [params] Request parameters.
@@ -15885,8 +15888,8 @@
    * Completes the appointment booking and processes payment for the client.
    *
    * Delegates to `post()` to handle a single appointment booking, mapping
-   *  the legacy single-provider request fields to the multi-provider format. Creates an appointment
-   *  record, applies the selected Purchase Option, and sends the booking confirmation notification.
+   * the legacy single-provider request fields to the multi-provider format. Creates an appointment
+   * record, applies the selected Purchase Option, and sends the booking confirmation notification.
    * @deprecated Use {@link \Wl\Appointment\Book\Finish\Finish47Api} instead.
    *
    * @param {Object} [params] Request parameters.
@@ -15915,7 +15918,7 @@
    * Loads data to prepare client side to complete booking.
    *
    * Returns notification settings (email, push, SMS) for the appointment creation confirmation
-   *  so the client side can display the appropriate notification options before finalizing the booking.
+   * so the client side can display the appropriate notification options before finalizing the booking.
    *
    * @param {Object} [params] Request parameters.
    * @param {string[]} params.a_uid List of user keys to book appointments.
@@ -15979,6 +15982,7 @@
    * @param {string} params.dt_date Date/time of appointment. In location timezone.
    * @param {number} params.i_duration Appointment duration.
    * @param {number} params.id_edit_range Scope of a staff reschedule of a recurring appointment. See {@link WlClient.WlAppointmentEditEditRangeSid}.
+   * @param {number} params.id_mode The mode type. One of the {@link WlClient.WlModeModeSid} constants.
    * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
    * @param {string} params.k_appointment Appointment key. Empty for a new appointment.
    * @param {string} params.k_location Location to show available appointment booking schedule.
@@ -16016,6 +16020,7 @@
    * @param {string} params.dt_date Date/time of appointment. In location timezone.
    * @param {number} params.i_duration Appointment duration.
    * @param {number} params.id_edit_range Scope of a staff reschedule of a recurring appointment. See {@link WlClient.WlAppointmentEditEditRangeSid}.
+   * @param {number} params.id_mode The mode type. One of the {@link WlClient.WlModeModeSid} constants.
    * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
    * @param {string} params.json_service_addon Keys of the selected add-ons of the appointment, in JSON.
    * @param {string} params.k_appointment Appointment key. Empty for a new appointment.
@@ -16055,6 +16060,7 @@
    * @param {string} params.dt_date Date/time of appointment. In location timezone.
    * @param {number} params.i_duration Appointment duration.
    * @param {number} params.id_edit_range Scope of a staff reschedule of a recurring appointment. See {@link WlClient.WlAppointmentEditEditRangeSid}.
+   * @param {number} params.id_mode The mode type. One of the {@link WlClient.WlModeModeSid} constants.
    * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
    * @param {string} params.k_appointment Appointment key. Empty for a new appointment.
    * @param {string} params.k_location Location to show available appointment booking schedule.
@@ -17651,7 +17657,7 @@
    *  `a_makeup_class` {Object[]} Class selected for make-up sessions.
    *  `a_schedule` {Object[]} A list of event sessions. Every element has the following next keys:
    *  `a_shop_category` {string[]} IDs of online store category.
-   *  `a_staff_logo` {Object} Photos of staff members. Keys are the keys of staff members. The values are t...
+   *  `a_staff_logo` {Object} Photos of staff members. Keys are the user keys of staff members, as `uid_sta...
    *  `a_ticket_inventory` {Object} How many tickets can be sold for the ticketed event and how many of those are...
    *  `a_tickets` {Object[]} List of ticket options available for booking the event. Empty if the event is...
    *  `a_timezone_info` {Object[]} Timezone information for all timezones used in the event schedule.
