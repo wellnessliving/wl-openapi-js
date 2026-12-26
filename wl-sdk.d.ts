@@ -30642,6 +30642,8 @@ export interface WlAppointmentBookConflictConflict56Params {
     i_duration: number;
     /** Scope of a staff reschedule of a recurring appointment. @see WlAppointmentEditEditRangeSid */
     id_edit_range: WlAppointmentEditEditRangeSid;
+    /** The mode type. One of the {@link WlModeModeSid} constants. */
+    id_mode: WlModeModeSid;
     /** If `true`, the client is a walk-in. Otherwise, this will be `false`. */
     is_walk_in: boolean;
     /** Appointment key. Empty for a new appointment. */
@@ -30727,6 +30729,8 @@ export interface WlAppointmentBookConflictConflict78Params {
     i_duration: number;
     /** Scope of a staff reschedule of a recurring appointment. @see WlAppointmentEditEditRangeSid */
     id_edit_range: WlAppointmentEditEditRangeSid;
+    /** The mode type. One of the {@link WlModeModeSid} constants. */
+    id_mode: WlModeModeSid;
     /** If `true`, the client is a walk-in. Otherwise, this will be `false`. */
     is_walk_in: boolean;
     /** Keys of the selected add-ons of the appointment, in JSON. */
@@ -30814,6 +30818,8 @@ export interface WlAppointmentBookConflictConflictParams {
     i_duration: number;
     /** Scope of a staff reschedule of a recurring appointment. @see WlAppointmentEditEditRangeSid */
     id_edit_range: WlAppointmentEditEditRangeSid;
+    /** The mode type. One of the {@link WlModeModeSid} constants. */
+    id_mode: WlModeModeSid;
     /** If `true`, the client is a walk-in. Otherwise, this will be `false`. */
     is_walk_in: boolean;
     /** Appointment key. Empty for a new appointment. */

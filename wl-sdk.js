@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261225131115
+ * Spec version: 1.1.20261226151850
  * Build date:   2026-12-26
  * Endpoints:    725
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261225131115';
+  WlClient.SPEC_VERSION = '1.1.20261226151850';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (725 total)
@@ -12911,6 +12911,7 @@
    * @param {string} params.dt_date Date/time of appointment. In location timezone.
    * @param {number} params.i_duration Appointment duration.
    * @param {number} params.id_edit_range Scope of a staff reschedule of a recurring appointment. See {@link WlClient.WlAppointmentEditEditRangeSid}.
+   * @param {number} params.id_mode The mode type. One of the {@link WlClient.WlModeModeSid} constants.
    * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
    * @param {string} params.k_appointment Appointment key. Empty for a new appointment.
    * @param {string} params.k_location Location to show available appointment booking schedule.
@@ -12947,6 +12948,7 @@
    * @param {string} params.dt_date Date/time of appointment. In location timezone.
    * @param {number} params.i_duration Appointment duration.
    * @param {number} params.id_edit_range Scope of a staff reschedule of a recurring appointment. See {@link WlClient.WlAppointmentEditEditRangeSid}.
+   * @param {number} params.id_mode The mode type. One of the {@link WlClient.WlModeModeSid} constants.
    * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
    * @param {string} params.json_service_addon Keys of the selected add-ons of the appointment, in JSON.
    * @param {string} params.k_appointment Appointment key. Empty for a new appointment.
@@ -12985,6 +12987,7 @@
    * @param {string} params.dt_date Date/time of appointment. In location timezone.
    * @param {number} params.i_duration Appointment duration.
    * @param {number} params.id_edit_range Scope of a staff reschedule of a recurring appointment. See {@link WlClient.WlAppointmentEditEditRangeSid}.
+   * @param {number} params.id_mode The mode type. One of the {@link WlClient.WlModeModeSid} constants.
    * @param {boolean} params.is_walk_in If `true`, the client is a walk-in. Otherwise, this will be `false`.
    * @param {string} params.k_appointment Appointment key. Empty for a new appointment.
    * @param {string} params.k_location Location to show available appointment booking schedule.
