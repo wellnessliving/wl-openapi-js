@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261226202005
+ * Spec version: 1.1.20261228111653
  * Build date:   2026-12-28
  * Endpoints:    858
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261226202005';
+  WlClient.SPEC_VERSION = '1.1.20261228111653';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (858 total)
@@ -1092,6 +1092,9 @@
    * categories, tags, difficulty level, assigned staff, virtual session settings, and playback
    * progress for the current user. In frontend mode, access is restricted to videos the current
    * user is allowed to watch based on their membership and login type.
+   * 
+   * The query of the video is old and holds a subquery that finds the last watch of the user, so the rule of the
+   * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {boolean} params.is_backend If `true`, the API is being used from backend. Otherwise, this will be `false`.
@@ -8888,10 +8891,10 @@
    * Loads the list of staff pay rates for the business.
    *
    * When both `uid_staff` and `id_staff_pay` are given, returns the pay rates of that type
-   *  available to the specified staff member at the given location. Otherwise, returns the
-   *  full business pay-rate list. Applications outside the legacy allow-list do not receive
-   *  the `k_staff` field in the result. A user with the {@link WlClient.WlPrivilegePrivilegeSid} privilege in the
-   *  business also gets the settings of each pay rate and the services that are assigned it.
+   * available to the specified staff member at the given location. Otherwise, returns the
+   * full business pay-rate list. Applications outside the legacy allow-list do not receive
+   * the `k_staff` field in the result. A user with the {@link WlClient.WlPrivilegePrivilegeSid} privilege in the
+   * business also gets the settings of each pay rate and the services that are assigned it.
    *
    * @param {Object} [params] Request parameters.
    * @param {number} params.id_staff_pay Pay rate type. One of {@link WlClient.RsStaffPaySid} constants.
@@ -11907,6 +11910,7 @@
    * @param {Object} [params] Request parameters.
    * @param {string} params.json_context JSON-encoded structure with any additional information required by the project-specific
    * @returns {Promise<Object>} Response data.
+   *  `k_passkey_credential` {string} Key of the new passkey.
    */
   WlClient.prototype.corePassportPasskeyPasskeyRegisterPost = function(params)
   {
@@ -13518,7 +13522,7 @@
   };
 
   /**
-   * Retrieves guest pass information for a client's membership.
+   * Retrieves guest pass information for a client's membership or session pass.
    *
    * Returns the guest pass configuration and remaining usage count for the specified login promotion.
    *
@@ -13534,10 +13538,10 @@
   };
 
   /**
-   * Updates the guest pass remaining usages for a client's membership.
+   * Updates the guest pass remaining usages for a client's membership or session pass.
    *
    * Adjusts the remaining guest pass count to the specified value and logs the change. Requires
-   *  staff-level edit access for the login promotion.
+   * staff-level edit access for the login promotion.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Business key.

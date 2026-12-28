@@ -1,7 +1,7 @@
 "use strict";
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261226202005
+// OpenAPI spec version: 1.1.20261228111653
 // Build date: 2026-12-28
 // Endpoints: 858
 // Enums: 306
@@ -8250,11 +8250,11 @@ class WlLoginPromotionGuestPassNamespace {
         this.invite = new WlLoginPromotionGuestPassInviteNamespace(this._client);
         this.apply = new WlLoginPromotionGuestPassApplyNamespace(this._client);
     }
-    /** Retrieves guest pass information for a client's membership. */
+    /** Retrieves guest pass information for a client's membership or session pass. */
     guestPassGet(params) {
         return this._client._request('/Wl/Login/Promotion/GuestPass/GuestPass.json', params, 'GET');
     }
-    /** Updates the guest pass remaining usages for a client's membership. */
+    /** Updates the guest pass remaining usages for a client's membership or session pass. */
     guestPassPut(params) {
         return this._client._request('/Wl/Login/Promotion/GuestPass/GuestPass.json', params, 'PUT');
     }

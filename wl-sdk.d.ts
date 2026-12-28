@@ -12907,7 +12907,7 @@ export interface WlClassesClassViewElementResponse {
             a_repeat: Record<string, unknown>;
             /** A list of staff member keys that provide sessions for this schedule. */
             a_staff_key?: Array<string>;
-            /** A list of staff member keys UID that provide sessions for this schedule. */
+            /** User keys of the staff members that provide sessions for this schedule. */
             a_uid_staff_key: Array<string>;
             /** The end date of the schedule in the location's time zone. */
             dl_end: string;
@@ -28915,7 +28915,7 @@ export interface CorePassportPasskeyPasskeyCredentialGetResponse {
         s_credential_id: string;
         /** `WebAuthn` user handle (`user.id`) stored with the passkey on the device, base64url encoded witho... */
         s_user_handle: string;
-        /** Relying Party ID of this credential: the address of the site that it belongs to. */
+        /** Relying Party ID of this credential: the address of the site that it belongs to, for example `www... */
         s_rp_id: string;
         /** Name of this credential, assigned at registration and changed by `put()`. */
         text_device: string;
@@ -28950,7 +28950,10 @@ export interface CorePassportPasskeyPasskeyRegisterPostParams {
     /** JSON-encoded structure with any additional information required by the project-specific */
     json_context: string;
 }
-export type CorePassportPasskeyPasskeyRegisterPostResponse = Record<string, unknown>;
+export interface CorePassportPasskeyPasskeyRegisterPostResponse {
+    /** Key of the new passkey. */
+    k_passkey_credential: string;
+}
 export type CorePassportPasskeyPasskeyEnterGetParams = Record<string, unknown>;
 export interface CorePassportPasskeyPasskeyEnterGetResponse {
     /** JSON-encoded `PublicKeyCredentialRequestOptions` to pass to `navigator.credentials.get()`. */
@@ -32196,6 +32199,8 @@ export interface WlLoginPromotionGuestPassGuestPassGetResponse {
         dl_reset: string | null;
         /** `true` if the guest pass is service-type (not invite-type). Inverse of `can_invite`. */
         has_service: boolean;
+        /** `true` if the row belongs to a session pass whose guest passes were turned off: its link to the g... */
+        is_kept: boolean;
         /** `true` if regional access is enabled for the guest pass, i.e. it may be redeemed at other */
         is_regional: boolean;
         /** Maximum guest passes that can be sent per day. `null` if there is no daily cap. */
@@ -32303,6 +32308,8 @@ export interface WlLoginPromotionGuestPassGuestPassListResponse {
         dl_reset: string | null;
         /** `true` if the guest pass is service-type (not invite-type). Inverse of `can_invite`. */
         has_service: boolean;
+        /** `true` if the row belongs to a session pass whose guest passes were turned off: its link to the g... */
+        is_kept: boolean;
         /** `true` if regional access is enabled for the guest pass, i.e. it may be redeemed at other */
         is_regional: boolean;
         /** Maximum guest passes that can be sent per day. `null` if there is no daily cap. */
@@ -42417,9 +42424,9 @@ export declare class WlLoginPromotionGuestPassNamespace {
     readonly invite: WlLoginPromotionGuestPassInviteNamespace;
     readonly apply: WlLoginPromotionGuestPassApplyNamespace;
     constructor(_client: WlClient);
-    /** Retrieves guest pass information for a client's membership. */
+    /** Retrieves guest pass information for a client's membership or session pass. */
     guestPassGet(params?: WlLoginPromotionGuestPassGuestPassGetParams): Promise<WlLoginPromotionGuestPassGuestPassGetResponse>;
-    /** Updates the guest pass remaining usages for a client's membership. */
+    /** Updates the guest pass remaining usages for a client's membership or session pass. */
     guestPassPut(params?: WlLoginPromotionGuestPassGuestPassPutParams): Promise<WlLoginPromotionGuestPassGuestPassPutResponse>;
     /** Retrieves guest passes for a specific client. */
     guestPassList(params?: WlLoginPromotionGuestPassGuestPassListParams): Promise<WlLoginPromotionGuestPassGuestPassListResponse>;
