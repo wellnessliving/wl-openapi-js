@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261228131006
+ * Spec version: 1.1.20261228154202
  * Build date:   2026-12-28
  * Endpoints:    858
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261228131006';
+  WlClient.SPEC_VERSION = '1.1.20261228154202';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (858 total)
@@ -1092,9 +1092,6 @@
    * categories, tags, difficulty level, assigned staff, virtual session settings, and playback
    * progress for the current user. In frontend mode, access is restricted to videos the current
    * user is allowed to watch based on their membership and login type.
-   * 
-   * The query of the video is old and holds a subquery that finds the last watch of the user, so the rule of the
-   * ...
    *
    * @param {Object} [params] Request parameters.
    * @param {boolean} params.is_backend If `true`, the API is being used from backend. Otherwise, this will be `false`.
@@ -1962,6 +1959,8 @@
    *  `html_image_hint` {string} An HTML string to use for the image recommendation.
    *  `i_height_max` {?number} The maximum height of image.
    *  `i_height_min` {?number} The minimum height of image.
+   *  `i_image_height` {?number} The actual height of the thumbnail of the uploaded image, in pixels. An image...
+   *  `i_image_width` {?number} The actual width of the thumbnail of the uploaded image, in pixels. An image ...
    *  `i_thumbnail_height` {?number} The height of the thumbnail image.
    *  `i_thumbnail_width` {?number} The width of the thumbnail image.
    *  `i_width_max` {?number} The maximum width of the image.
@@ -2015,6 +2014,8 @@
    *  `html_image_hint` {string} An HTML string to use for the image recommendation.
    *  `i_height_max` {?number} The maximum height of image.
    *  `i_height_min` {?number} The minimum height of image.
+   *  `i_image_height` {?number} The actual height of the thumbnail of the uploaded image, in pixels. An image...
+   *  `i_image_width` {?number} The actual width of the thumbnail of the uploaded image, in pixels. An image ...
    *  `i_thumbnail_height` {?number} The height of the thumbnail image.
    *  `i_thumbnail_width` {?number} The width of the thumbnail image.
    *  `i_width_max` {?number} The maximum width of the image.
@@ -12040,6 +12041,8 @@
    *  `html_image_hint` {string} An HTML string to use for the image recommendation.
    *  `i_height_max` {?number} The maximum height of image.
    *  `i_height_min` {?number} The minimum height of image.
+   *  `i_image_height` {?number} The actual height of the thumbnail of the uploaded image, in pixels. An image...
+   *  `i_image_width` {?number} The actual width of the thumbnail of the uploaded image, in pixels. An image ...
    *  `i_thumbnail_height` {?number} The height of the thumbnail image.
    *  `i_thumbnail_width` {?number} The width of the thumbnail image.
    *  `i_width_max` {?number} The maximum width of the image.
@@ -12093,6 +12096,8 @@
    *  `html_image_hint` {string} An HTML string to use for the image recommendation.
    *  `i_height_max` {?number} The maximum height of image.
    *  `i_height_min` {?number} The minimum height of image.
+   *  `i_image_height` {?number} The actual height of the thumbnail of the uploaded image, in pixels. An image...
+   *  `i_image_width` {?number} The actual width of the thumbnail of the uploaded image, in pixels. An image ...
    *  `i_thumbnail_height` {?number} The height of the thumbnail image.
    *  `i_thumbnail_width` {?number} The width of the thumbnail image.
    *  `i_width_max` {?number} The maximum width of the image.

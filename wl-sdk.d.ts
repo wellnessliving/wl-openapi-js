@@ -10735,6 +10735,10 @@ export interface WlDriveProductImageUploadGetResponse {
     i_height_max: number | null;
     /** The minimum height of image. */
     i_height_min: number | null;
+    /** The actual height of the thumbnail of the uploaded image, in pixels. An image of another shape is... */
+    i_image_height: number | null;
+    /** The actual width of the thumbnail of the uploaded image, in pixels. An image of another shape is ... */
+    i_image_width: number | null;
     /** The height of the thumbnail image. */
     i_thumbnail_height: number | null;
     /** The width of the thumbnail image. */
@@ -10780,6 +10784,10 @@ export interface WlDriveProductImageUploadPostResponse {
         i_height_max: number;
         /** The minimum height of the image. */
         i_height_min: number;
+        /** The actual height of the thumbnail of the uploaded image. */
+        i_image_height: number | null;
+        /** The actual width of the thumbnail of the uploaded image. */
+        i_image_width: number | null;
         /** The height of the thumbnail image. */
         i_thumbnail_height: number;
         /** The width of thumbnail image. */
@@ -10828,6 +10836,10 @@ export interface WlDriveProductImageUploadPutResponse {
     i_height_max: number | null;
     /** The minimum height of image. */
     i_height_min: number | null;
+    /** The actual height of the thumbnail of the uploaded image, in pixels. An image of another shape is... */
+    i_image_height: number | null;
+    /** The actual width of the thumbnail of the uploaded image, in pixels. An image of another shape is ... */
+    i_image_width: number | null;
     /** The height of the thumbnail image. */
     i_thumbnail_height: number | null;
     /** The width of the thumbnail image. */
@@ -29042,6 +29054,10 @@ export interface CoreDriveImageUploadImageUploadGetResponse {
     i_height_max: number | null;
     /** The minimum height of image. */
     i_height_min: number | null;
+    /** The actual height of the thumbnail of the uploaded image, in pixels. An image of another shape is... */
+    i_image_height: number | null;
+    /** The actual width of the thumbnail of the uploaded image, in pixels. An image of another shape is ... */
+    i_image_width: number | null;
     /** The height of the thumbnail image. */
     i_thumbnail_height: number | null;
     /** The width of the thumbnail image. */
@@ -29087,6 +29103,10 @@ export interface CoreDriveImageUploadImageUploadPostResponse {
         i_height_max: number;
         /** The minimum height of the image. */
         i_height_min: number;
+        /** The actual height of the thumbnail of the uploaded image. */
+        i_image_height: number | null;
+        /** The actual width of the thumbnail of the uploaded image. */
+        i_image_width: number | null;
         /** The height of the thumbnail image. */
         i_thumbnail_height: number;
         /** The width of thumbnail image. */
@@ -29135,6 +29155,10 @@ export interface CoreDriveImageUploadImageUploadPutResponse {
     i_height_max: number | null;
     /** The minimum height of image. */
     i_height_min: number | null;
+    /** The actual height of the thumbnail of the uploaded image, in pixels. An image of another shape is... */
+    i_image_height: number | null;
+    /** The actual width of the thumbnail of the uploaded image, in pixels. An image of another shape is ... */
+    i_image_width: number | null;
     /** The height of the thumbnail image. */
     i_thumbnail_height: number | null;
     /** The width of the thumbnail image. */
