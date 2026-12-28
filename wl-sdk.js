@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261228092133
+ * Spec version: 1.1.20261228111342
  * Build date:   2026-12-28
  * Endpoints:    725
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261228092133';
+  WlClient.SPEC_VERSION = '1.1.20261228111342';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (725 total)
@@ -5492,7 +5492,7 @@
    * Logs current user into business backend.
    *
    * Refreshes the access cache for the current user and, once the location's business is
-   *  resolved, signs the user into that business backend as an authorized support session.
+   * resolved, signs the user into that business backend as an authorized support session.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_location The location key.
