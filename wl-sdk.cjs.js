@@ -1,8 +1,8 @@
 "use strict";
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — dev channel
-// OpenAPI spec version: 1.1.20261228154202
-// Build date: 2026-12-28
+// OpenAPI spec version: 1.1.20261229004419
+// Build date: 2026-12-29
 // Endpoints: 858
 // Enums: 306
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -11903,7 +11903,7 @@ class WlNotificationSendNamespace {
     constructor(_client) {
         this._client = _client;
     }
-    /** Schedules or immediately sends a notification to clients of the specified business or location. */
+    /** Schedules or immediately sends a notification to clients of the specified business or location, or to its staff members when the notification is meant for them and {@link WlNotificationSendNamespace#notificationSend} is empty. */
     notificationSend(params) {
         return this._client._request('/Wl/Notification/Send/NotificationSend.json', params, 'POST');
     }

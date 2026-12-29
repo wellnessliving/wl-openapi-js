@@ -20726,8 +20726,6 @@ export interface WlProfileRankAddonGetResponse {
         s_rank_category: string;
         /** User's key. */
         uid: string;
-        /** Compressed and serialised list of addons, that client has. */
-        z_addon: string;
         /** Colors for character and skill sections. */
         a_addon: Array<string>;
         /** Date, when rank has been added. */
@@ -44641,7 +44639,7 @@ export declare class WlPurchaseNamespace {
 export declare class WlNotificationSendNamespace {
     private readonly _client;
     constructor(_client: WlClient);
-    /** Schedules or immediately sends a notification to clients of the specified business or location. */
+    /** Schedules or immediately sends a notification to clients of the specified business or location, or to its staff members when the notification is meant for them and {@link WlNotificationSendNamespace#notificationSend} is empty. */
     notificationSend(params?: WlNotificationSendNotificationSendParams): Promise<WlNotificationSendNotificationSendResponse>;
     /** Returns configuration information about the specified notification for the given business. */
     notificationInfo(params?: WlNotificationSendNotificationInfoParams): Promise<WlNotificationSendNotificationInfoResponse>;

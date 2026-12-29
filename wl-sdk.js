@@ -1,7 +1,7 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261228154202
- * Build date:   2026-12-28
+ * Spec version: 1.1.20261229004419
+ * Build date:   2026-12-29
  * Endpoints:    858
  *
  * Auto-generated from:
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261228154202';
+  WlClient.SPEC_VERSION = '1.1.20261229004419';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (858 total)
@@ -5530,7 +5530,8 @@
   };
 
   /**
-   * Schedules or immediately sends a notification to clients of the specified business or location.
+   * Schedules or immediately sends a notification to clients of the specified business or location, or to its staff
+  members when the notification is meant for them and {@link WlClient#wlNotificationSendNotificationSend} is empty.
    *
    * Validates the business, optional location, and notification ID, then either dispatches the notification
    * immediately or schedules it at the UTC date and time provided in `$dtu_send` (must be within 7 days).
@@ -6940,7 +6941,7 @@
    * Logs current user into business backend.
    *
    * Refreshes the access cache for the current user and, once the location's business is
-   *  resolved, signs the user into that business backend as an authorized support session.
+   * resolved, signs the user into that business backend as an authorized support session.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_location The location key.
@@ -8974,8 +8975,10 @@
    * Checks if staff member is clocked in.
    *
    * Resolves the staff identifier, checks access, and returns the current open clock-in record
-   *  for the staff member, if any, together with its resolved location and localized start time
-   *  and start message. Also returns the hourly pay rates available to the staff member.
+   * for the staff member, if any, together with its resolved location and localized start time
+   * and start message. A record of another business is returned only to the staff member and to a
+   * user who may clock staff members in there. Also returns the hourly pay rates available to the
+   * staff member.
    * @deprecated Use {@link \Wl\Staff\Load\Load74Api} instead. This class will be removed in future versions.
    *
    * @param {Object} [params] Request parameters.
@@ -8997,9 +9000,9 @@
    * Clocks staff member in (if he is clocked out) or out (if he is clocked in).
    *
    * When clocking out, closes the open work session, computes the pay rate to apply, records
-   *  the completed period in the staff load history and logs the change. When clocking in,
-   *  opens a new work session at the given location with the selected pay rate. Sets `is_start`
-   *  to reflect whether the staff member is now clocked in or out.
+   * the completed period in the staff load history and logs the change. When clocking in,
+   * opens a new work session at the given location with the selected pay rate. Sets `is_start`
+   * to reflect whether the staff member is now clocked in or out.
    * @deprecated Use {@link \Wl\Staff\Load\Load74Api} instead. This class will be removed in future versions.
    *
    * @param {Object} [params] Request parameters.
