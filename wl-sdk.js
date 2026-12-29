@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261229004419
+ * Spec version: 1.1.20261229093812
  * Build date:   2026-12-29
  * Endpoints:    858
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261229004419';
+  WlClient.SPEC_VERSION = '1.1.20261229093812';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (858 total)
@@ -18643,8 +18643,8 @@
    * Gets custom pattern data.
    *
    * Loads the saved notification template for the given business and mail type together with the
-   *  default template, the reply-to business contact data and the list of variables available for
-   *  substitution. When a list is requested, also loads all custom templates for the mail form.
+   * default template, the reply-to business contact data and the list of variables available for
+   * substitution. When a list is requested, also loads all custom templates for the mail form.
    *
    * @param {Object} [params] Request parameters.
    * @param {number} params.id_mail ID of the notification. One of {@link WlClient.RsMailSid} constants. `0` for empty template.
@@ -18670,9 +18670,9 @@
    * Saves custom pattern.
    *
    * Validates and stores the submitted notification template (email, push or SMS) for the given
-   *  business. A system template edited under a business is copied into that business instead of
-   *  modifying the original. The saved mail pattern key is returned in
-   *  {@link WlClient#wlMailPatternAutomatedMarketingCustomTemplatePatternGet}.
+   * business. A system template edited under a business is copied into that business instead of
+   * modifying the original. The saved mail pattern key is returned in
+   * {@link WlClient#wlMailPatternAutomatedMarketingCustomTemplatePatternGet}.
    *
    * @param {Object} [params] Request parameters.
    * @param {number} params.id_mail ID of the notification. One of {@link WlClient.RsMailSid} constants. `0` for empty template.
