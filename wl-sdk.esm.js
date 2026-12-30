@@ -1,6 +1,6 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — stable channel
-// OpenAPI spec version: 1.1.20261230083024
+// OpenAPI spec version: 1.1.20261230094046
 // Build date: 2026-12-30
 // Endpoints: 858
 // Enums: 306
@@ -6581,6 +6581,8 @@ export var RsMailGroupSid;
     RsMailGroupSid[RsMailGroupSid["ATTENDANCE"] = 4] = "ATTENDANCE";
     /** Automation mails */
     RsMailGroupSid[RsMailGroupSid["AUTOMATION"] = 5] = "AUTOMATION";
+    /** Belt notification mails for staff */
+    RsMailGroupSid[RsMailGroupSid["BELT_STAFF"] = 50] = "BELT_STAFF";
     /** Billing mails fo client */
     RsMailGroupSid[RsMailGroupSid["BILLING_CLIENT"] = 7] = "BILLING_CLIENT";
     /** Billing memberships mails for staff */

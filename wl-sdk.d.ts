@@ -6343,6 +6343,8 @@ export declare enum RsMailGroupSid {
     ATTENDANCE = 4,
     /** Automation mails */
     AUTOMATION = 5,
+    /** Belt notification mails for staff */
+    BELT_STAFF = 50,
     /** Billing mails fo client */
     BILLING_CLIENT = 7,
     /** Billing memberships mails for staff */

@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261230083024
+ * Spec version: 1.1.20261230094046
  * Build date:   2026-12-30
  * Endpoints:    858
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261230083024';
+  WlClient.SPEC_VERSION = '1.1.20261230094046';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (858 total)
@@ -26806,6 +26806,8 @@
     ATTENDANCE: 4,
     /** Automation mails */
     AUTOMATION: 5,
+    /** Belt notification mails for staff */
+    BELT_STAFF: 50,
     /** Billing mails fo client */
     BILLING_CLIENT: 7,
     /** Billing memberships mails for staff */
