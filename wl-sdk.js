@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261230081524
+ * Spec version: 1.1.20261230211437
  * Build date:   2026-12-30
  * Endpoints:    858
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261230081524';
+  WlClient.SPEC_VERSION = '1.1.20261230211437';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (858 total)
@@ -1711,8 +1711,8 @@
    * Returns all alerts for the user.
    *
    * Validates that the user has access to the business, then loads the alert list for the current
-   *  user. Additional alert data needed to make alerts tappable is included only when the request
-   *  comes from the staff backend. The pinned overdue tasks are loaded only when the client asks for them.
+   * user. Additional alert data needed to make alerts tappable is included only when the request
+   * comes from the staff backend. The pinned overdue tasks are loaded only when the client asks for them.
    *
    * @param {Object} [params] Request parameters.
    * @param {boolean} params.is_pinned Whether to return the pinned tasks of {@link WlClient#wlAlertAlertListGet}. `true` to return them...
@@ -1732,8 +1732,8 @@
    * Sets alerts as already read.
    *
    * Validates that the user has access to the business and that any provided alert keys are valid,
-   *  marks the specified alerts (or all alerts when none are specified) as read, and sends the
-   *  updated unread alert count to the client.
+   * marks the specified alerts (or all alerts when none are specified) as read, and sends the
+   * updated unread alert count to the client.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Key of the business.
@@ -7520,7 +7520,7 @@
    * Returns data to change visit pay option.
    *
    * Loads the visit and returns the list of purchase options available for it, marking the
-   *  option that is currently applied. Guest visits without a client have no purchase options.
+   * option that is currently applied. Guest visits without a client have no purchase options.
    *
    * @param {Object} [params] Request parameters.
    * @param {boolean} params.is_pay_now Defines whether 'pay now' option should be present.
@@ -7539,8 +7539,8 @@
    * Saves user's promotion for certain attendance.
    *
    * Applies the selected promotion or session pass to the visit. Does nothing if the selected
-   *  option is already applied to the visit. Verifies that the caller has access to the visit
-   *  and that the selected promotion belongs to the visit's client before saving the change.
+   * option is already applied to the visit. Verifies that the caller has access to the visit
+   * and that the selected promotion belongs to the visit's client before saving the change.
    * 
    * An appointment visit that waits for a payment requested by the system is confirmed as soon as the change pays it.
    *
@@ -26982,6 +26982,8 @@
     ATTENDANCE: 4,
     /** Automation mails */
     AUTOMATION: 5,
+    /** Belt notification mails for staff */
+    BELT_STAFF: 50,
     /** Billing mails fo client */
     BILLING_CLIENT: 7,
     /** Billing memberships mails for staff */
