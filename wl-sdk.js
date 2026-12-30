@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (stable)
- * Spec version: 1.1.20261229214047
+ * Spec version: 1.1.20261230060008
  * Build date:   2026-12-30
  * Endpoints:    858
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261229214047';
+  WlClient.SPEC_VERSION = '1.1.20261230060008';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (858 total)
@@ -1558,8 +1558,8 @@
    * Returns all alerts for the user.
    *
    * Validates that the user has access to the business, then loads the alert list for the current
-   *  user. Additional alert data needed to make alerts tappable is included only when the request
-   *  comes from the staff backend. The pinned overdue tasks are loaded only when the client asks for them.
+   * user. Additional alert data needed to make alerts tappable is included only when the request
+   * comes from the staff backend. The pinned overdue tasks are loaded only when the client asks for them.
    *
    * @param {Object} [params] Request parameters.
    * @param {boolean} params.is_pinned Whether to return the pinned tasks of {@link WlClient#wlAlertAlertListGet}. `true` to return them...
@@ -1579,8 +1579,8 @@
    * Sets alerts as already read.
    *
    * Validates that the user has access to the business and that any provided alert keys are valid,
-   *  marks the specified alerts (or all alerts when none are specified) as read, and sends the
-   *  updated unread alert count to the client.
+   * marks the specified alerts (or all alerts when none are specified) as read, and sends the
+   * updated unread alert count to the client.
    *
    * @param {Object} [params] Request parameters.
    * @param {string} params.k_business Key of the business.

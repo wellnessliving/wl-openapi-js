@@ -24829,6 +24829,8 @@ export interface WlTaskManagerTaskManagerListResponse {
         url_edit: string;
         /** The address of the profile of the staff member the task is assigned to, as the old report linked ... */
         url_staff: string;
+        /** The address of the panel "Task details" of the task, which changes the status only: the name of t... */
+        url_view: string;
     }>;
     /** The staff members that the staff filter offers, sorted by the name: those of the picked view whom... */
     a_staff: Array<{
@@ -32973,6 +32975,8 @@ export interface WlScheduleScheduleListStaffAppScheduleListResponse {
             is_confirmed: boolean;
             /** `true` means that appointment was requested and denied by the staff. */
             is_deny: boolean;
+            /** `true` means that the visit was cancelled as Early Cancel (Make-up), with or without an issued ma... */
+            is_makeup_cancel: boolean;
             /** `true` means that the client will receive a notification, if appointment will be confirmed by the... */
             is_notify_request_accept: boolean;
             /** `true` means that the client will receive a notification, if appointment will be denied by the st... */
@@ -33147,6 +33151,8 @@ export interface WlScheduleScheduleListStaffAppScheduleListByTokenResponse {
             is_confirmed: boolean;
             /** `true` means that appointment was requested and denied by the staff. */
             is_deny: boolean;
+            /** `true` means that the visit was cancelled as Early Cancel (Make-up), with or without an issued ma... */
+            is_makeup_cancel: boolean;
             /** `true` means that the client will receive a notification, if appointment will be confirmed by the... */
             is_notify_request_accept: boolean;
             /** `true` means that the client will receive a notification, if appointment will be denied by the st... */
