@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261229151356
+ * Spec version: 1.1.20261230081524
  * Build date:   2026-12-30
  * Endpoints:    858
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261229151356';
+  WlClient.SPEC_VERSION = '1.1.20261230081524';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (858 total)
@@ -9545,7 +9545,7 @@
    *  `a_component` {?Object} The items included in the Gift Card. Each item has the following structure:
    *  `a_component_list` {Object[]} The items that may be included in a Gift Card of the type {@link WlClient.WlC...
    *  `a_franchise_region` {string[]|string|null} Keys of the franchise regions where the Gift Card is sold.
-   *  `a_image` {Object[]} The images of the gallery of the Gift Cards of the business, in the order of ...
+   *  `a_image` {Object[]} The images of the Gift Card that a client chooses from, in their order. The f...
    *  `a_login_type` {string[]|string|null} Keys of the login types that may buy the Gift Card. An empty list if any logi...
    *  `a_login_type_list` {Object[]} The client types that may be picked to buy the Gift Card: the active types of...
    *  `a_member_group` {string[]|string|null} Keys of the client groups that may buy the Gift Card. An empty list if any cl...
@@ -9594,18 +9594,17 @@
    *
    * Used to populate the gift card picker in the store and booking flows. Returns all gift card types
    * offered by the business. In franchise mode, gift cards from all franchise locations are included.
-   * With `is_setup`, also returns the setup of each gift card and the gift card images of the business, as the
-   * Gift Cards page of the backend shows them.
+   * With `is_setup`, also returns the setup of each gift card with its images, as the page of the gift card in the
+   * backend shows it.
    *
    * @param {Object} [params] Request parameters.
    * @param {boolean} params.is_franchise Whether to return franchisee-created coupons (if business is franchisor).
    * @param {boolean} params.is_frontend `true` to get only gift cards available for current user; `false` to get all gift cards.
    * @param {boolean} params.is_inactive_include A flag to include disabled items in the query result
-   * @param {boolean} params.is_setup `true` to add the setup of each gift card to {@link WlClient#wlCouponCouponListList} and to retur...
+   * @param {boolean} params.is_setup `true` to add the setup of each gift card, with its images, to {@link WlClient#wlCouponCouponList...
    * @param {string} params.k_business The business key to retrieve a list of all the gift cards in a business.
    * @returns {Promise<Object>} Response data.
    *  `a_coupon` {Object[]} A list of gift cards. The keys in brackets are returned only when {@link WlCl...
-   *  `a_image` {Object[]} The gift card images of the business. They belong to the business, not to one...
    */
   WlClient.prototype.wlCouponCouponListList = function(params)
   {
@@ -17541,6 +17540,7 @@
    *  `dl_take_place_from` {?string} The first date of the service that the code applies to. Empty if it is not set.
    *  `dl_take_place_to` {?string} The last date of the service that the code applies to. Empty if it is not set.
    *  `f_value` {?string} Value of the percentage or fixed discount.
+   *  `i_discount_payment` {?number} Count of payments that the discount applies to, for the choice "Discount a se...
    *  `i_duration` {number} Class to process string identifiers for duration types See {@link WlClient.RsDurationTypeSid}.
    *  `i_limit` {?number} Maximum count of usage. Zero means unlimited usage.
    *  `id_duration` {number} A class for managing time intervals. See {@link WlClient.ADurationSid}.
@@ -17552,7 +17552,6 @@
    *  `is_login_type` {?boolean} `true` means that only selected client types or groups can use this discount ...
    *  `is_online` {?boolean} `true` if clients can use this discount code in online store,
    *  `is_percent` {?boolean} `true` means discount value is percent from the purchase amount.
-   *  `is_purchase_all` {?boolean} `true` means discount can be applied to all products and purchase options.
    *  `...` {*}
    */
   WlClient.prototype.wlDiscountCodeEditDiscountCodeEditGet = function(params)

@@ -25469,11 +25469,11 @@ export interface WlCouponEditorCouponEditorGetResponse {
     }>;
     /** Keys of the franchise regions where the Gift Card is sold. */
     a_franchise_region: Array<string> | string | null;
-    /** The images of the gallery of the Gift Cards of the business, in the order of their places. */
+    /** The images of the Gift Card that a client chooses from, in their order. The first one is the defa... */
     a_image: Array<{
-        /** The place of the image in the gallery, from `0`. The places may have gaps. */
+        /** The index of the image in its ID for the image upload control, `<k_coupon>-<index>`. It is not th... */
         i_index: number;
-        /** The link of the image on the drive, which the image upload control of the page takes, for example */
+        /** The link of the image on the drive, for example `wl.coupon.image::123-0`. */
         s_link: string;
         /** The URL of the thumbnail of the image. */
         url_thumbnail: string;
@@ -25581,7 +25581,7 @@ export interface WlCouponCouponListListParams {
     is_frontend: boolean;
     /** A flag to include disabled items in the query result */
     is_inactive_include: boolean;
-    /** `true` to add the setup of each gift card to {@link WlCouponCouponListListResponse.a_coupon} and ... */
+    /** `true` to add the setup of each gift card, with its images, to {@link WlCouponCouponListListRespo... */
     is_setup: boolean;
     /** The business key to retrieve a list of all the gift cards in a business. */
     k_business: string;
@@ -25610,6 +25610,17 @@ export interface WlCouponCouponListListResponse {
             k_id: string;
             /** The title of the item, as the store shows it. */
             text_title: string;
+        };
+        /** The images from which a client chooses one when buying the gift card, in their order: the first o... */
+        a_image?: {
+            /** The height of the original image, in pixels. */
+            i_height: number;
+            /** The index of the image in the gift card. With the key of the gift card it names the image for the... */
+            i_index: number;
+            /** The width of the original image, in pixels. */
+            i_width: number;
+            /** The URL of the original image. */
+            url_view: string;
         };
         /** The keys of the client types that may buy the gift card when `id_restriction` is */
         a_login_type?: Array<string>;
@@ -25651,15 +25662,6 @@ export interface WlCouponCouponListListResponse {
         text_description?: string;
         /** The title of the gift card. */
         text_title: string;
-    }>;
-    /** The gift card images of the business. They belong to the business, not to one gift card: they are... */
-    a_image: Array<{
-        /** The height of the original image, in pixels. */
-        i_height: number;
-        /** The width of the original image, in pixels. */
-        i_width: number;
-        /** The URL of the original image. */
-        url_view: string;
     }>;
 }
 export interface WlQuizResponseResponseDeleteParams {
@@ -32221,7 +32223,7 @@ export interface WlLoginPromotionGuestPassGuestPassGetResponse {
         dl_reset: string | null;
         /** `true` if the guest pass is service-type (not invite-type). Inverse of `can_invite`. */
         has_service: boolean;
-        /** `true` if the row belongs to a session pass whose guest passes were turned off: its link to the g... */
+        /** `true` if the client keeps the guest passes that are left of a session pass whose guest passes we... */
         is_kept: boolean;
         /** `true` if regional access is enabled for the guest pass, i.e. it may be redeemed at other */
         is_regional: boolean;
@@ -32330,7 +32332,7 @@ export interface WlLoginPromotionGuestPassGuestPassListResponse {
         dl_reset: string | null;
         /** `true` if the guest pass is service-type (not invite-type). Inverse of `can_invite`. */
         has_service: boolean;
-        /** `true` if the row belongs to a session pass whose guest passes were turned off: its link to the g... */
+        /** `true` if the client keeps the guest passes that are left of a session pass whose guest passes we... */
         is_kept: boolean;
         /** `true` if regional access is enabled for the guest pass, i.e. it may be redeemed at other */
         is_regional: boolean;
@@ -39525,6 +39527,8 @@ export interface WlDiscountCodeEditDiscountCodeEditGetResponse {
     dl_take_place_to: string | null;
     /** Value of the percentage or fixed discount. */
     f_value: string | null;
+    /** Count of payments that the discount applies to, for the choice "Discount a set number of payments". */
+    i_discount_payment: number | null;
     /** Class to process string identifiers for duration types @see RsDurationTypeSid */
     i_duration: RsDurationTypeSid;
     /** Maximum count of usage. Zero means unlimited usage. */
