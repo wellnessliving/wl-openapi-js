@@ -4048,6 +4048,15 @@ export declare enum WlCatalogQuickPurchaseTypeSid {
     /** Service */
     SERVICE = 690
 }
+/** Types of accounting. */
+export declare enum WlReportFilterPurchaseAccrualCashSid {
+    /** Purchases that are made with account balance or gift cards */
+    ACCRUAL = 1,
+    /** Purchases that are made with account balance, gift cards, cash and other real money payment methods */
+    ACCRUAL_AND_CASH = 3,
+    /** Purchase that are made with cash and other real money payment methods */
+    CASH = 2
+}
 /** A list of supported social networks. */
 export declare enum ASocialSid {
     /** Facebook social network */
@@ -16925,6 +16934,8 @@ export interface WlCatalogQuizQuizResponse {
     };
 }
 export interface WlPurchaseItemPurchaseItemListParams {
+    /** Accounting method selected in the All Sales report from which the purchase is opened. @see WlReportFilterPurchaseAccrualCashSid */
+    id_accrual_cash: WlReportFilterPurchaseAccrualCashSid;
     /** Define a different type result of API. For economy of traffic `false` it means in response will l... */
     is_web: boolean;
     /** Purchase ID. */
@@ -16992,7 +17003,7 @@ export interface WlPurchaseItemPurchaseItemListResponse {
     a_purchase_item: Array<{
         /** Item price. This key doesn't returned when {@link WlPurchaseItemNamespace#purchaseItemList} is `t... */
         m_price: string;
-        /** Item title. This key doesn't returned when {@link WlPurchaseItemNamespace#purchaseItemList} is `t... */
+        /** Item title. For a later payment of a payment plan it is "Payment plan: " and */
         text_title: string;
         /** Item category. This key doesn't returned when {@link WlPurchaseItemNamespace#purchaseItemList} is... */
         html_category: string;
@@ -29983,7 +29994,7 @@ export interface WlLoginPromotionGuestPassGuestPassListResponse {
         can_invite: boolean;
         /** `true` if the member can currently send a guest pass (eligible and within quota). */
         can_send: boolean;
-        /** Date on which the pass resets or expires, in MySQL date format. */
+        /** Date on which the pass resets or expires, in MySQL date format. It is the nearest of the next res... */
         dl_reset: string | null;
         /** `true` if the guest pass is service-type (not invite-type). Inverse of `can_invite`. */
         has_service: boolean;
@@ -30011,7 +30022,7 @@ export interface WlLoginPromotionGuestPassGuestPassListResponse {
         id_reset_type_guest: WlPromotionGuestPassGuestPassResetTypeSid | null;
         /** `true` if the pass is close enough to its reset or expiry date that the UI should */
         is_expire_note: boolean;
-        /** `true` if the remaining count resets on `dl_reset`; */
+        /** `true` if the remaining count resets on `dl_reset`, whatever the reset type is; */
         is_reset: boolean;
         /** Business key. */
         k_business: string;
@@ -30079,7 +30090,7 @@ export interface WlLoginPromotionGuestPassGuestPassGetResponse {
         can_invite: boolean;
         /** `true` if the member can currently send a guest pass (eligible and within quota). */
         can_send: boolean;
-        /** Date on which the pass resets or expires, in MySQL date format. */
+        /** Date on which the pass resets or expires, in MySQL date format. It is the nearest of the next res... */
         dl_reset: string | null;
         /** `true` if the guest pass is service-type (not invite-type). Inverse of `can_invite`. */
         has_service: boolean;
@@ -30107,7 +30118,7 @@ export interface WlLoginPromotionGuestPassGuestPassGetResponse {
         id_reset_type_guest: WlPromotionGuestPassGuestPassResetTypeSid | null;
         /** `true` if the pass is close enough to its reset or expiry date that the UI should */
         is_expire_note: boolean;
-        /** `true` if the remaining count resets on `dl_reset`; */
+        /** `true` if the remaining count resets on `dl_reset`, whatever the reset type is; */
         is_reset: boolean;
         /** Business key. */
         k_business: string;

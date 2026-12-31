@@ -1,9 +1,9 @@
 // AUTO-GENERATED — DO NOT EDIT
 // WellnessLiving SDK — stable channel
-// OpenAPI spec version: 1.1.20261230133646
-// Build date: 2026-12-30
+// OpenAPI spec version: 1.1.20261231015133
+// Build date: 2026-12-31
 // Endpoints: 858
-// Enums: 306
+// Enums: 307
 export class WlApiError extends Error {
     constructor(status, body) {
         super('WlSdk: HTTP ' + status);
@@ -13,7 +13,7 @@ export class WlApiError extends Error {
         this.errors = (data != null && data.a_error != null) ? data.a_error : [];
     }
 }
-// --- Enum types (306 total) ---
+// --- Enum types (307 total) ---
 /** Identifiers for services types. */
 export var RsServiceSid;
 (function (RsServiceSid) {
@@ -4170,6 +4170,16 @@ export var WlCatalogQuickPurchaseTypeSid;
     /** Service */
     WlCatalogQuickPurchaseTypeSid[WlCatalogQuickPurchaseTypeSid["SERVICE"] = 690] = "SERVICE";
 })(WlCatalogQuickPurchaseTypeSid || (WlCatalogQuickPurchaseTypeSid = {}));
+/** Types of accounting. */
+export var WlReportFilterPurchaseAccrualCashSid;
+(function (WlReportFilterPurchaseAccrualCashSid) {
+    /** Purchases that are made with account balance or gift cards */
+    WlReportFilterPurchaseAccrualCashSid[WlReportFilterPurchaseAccrualCashSid["ACCRUAL"] = 1] = "ACCRUAL";
+    /** Purchases that are made with account balance, gift cards, cash and other real money payment methods */
+    WlReportFilterPurchaseAccrualCashSid[WlReportFilterPurchaseAccrualCashSid["ACCRUAL_AND_CASH"] = 3] = "ACCRUAL_AND_CASH";
+    /** Purchase that are made with cash and other real money payment methods */
+    WlReportFilterPurchaseAccrualCashSid[WlReportFilterPurchaseAccrualCashSid["CASH"] = 2] = "CASH";
+})(WlReportFilterPurchaseAccrualCashSid || (WlReportFilterPurchaseAccrualCashSid = {}));
 /** A list of supported social networks. */
 export var ASocialSid;
 (function (ASocialSid) {
