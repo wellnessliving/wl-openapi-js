@@ -41450,7 +41450,7 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
     text_currency: string;
     /** The sign of the currency of the business, for example `$`: the sign of a fixed surcharge. */
     text_currency_sign: string;
-    /** The current date and time in the timezone of the batch report, in the format of the locale of the... */
+    /** The current date and time in the timezone of the batch report, with the abbreviation of the timez... */
     text_date_current: string;
     /** The URL of the page of the discount codes of the business, where the codes listed at staff checko... */
     url_discount_code: string;
@@ -41591,7 +41591,7 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
     text_currency: string;
     /** The sign of the currency of the business, for example `$`: the sign of a fixed surcharge. */
     text_currency_sign: string;
-    /** The current date and time in the timezone of the batch report, in the format of the locale of the... */
+    /** The current date and time in the timezone of the batch report, with the abbreviation of the timez... */
     text_date_current: string;
     /** The URL of the page of the discount codes of the business, where the codes listed at staff checko... */
     url_discount_code: string;
