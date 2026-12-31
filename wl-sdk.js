@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261231133851
+ * Spec version: 1.1.20261231151644
  * Build date:   2026-12-31
  * Endpoints:    857
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261231133851';
+  WlClient.SPEC_VERSION = '1.1.20261231151644';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (857 total)
