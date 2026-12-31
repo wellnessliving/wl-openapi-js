@@ -1,6 +1,6 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261230211437
+ * Spec version: 1.1.20261231083132
  * Build date:   2026-12-31
  * Endpoints:    858
  *
@@ -210,7 +210,7 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261230211437';
+  WlClient.SPEC_VERSION = '1.1.20261231083132';
 
   // ---------------------------------------------------------------------------
   // Generated API methods (858 total)
@@ -5225,6 +5225,7 @@
    * ...
    *
    * @param {Object} [params] Request parameters.
+   * @param {number} params.id_accrual_cash Accounting method selected in the All Sales report from which the purchase is opened. See {@link WlClient.WlReportFilterPurchaseAccrualCashSid}.
    * @param {boolean} params.is_web Define a different type result of API. For economy of traffic `false` it means in response will l...
    * @param {string} params.k_purchase Purchase ID.
    * @returns {Promise<Object>} Response data.
@@ -19271,7 +19272,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (332 total)
+  // Enum constants (333 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -24104,6 +24105,20 @@
     RESOURCE: 681,
     /** Service */
     SERVICE: 690,
+  });
+
+  /**
+   * Types of accounting.
+   *
+   * @enum {number}
+   */
+  WlClient.WlReportFilterPurchaseAccrualCashSid = Object.freeze({
+    /** Purchases that are made with account balance or gift cards */
+    ACCRUAL: 1,
+    /** Purchases that are made with account balance, gift cards, cash and other real money payment methods */
+    ACCRUAL_AND_CASH: 3,
+    /** Purchase that are made with cash and other real money payment methods */
+    CASH: 2,
   });
 
   /**
