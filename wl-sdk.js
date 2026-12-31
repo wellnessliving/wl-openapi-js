@@ -1,8 +1,8 @@
 /*!
  * WellnessLiving JavaScript SDK (dev)
- * Spec version: 1.1.20261231085541
+ * Spec version: 1.1.20261231111030
  * Build date:   2026-12-31
- * Endpoints:    858
+ * Endpoints:    857
  *
  * Auto-generated from:
  * https://github.com/wellnessliving/openapi/blob/main/dev/openapi.yaml
@@ -210,10 +210,10 @@
    * OpenAPI spec version this SDK was generated from.
    * @type {string}
    */
-  WlClient.SPEC_VERSION = '1.1.20261231085541';
+  WlClient.SPEC_VERSION = '1.1.20261231111030';
 
   // ---------------------------------------------------------------------------
-  // Generated API methods (858 total)
+  // Generated API methods (857 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -17219,41 +17219,24 @@
   };
 
   /**
-   * Answers whether the offer may be shown.
+   * Answers whether the client passes the platform rules, and gives the facts for the policy of an offer.
    *
-   * Runs the whole rule set for the client in the business they are viewing and returns whether the offer is
-   * eligible, the reason it is not, the minimum age applied and the policy version. An offer with no readable
-   * policy, or a client who fails any rule, is not eligible.
+   * Weighs the rules that hold for every health offer for the client in the business they are viewing. A client who
+   * passes them gets the facts: the age and the states of the client, the category and the type of the business, for how long
+   * it has been paying and whether it is a part of a franchise. A client who does not pass gets the reason
+   * and no facts, and no health offer may be shown to them.
    *
    * @param {Object} [params] Request parameters.
-   * @param {number} params.id_placement The placement the offer would be shown in. The identifier of one {@link WlClient.WlAchieveEligibi... See {@link WlClient.WlAchieveEligibilityEligibilityPlacementEnum}.
-   * @param {string} params.k_business Business the client is viewing, which the offer would be shown on.
-   * @param {string} params.s_offer The offer to weigh.
-   * @param {string} params.uid The client the offer would be shown to. It must be the signed-in user.
+   * @param {string} params.k_business Business the client is viewing, which an offer would be shown on.
+   * @param {string} params.uid The client an offer would be shown to. It must be the signed-in user.
    * @returns {Promise<Object>} Response data.
-   *  `i_age_min` {?number} The minimum age in years applied to the answer, or `null` if the age rule did...
+   *  `a_fact` {?Object} The facts about the client and the business, or `null` when the client does n...
    *  `id_reason` {?number} The reason a health-offer eligibility check returned not eligible (WL-95593). See {@link WlClient.WlAchieveEligibilityEligibilityReasonEnum}.
-   *  `is_eligible` {boolean} `true` if the offer may be shown to the client, `false` otherwise.
-   *  `s_policy_version` {?string} The version of the offer policy's rule set used for the answer, or `null` if ...
+   *  `is_eligible` {boolean} `true` if the client passes the platform rules, `false` if no health offer ma...
    */
   WlClient.prototype.wlAchieveEligibilityApiEligibility = function(params)
   {
     return this.request('/Wl/Achieve/Eligibility/Api/Eligibility.json', params || {}, 'GET');
-  };
-
-  /**
-   * Records the action.
-   *
-   * Writes one exposure action for the client - the offer was shown, or the client closed the slide-out - so the
-   * suppression rules can hold the offer back later. The action is accepted only for an offer that has a reviewed
-   * configuration.
-   *
-   * @param {Object} [params] Request body fields.
-   * @returns {Promise<Object>} Response data.
-   */
-  WlClient.prototype.wlAchieveEligibilityApiExposure = function(params)
-  {
-    return this.request('/Wl/Achieve/Eligibility/Api/Exposure.json', params || {}, 'POST');
   };
 
   /**
@@ -19272,7 +19255,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // Enum constants (333 total)
+  // Enum constants (331 total)
   // ---------------------------------------------------------------------------
 
   /**
@@ -27879,76 +27862,24 @@
    * @enum {number}
    */
   WlClient.WlAchieveEligibilityEligibilityReasonEnum = Object.freeze({
-    /** The account holder is below the offer policy's minimum age for their state */
+    /** The account holder is below the age of majority of their state */
     AGE_UNDER: 1,
     /** The account holder has no usable date of birth, so their age cannot be evaluated */
     AGE_UNKNOWN: 2,
     /** An in-app request named no business the client is currently viewing */
     BUSINESS_NOT_PROVIDED: 3,
-    /** The viewed business has not been a paying customer long enough for the offer policy */
-    BUSINESS_TOO_NEW: 4,
-    /** The viewed business has no classified category, so it cannot be on the allowlist */
-    CATEGORY_UNCLASSIFIED: 5,
     /** No client record could be found for the request */
     CLIENT_NOT_FOUND: 6,
-    /** The client has already converted on the offer and is in the program */
-    CONVERTED: 7,
-    /** A dependency the check needs was unavailable, so the answer is fail-closed */
-    DEPENDENCY_UNAVAILABLE: 8,
-    /** The offer policy excludes enterprise businesses and the viewed business is one */
-    ENTERPRISE_BUSINESS: 9,
-    /** The client has been shown the offer as many times as the offer policy allows */
-    EXPOSURE_LIMIT: 10,
     /** The request acts on behalf of a profile linked beneath the account holder, never eligible */
     LINKED_PROFILE: 11,
-    /** The offer policy requires named-business scope and the viewed business is not in scope */
-    NOT_IN_NAMED_SCOPE: 12,
-    /** The offer policy has a category allowlist and the viewed business is not on it */
-    NOT_ON_ALLOWLIST: 13,
-    /** A promotional send requires promotional-push consent and the client has not given it */
-    NO_CONSENT: 14,
     /** The client is a member of no business */
     NO_MEMBERSHIP: 15,
     /** The account holder has not accepted the current Achieve terms of use */
     NO_TERMS: 16,
-    /** The offer is switched off: its policy's kill switch is off, so no client is eligible (AH-9). Its value is 22, */
-    OFFER_DISABLED: 22,
-    /** The client's state is recorded but is outside the United States */
+    /** The client's state is recorded but is outside the United States, or the server that answers is */
     OUTSIDE_US: 17,
-    /** The client closed the slide-out for this offer within the offer policy's hidden period */
-    SLIDEOUT_CLOSED: 18,
-    /** The client's state is not on the offer policy's list of operating states */
-    STATE_NOT_OPERATING: 19,
     /** The client's state could not be determined from their record */
     STATE_UNKNOWN: 20,
-    /** The viewed business is of a type on the offer policy's exclusion list */
-    TYPE_EXCLUDED: 21,
-  });
-
-  /**
-   * Where a health-offer eligibility answer will be used (WL-95593).
-   *
-   * @enum {number}
-   */
-  WlClient.WlAchieveEligibilityEligibilityPlacementEnum = Object.freeze({
-    /** The persistent card under the client's bookings on the Achieve home page */
-    HOME_CARD: 1,
-    /** A promotional send (a push notification), with no business the client is currently viewing */
-    PROMOTIONAL_SEND: 2,
-    /** The slide-out shown over the booking confirmation after a booking */
-    SLIDE_OUT: 3,
-  });
-
-  /**
-   * What the Achieve widget reports about a health offer, for the exposure-recording API (WL-95593, D9).
-   *
-   * @enum {number}
-   */
-  WlClient.WlAchieveEligibilityExposureExposureActionEnum = Object.freeze({
-    /** The offer was shown to the client. Raises the exposure count */
-    SHOWN: 1,
-    /** The client closed the slide-out. Starts the slide-out hide window */
-    SLIDEOUT_CLOSE: 2,
   });
 
   /**
