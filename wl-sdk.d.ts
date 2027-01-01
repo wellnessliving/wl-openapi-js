@@ -6982,66 +6982,24 @@ export declare enum WlPassportLoginEnterOtpDeliveryStrategyEnum {
 }
 /** The reason a health-offer eligibility check returned not eligible (WL-95593). */
 export declare enum WlAchieveEligibilityEligibilityReasonEnum {
-    /** The account holder is below the offer policy's minimum age for their state */
+    /** The account holder is below the age of majority of their state */
     AGE_UNDER = 1,
     /** The account holder has no usable date of birth, so their age cannot be evaluated */
     AGE_UNKNOWN = 2,
     /** An in-app request named no business the client is currently viewing */
     BUSINESS_NOT_PROVIDED = 3,
-    /** The viewed business has not been a paying customer long enough for the offer policy */
-    BUSINESS_TOO_NEW = 4,
-    /** The viewed business has no classified category, so it cannot be on the allowlist */
-    CATEGORY_UNCLASSIFIED = 5,
     /** No client record could be found for the request */
     CLIENT_NOT_FOUND = 6,
-    /** The client has already converted on the offer and is in the program */
-    CONVERTED = 7,
-    /** A dependency the check needs was unavailable, so the answer is fail-closed */
-    DEPENDENCY_UNAVAILABLE = 8,
-    /** The offer policy excludes enterprise businesses and the viewed business is one */
-    ENTERPRISE_BUSINESS = 9,
-    /** The client has been shown the offer as many times as the offer policy allows */
-    EXPOSURE_LIMIT = 10,
     /** The request acts on behalf of a profile linked beneath the account holder, never eligible */
     LINKED_PROFILE = 11,
-    /** The offer policy requires named-business scope and the viewed business is not in scope */
-    NOT_IN_NAMED_SCOPE = 12,
-    /** The offer policy has a category allowlist and the viewed business is not on it */
-    NOT_ON_ALLOWLIST = 13,
-    /** A promotional send requires promotional-push consent and the client has not given it */
-    NO_CONSENT = 14,
     /** The client is a member of no business */
     NO_MEMBERSHIP = 15,
     /** The account holder has not accepted the current Achieve terms of use */
     NO_TERMS = 16,
-    /** The offer is switched off: its policy's kill switch is off, so no client is eligible (AH-9). Its value is 22, */
-    OFFER_DISABLED = 22,
-    /** The client's state is recorded but is outside the United States */
+    /** The client's state is recorded but is outside the United States, or the server that answers is */
     OUTSIDE_US = 17,
-    /** The client closed the slide-out for this offer within the offer policy's hidden period */
-    SLIDEOUT_CLOSED = 18,
-    /** The client's state is not on the offer policy's list of operating states */
-    STATE_NOT_OPERATING = 19,
     /** The client's state could not be determined from their record */
-    STATE_UNKNOWN = 20,
-    /** The viewed business is of a type on the offer policy's exclusion list */
-    TYPE_EXCLUDED = 21
-}
-/** Where a health-offer eligibility answer will be used (WL-95593). */
-export declare enum WlAchieveEligibilityEligibilityPlacementEnum {
-    /** The persistent card under the client's bookings on the Achieve home page */
-    HOME_CARD = 1,
-    /** A promotional send (a push notification), with no business the client is currently viewing */
-    PROMOTIONAL_SEND = 2,
-    /** The slide-out shown over the booking confirmation after a booking */
-    SLIDE_OUT = 3
-}
-/** What the Achieve widget reports about a health offer, for the exposure-recording API (WL-95593, D9). */
-export declare enum WlAchieveEligibilityExposureExposureActionEnum {
-    /** The offer was shown to the client. Raises the exposure count */
-    SHOWN = 1,
-    /** The client closed the slide-out. Starts the slide-out hide window */
-    SLIDEOUT_CLOSE = 2
+    STATE_UNKNOWN = 20
 }
 /** Lead conversion type. */
 export declare enum WlLeadConversionLeadConversionTypeSid {
@@ -17003,7 +16961,7 @@ export interface WlPurchaseItemPurchaseItemListResponse {
     a_purchase_item: Array<{
         /** Item price. This key doesn't returned when {@link WlPurchaseItemNamespace#purchaseItemList} is `t... */
         m_price: string;
-        /** Item title. For a later payment of a payment plan it is "Payment plan: " and */
+        /** Item title. For a later payment of a payment plan it is `Payment plan: ` and */
         text_title: string;
         /** Item category. This key doesn't returned when {@link WlPurchaseItemNamespace#purchaseItemList} is... */
         html_category: string;
@@ -38684,27 +38642,34 @@ export interface WlProfileFormResponseResponseListResponse {
     can_view: boolean;
 }
 export interface WlAchieveEligibilityApiEligibilityParams {
-    /** The placement the offer would be shown in. The identifier of one {@link WlAchieveEligibilityEligi... @see WlAchieveEligibilityEligibilityPlacementEnum */
-    id_placement: WlAchieveEligibilityEligibilityPlacementEnum;
-    /** Business the client is viewing, which the offer would be shown on. */
+    /** Business the client is viewing, which an offer would be shown on. */
     k_business: string;
-    /** The offer to weigh. */
-    s_offer: string;
-    /** The client the offer would be shown to. It must be the signed-in user. */
+    /** The client an offer would be shown to. It must be the signed-in user. */
     uid: string;
 }
 export interface WlAchieveEligibilityApiEligibilityResponse {
-    /** The minimum age in years applied to the answer, or `null` if the age rule did not run. */
-    i_age_min: number | null;
+    /** The facts about the client and the business, or `null` when the client does not pass the platform... */
+    a_fact: {
+        /** The two-letter codes of all the states of the United States that the client is recorded in, at le... */
+        a_state: Array<string>;
+        /** The number of days that the business has been a paying customer. `null` if it has never paid or t... */
+        dc_paid: number | null;
+        /** The age of the client in years: the lowest one by the date of birth given in the app and the date... */
+        i_age: number;
+        /** A list of client booking flow types. @see RsBusinessCategorySid */
+        id_business_category: RsBusinessCategorySid;
+        /** `true` if the business is a part of a franchise, `false` otherwise. */
+        is_enterprise: boolean;
+        /** The system name of the type of the business, for example `yoga`. */
+        s_business_type: string;
+        /** The two-letter code of the country that the client is recorded in, always `US`. */
+        s_country: string;
+    } | null;
     /** The reason a health-offer eligibility check returned not eligible (WL-95593). @see WlAchieveEligibilityEligibilityReasonEnum */
     id_reason: WlAchieveEligibilityEligibilityReasonEnum | null;
-    /** `true` if the offer may be shown to the client, `false` otherwise. */
+    /** `true` if the client passes the platform rules, `false` if no health offer may be shown to the cl... */
     is_eligible: boolean;
-    /** The version of the offer policy's rule set used for the answer, or `null` if no policy could be l... */
-    s_policy_version: string | null;
 }
-export type WlAchieveEligibilityApiExposureParams = Record<string, unknown>;
-export type WlAchieveEligibilityApiExposureResponse = Record<string, unknown>;
 export interface WlEventBookEventViewElementParams {
     /** Image height in pixels. Please specify this value if you need image to be returned in specific size. */
     i_image_height: number;
@@ -41610,7 +41575,7 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingGetResponse {
     text_currency: string;
     /** The sign of the currency of the business, for example `$`: the sign of a fixed surcharge. */
     text_currency_sign: string;
-    /** The current date and time in the timezone of the batch report, in the format of the locale of the... */
+    /** The current date and time in the timezone of the batch report, with the abbreviation of the timez... */
     text_date_current: string;
     /** The URL of the page of the discount codes of the business, where the codes listed at staff checko... */
     url_discount_code: string;
@@ -41751,7 +41716,7 @@ export interface WlBusinessConfigEditStoreSettingStoreSettingPostResponse {
     text_currency: string;
     /** The sign of the currency of the business, for example `$`: the sign of a fixed surcharge. */
     text_currency_sign: string;
-    /** The current date and time in the timezone of the batch report, in the format of the locale of the... */
+    /** The current date and time in the timezone of the batch report, with the abbreviation of the timez... */
     text_date_current: string;
     /** The URL of the page of the discount codes of the business, where the codes listed at staff checko... */
     url_discount_code: string;
@@ -45843,10 +45808,8 @@ export declare class WlPageNamespace {
 export declare class WlAchieveEligibilityApiNamespace {
     private readonly _client;
     constructor(_client: WlClient);
-    /** Answers whether the offer may be shown. */
+    /** Answers whether the client passes the platform rules, and gives the facts for the policy of an offer. */
     eligibility(params?: WlAchieveEligibilityApiEligibilityParams): Promise<WlAchieveEligibilityApiEligibilityResponse>;
-    /** Records the action. */
-    exposure(params?: WlAchieveEligibilityApiExposureParams): Promise<WlAchieveEligibilityApiExposureResponse>;
 }
 export declare class WlAchieveEligibilityNamespace {
     private readonly _client;
